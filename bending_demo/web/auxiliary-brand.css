@@ -1,0 +1,7 @@
+@font-face{font-family:LabSans;src:url('/brand/SourceHanSansCN-VF.woff2') format('woff2');font-display:swap}
+.auxiliary-page{font-family:LabSans,'Microsoft YaHei',sans-serif;color:#3e3a39;background:#f3f6fa}
+.auxiliary-brand{display:flex;align-items:center;gap:24px;min-height:76px;padding:10px 24px;background:#fff;border-bottom:3px solid #004386;box-sizing:border-box;flex-shrink:0}
+.auxiliary-brand img{width:265px;height:auto;display:block}.auxiliary-brand span{font-size:20px;color:#004386;border-left:1px solid #d9e1ea;padding-left:24px}.auxiliary-brand .auxiliary-back{margin-left:auto;padding:9px 14px;border:1px solid #7f8fa3;border-radius:4px;color:#004386;text-decoration:none;font-size:14px;white-space:nowrap}
+.auxiliary-page input,.auxiliary-page select,.auxiliary-page button{font-variant-numeric:tabular-nums}.auxiliary-page :focus-visible{outline:3px solid #0061b7;outline-offset:2px}
+@media(max-width:720px){.auxiliary-brand{padding:12px;gap:12px;flex-wrap:wrap}.auxiliary-brand img{width:210px}.auxiliary-brand span{font-size:15px;border:0;padding:0}.auxiliary-brand .auxiliary-back{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}

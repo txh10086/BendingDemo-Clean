@@ -1,0 +1,13 @@
+--- a/src/ompl/geometric/planners/prm/src/PRM.cpp
++++ b/src/ompl/geometric/planners/prm/src/PRM.cpp
+@@ -508,6 +508,10 @@
+     // Ensure slnThread is ceased before exiting solve
+     slnThread.join();
+ 
++    // Recover an exact path already in the roadmap after the checking thread stops.
++    if (!sol)
++        addedNewSolution_ = maybeConstructSolution(startM_, goalM_, sol);
++
+     OMPL_INFORM("%s: Created %u states", getName().c_str(), boost::num_vertices(g_) - nrStartStates);
+ 
+     if (sol)

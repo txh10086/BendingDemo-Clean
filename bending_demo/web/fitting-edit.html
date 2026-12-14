@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>干净实景 · 接头手动优化</title><link rel="stylesheet" href="/fitting-edit.css">
+<script type="importmap">{"imports":{"three":"/vendor/three/three.module.js"}}</script><link rel="stylesheet" href="/auxiliary-brand.css"><script src="/auxiliary-brand.js" defer></script></head><body>
+<header><div><a href="/">弯管规划</a><span class="slash"> / </span><strong>干净实景 · 接头手动优化</strong><p>拖动接头，对齐气口，重新走管。保存你认为更好的布局。</p><p class="banner">继续调整请回主工作台。此页保留原来的档案和候选队列。</p></div><div class="header-actions"><button id="continue-main" disabled>在主工作台继续调整</button><a class="button" href="/api/fitting-edit/export.json" download="人工接头优化记录.json">导出全部记录</a><button id="complete">结束本轮并保存</button></div></header>
+<main><aside class="library"><h2>高分候选 <span id="count">0</span></h2><label>走管要求<select id="style"><option value="">全部</option><option value="equipment_axes_90deg">轴向90°</option><option value="algorithm_default">空间走管</option></select></label><div id="queue"></div><p class="muted">标签表示本轮已找到方案中的最小代价，含并列。空间与轴向90°分别比较。</p></aside>
+<section class="workspace"><div class="scene-heading"><div><h1 id="title">正在载入候选…</h1><p id="subtitle"></p></div><span id="badge">原始方案</span></div>
+<div class="toolbar"><button data-view="front">正视</button><button data-view="top">俯视</button><button data-view="side">侧视</button><button data-view="iso">立体</button><button id="source-view">查看原方案</button><label><input id="ghost-equipment" type="checkbox">设备透明</label><label><input id="show-port-names" type="checkbox" checked>气口名称</label><label><input id="show-part-names" type="checkbox">部件名称</label><label><input id="show-envelopes" type="checkbox">包络</label></div>
+<div id="viewer"><div class="canvas-tip">拖动青色接头手柄调整位置 · 拖动空白旋转 · 滚轮缩放</div></div><div id="snap-status">选择一个自由接头开始调整</div>
+<div class="metric-panel"><table><thead><tr><th>比较</th><th>连接总长 mm</th><th>管材 mm</th><th>接头段 mm</th><th>弯数</th><th>最大外凸 mm</th><th>平均贴装距离 mm</th></tr></thead><tbody id="metrics"></tbody></table><p>连接总长包含接头内部中心线；管材长度供下料使用，插入段不重复计入。</p></div>
+<p id="requirements"></p><p class="muted boundary">照片参考的示意模型与尺寸；通过几何检查不代表实机制造验收。</p></section>
+<aside class="editor"><h2>调整接头</h2><label>自由接头<select id="fitting"></select></label><p id="fitting-detail" class="muted"></p>
+<label>拖动平面 / 单轴<select id="plane"><option value="02">XZ · 正面</option><option value="01">XY · 水平面</option><option value="12">YZ · 侧面</option><option value="0">X轴</option><option value="1">Y轴</option><option value="2">Z轴</option></select></label>
+<div class="xyz"><label>X<input id="x" type="number" step="1"></label><label>Y<input id="y" type="number" step="1"></label><label>Z<input id="z" type="number" step="1"></label></div>
+<label>接头姿态<select id="orientation"></select></label><button id="apply-pose">应用坐标 / 姿态</button>
+<div class="divider"></div><label class="check"><input id="snap" type="checkbox" checked>拖动时自动对齐吸附</label>
+<label>对齐基准<select id="snap-mode"><option value="socket">接头实际孔口</option><option value="center">接头中心</option></select></label>
+<label>目标气口<select id="target"><option value="">同气路 · 优先直接相连气口</option></select></label><label>吸附距离 mm<input id="tolerance" type="number" min="0" max="100" step="1" value="8"></label>
+<p class="muted">对齐表示坐标相同；位置与管路是否可行，仍需重新走管检查。设备口弯头保持固定。</p>
+<div class="divider"></div><label class="check"><input id="auto-plan" type="checkbox" checked>松手后自动重新走管</label>
+<div class="two"><button id="undo">撤销上一步</button><button id="reset">恢复原方案</button></div><button id="replan">重新走管并检查</button><button id="cancel" hidden>取消重算，保留草稿</button>
+<label>这次为什么这样调整？<textarea id="note" rows="3" placeholder="可选：少一个弯、与气口持平、更贴近设备…"></textarea></label>
+<button id="save-note">暂存备注</button><button id="adopt" class="primary">采纳当前方案</button><p id="status" role="status" aria-live="polite">正在载入…</p><span id="viewer-status" class="muted"></span></aside></main>
+<script src="/data-transfer.js"></script><script type="module" src="/fitting-edit.js"></script></body></html>

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>自动代价实验 · 管路布局</title><link rel="stylesheet" href="/automatic.css">
+<script type="importmap">{"imports":{"three":"/vendor/three/three.module.js"}}</script><link rel="stylesheet" href="/auxiliary-brand.css"><script src="/auxiliary-brand.js" defer></script></head>
+<body><header><a class="brand" href="/"><img src="/brand/liupanshan-symbol.png" alt="六盘山实验室"><span>管路布局实验<small>长度 · 弯数 · 接头位置与方向</small></span></a>
+<nav><a href="/">返回规划</a><a id="download-summary" href="/api/automatic/summary" download="automatic-summary.json">下载结果</a><button id="refresh">刷新数据</button></nav></header>
+<main><div class="intro"><div><span class="eyebrow">自动代价比较</span><h1>两种走管要求，分别比较。</h1><p>空间走管允许斜管；横平竖直要求轴向直段与90°弯。先检查完整交付，再比较长度、弯数与代价。</p></div><span id="progress" role="status">正在载入实验…</span></div>
+<div class="study-bar"><label>实验批次 <select id="study"><option value="automatic">首轮 · 算法与接头联合布局</option><option value="complex">本轮 · 复杂场景接头优化</option></select></label><p id="study-note"></p></div>
+<section class="summary-cards" id="summary-cards" aria-label="布局对照结果"></section>
+<section class="panel"><div class="section-title"><h2>同预算布局对照</h2><span id="comparison-description">原有搜索与联合位置、方向搜索</span></div>
+<div class="filters"><label>阶段<select id="stage"><option value="validation">留出任务复核</option><option value="layout">开发任务对照</option><option value="screen">算法初筛</option><option value="cost">代价偏好搜索</option><option value="default">旧版关闭开关对照</option></select></label>
+<label>走管要求<select id="style"><option value="spatial">空间走管 · 允许斜管</option><option value="orthogonal">横平竖直 · 轴向90°</option></select></label>
+<label>任务<select id="scene"></select></label><label>种子<select id="seed"></select></label><label id="algorithm-label">算法<select id="algorithm"></select></label><label id="cost-label">代价<select id="cost"></select></label></div>
+<div class="view-tools"><div><button data-view="iso">立体</button><button data-view="front">正视</button><button data-view="side">侧视</button><button data-view="top">俯视</button></div><label><input id="ghost-equipment" type="checkbox">透明设备</label><label><input id="show-envelopes" type="checkbox">碰撞包络</label><label><input id="show-part-names" type="checkbox">部件与气口名称</label><select id="group" aria-label="聚焦气路"><option value="">全部气路</option></select></div>
+<div class="views"><article><div class="view-caption" id="caption-a">原有搜索</div><div class="view-pane" id="view-a"></div><p class="metrics" id="metrics-a"></p></article><article id="side-b"><div class="view-caption" id="caption-b">联合位置与方向</div><div class="view-pane" id="view-b"></div><p class="metrics" id="metrics-b"></p></article></div><p id="difference" class="comparison" role="status"></p><p id="viewer-status" class="muted">拖动旋转 · 滚轮缩放 · 两侧视角同步</p></section>
+<section class="panel" id="stability-panel" hidden><div class="section-title"><h2>逐场景变化</h2><span>差值为本轮改进－上一版；负值表示减少，所有退化均保留</span></div>
+<div class="table-scroll"><table><thead><tr><th>阶段</th><th>走管要求</th><th>任务</th><th>完整交付 旧→新</th><th>管长差 mm</th><th>弯数差</th><th>密弯差</th><th>≥4弯管数差</th><th>单管最多弯数差</th><th>J 改善/平/差</th></tr></thead><tbody id="scene-table"></tbody></table></div>
+<p class="muted">每行先在同任务、同种子、同预算且双方均成功的配对中取平均。上方总览再对场景等权平均。密弯指第二个及之后的弯前净直段不超过2倍弯曲半径；仅作诊断，不加入J。空间组另含斜向设备口任务，两类均值不直接互相排名。</p></section>
+<section class="panel" id="screen-panel"><div class="section-title"><h2>算法初筛</h2><span>每种走管要求各4个任务、1个种子；用于筛选后续后端</span></div><div class="table-scroll"><table><thead><tr><th>走管要求</th><th>算法</th><th>完整交付</th><th>成功任务平均 J</th><th>平均管长 mm</th><th>平均弯数</th></tr></thead><tbody id="screen-table"></tbody></table></div><p class="muted">J = 0.60 × 管长 / 输入气口MST长度 + 0.40 × 弯数 / 输入连接规模。成功任务覆盖不同，不能仅按条件均值判断算法优劣。</p></section>
+<section class="panel" id="cost-panel"><div class="section-title"><h2>代价偏好搜索</h2><span>每个偏好均重新搜索；并列展示共同的 J 方便核对取舍</span></div><div class="table-scroll"><table><thead><tr><th>走管要求</th><th>偏好</th><th>完整交付</th><th>平均管长 mm</th><th>平均弯数</th><th>共同 J</th><th>本偏好代价</th></tr></thead><tbody id="cost-table"></tbody></table></div><p id="pool-note" class="muted">同一候选池的偏好重排与Pareto结果将在实验结束后生成。</p></section>
+<footer>结果来自有限预算内的离线示意模型。失败保留为空缺；没有人工评分。三维方案和几何检查不代表现场制造验收。</footer></main><script type="module" src="/automatic.js"></script></body></html>

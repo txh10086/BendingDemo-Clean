@@ -1,0 +1,202 @@
+{
+  "name": "干净实景① 三口供气 · 仅设备与附件",
+  "schema_version": "tube-network/1.0",
+  "ports": [
+    {
+      "label": "减压器出口",
+      "owner": "port-REG",
+      "id": "REG",
+      "group": "SUPPLY",
+      "connection_spec": "tube-8",
+      "position": [
+        -180,
+        -129,
+        232
+      ],
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "insertion_mm": 12,
+      "min_straight_mm": 25,
+      "adapter": "auto"
+    },
+    {
+      "label": "电磁阀供气 P",
+      "owner": "port-SV-P",
+      "id": "SV-P",
+      "group": "SUPPLY",
+      "connection_spec": "tube-8",
+      "position": [
+        -34,
+        -196,
+        174
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "insertion_mm": 12,
+      "min_straight_mm": 25,
+      "adapter": "direct"
+    },
+    {
+      "label": "定位器供气 P",
+      "owner": "port-POS-P",
+      "id": "POS-P",
+      "group": "SUPPLY",
+      "connection_spec": "tube-8",
+      "position": [
+        128,
+        -197,
+        190
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "insertion_mm": 12,
+      "min_straight_mm": 25,
+      "adapter": "direct"
+    }
+  ],
+  "algorithm": "templates",
+  "diameter_mm": 8,
+  "wall_mm": 1,
+  "radius_mm": 5,
+  "min_straight_mm": 2,
+  "clearance_mm": 2,
+  "fitting_specs": {},
+  "locked_fittings": [],
+  "connections": [],
+  "capsules": [],
+  "machine_limits": {},
+  "planner_options": {
+    "seed": 17,
+    "time_limit_s": 0.6,
+    "max_iterations": 12000,
+    "grid_step_mm": 20,
+    "attempts": 1
+  },
+  "network_options": {
+    "effort_policy": "adaptive",
+    "layout_strategy": "feedback",
+    "time_limit_s": 120,
+    "max_layouts": 48,
+    "beam_width": 2,
+    "layout_step_mm": 20,
+    "allow_kinds": [
+      "tee",
+      "cross",
+      "union",
+      "elbow",
+      "manifold2"
+    ],
+    "mounting_zones": [
+      {
+        "name": "前侧贴装区",
+        "group": "SUPPLY",
+        "min": [
+          -200,
+          -300,
+          145
+        ],
+        "max": [
+          200,
+          -245,
+          310
+        ]
+      },
+      {
+        "name": "左侧安装区",
+        "group": "SUPPLY",
+        "min": [
+          -320,
+          -280,
+          160
+        ],
+        "max": [
+          -230,
+          -160,
+          320
+        ]
+      },
+      {
+        "name": "右侧安装区",
+        "group": "SUPPLY",
+        "min": [
+          230,
+          -280,
+          160
+        ],
+        "max": [
+          320,
+          -160,
+          320
+        ]
+      },
+      {
+        "name": "下侧安装区",
+        "group": "SUPPLY",
+        "min": [
+          -200,
+          -320,
+          40
+        ],
+        "max": [
+          200,
+          -240,
+          100
+        ]
+      },
+      {
+        "name": "上侧安装区",
+        "group": "SUPPLY",
+        "min": [
+          -200,
+          -320,
+          370
+        ],
+        "max": [
+          200,
+          -240,
+          430
+        ]
+      }
+    ],
+    "port_escape_mm": 50,
+    "bounds": [
+      [
+        -380,
+        -420,
+        30
+      ],
+      [
+        380,
+        -90,
+        480
+      ]
+    ]
+  },
+  "evaluation": {
+    "profile": "balanced",
+    "large_c_deg": 90,
+    "large_b_deg": 60,
+    "regularity_weight": 0,
+    "compactness_weight": 0.2
+  },
+  "scene": {
+    "id": "network_front_clean_supply",
+    "parameters": {
+      "accessory_forward_mm": 0,
+      "accessory_lift_mm": 0,
+      "maintenance_margin_mm": 0,
+      "existing_tube": false
+    },
+    "version": "actuator-scenes/1.0"
+  },
+  "extra_obstacles": []
+}

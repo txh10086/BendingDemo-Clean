@@ -1,0 +1,66 @@
+{
+  "manufacturer_cad": {
+    "name": "Rotork GTA-143x90",
+    "source_page": "https://www.rotork.com/en/products/light-duty-fluid-actuators/gt/gt",
+    "download_url": "https://media.rotork.com/api/public/content/gta-143x90-downloadoriginal-rtkimportasset4119b6.stp",
+    "file": "GTA-143x90.stp",
+    "sha256": "6376f33d258cfc1d94864bc9571e4690ca824cfd25130322fc901aff4c358832",
+    "bytes": 1615140,
+    "rights": "Manufacturer-published CAD; copyright remains with Rotork. No open-source CAD license asserted.",
+    "usage": "Reference actuator only; not identified as the photographed product."
+  },
+  "viewer": {
+    "package": "three",
+    "version": "0.180.0",
+    "license": "MIT",
+    "url": "https://registry.npmjs.org/three/-/three-0.180.0.tgz",
+    "archive_sha256": "ad66d724565ee29a2467277fa84daa5ed0211d6b8d446e9ef29f6bae0cd14144",
+    "files": {
+      "three.module.js": "c8211c69345d2e9949dc7a8ac969380497aa0600a5a8ac6a459c8cd02dd9cb8a",
+      "three.core.js": "eb077d2417f61d3e6d9264c317cabc4ea35769ed6b0ab533067292a550784c20",
+      "OrbitControls.js": "b97879c748170baadeb3fb84cea1ffdf4674e283dc06042f34e2acb95a76042c",
+      "LICENSE": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601"
+    }
+  },
+  "downloaded_at_local": "2026-09-16",
+  "mesh_conversion": {
+    "source": "GTA-143x90.stp",
+    "source_sha256": "6376f33d258cfc1d94864bc9571e4690ca824cfd25130322fc901aff4c358832",
+    "units": "mm",
+    "bounds": [
+      -95.67913678243887,
+      -168.5167876180925,
+      -99.01678761809242,
+      95.67913678243889,
+      168.51678761809242,
+      129.01678761809336
+    ],
+    "solid_bounds": [],
+    "faces": 507,
+    "triangles": 57502,
+    "conversion": "Open CASCADE 7.8.1 via cadquery-ocp 7.8.1.1.post1",
+    "linear_deflection_mm": 0.45,
+    "angular_deflection_rad": 0.25,
+    "reader_note": "Open CASCADE reported one unresolved STEP reference during this source import.",
+    "geometry_note": "Imported as surfaces, with no closed solids; display reference only. Collision uses a conservative enclosing box."
+  },
+  "generated_files_sha256": {
+    "gta143.mesh.json": "f4bfe6501215a9cbcf1a381a47139fee0005713506795f7e6124db829179504a",
+    "gta143.meta.json": "a5b95c8849d7ea22fe94733ff3a6208e389cc17529be2f81702ab7e740a7a11c",
+    "convert_step.py": "f7e66fe62eba07585cbd28fbc91580034c27f6ab9b37ef0aac213be7c0d69dba",
+    "export_assemblies.py": "eb0330a218f51bb1f51d95ebf3530b1da156e1b577b12a3f6d57798255b8aea7"
+  },
+  "custom_assemblies": {
+    "origin": "Parametric illustrative assemblies inspired by the two user-provided photos",
+    "dimension_status": "Illustrative millimetre values, not measured product dimensions",
+    "authoring_source": "bending_demo/scenes.py",
+    "authoring_sha256": "ac0b8f9047c0829aa1042347cb41fca560b030f0420ce53b3565177070d97fad",
+    "editable_parameters": [
+      "accessory_forward_mm",
+      "accessory_lift_mm",
+      "maintenance_margin_mm",
+      "existing_tube"
+    ],
+    "cad_outputs": "examples/actuator_scenes/cad"
+  }
+}

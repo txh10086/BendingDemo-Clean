@@ -1,0 +1,23 @@
+--- a/src/ompl/geometric/planners/rrt/src/AOXRRTConnect.cpp
++++ b/src/ompl/geometric/planners/rrt/src/AOXRRTConnect.cpp
+@@ -169,7 +169,8 @@
+     Motion *nearest_motion;
+     std::vector<Motion *> nearest_vec;
+ 
+-    rootDist += rootDistPadding;
++    // Round the float query radius outward; mm-scale costs can exceed the fixed padding ULP.
++    rootDist = std::nextafter(rootDist, std::numeric_limits<float>::infinity()) + rootDistPadding;
+ 
+     tree->nearestR(sampled_motion, rootDist, nearest_vec);
+     if (nearest_vec.empty())
+@@ -265,7 +266,9 @@
+             rmotion->cost = c_rand;
+ 
+             auto rootDist = tree->getDistanceFunction()(rmotion, root_motion);
+-            Motion *n_nmotion = findNeighbour(rmotion, rootDist, tree);
++            Motion *n_nmotion = findNeighbour(rmotion, rootDist, tree);
++            if (n_nmotion == nullptr)
++                break;  // Retain the previously validated neighbour when resampling fails.
+ 
+             if (new_cost <= si_->distance(n_nmotion->state, dstate) + n_nmotion->cost || c_range == 0)
+             {

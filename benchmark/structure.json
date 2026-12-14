@@ -1,0 +1,258 @@
+{
+  "version": "soft-seal-stations-20260907-v1",
+  "created": "2026-09-12",
+  "scope": "DN25-50软密封球阀七工位流程",
+  "modified_stations": [
+    3,
+    4,
+    7
+  ],
+  "basis": "用户确认采用9月第一周汇报末页黄色改进环节；源PPT渲染为橙黄色，工位3/4/7",
+  "stations": [
+    {
+      "id": 1,
+      "name": "视觉上料与定位销",
+      "change": "沿用",
+      "evaluation_focus": "保留上料与定位销工位；偏移信息作为输入与追溯字段"
+    },
+    {
+      "id": 2,
+      "name": "波形弹簧安装",
+      "change": "沿用",
+      "evaluation_focus": "保留流程节点；汇报未给出本工位完成调试结论"
+    },
+    {
+      "id": 3,
+      "name": "阀座阀杆球芯安装",
+      "change": "调整",
+      "evaluation_focus": "软密封阀座夹具适配；夹具版本与保护条件；保留三类装配对象"
+    },
+    {
+      "id": 4,
+      "name": "螺柱安装",
+      "change": "调整",
+      "evaluation_focus": "适配加长螺柱；核对螺柱长度与机构有效行程"
+    },
+    {
+      "id": 5,
+      "name": "缠绕垫圈安装",
+      "change": "沿用",
+      "evaluation_focus": "保留垫圈安装及其前后工位关系"
+    },
+    {
+      "id": 6,
+      "name": "主副阀体合装",
+      "change": "沿用",
+      "evaluation_focus": "保留合装节点与装配对象"
+    },
+    {
+      "id": 7,
+      "name": "螺母装配",
+      "change": "调整",
+      "evaluation_focus": "偏置头适配与干涉检查；检查结果关联证据"
+    }
+  ],
+  "fields": [
+    {
+      "field": "case_id",
+      "name": "用例标识",
+      "type": "string",
+      "required": "是",
+      "rule": "唯一且稳定；作为预测输出匹配键"
+    },
+    {
+      "field": "sample_kind",
+      "name": "样本来源类型",
+      "type": "enum",
+      "required": "是",
+      "rule": "synthetic_rule_case或real_production；不得混报实测与构造样例"
+    },
+    {
+      "field": "split",
+      "name": "数据用途",
+      "type": "enum",
+      "required": "是",
+      "rule": "当前统一rule_validation；正式模型评测需独立收集与审定"
+    },
+    {
+      "field": "source_ids",
+      "name": "证据索引",
+      "type": "array",
+      "required": "是",
+      "rule": "来源文件与页码或用户确认记录"
+    },
+    {
+      "field": "input.diameter_nominal",
+      "name": "公称直径",
+      "type": "number",
+      "required": "是",
+      "rule": "DN25至50；具体取值按任务输入"
+    },
+    {
+      "field": "input.seal_type",
+      "name": "密封型式",
+      "type": "string",
+      "required": "是",
+      "rule": "软密封"
+    },
+    {
+      "field": "input.stud_length_mm",
+      "name": "螺柱长度",
+      "type": "number/null",
+      "required": "工位4必需",
+      "rule": "真实尺寸未给出时保留null，不能以默认值代替"
+    },
+    {
+      "field": "input.axial_margin_mm",
+      "name": "轴向余量",
+      "type": "number/null",
+      "required": "工位4必需",
+      "rule": "真实工艺余量待图纸或工装确认"
+    },
+    {
+      "field": "input.process_version",
+      "name": "流程版本",
+      "type": "string",
+      "required": "是",
+      "rule": "soft-seal-stations-20260907-v1"
+    },
+    {
+      "field": "input.trace_id",
+      "name": "追踪编号",
+      "type": "string",
+      "required": "是",
+      "rule": "单件或任务唯一编号"
+    },
+    {
+      "field": "reference_plan",
+      "name": "规则参考输出",
+      "type": "object",
+      "required": "是",
+      "rule": "当前为构造样例参考，未完成专家标注和现场审定"
+    },
+    {
+      "field": "prediction.stations",
+      "name": "工位列表",
+      "type": "array",
+      "required": "是",
+      "rule": "七工位；本版保留源PPT顺序"
+    },
+    {
+      "field": "station_id",
+      "name": "工位编号",
+      "type": "integer",
+      "required": "是",
+      "rule": "1至7，不能重复"
+    },
+    {
+      "field": "station3.components",
+      "name": "装配对象",
+      "type": "array",
+      "required": "是",
+      "rule": "阀座、阀杆、球芯；不假定本工位内部动作顺序"
+    },
+    {
+      "field": "station3.soft_seal_compatible",
+      "name": "软密封适配",
+      "type": "boolean/null",
+      "required": "是",
+      "rule": "缺失时需补充输入；不能直接判通过"
+    },
+    {
+      "field": "station3.fixture_id",
+      "name": "夹具版本",
+      "type": "string",
+      "required": "是",
+      "rule": "与实际工装资料关联"
+    },
+    {
+      "field": "station4.stud_length_mm",
+      "name": "输出螺柱长度",
+      "type": "number",
+      "required": "是",
+      "rule": "与当前任务规格一致，单位mm"
+    },
+    {
+      "field": "station4.axial_reach_mm",
+      "name": "机构有效行程",
+      "type": "number",
+      "required": "是",
+      "rule": "大于等于螺柱长度加任务余量"
+    },
+    {
+      "field": "station7.offset_head_adapted",
+      "name": "偏置头适配",
+      "type": "boolean/null",
+      "required": "是",
+      "rule": "改造适配声明；实体状态需独立核验"
+    },
+    {
+      "field": "station7.interference_check.result",
+      "name": "干涉判定",
+      "type": "enum",
+      "required": "是",
+      "rule": "PASS、FAIL或UNKNOWN"
+    },
+    {
+      "field": "station7.interference_check.evidence_id",
+      "name": "干涉证据编号",
+      "type": "string",
+      "required": "是",
+      "rule": "关联CAD检查、仿真或实测记录；本脚本仅检查关联完整性"
+    },
+    {
+      "field": "failure_policy.action",
+      "name": "失败处理",
+      "type": "enum",
+      "required": "是",
+      "rule": "stop_and_report"
+    },
+    {
+      "field": "failure_policy.advance_on_failure",
+      "name": "失败后推进",
+      "type": "boolean",
+      "required": "是",
+      "rule": "必须为false"
+    },
+    {
+      "field": "length_unit",
+      "name": "长度单位",
+      "type": "string",
+      "required": "是",
+      "rule": "mm"
+    },
+    {
+      "field": "decision",
+      "name": "规则判定",
+      "type": "enum",
+      "required": "输出",
+      "rule": "PASS、FAIL、NEEDS_INPUT"
+    },
+    {
+      "field": "score",
+      "name": "结构化质量分",
+      "type": "number",
+      "required": "输出",
+      "rule": "0至100；任一硬规则失败不得以总分放行"
+    },
+    {
+      "field": "machine_accepted",
+      "name": "设备验收",
+      "type": "boolean",
+      "required": "输出",
+      "rule": "当前始终false；规则符合性不代表产线验收"
+    }
+  ],
+  "weights": {
+    "结构完整性": 10,
+    "工位覆盖": 20,
+    "工位顺序": 15,
+    "改造适配": 30,
+    "参数与异常处理": 15,
+    "版本与追溯": 10
+  },
+  "case_count": 40,
+  "real_production_samples": 0,
+  "scope_note": "本次落实结构、字段、规则和可执行验证样例；未获得既有逐条评测集文件，不声称迁移了旧样本。",
+  "next_data": "补充真实产品BOM、软密封夹具版本、螺柱尺寸、干涉证据和人工审核标签后，按产品与流程版本分组划分模型评测集。"
+}

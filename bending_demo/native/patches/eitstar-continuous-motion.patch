@@ -1,0 +1,30 @@
+--- a/src/ompl/geometric/planners/informedtrees/src/EITstar.cpp
++++ b/src/ompl/geometric/planners/informedtrees/src/EITstar.cpp
+@@ -1302,6 +1302,27 @@
+             // count.
+             const auto segmentCount = std::min(numChecks + 1u, fullSegmentCount);
+ 
++            // BendingDemo local patch: full validation must use the configured
++            // continuous motion validator. Sparse state checks remain a search
++            // heuristic; they cannot certify thin boxes/capsules between states.
++            // The worker charges this query against the same original work cap.
++            if (segmentCount == fullSegmentCount)
++            {
++                ++numCollisionCheckedEdges_;
++                if (!spaceInfo_->checkMotion(edge.source->raw(), edge.target->raw()))
++                {
++                    edge.source->blacklist(edge.target);
++                    edge.target->blacklist(edge.source);
++                    graph_.registerInvalidEdge(edge);
++                    return false;
++                }
++                edge.source->setIncomingCollisionCheckResolution(edge.target, fullSegmentCount - 1u);
++                edge.target->setIncomingCollisionCheckResolution(edge.source, fullSegmentCount - 1u);
++                edge.source->whitelist(edge.target);
++                edge.target->whitelist(edge.source);
++                return true;
++            }
++
+             /***
+                Let's say we want to perform seven collision checks on an edge:
+ 

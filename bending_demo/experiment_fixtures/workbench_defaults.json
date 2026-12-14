@@ -1,0 +1,2068 @@
+{
+  "version": "all-builtins-quality/20261015",
+  "source_runtime": {
+    "version": "3.10.0",
+    "build_id": "2c5f7caaf9584a2c2926fe27ccd8fb1ac53b6d0ade2278b3e671bd705aed4848"
+  },
+  "reference": {
+    "profile": "balanced",
+    "weights": {
+      "length": 0.35,
+      "bends": 0.25,
+      "fittings": 0.15,
+      "connections": 0.05,
+      "large_c": 0.1,
+      "large_b": 0.1
+    },
+    "compactness_weight": 0.2,
+    "regularity_weight": 0,
+    "large_c_deg": 90,
+    "large_b_deg": 60
+  },
+  "global_configuration": "C09",
+  "global_defaults": {
+    "planner_options": {
+      "seed": 7,
+      "time_limit_s": 1.5,
+      "max_iterations": 24000,
+      "grid_step_mm": 20,
+      "attempts": 1
+    },
+    "network_options": {
+      "time_limit_s": 120,
+      "max_layouts": 128,
+      "beam_width": 2,
+      "layout_step_mm": 20,
+      "layout_strategy": "feedback",
+      "effort_policy": "adaptive",
+      "joint_pose_search": true,
+      "stop_after_first_solution": false
+    },
+    "evaluation": {
+      "profile": "balanced",
+      "weights": {
+        "length": 0.35,
+        "bends": 0.25,
+        "fittings": 0.15,
+        "connections": 0.05,
+        "large_c": 0.1,
+        "large_b": 0.1
+      },
+      "compactness_weight": 0.2,
+      "regularity_weight": 0,
+      "large_c_deg": 90,
+      "large_b_deg": 60
+    }
+  },
+  "network": {
+    "网络① 一进二出 · 自动三通": {
+      "default_style": "algorithm_default",
+      "by_style": {
+        "algorithm_default": {
+          "settings": {
+            "algorithm": "network_baseline",
+            "planner_options": {
+              "seed": 7,
+              "time_limit_s": 1,
+              "max_iterations": 12000,
+              "grid_step_mm": 20,
+              "attempts": 1
+            },
+            "evaluation": {
+              "profile": "length_bends"
+            },
+            "network_options": {
+              "time_limit_s": 40,
+              "max_layouts": 80,
+              "beam_width": 2,
+              "layout_step_mm": 20,
+              "layout_strategy": "feedback",
+              "effort_policy": "adaptive",
+              "joint_pose_search": true,
+              "stop_after_first_solution": false
+            }
+          },
+          "receipt": {
+            "case": "N00",
+            "run": "baseline_N00_C00_s7",
+            "configuration": "C00",
+            "valid": true,
+            "negative_control": false,
+            "budget_s": 40.0,
+            "reference_score": 0.4729723780352437
+          }
+        },
+        "equipment_axes_90deg": {
+          "settings": {
+            "algorithm": "network_baseline",
+            "planner_options": {
+              "seed": 7,
+              "time_limit_s": 1,
+              "max_iterations": 12000,
+              "grid_step_mm": 20,
+              "attempts": 1
+            },
+            "evaluation": {
+              "profile": "length_bends"
+            },
+            "network_options": {
+              "time_limit_s": 40,
+              "max_layouts": 80,
+              "beam_width": 2,
+              "layout_step_mm": 20,
+              "layout_strategy": "feedback",
+              "effort_policy": "adaptive",
+              "joint_pose_search": true,
+              "stop_after_first_solution": false
+            }
+          },
+          "receipt": {
+            "case": "A00",
+            "run": "baseline_A00_C00_s7",
+            "configuration": "C00",
+            "valid": true,
+            "negative_control": false,
+            "budget_s": 40.0,
+            "reference_score": 0.4729723780352437
+          }
+        }
+      }
+    },
+    "网络② 一进三出 · 四通与三通": {
+      "default_style": "algorithm_default",
+      "by_style": {
+        "algorithm_default": {
+          "settings": {
+            "algorithm": "network_baseline",
+            "planner_options": {
+              "seed": 7,
+              "time_limit_s": 1.5,
+              "max_iterations": 24000,
+              "grid_step_mm": 20,
+              "attempts": 2
+            },
+            "evaluation": {
+              "profile": "balanced",
+              "weights": {
+                "length": 0.3,
+                "bends": 0.25,
+                "fittings": 0.1,
+                "connections": 0.05,
+                "large_c": 0.2,
+                "large_b": 0.1
+              },
+              "compactness_weight": 0.25,
+              "regularity_weight": 0,
+              "large_c_deg": 90,
+              "large_b_deg": 60
+            },
+            "network_options": {
+              "time_limit_s": 12,
+              "max_layouts": 128,
+              "beam_width": 4,
+              "layout_step_mm": 20,
+              "layout_strategy": "feedback",
+              "effort_policy": "adaptive",
+              "joint_pose_search": true,
+              "stop_after_first_solution": false
+            }
+          },
+          "receipt": {
+            "case": "N01",
+            "run": "screen_N01_C03_s7",
+            "configuration": "C03",
+            "valid": true,
+            "negative_control": false,
+            "budget_s": 12.0,
+            "reference_score": 0.427368165858307
+          }
+        }
+      }
+    },
+    "网络③ 一进四出 · 分配块与三通链": {
+      "default_style": "algorithm_default",
+      "by_style": {
+        "algorithm_default": {
+          "settings": {
+            "algorithm": "network_baseline",
+            "planner_options": {
+              "seed": 7,
+              "time_limit_s": 1.5,
+              "max_iterations": 24000,
+              "grid_step_mm": 20,
+              "attempts": 1
+            },
+            "evaluation": {
+              "profile": "balanced",
+              "weights": {
+                "length": 0.35,
+                "bends": 0.25,
+                "fittings": 0.15,
+                "connections": 0.05,
+                "large_c": 0.1,
+                "large_b": 0.1
+              },
+              "compactness_weight": 0.2,
+              "regularity_weight": 0,
+              "large_c_deg": 90,
+              "large_b_deg": 60
+            },
+            "network_options": {
+              "time_limit_s": 40,
+              "max_layouts": 128,
+              "beam_width": 2,
+              "layout_step_mm": 20,
+              "layout_strategy": "feedback",
+              "effort_policy": "adaptive",
+              "joint_pose_search": true,
+              "stop_after_first_solution": false
+            }
+          },
+          "receipt": {
+            "case": "N02",
+            "run": "same_budget_N02_C09_s7",
+            "configuration": "C09",
+            "valid": true,
+            "negative_control": false,
+            "budget_s": 40.0,
+            "reference_score": 0.3882402344766616
+          }
+        }
+      }
+    },
+    "网络④ 两组独立气路 · 禁止串接": {
+      "default_style": "algorithm_default",
+      "by_style": {
+        "algorithm_default": {
+          "settings": {
+            "algorithm": "network_baseline",
+            "planner_options": {
+              "seed": 7,
+              "time_limit_s": 1,
+              "max_iterations": 12000,
+              "grid_step_mm": 20,
+              "attempts": 1
+            },
+            "evaluation": {
+              "profile": "length_bends"
+            },
+            "network_options": {
+              "time_limit_s": 40,
+              "max_layouts": 80,
+              "beam_width": 2,
+              "layout_step_mm": 20,
+              "layout_strategy": "feedback",
+              "effort_policy": "adaptive",
+              "joint_pose_search": true,
+              "stop_after_first_solution": false
+            }
+          },
+          "receipt": {
+            "case": "N03",
+            "run": "baseline_N03_C00_s7",
+            "configuration": "C00",
+            "valid": true,
+            "negative_control": false,
+            "budget_s": 40.0,
+            "reference_score": 0.4017313522679686
+          }
+        }
+      }
+    },
+    "网络⑤ 已有管路 · 锁定三通": {
+      "default_style": "algorithm_default",
+      "by_style": {
+        "algorithm_default": {
+          "settings": {
+            "algorithm": "network_baseline",
+            "planner_options": {
+              "seed": 7,
+              "time_limit_s": 1,
+              "max_iterations": 12000,
+              "grid_step_mm": 20,
+              "attempts": 1
+            },
+            "evaluation": {
+              "profile": "length_bends"
+            },
+            "network_options": {
+              "time_limit_s": 40,
+              "max_layouts": 80,
+              "beam_width": 2,
+              "layout_step_mm": 20,
+              "layout_strategy": "feedback",
+              "effort_policy": "adaptive",
+              "joint_pose_search": true,
+              "stop_after_first_solution": false
+            }
+          },
+          "receipt": {
+            "case": "N04",
+            "run": "baseline_N04_C00_s7",
+            "configuration": "C00",
+            "valid": true,
+            "negative_control": false,
+            "budget_s": 40.0,
+            "reference_score": 0.5071636207603059
+          }
+        },
+        "equipment_axes_90deg": {
+          "settings": {
+            "algorithm": "network_baseline",
+            "planner_options": {
+              "seed": 7,
+              "time_limit_s": 1,
+              "max_iterations": 12000,
+              "grid_step_mm": 20,
+              "attempts": 1
+            },
+            "evaluation": {
+              "profile": "length_bends"
+            },
+            "network_options": {
+              "time_limit_s": 40,
+              "max_layouts": 80,
+              "beam_width": 2,
+              "layout_step_mm": 20,
+              "layout_strategy": "feedback",
+              "effort_policy": "adaptive",
+              "joint_pose_search": true,
+              "stop_after_first_solution": false
+            }
+          },
+          "receipt": {
+            "case": "A04",
+            "run": "baseline_A04_C00_s7",
+            "configuration": "C00",
+            "valid": true,
+            "negative_control": false,
+            "budget_s": 40.0,
+            "reference_score": 0.6579911383116983
+          }
+        }
+      }
+    },
+    "网络⑥ 安装拐角 · 弯头与直通分段": {
+      "default_style": "algorithm_default",
+      "by_style": {
+        "algorithm_default": {
+          "settings": {
+            "algorithm": "network_baseline",
+            "planner_options": {
+              "seed": 7,
+              "time_limit_s": 1,
+              "max_iterations": 12000,
+              "grid_step_mm": 20,
+              "attempts": 1
+            },
+            "evaluation": {
+              "profile": "length_bends"
+            },
+            "network_options": {
+              "time_limit_s": 40,
+              "max_layouts": 80,
+              "beam_width": 2,
+              "layout_step_mm": 20,
+              "layout_strategy": "feedback",
+              "effort_policy": "adaptive",
+              "joint_pose_search": true,
+              "stop_after_first_solution": false
+            }
+          },
+          "receipt": {
+            "case": "N05",
+            "run": "baseline_N05_C00_s7",
+            "configuration": "C00",
+            "valid": true,
+            "negative_control": false,
+            "budget_s": 40.0,
+            "reference_score": 0.794197408913973
+          }
+        }
+      }
+    },
+    "网络⑦ 必需支路封堵 · 不完整诊断": {
+      "default_style": "algorithm_default",
+      "by_style": {
+        "algorithm_default": {
+          "settings": {
+            "algorithm": "network_baseline",
+            "planner_options": {
+              "seed": 7,
+              "time_limit_s": 1,
+              "max_iterations": 12000,
+              "grid_step_mm": 20,
+              "attempts": 1
+            },
+            "evaluation": {
+              "profile": "length_bends"
+            },
+            "network_options": {
+              "time_limit_s": 12,
+              "max_layouts": 80,
+              "beam_width": 2,
+              "layout_step_mm": 20,
+              "layout_strategy": "feedback",
+              "effort_policy": "adaptive",
+              "joint_pose_search": true,
+              "stop_after_first_solution": false
+            }
+          },
+          "receipt": {
+            "case": "N06",
+            "run": "baseline_N06_C00_s7",
+            "configuration": "C00",
+            "valid": false,
+            "negative_control": true,
+            "budget_s": 12.0,
+            "reference_score": null
+          }
+        }
+      }
+    },
+    "实景① 贴装三口供气 · 三通与设备口弯头": {
+      "default_style": "algorithm_default",
+      "by_style": {
+        "algorithm_default": {
+          "settings": {
+            "algorithm": "network_baseline",
+            "planner_options": {
+              "seed": 7,
+              "time_limit_s": 1.5,
+              "max_iterations": 24000,
+              "grid_step_mm": 20,
+              "attempts": 1
+            },
+            "evaluation": {
+              "profile": "balanced",
+              "weights": {
+                "length": 0.35,
+                "bends": 0.25,
+                "fittings": 0.15,
+                "connections": 0.05,
+                "large_c": 0.1,
+                "large_b": 0.1
+              },
+              "compactness_weight": 0.2,
+              "regularity_weight": 0,
+              "large_c_deg": 90,
+              "large_b_deg": 60
+            },
+            "network_options": {
+              "time_limit_s": 120,
+              "max_layouts": 128,
+              "beam_width": 2,
+              "layout_step_mm": 20,
+              "layout_strategy": "feedback",
+              "effort_policy": "adaptive",
+              "joint_pose_search": true,
+              "stop_after_first_solution": false
+            }
+          },
+          "receipt": {
+            "case": "N07",
+            "run": "final_N07_C09_s7",
+            "configuration": "C09",
+            "valid": true,
+            "negative_control": false,
+            "budget_s": 120.0,
+            "reference_score": 0.6999003953906113
+          }
+        }
+      }
+    },
+    "实景② 七口三组气路 · 供气与 A/B 交错": {
+      "default_style": "algorithm_default",
+      "by_style": {
+        "algorithm_default": {
+          "settings": {
+            "algorithm": "network_baseline",
+            "planner_options": {
+              "seed": 7,
+              "time_limit_s": 1.5,
+              "max_iterations": 24000,
+              "grid_step_mm": 20,
+              "attempts": 1
+            },
+            "evaluation": {
+              "profile": "balanced",
+              "weights": {
+                "length": 0.35,
+                "bends": 0.25,
+                "fittings": 0.15,
+                "connections": 0.05,
+                "large_c": 0.1,
+                "large_b": 0.1
+              },
+              "compactness_weight": 0.2,
+              "regularity_weight": 0,
+              "large_c_deg": 90,
+              "large_b_deg": 60
+            },
+            "network_options": {
+              "time_limit_s": 120,
+              "max_layouts": 128,
+              "beam_width": 2,
+              "layout_step_mm": 20,
+              "layout_strategy": "feedback",
+              "effort_policy": "adaptive",
+              "joint_pose_search": true,
+              "stop_after_first_solution": false
+            }
+          },
+          "receipt": {
+            "case": "N08",
+            "run": "final_N08_C09_s7",
+            "configuration": "C09",
+            "valid": true,
+            "negative_control": false,
+            "budget_s": 120.0,
+            "reference_score": 0.662702834701406
+          }
+        }
+      }
+    },
+    "实景③ 改装避障 · 已装管 / 维护空间": {
+      "default_style": "algorithm_default",
+      "by_style": {
+        "algorithm_default": {
+          "settings": {
+            "algorithm": "network_baseline",
+            "planner_options": {
+              "seed": 7,
+              "time_limit_s": 1.5,
+              "max_iterations": 24000,
+              "grid_step_mm": 20,
+              "attempts": 1
+            },
+            "evaluation": {
+              "profile": "balanced",
+              "weights": {
+                "length": 0.35,
+                "bends": 0.25,
+                "fittings": 0.15,
+                "connections": 0.05,
+                "large_c": 0.1,
+                "large_b": 0.1
+              },
+              "compactness_weight": 0.2,
+              "regularity_weight": 0,
+              "large_c_deg": 90,
+              "large_b_deg": 60
+            },
+            "network_options": {
+              "time_limit_s": 120,
+              "max_layouts": 128,
+              "beam_width": 2,
+              "layout_step_mm": 20,
+              "layout_strategy": "feedback",
+              "effort_policy": "adaptive",
+              "joint_pose_search": true,
+              "stop_after_first_solution": false
+            }
+          },
+          "receipt": {
+            "case": "N09",
+            "run": "final_N09_C09_s7",
+            "configuration": "C09",
+            "valid": true,
+            "negative_control": false,
+            "budget_s": 120.0,
+            "reference_score": 0.7221252790083196
+          }
+        },
+        "equipment_axes_90deg": {
+          "settings": {
+            "algorithm": "network_baseline",
+            "planner_options": {
+              "seed": 7,
+              "time_limit_s": 1.5,
+              "max_iterations": 24000,
+              "grid_step_mm": 20,
+              "attempts": 1
+            },
+            "evaluation": {
+              "profile": "balanced",
+              "weights": {
+                "length": 0.35,
+                "bends": 0.25,
+                "fittings": 0.15,
+                "connections": 0.05,
+                "large_c": 0.1,
+                "large_b": 0.1
+              },
+              "compactness_weight": 0.2,
+              "regularity_weight": 0,
+              "large_c_deg": 90,
+              "large_b_deg": 60
+            },
+            "network_options": {
+              "time_limit_s": 120,
+              "max_layouts": 128,
+              "beam_width": 2,
+              "layout_step_mm": 20,
+              "layout_strategy": "feedback",
+              "effort_policy": "adaptive",
+              "joint_pose_search": true,
+              "stop_after_first_solution": false
+            }
+          },
+          "receipt": {
+            "case": "A09",
+            "run": "final_A09_C09_s7",
+            "configuration": "C09",
+            "valid": true,
+            "negative_control": false,
+            "budget_s": 120.0,
+            "reference_score": 0.9421188762149033
+          }
+        }
+      }
+    },
+    "复杂评测① 双层桥架与侧置接线箱 · 多气口": {
+      "default_style": "algorithm_default",
+      "by_style": {
+        "algorithm_default": {
+          "settings": {
+            "algorithm": "network_baseline",
+            "planner_options": {
+              "seed": 7,
+              "time_limit_s": 1,
+              "max_iterations": 12000,
+              "grid_step_mm": 20,
+              "attempts": 1
+            },
+            "evaluation": {
+              "profile": "length_bends"
+            },
+            "network_options": {
+              "time_limit_s": 40,
+              "max_layouts": 80,
+              "beam_width": 2,
+              "layout_step_mm": 20,
+              "layout_strategy": "feedback",
+              "effort_policy": "adaptive",
+              "joint_pose_search": true,
+              "stop_after_first_solution": false
+            }
+          },
+          "receipt": {
+            "case": "N10",
+            "run": "baseline_N10_C00_s7",
+            "configuration": "C00",
+            "valid": true,
+            "negative_control": false,
+            "budget_s": 40.0,
+            "reference_score": 0.752911962232886
+          }
+        }
+      }
+    },
+    "复杂评测② 检修门与交叉管路 · 多气口": {
+      "default_style": "algorithm_default",
+      "by_style": {
+        "algorithm_default": {
+          "settings": {
+            "algorithm": "network_baseline",
+            "planner_options": {
+              "seed": 7,
+              "time_limit_s": 1,
+              "max_iterations": 12000,
+              "grid_step_mm": 20,
+              "attempts": 1
+            },
+            "evaluation": {
+              "profile": "length_bends"
+            },
+            "network_options": {
+              "time_limit_s": 40,
+              "max_layouts": 80,
+              "beam_width": 2,
+              "layout_step_mm": 20,
+              "layout_strategy": "feedback",
+              "effort_policy": "adaptive",
+              "joint_pose_search": true,
+              "stop_after_first_solution": false
+            }
+          },
+          "receipt": {
+            "case": "N11",
+            "run": "baseline_N11_C00_s7",
+            "configuration": "C00",
+            "valid": true,
+            "negative_control": false,
+            "budget_s": 40.0,
+            "reference_score": 0.7510375446764843
+          }
+        }
+      }
+    },
+    "复杂评测③ 七口三气路与贴装汇流 · 多气口": {
+      "default_style": "algorithm_default",
+      "by_style": {
+        "algorithm_default": {
+          "settings": {
+            "algorithm": "network_baseline",
+            "planner_options": {
+              "seed": 7,
+              "time_limit_s": 1.5,
+              "max_iterations": 24000,
+              "grid_step_mm": 20,
+              "attempts": 1
+            },
+            "evaluation": {
+              "profile": "balanced",
+              "weights": {
+                "length": 0.35,
+                "bends": 0.25,
+                "fittings": 0.15,
+                "connections": 0.05,
+                "large_c": 0.1,
+                "large_b": 0.1
+              },
+              "compactness_weight": 0.2,
+              "regularity_weight": 0,
+              "large_c_deg": 90,
+              "large_b_deg": 60
+            },
+            "network_options": {
+              "time_limit_s": 120,
+              "max_layouts": 128,
+              "beam_width": 2,
+              "layout_step_mm": 20,
+              "layout_strategy": "feedback",
+              "effort_policy": "adaptive",
+              "joint_pose_search": true,
+              "stop_after_first_solution": false
+            }
+          },
+          "receipt": {
+            "case": "N12",
+            "run": "final_N12_C09_s7",
+            "configuration": "C09",
+            "valid": true,
+            "negative_control": false,
+            "budget_s": 120.0,
+            "reference_score": 0.6663249650712518
+          }
+        }
+      }
+    },
+    "装配① 三口供气 · 三通与设备口转向": {
+      "default_style": "algorithm_default",
+      "by_style": {
+        "algorithm_default": {
+          "settings": {
+            "algorithm": "templates",
+            "planner_options": {
+              "seed": 7,
+              "time_limit_s": 1.5,
+              "max_iterations": 24000,
+              "grid_step_mm": 20,
+              "attempts": 1
+            },
+            "evaluation": {
+              "profile": "balanced",
+              "weights": {
+                "length": 0.35,
+                "bends": 0.25,
+                "fittings": 0.15,
+                "connections": 0.05,
+                "large_c": 0.1,
+                "large_b": 0.1
+              },
+              "compactness_weight": 0.2,
+              "regularity_weight": 0,
+              "large_c_deg": 90,
+              "large_b_deg": 60
+            },
+            "network_options": {
+              "time_limit_s": 120,
+              "max_layouts": 128,
+              "beam_width": 2,
+              "layout_step_mm": 20,
+              "layout_strategy": "feedback",
+              "effort_policy": "adaptive",
+              "joint_pose_search": true,
+              "stop_after_first_solution": false
+            }
+          },
+          "receipt": {
+            "case": "N13",
+            "run": "final_N13_C09_s7",
+            "configuration": "C09",
+            "valid": true,
+            "negative_control": false,
+            "budget_s": 120.0,
+            "reference_score": 0.8791467883758368
+          }
+        }
+      }
+    },
+    "装配② 双作用执行器 · 两组独立端口弯头": {
+      "default_style": "algorithm_default",
+      "by_style": {
+        "algorithm_default": {
+          "settings": {
+            "algorithm": "templates",
+            "planner_options": {
+              "seed": 7,
+              "time_limit_s": 1,
+              "max_iterations": 12000,
+              "grid_step_mm": 20,
+              "attempts": 1
+            },
+            "evaluation": {
+              "profile": "length_bends"
+            },
+            "network_options": {
+              "time_limit_s": 40,
+              "max_layouts": 80,
+              "beam_width": 2,
+              "layout_step_mm": 20,
+              "layout_strategy": "feedback",
+              "effort_policy": "adaptive",
+              "joint_pose_search": true,
+              "stop_after_first_solution": false
+            }
+          },
+          "receipt": {
+            "case": "N14",
+            "run": "baseline_N14_C00_s7",
+            "configuration": "C00",
+            "valid": true,
+            "negative_control": false,
+            "budget_s": 40.0,
+            "reference_score": 0.9285887822672905
+          }
+        }
+      }
+    },
+    "干净实景① 三口供气 · 仅设备与附件": {
+      "default_style": "algorithm_default",
+      "by_style": {
+        "algorithm_default": {
+          "settings": {
+            "algorithm": "network_baseline",
+            "planner_options": {
+              "seed": 7,
+              "time_limit_s": 1.5,
+              "max_iterations": 24000,
+              "grid_step_mm": 20,
+              "attempts": 1
+            },
+            "evaluation": {
+              "profile": "balanced",
+              "weights": {
+                "length": 0.35,
+                "bends": 0.25,
+                "fittings": 0.15,
+                "connections": 0.05,
+                "large_c": 0.1,
+                "large_b": 0.1
+              },
+              "compactness_weight": 0.2,
+              "regularity_weight": 0,
+              "large_c_deg": 90,
+              "large_b_deg": 60
+            },
+            "network_options": {
+              "time_limit_s": 120,
+              "max_layouts": 128,
+              "beam_width": 2,
+              "layout_step_mm": 20,
+              "layout_strategy": "feedback",
+              "effort_policy": "adaptive",
+              "joint_pose_search": true,
+              "stop_after_first_solution": false
+            }
+          },
+          "receipt": {
+            "case": "N15",
+            "run": "final_N15_C09_s7",
+            "configuration": "C09",
+            "valid": true,
+            "negative_control": false,
+            "budget_s": 120.0,
+            "reference_score": 0.6999003953906113
+          }
+        },
+        "equipment_axes_90deg": {
+          "settings": {
+            "algorithm": "network_baseline",
+            "planner_options": {
+              "seed": 7,
+              "time_limit_s": 1,
+              "max_iterations": 12000,
+              "grid_step_mm": 20,
+              "attempts": 1
+            },
+            "evaluation": {
+              "profile": "length_bends"
+            },
+            "network_options": {
+              "time_limit_s": 40,
+              "max_layouts": 80,
+              "beam_width": 2,
+              "layout_step_mm": 20,
+              "layout_strategy": "feedback",
+              "effort_policy": "adaptive",
+              "joint_pose_search": true,
+              "stop_after_first_solution": false
+            }
+          },
+          "receipt": {
+            "case": "A15",
+            "run": "baseline_A15_C00_s7",
+            "configuration": "C00",
+            "valid": true,
+            "negative_control": false,
+            "budget_s": 40.0,
+            "reference_score": 0.8840194120672354
+          }
+        }
+      }
+    },
+    "干净实景② 七口三组 · 仅设备与附件": {
+      "default_style": "algorithm_default",
+      "by_style": {
+        "algorithm_default": {
+          "settings": {
+            "algorithm": "network_baseline",
+            "planner_options": {
+              "seed": 7,
+              "time_limit_s": 1,
+              "max_iterations": 12000,
+              "grid_step_mm": 20,
+              "attempts": 1
+            },
+            "evaluation": {
+              "profile": "length_bends"
+            },
+            "network_options": {
+              "time_limit_s": 40,
+              "max_layouts": 80,
+              "beam_width": 2,
+              "layout_step_mm": 20,
+              "layout_strategy": "feedback",
+              "effort_policy": "adaptive",
+              "joint_pose_search": true,
+              "stop_after_first_solution": false
+            }
+          },
+          "receipt": {
+            "case": "N16",
+            "run": "baseline_N16_C00_s7",
+            "configuration": "C00",
+            "valid": true,
+            "negative_control": false,
+            "budget_s": 40.0,
+            "reference_score": 0.6951333394719161
+          }
+        },
+        "equipment_axes_90deg": {
+          "settings": {
+            "algorithm": "network_baseline",
+            "planner_options": {
+              "seed": 7,
+              "time_limit_s": 0.5,
+              "max_iterations": 12000,
+              "grid_step_mm": 20,
+              "attempts": 2
+            },
+            "evaluation": {
+              "profile": "balanced",
+              "weights": {
+                "length": 0.35,
+                "bends": 0.25,
+                "fittings": 0.15,
+                "connections": 0.05,
+                "large_c": 0.1,
+                "large_b": 0.1
+              },
+              "compactness_weight": 0.3,
+              "regularity_weight": 0,
+              "large_c_deg": 105,
+              "large_b_deg": 90
+            },
+            "network_options": {
+              "time_limit_s": 12,
+              "max_layouts": 256,
+              "beam_width": 1,
+              "layout_step_mm": 30,
+              "layout_strategy": "feedback",
+              "effort_policy": "adaptive",
+              "joint_pose_search": true,
+              "stop_after_first_solution": false
+            }
+          },
+          "receipt": {
+            "case": "A16",
+            "run": "screen_A16_C05_s7",
+            "configuration": "C05",
+            "valid": true,
+            "negative_control": false,
+            "budget_s": 12.0,
+            "reference_score": 0.8401388048077476
+          }
+        }
+      }
+    },
+    "C01 双三通阶梯支路与中央障碍": {
+      "default_style": "algorithm_default",
+      "by_style": {
+        "algorithm_default": {
+          "settings": {
+            "algorithm": "network_baseline",
+            "planner_options": {
+              "attempts": 1,
+              "grid_step_mm": 20,
+              "max_iterations": 12000,
+              "seed": 7,
+              "time_limit_s": 1
+            },
+            "evaluation": {
+              "profile": "length_bends"
+            },
+            "network_options": {
+              "time_limit_s": 40,
+              "max_layouts": 80,
+              "beam_width": 2,
+              "layout_step_mm": 20,
+              "layout_strategy": "feedback",
+              "effort_policy": "adaptive",
+              "joint_pose_search": true,
+              "stop_after_first_solution": false
+            }
+          },
+          "receipt": {
+            "case": "N17",
+            "run": "baseline_N17_C00_s7",
+            "configuration": "C00",
+            "valid": true,
+            "negative_control": false,
+            "budget_s": 40.0,
+            "reference_score": 0.7119922797213685
+          }
+        }
+      }
+    },
+    "C02 两气路跨层与不同接头平面": {
+      "default_style": "algorithm_default",
+      "by_style": {
+        "algorithm_default": {
+          "settings": {
+            "algorithm": "network_baseline",
+            "planner_options": {
+              "attempts": 1,
+              "grid_step_mm": 20,
+              "max_iterations": 24000,
+              "seed": 7,
+              "time_limit_s": 1.5
+            },
+            "evaluation": {
+              "profile": "balanced",
+              "weights": {
+                "length": 0.35,
+                "bends": 0.25,
+                "fittings": 0.15,
+                "connections": 0.05,
+                "large_c": 0.1,
+                "large_b": 0.1
+              },
+              "compactness_weight": 0.2,
+              "regularity_weight": 0,
+              "large_c_deg": 90,
+              "large_b_deg": 60
+            },
+            "network_options": {
+              "time_limit_s": 120,
+              "max_layouts": 128,
+              "beam_width": 2,
+              "layout_step_mm": 20,
+              "layout_strategy": "feedback",
+              "effort_policy": "adaptive",
+              "joint_pose_search": true,
+              "stop_after_first_solution": false
+            }
+          },
+          "receipt": {
+            "case": "N18",
+            "run": "final_N18_C09_s7",
+            "configuration": "C09",
+            "valid": true,
+            "negative_control": false,
+            "budget_s": 120.0,
+            "reference_score": 0.6199012973641077
+          }
+        }
+      }
+    },
+    "C03 五口三三通与侧向错层": {
+      "default_style": "algorithm_default",
+      "by_style": {
+        "algorithm_default": {
+          "settings": {
+            "algorithm": "network_baseline",
+            "planner_options": {
+              "attempts": 1,
+              "grid_step_mm": 20,
+              "max_iterations": 24000,
+              "seed": 7,
+              "time_limit_s": 1.5
+            },
+            "evaluation": {
+              "profile": "balanced",
+              "weights": {
+                "length": 0.35,
+                "bends": 0.25,
+                "fittings": 0.15,
+                "connections": 0.05,
+                "large_c": 0.1,
+                "large_b": 0.1
+              },
+              "compactness_weight": 0.2,
+              "regularity_weight": 0,
+              "large_c_deg": 90,
+              "large_b_deg": 60
+            },
+            "network_options": {
+              "time_limit_s": 120,
+              "max_layouts": 128,
+              "beam_width": 2,
+              "layout_step_mm": 20,
+              "layout_strategy": "feedback",
+              "effort_policy": "adaptive",
+              "joint_pose_search": true,
+              "stop_after_first_solution": false
+            }
+          },
+          "receipt": {
+            "case": "N19",
+            "run": "final_N19_C09_s7",
+            "configuration": "C09",
+            "valid": true,
+            "negative_control": false,
+            "budget_s": 120.0,
+            "reference_score": 0.7065220596668392
+          }
+        }
+      }
+    },
+    "C04 四通与三通混合双气路": {
+      "default_style": "algorithm_default",
+      "by_style": {
+        "algorithm_default": {
+          "settings": {
+            "algorithm": "network_baseline",
+            "planner_options": {
+              "attempts": 1,
+              "grid_step_mm": 20,
+              "max_iterations": 12000,
+              "seed": 7,
+              "time_limit_s": 1
+            },
+            "evaluation": {
+              "profile": "length_bends"
+            },
+            "network_options": {
+              "time_limit_s": 40,
+              "max_layouts": 80,
+              "beam_width": 2,
+              "layout_step_mm": 20,
+              "layout_strategy": "feedback",
+              "effort_policy": "adaptive",
+              "joint_pose_search": true,
+              "stop_after_first_solution": false
+            }
+          },
+          "receipt": {
+            "case": "N20",
+            "run": "baseline_N20_C00_s7",
+            "configuration": "C00",
+            "valid": true,
+            "negative_control": false,
+            "budget_s": 40.0,
+            "reference_score": 0.580066172980898
+          }
+        }
+      }
+    },
+    "C05 六口混合接头链与纵向错层": {
+      "default_style": "algorithm_default",
+      "by_style": {
+        "algorithm_default": {
+          "settings": {
+            "algorithm": "network_baseline",
+            "planner_options": {
+              "attempts": 1,
+              "grid_step_mm": 20,
+              "max_iterations": 24000,
+              "seed": 7,
+              "time_limit_s": 1.5
+            },
+            "evaluation": {
+              "profile": "balanced",
+              "weights": {
+                "length": 0.35,
+                "bends": 0.25,
+                "fittings": 0.15,
+                "connections": 0.05,
+                "large_c": 0.1,
+                "large_b": 0.1
+              },
+              "compactness_weight": 0.2,
+              "regularity_weight": 0,
+              "large_c_deg": 90,
+              "large_b_deg": 60
+            },
+            "network_options": {
+              "time_limit_s": 40,
+              "max_layouts": 128,
+              "beam_width": 2,
+              "layout_step_mm": 20,
+              "layout_strategy": "feedback",
+              "effort_policy": "adaptive",
+              "joint_pose_search": true,
+              "stop_after_first_solution": false
+            }
+          },
+          "receipt": {
+            "case": "N21",
+            "run": "same_budget_N21_C09_s7",
+            "configuration": "C09",
+            "valid": true,
+            "negative_control": false,
+            "budget_s": 40.0,
+            "reference_score": 0.6525984684286942
+          }
+        },
+        "equipment_axes_90deg": {
+          "settings": {
+            "algorithm": "network_baseline",
+            "planner_options": {
+              "attempts": 1,
+              "grid_step_mm": 20,
+              "max_iterations": 12000,
+              "seed": 7,
+              "time_limit_s": 1
+            },
+            "evaluation": {
+              "profile": "length_bends"
+            },
+            "network_options": {
+              "time_limit_s": 40,
+              "max_layouts": 80,
+              "beam_width": 2,
+              "layout_step_mm": 20,
+              "layout_strategy": "feedback",
+              "effort_policy": "adaptive",
+              "joint_pose_search": true,
+              "stop_after_first_solution": false
+            }
+          },
+          "receipt": {
+            "case": "A21",
+            "run": "baseline_A21_C00_s7",
+            "configuration": "C00",
+            "valid": true,
+            "negative_control": false,
+            "budget_s": 40.0,
+            "reference_score": 0.8623426154834853
+          }
+        }
+      }
+    },
+    "C06 双链八口交叠投影与受限安装": {
+      "default_style": "algorithm_default",
+      "by_style": {
+        "algorithm_default": {
+          "settings": {
+            "algorithm": "network_baseline",
+            "planner_options": {
+              "attempts": 1,
+              "grid_step_mm": 20,
+              "max_iterations": 24000,
+              "seed": 7,
+              "time_limit_s": 1.5
+            },
+            "evaluation": {
+              "profile": "balanced",
+              "weights": {
+                "length": 0.35,
+                "bends": 0.25,
+                "fittings": 0.15,
+                "connections": 0.05,
+                "large_c": 0.1,
+                "large_b": 0.1
+              },
+              "compactness_weight": 0.2,
+              "regularity_weight": 0,
+              "large_c_deg": 90,
+              "large_b_deg": 60
+            },
+            "network_options": {
+              "time_limit_s": 120,
+              "max_layouts": 128,
+              "beam_width": 2,
+              "layout_step_mm": 20,
+              "layout_strategy": "feedback",
+              "effort_policy": "adaptive",
+              "joint_pose_search": true,
+              "stop_after_first_solution": false
+            }
+          },
+          "receipt": {
+            "case": "N22",
+            "run": "final_N22_C09_s7",
+            "configuration": "C09",
+            "valid": true,
+            "negative_control": false,
+            "budget_s": 120.0,
+            "reference_score": 0.6695514752225195
+          }
+        }
+      }
+    },
+    "C07 双四通六支路与连续侧向障碍": {
+      "default_style": "algorithm_default",
+      "by_style": {
+        "algorithm_default": {
+          "settings": {
+            "algorithm": "network_baseline",
+            "planner_options": {
+              "attempts": 1,
+              "grid_step_mm": 20,
+              "max_iterations": 24000,
+              "seed": 7,
+              "time_limit_s": 1.5
+            },
+            "evaluation": {
+              "profile": "balanced",
+              "weights": {
+                "length": 0.35,
+                "bends": 0.25,
+                "fittings": 0.15,
+                "connections": 0.05,
+                "large_c": 0.1,
+                "large_b": 0.1
+              },
+              "compactness_weight": 0.2,
+              "regularity_weight": 0,
+              "large_c_deg": 90,
+              "large_b_deg": 60
+            },
+            "network_options": {
+              "time_limit_s": 120,
+              "max_layouts": 128,
+              "beam_width": 2,
+              "layout_step_mm": 20,
+              "layout_strategy": "feedback",
+              "effort_policy": "adaptive",
+              "joint_pose_search": true,
+              "stop_after_first_solution": false
+            }
+          },
+          "receipt": {
+            "case": "N23",
+            "run": "final_N23_C09_s7",
+            "configuration": "C09",
+            "valid": true,
+            "negative_control": false,
+            "budget_s": 120.0,
+            "reference_score": 0.6441119942363289
+          }
+        }
+      }
+    },
+    "C08 三气路十口跨平面与既有管道": {
+      "default_style": "algorithm_default",
+      "by_style": {
+        "algorithm_default": {
+          "settings": {
+            "algorithm": "network_baseline",
+            "planner_options": {
+              "attempts": 1,
+              "grid_step_mm": 20,
+              "max_iterations": 24000,
+              "seed": 7,
+              "time_limit_s": 1.5
+            },
+            "evaluation": {
+              "profile": "balanced",
+              "weights": {
+                "length": 0.35,
+                "bends": 0.25,
+                "fittings": 0.15,
+                "connections": 0.05,
+                "large_c": 0.1,
+                "large_b": 0.1
+              },
+              "compactness_weight": 0.2,
+              "regularity_weight": 0,
+              "large_c_deg": 90,
+              "large_b_deg": 60
+            },
+            "network_options": {
+              "time_limit_s": 120,
+              "max_layouts": 128,
+              "beam_width": 2,
+              "layout_step_mm": 20,
+              "layout_strategy": "feedback",
+              "effort_policy": "adaptive",
+              "joint_pose_search": true,
+              "stop_after_first_solution": false
+            }
+          },
+          "receipt": {
+            "case": "N24",
+            "run": "final_N24_C09_s7",
+            "configuration": "C09",
+            "valid": true,
+            "negative_control": false,
+            "budget_s": 120.0,
+            "reference_score": 0.619526192273351
+          }
+        }
+      }
+    },
+    "C09 空间斜向设备口与交错支路": {
+      "default_style": "algorithm_default",
+      "by_style": {
+        "algorithm_default": {
+          "settings": {
+            "algorithm": "network_baseline",
+            "planner_options": {
+              "attempts": 1,
+              "grid_step_mm": 20,
+              "max_iterations": 12000,
+              "seed": 7,
+              "time_limit_s": 1
+            },
+            "evaluation": {
+              "profile": "length_bends"
+            },
+            "network_options": {
+              "time_limit_s": 40,
+              "max_layouts": 80,
+              "beam_width": 2,
+              "layout_step_mm": 20,
+              "layout_strategy": "feedback",
+              "effort_policy": "adaptive",
+              "joint_pose_search": true,
+              "stop_after_first_solution": false
+            }
+          },
+          "receipt": {
+            "case": "N25",
+            "run": "baseline_N25_C00_s7",
+            "configuration": "C00",
+            "valid": true,
+            "negative_control": false,
+            "budget_s": 40.0,
+            "reference_score": 0.6435107129702118
+          }
+        }
+      }
+    },
+    "C10 空间双三通跨层及两种斜向端口": {
+      "default_style": "algorithm_default",
+      "by_style": {
+        "algorithm_default": {
+          "settings": {
+            "algorithm": "network_baseline",
+            "planner_options": {
+              "attempts": 1,
+              "grid_step_mm": 20,
+              "max_iterations": 24000,
+              "seed": 7,
+              "time_limit_s": 1.5
+            },
+            "evaluation": {
+              "profile": "balanced",
+              "weights": {
+                "length": 0.35,
+                "bends": 0.25,
+                "fittings": 0.15,
+                "connections": 0.05,
+                "large_c": 0.1,
+                "large_b": 0.1
+              },
+              "compactness_weight": 0.2,
+              "regularity_weight": 0,
+              "large_c_deg": 90,
+              "large_b_deg": 60
+            },
+            "network_options": {
+              "time_limit_s": 120,
+              "max_layouts": 128,
+              "beam_width": 2,
+              "layout_step_mm": 20,
+              "layout_strategy": "feedback",
+              "effort_policy": "adaptive",
+              "joint_pose_search": true,
+              "stop_after_first_solution": false
+            }
+          },
+          "receipt": {
+            "case": "N26",
+            "run": "final_N26_C09_s7",
+            "configuration": "C09",
+            "valid": true,
+            "negative_control": false,
+            "budget_s": 120.0,
+            "reference_score": 0.6480611302542082
+          }
+        }
+      }
+    }
+  },
+  "single": {
+    "平面L形": {
+      "settings": {
+        "algorithm": "auto",
+        "planner_options": {}
+      },
+      "receipt": {
+        "case": "S00",
+        "run": "single_baseline_S00_S00_s7",
+        "configuration": "S00",
+        "valid": true,
+        "negative_control": false,
+        "budget_s": 3.0,
+        "reference_score": 0.6624409738422721
+      }
+    },
+    "平面Z形": {
+      "settings": {
+        "algorithm": "auto",
+        "planner_options": {}
+      },
+      "receipt": {
+        "case": "S01",
+        "run": "single_baseline_S01_S00_s7",
+        "configuration": "S00",
+        "valid": true,
+        "negative_control": false,
+        "budget_s": 3.0,
+        "reference_score": 0.526690492976574
+      }
+    },
+    "空间偏置": {
+      "settings": {
+        "algorithm": "auto",
+        "planner_options": {}
+      },
+      "receipt": {
+        "case": "S02",
+        "run": "single_baseline_S02_S00_s7",
+        "configuration": "S00",
+        "valid": true,
+        "negative_control": false,
+        "budget_s": 3.0,
+        "reference_score": 0.6212714939255127
+      }
+    },
+    "障碍绕行": {
+      "settings": {
+        "algorithm": "auto",
+        "planner_options": {}
+      },
+      "receipt": {
+        "case": "S03",
+        "run": "single_baseline_S03_S00_s7",
+        "configuration": "S00",
+        "valid": true,
+        "negative_control": false,
+        "budget_s": 3.0,
+        "reference_score": 0.6489349498421556
+      }
+    },
+    "U形回转": {
+      "settings": {
+        "algorithm": "auto",
+        "planner_options": {}
+      },
+      "receipt": {
+        "case": "S04",
+        "run": "single_baseline_S04_S00_s7",
+        "configuration": "S00",
+        "valid": true,
+        "negative_control": false,
+        "budget_s": 3.0,
+        "reference_score": 0.9044851039213311
+      }
+    },
+    "不可行示例": {
+      "settings": {
+        "algorithm": "auto",
+        "planner_options": {}
+      },
+      "receipt": {
+        "case": "S05",
+        "run": "single_baseline_S05_S00_s7",
+        "configuration": "S00",
+        "valid": false,
+        "negative_control": true,
+        "budget_s": 3.0,
+        "reference_score": null
+      }
+    },
+    "A*绕行（限长650 mm）": {
+      "settings": {
+        "algorithm": "astar",
+        "planner_options": {}
+      },
+      "receipt": {
+        "case": "S06",
+        "run": "single_baseline_S06_S00_s7",
+        "configuration": "S00",
+        "valid": true,
+        "negative_control": false,
+        "budget_s": 3.0,
+        "reference_score": 0.6216265088851688
+      }
+    },
+    "RRT-Connect · 三维绕障": {
+      "settings": {
+        "algorithm": "rrt_connect",
+        "planner_options": {
+          "seed": 7,
+          "time_limit_s": 3,
+          "max_iterations": 6000,
+          "grid_step_mm": 20,
+          "attempts": 3
+        }
+      },
+      "receipt": {
+        "case": "S07",
+        "run": "single_baseline_S07_S00_s7",
+        "configuration": "S00",
+        "valid": true,
+        "negative_control": false,
+        "budget_s": 3.0,
+        "reference_score": 0.6149022938651967
+      }
+    },
+    "RRT* · 绕障与重连": {
+      "settings": {
+        "algorithm": "rrt_star",
+        "planner_options": {
+          "seed": 7,
+          "time_limit_s": 3,
+          "max_iterations": 6000,
+          "grid_step_mm": 20,
+          "attempts": 3
+        }
+      },
+      "receipt": {
+        "case": "S08",
+        "run": "single_baseline_S08_S00_s7",
+        "configuration": "S00",
+        "valid": true,
+        "negative_control": false,
+        "budget_s": 3.0,
+        "reference_score": 0.580790076658279
+      }
+    },
+    "Informed RRT* · 限长绕障": {
+      "settings": {
+        "algorithm": "informed_rrt_star",
+        "planner_options": {
+          "seed": 7,
+          "time_limit_s": 3,
+          "max_iterations": 6000,
+          "grid_step_mm": 20,
+          "attempts": 3
+        }
+      },
+      "receipt": {
+        "case": "S09",
+        "run": "single_baseline_S09_S00_s7",
+        "configuration": "S00",
+        "valid": true,
+        "negative_control": false,
+        "budget_s": 3.0,
+        "reference_score": 0.5878634447757497
+      }
+    },
+    "BIT* · 批量采样绕障": {
+      "settings": {
+        "algorithm": "bit_star",
+        "planner_options": {
+          "seed": 7,
+          "time_limit_s": 3,
+          "max_iterations": 6000,
+          "grid_step_mm": 20,
+          "attempts": 3
+        }
+      },
+      "receipt": {
+        "case": "S10",
+        "run": "single_baseline_S10_S00_s7",
+        "configuration": "S00",
+        "valid": true,
+        "negative_control": false,
+        "budget_s": 3.0,
+        "reference_score": 0.5885759284839227
+      }
+    },
+    "PRM* · 概率路网": {
+      "settings": {
+        "algorithm": "prm_star",
+        "planner_options": {
+          "seed": 7,
+          "time_limit_s": 3,
+          "max_iterations": 6000,
+          "grid_step_mm": 20,
+          "attempts": 3
+        }
+      },
+      "receipt": {
+        "case": "S11",
+        "run": "single_baseline_S11_S00_s7",
+        "configuration": "S00",
+        "valid": true,
+        "negative_control": false,
+        "budget_s": 3.0,
+        "reference_score": 0.5885759284839227
+      }
+    },
+    "Lazy PRM* · 延迟碰撞检查": {
+      "settings": {
+        "algorithm": "lazy_prm_star",
+        "planner_options": {
+          "seed": 7,
+          "time_limit_s": 3,
+          "max_iterations": 6000,
+          "grid_step_mm": 20,
+          "attempts": 3
+        }
+      },
+      "receipt": {
+        "case": "S12",
+        "run": "single_baseline_S12_S00_s7",
+        "configuration": "S00",
+        "valid": true,
+        "negative_control": false,
+        "budget_s": 3.0,
+        "reference_score": 0.6184663835909041
+      }
+    },
+    "Theta* · 三维斜向绕行": {
+      "settings": {
+        "algorithm": "theta_star",
+        "planner_options": {
+          "seed": 7,
+          "time_limit_s": 3,
+          "max_iterations": 6000,
+          "grid_step_mm": 20,
+          "attempts": 3
+        }
+      },
+      "receipt": {
+        "case": "S13",
+        "run": "single_baseline_S13_S00_s7",
+        "configuration": "S00",
+        "valid": true,
+        "negative_control": false,
+        "budget_s": 3.0,
+        "reference_score": 0.6191511417226873
+      }
+    },
+    "Lazy Theta* · 延迟视线检查": {
+      "settings": {
+        "algorithm": "lazy_theta_star",
+        "planner_options": {
+          "seed": 7,
+          "time_limit_s": 3,
+          "max_iterations": 6000,
+          "grid_step_mm": 20,
+          "attempts": 3
+        }
+      },
+      "receipt": {
+        "case": "S14",
+        "run": "single_baseline_S14_S00_s7",
+        "configuration": "S00",
+        "valid": true,
+        "negative_control": false,
+        "budget_s": 3.0,
+        "reference_score": 0.6177640054468234
+      }
+    },
+    "弯管基元 · 直段与R30圆弧": {
+      "settings": {
+        "algorithm": "state_lattice",
+        "planner_options": {
+          "seed": 7,
+          "time_limit_s": 6,
+          "max_iterations": 6000,
+          "grid_step_mm": 20,
+          "attempts": 3
+        }
+      },
+      "receipt": {
+        "case": "S15",
+        "run": "single_baseline_S15_S00_s7",
+        "configuration": "S00",
+        "valid": true,
+        "negative_control": false,
+        "budget_s": 6.0,
+        "reference_score": 0.6194176484452012
+      }
+    },
+    "SLSQP · 压缩模板路线": {
+      "settings": {
+        "algorithm": "slsqp",
+        "planner_options": {
+          "seed": 7,
+          "time_limit_s": 3,
+          "max_iterations": 6000,
+          "grid_step_mm": 20,
+          "attempts": 3
+        }
+      },
+      "receipt": {
+        "case": "S16",
+        "run": "single_baseline_S16_S00_s7",
+        "configuration": "S00",
+        "valid": true,
+        "negative_control": false,
+        "budget_s": 3.0,
+        "reference_score": 0.6159407912466055
+      }
+    },
+    "执行机构① · 正面附件绕管": {
+      "settings": {
+        "algorithm": "templates",
+        "planner_options": {
+          "seed": 7,
+          "time_limit_s": 5,
+          "max_iterations": 18000,
+          "grid_step_mm": 20,
+          "attempts": 3
+        }
+      },
+      "receipt": {
+        "case": "S17",
+        "run": "single_baseline_S17_S00_s7",
+        "configuration": "S00",
+        "valid": true,
+        "negative_control": false,
+        "budget_s": 5.0,
+        "reference_score": 0.717142762178872
+      }
+    },
+    "执行机构② · 已装管路交错": {
+      "settings": {
+        "algorithm": "templates",
+        "planner_options": {
+          "seed": 7,
+          "time_limit_s": 5,
+          "max_iterations": 18000,
+          "grid_step_mm": 20,
+          "attempts": 3
+        }
+      },
+      "receipt": {
+        "case": "S18",
+        "run": "single_baseline_S18_S00_s7",
+        "configuration": "S00",
+        "valid": true,
+        "negative_control": false,
+        "budget_s": 5.0,
+        "reference_score": 0.8579187849715112
+      }
+    },
+    "执行机构③ · 前后跨面连接": {
+      "settings": {
+        "algorithm": "templates",
+        "planner_options": {
+          "seed": 7,
+          "time_limit_s": 5,
+          "max_iterations": 18000,
+          "grid_step_mm": 20,
+          "attempts": 3
+        }
+      },
+      "receipt": {
+        "case": "S19",
+        "run": "single_baseline_S19_S00_s7",
+        "configuration": "S00",
+        "valid": true,
+        "negative_control": false,
+        "budget_s": 5.0,
+        "reference_score": 0.9751341824613505
+      }
+    },
+    "执行机构④ · 长缸与支架": {
+      "settings": {
+        "algorithm": "templates",
+        "planner_options": {
+          "seed": 7,
+          "time_limit_s": 6,
+          "max_iterations": 24000,
+          "grid_step_mm": 20,
+          "attempts": 1
+        },
+        "evaluation": {
+          "profile": "balanced",
+          "weights": {
+            "length": 0.35,
+            "bends": 0.25,
+            "fittings": 0.15,
+            "connections": 0.05,
+            "large_c": 0.1,
+            "large_b": 0.1
+          },
+          "compactness_weight": 0.2,
+          "regularity_weight": 0,
+          "large_c_deg": 90,
+          "large_b_deg": 60
+        }
+      },
+      "receipt": {
+        "case": "S20",
+        "run": "single_final_S20_S01_s7",
+        "configuration": "S01",
+        "valid": true,
+        "negative_control": false,
+        "budget_s": 6.0,
+        "reference_score": 1.0391544722320587
+      }
+    },
+    "执行机构⑤ · 托架间狭窄通道": {
+      "settings": {
+        "algorithm": "templates",
+        "planner_options": {
+          "seed": 7,
+          "time_limit_s": 5,
+          "max_iterations": 18000,
+          "grid_step_mm": 20,
+          "attempts": 3
+        }
+      },
+      "receipt": {
+        "case": "S21",
+        "run": "single_baseline_S21_S00_s7",
+        "configuration": "S00",
+        "valid": true,
+        "negative_control": false,
+        "budget_s": 5.0,
+        "reference_score": 0.7265271113144781
+      }
+    },
+    "执行机构⑥ · 厂家STEP参考": {
+      "settings": {
+        "algorithm": "templates",
+        "planner_options": {
+          "seed": 7,
+          "time_limit_s": 5,
+          "max_iterations": 18000,
+          "grid_step_mm": 20,
+          "attempts": 3
+        }
+      },
+      "receipt": {
+        "case": "S22",
+        "run": "single_baseline_S22_S00_s7",
+        "configuration": "S00",
+        "valid": true,
+        "negative_control": false,
+        "budget_s": 5.0,
+        "reference_score": 1.1488433928262092
+      }
+    },
+    "复杂评测① 双层桥架与侧置接线箱 · 单管": {
+      "settings": {
+        "algorithm": "rrt_connect",
+        "planner_options": {
+          "seed": 17,
+          "time_limit_s": 10,
+          "max_iterations": 100000,
+          "grid_step_mm": 25,
+          "attempts": 4
+        },
+        "evaluation": {
+          "profile": "balanced",
+          "large_c_deg": 90,
+          "large_b_deg": 60
+        }
+      },
+      "receipt": {
+        "case": "S23",
+        "run": "single_baseline_S23_S00_s17",
+        "configuration": "S00",
+        "valid": true,
+        "negative_control": false,
+        "budget_s": 10.0,
+        "reference_score": 0.4966074233436799
+      }
+    },
+    "复杂评测② 检修门与交叉管路 · 单管": {
+      "settings": {
+        "algorithm": "rrt_connect",
+        "planner_options": {
+          "seed": 17,
+          "time_limit_s": 6,
+          "max_iterations": 24000,
+          "grid_step_mm": 20,
+          "attempts": 1
+        },
+        "evaluation": {
+          "profile": "balanced",
+          "weights": {
+            "length": 0.35,
+            "bends": 0.25,
+            "fittings": 0.15,
+            "connections": 0.05,
+            "large_c": 0.1,
+            "large_b": 0.1
+          },
+          "compactness_weight": 0.2,
+          "regularity_weight": 0,
+          "large_c_deg": 90,
+          "large_b_deg": 60
+        }
+      },
+      "receipt": {
+        "case": "S24",
+        "run": "single_final_S24_S01_s17",
+        "configuration": "S01",
+        "valid": true,
+        "negative_control": false,
+        "budget_s": 6.0,
+        "reference_score": 0.5184368646976567
+      }
+    },
+    "复杂评测③ 七口三气路与贴装汇流 · 单管": {
+      "settings": {
+        "algorithm": "rrt_connect",
+        "planner_options": {
+          "seed": 17,
+          "time_limit_s": 10,
+          "max_iterations": 100000,
+          "grid_step_mm": 25,
+          "attempts": 4
+        },
+        "evaluation": {
+          "profile": "balanced",
+          "large_c_deg": 90,
+          "large_b_deg": 60
+        }
+      },
+      "receipt": {
+        "case": "S25",
+        "run": "single_baseline_S25_S00_s17",
+        "configuration": "S00",
+        "valid": true,
+        "negative_control": false,
+        "budget_s": 10.0,
+        "reference_score": 0.6120530838802035
+      }
+    }
+  },
+  "machine_ready": false,
+  "scope": "Best tested finite calibration configurations; original geometry preserved; not a proof of global optimality or machine acceptance."
+}

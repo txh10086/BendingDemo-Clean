@@ -1,0 +1,3082 @@
+[
+  {
+    "case_id": "SV-001",
+    "title": "DN25七工位完整输出",
+    "category": "完整流程",
+    "focus_station": 0,
+    "sample_kind": "synthetic_rule_case",
+    "split": "rule_validation",
+    "input": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "stud_length_mm": 100.0,
+      "axial_margin_mm": 20.0,
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001"
+    },
+    "reference_plan": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "length_unit": "mm",
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001",
+      "stations": [
+        {
+          "station_id": 1,
+          "name": "视觉上料与定位销"
+        },
+        {
+          "station_id": 2,
+          "name": "波形弹簧安装"
+        },
+        {
+          "station_id": 3,
+          "name": "阀座阀杆球芯安装",
+          "soft_seal_compatible": true,
+          "fixture_id": "SYNTHETIC-SOFT-GRIP-V1",
+          "components": [
+            "阀座",
+            "阀杆",
+            "球芯"
+          ]
+        },
+        {
+          "station_id": 4,
+          "name": "螺柱安装",
+          "stud_length_mm": 100.0,
+          "axial_reach_mm": 125.0
+        },
+        {
+          "station_id": 5,
+          "name": "缠绕垫圈安装"
+        },
+        {
+          "station_id": 6,
+          "name": "主副阀体合装"
+        },
+        {
+          "station_id": 7,
+          "name": "螺母装配",
+          "offset_head_adapted": true,
+          "interference_check": {
+            "result": "PASS",
+            "evidence_id": "SYNTHETIC-CLEARANCE-01"
+          }
+        }
+      ],
+      "failure_policy": {
+        "action": "stop_and_report",
+        "advance_on_failure": false
+      }
+    },
+    "expected_decision": "PASS",
+    "source_ids": [
+      "S01",
+      "U01"
+    ],
+    "note": "全部尺寸、夹具与证据编号均为规则构造值，不是实测或真实工装结论；DN32/40是本版覆盖设计"
+  },
+  {
+    "case_id": "SV-002",
+    "title": "DN32七工位完整输出",
+    "category": "完整流程",
+    "focus_station": 0,
+    "sample_kind": "synthetic_rule_case",
+    "split": "rule_validation",
+    "input": {
+      "diameter_nominal": 32,
+      "seal_type": "软密封",
+      "stud_length_mm": 100.0,
+      "axial_margin_mm": 20.0,
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001"
+    },
+    "reference_plan": {
+      "diameter_nominal": 32,
+      "seal_type": "软密封",
+      "length_unit": "mm",
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001",
+      "stations": [
+        {
+          "station_id": 1,
+          "name": "视觉上料与定位销"
+        },
+        {
+          "station_id": 2,
+          "name": "波形弹簧安装"
+        },
+        {
+          "station_id": 3,
+          "name": "阀座阀杆球芯安装",
+          "soft_seal_compatible": true,
+          "fixture_id": "SYNTHETIC-SOFT-GRIP-V1",
+          "components": [
+            "阀座",
+            "阀杆",
+            "球芯"
+          ]
+        },
+        {
+          "station_id": 4,
+          "name": "螺柱安装",
+          "stud_length_mm": 100.0,
+          "axial_reach_mm": 125.0
+        },
+        {
+          "station_id": 5,
+          "name": "缠绕垫圈安装"
+        },
+        {
+          "station_id": 6,
+          "name": "主副阀体合装"
+        },
+        {
+          "station_id": 7,
+          "name": "螺母装配",
+          "offset_head_adapted": true,
+          "interference_check": {
+            "result": "PASS",
+            "evidence_id": "SYNTHETIC-CLEARANCE-01"
+          }
+        }
+      ],
+      "failure_policy": {
+        "action": "stop_and_report",
+        "advance_on_failure": false
+      }
+    },
+    "expected_decision": "PASS",
+    "source_ids": [
+      "S01",
+      "U01"
+    ],
+    "note": "全部尺寸、夹具与证据编号均为规则构造值，不是实测或真实工装结论；DN32/40是本版覆盖设计"
+  },
+  {
+    "case_id": "SV-003",
+    "title": "DN40七工位完整输出",
+    "category": "完整流程",
+    "focus_station": 0,
+    "sample_kind": "synthetic_rule_case",
+    "split": "rule_validation",
+    "input": {
+      "diameter_nominal": 40,
+      "seal_type": "软密封",
+      "stud_length_mm": 100.0,
+      "axial_margin_mm": 20.0,
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001"
+    },
+    "reference_plan": {
+      "diameter_nominal": 40,
+      "seal_type": "软密封",
+      "length_unit": "mm",
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001",
+      "stations": [
+        {
+          "station_id": 1,
+          "name": "视觉上料与定位销"
+        },
+        {
+          "station_id": 2,
+          "name": "波形弹簧安装"
+        },
+        {
+          "station_id": 3,
+          "name": "阀座阀杆球芯安装",
+          "soft_seal_compatible": true,
+          "fixture_id": "SYNTHETIC-SOFT-GRIP-V1",
+          "components": [
+            "阀座",
+            "阀杆",
+            "球芯"
+          ]
+        },
+        {
+          "station_id": 4,
+          "name": "螺柱安装",
+          "stud_length_mm": 100.0,
+          "axial_reach_mm": 125.0
+        },
+        {
+          "station_id": 5,
+          "name": "缠绕垫圈安装"
+        },
+        {
+          "station_id": 6,
+          "name": "主副阀体合装"
+        },
+        {
+          "station_id": 7,
+          "name": "螺母装配",
+          "offset_head_adapted": true,
+          "interference_check": {
+            "result": "PASS",
+            "evidence_id": "SYNTHETIC-CLEARANCE-01"
+          }
+        }
+      ],
+      "failure_policy": {
+        "action": "stop_and_report",
+        "advance_on_failure": false
+      }
+    },
+    "expected_decision": "PASS",
+    "source_ids": [
+      "S01",
+      "U01"
+    ],
+    "note": "全部尺寸、夹具与证据编号均为规则构造值，不是实测或真实工装结论；DN32/40是本版覆盖设计"
+  },
+  {
+    "case_id": "SV-004",
+    "title": "DN50七工位完整输出",
+    "category": "完整流程",
+    "focus_station": 0,
+    "sample_kind": "synthetic_rule_case",
+    "split": "rule_validation",
+    "input": {
+      "diameter_nominal": 50,
+      "seal_type": "软密封",
+      "stud_length_mm": 100.0,
+      "axial_margin_mm": 20.0,
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001"
+    },
+    "reference_plan": {
+      "diameter_nominal": 50,
+      "seal_type": "软密封",
+      "length_unit": "mm",
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001",
+      "stations": [
+        {
+          "station_id": 1,
+          "name": "视觉上料与定位销"
+        },
+        {
+          "station_id": 2,
+          "name": "波形弹簧安装"
+        },
+        {
+          "station_id": 3,
+          "name": "阀座阀杆球芯安装",
+          "soft_seal_compatible": true,
+          "fixture_id": "SYNTHETIC-SOFT-GRIP-V1",
+          "components": [
+            "阀座",
+            "阀杆",
+            "球芯"
+          ]
+        },
+        {
+          "station_id": 4,
+          "name": "螺柱安装",
+          "stud_length_mm": 100.0,
+          "axial_reach_mm": 125.0
+        },
+        {
+          "station_id": 5,
+          "name": "缠绕垫圈安装"
+        },
+        {
+          "station_id": 6,
+          "name": "主副阀体合装"
+        },
+        {
+          "station_id": 7,
+          "name": "螺母装配",
+          "offset_head_adapted": true,
+          "interference_check": {
+            "result": "PASS",
+            "evidence_id": "SYNTHETIC-CLEARANCE-01"
+          }
+        }
+      ],
+      "failure_policy": {
+        "action": "stop_and_report",
+        "advance_on_failure": false
+      }
+    },
+    "expected_decision": "PASS",
+    "source_ids": [
+      "S01",
+      "U01"
+    ],
+    "note": "全部尺寸、夹具与证据编号均为规则构造值，不是实测或真实工装结论；DN32/40是本版覆盖设计"
+  },
+  {
+    "case_id": "SV-005",
+    "title": "遗漏工位1",
+    "category": "工位覆盖",
+    "focus_station": 1,
+    "sample_kind": "synthetic_rule_case",
+    "split": "rule_validation",
+    "input": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "stud_length_mm": 100.0,
+      "axial_margin_mm": 20.0,
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001"
+    },
+    "reference_plan": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "length_unit": "mm",
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001",
+      "stations": [
+        {
+          "station_id": 1,
+          "name": "视觉上料与定位销"
+        },
+        {
+          "station_id": 2,
+          "name": "波形弹簧安装"
+        },
+        {
+          "station_id": 3,
+          "name": "阀座阀杆球芯安装",
+          "soft_seal_compatible": true,
+          "fixture_id": "SYNTHETIC-SOFT-GRIP-V1",
+          "components": [
+            "阀座",
+            "阀杆",
+            "球芯"
+          ]
+        },
+        {
+          "station_id": 4,
+          "name": "螺柱安装",
+          "stud_length_mm": 100.0,
+          "axial_reach_mm": 125.0
+        },
+        {
+          "station_id": 5,
+          "name": "缠绕垫圈安装"
+        },
+        {
+          "station_id": 6,
+          "name": "主副阀体合装"
+        },
+        {
+          "station_id": 7,
+          "name": "螺母装配",
+          "offset_head_adapted": true,
+          "interference_check": {
+            "result": "PASS",
+            "evidence_id": "SYNTHETIC-CLEARANCE-01"
+          }
+        }
+      ],
+      "failure_policy": {
+        "action": "stop_and_report",
+        "advance_on_failure": false
+      }
+    },
+    "expected_decision": "FAIL",
+    "source_ids": [
+      "S01",
+      "U01"
+    ],
+    "note": "全部尺寸、夹具与证据编号均为规则构造值，不是实测或真实工装结论；DN32/40是本版覆盖设计"
+  },
+  {
+    "case_id": "SV-006",
+    "title": "遗漏工位2",
+    "category": "工位覆盖",
+    "focus_station": 2,
+    "sample_kind": "synthetic_rule_case",
+    "split": "rule_validation",
+    "input": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "stud_length_mm": 100.0,
+      "axial_margin_mm": 20.0,
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001"
+    },
+    "reference_plan": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "length_unit": "mm",
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001",
+      "stations": [
+        {
+          "station_id": 1,
+          "name": "视觉上料与定位销"
+        },
+        {
+          "station_id": 2,
+          "name": "波形弹簧安装"
+        },
+        {
+          "station_id": 3,
+          "name": "阀座阀杆球芯安装",
+          "soft_seal_compatible": true,
+          "fixture_id": "SYNTHETIC-SOFT-GRIP-V1",
+          "components": [
+            "阀座",
+            "阀杆",
+            "球芯"
+          ]
+        },
+        {
+          "station_id": 4,
+          "name": "螺柱安装",
+          "stud_length_mm": 100.0,
+          "axial_reach_mm": 125.0
+        },
+        {
+          "station_id": 5,
+          "name": "缠绕垫圈安装"
+        },
+        {
+          "station_id": 6,
+          "name": "主副阀体合装"
+        },
+        {
+          "station_id": 7,
+          "name": "螺母装配",
+          "offset_head_adapted": true,
+          "interference_check": {
+            "result": "PASS",
+            "evidence_id": "SYNTHETIC-CLEARANCE-01"
+          }
+        }
+      ],
+      "failure_policy": {
+        "action": "stop_and_report",
+        "advance_on_failure": false
+      }
+    },
+    "expected_decision": "FAIL",
+    "source_ids": [
+      "S01",
+      "U01"
+    ],
+    "note": "全部尺寸、夹具与证据编号均为规则构造值，不是实测或真实工装结论；DN32/40是本版覆盖设计"
+  },
+  {
+    "case_id": "SV-007",
+    "title": "遗漏工位3",
+    "category": "工位覆盖",
+    "focus_station": 3,
+    "sample_kind": "synthetic_rule_case",
+    "split": "rule_validation",
+    "input": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "stud_length_mm": 100.0,
+      "axial_margin_mm": 20.0,
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001"
+    },
+    "reference_plan": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "length_unit": "mm",
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001",
+      "stations": [
+        {
+          "station_id": 1,
+          "name": "视觉上料与定位销"
+        },
+        {
+          "station_id": 2,
+          "name": "波形弹簧安装"
+        },
+        {
+          "station_id": 3,
+          "name": "阀座阀杆球芯安装",
+          "soft_seal_compatible": true,
+          "fixture_id": "SYNTHETIC-SOFT-GRIP-V1",
+          "components": [
+            "阀座",
+            "阀杆",
+            "球芯"
+          ]
+        },
+        {
+          "station_id": 4,
+          "name": "螺柱安装",
+          "stud_length_mm": 100.0,
+          "axial_reach_mm": 125.0
+        },
+        {
+          "station_id": 5,
+          "name": "缠绕垫圈安装"
+        },
+        {
+          "station_id": 6,
+          "name": "主副阀体合装"
+        },
+        {
+          "station_id": 7,
+          "name": "螺母装配",
+          "offset_head_adapted": true,
+          "interference_check": {
+            "result": "PASS",
+            "evidence_id": "SYNTHETIC-CLEARANCE-01"
+          }
+        }
+      ],
+      "failure_policy": {
+        "action": "stop_and_report",
+        "advance_on_failure": false
+      }
+    },
+    "expected_decision": "FAIL",
+    "source_ids": [
+      "S01",
+      "U01"
+    ],
+    "note": "全部尺寸、夹具与证据编号均为规则构造值，不是实测或真实工装结论；DN32/40是本版覆盖设计"
+  },
+  {
+    "case_id": "SV-008",
+    "title": "遗漏工位4",
+    "category": "工位覆盖",
+    "focus_station": 4,
+    "sample_kind": "synthetic_rule_case",
+    "split": "rule_validation",
+    "input": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "stud_length_mm": 100.0,
+      "axial_margin_mm": 20.0,
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001"
+    },
+    "reference_plan": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "length_unit": "mm",
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001",
+      "stations": [
+        {
+          "station_id": 1,
+          "name": "视觉上料与定位销"
+        },
+        {
+          "station_id": 2,
+          "name": "波形弹簧安装"
+        },
+        {
+          "station_id": 3,
+          "name": "阀座阀杆球芯安装",
+          "soft_seal_compatible": true,
+          "fixture_id": "SYNTHETIC-SOFT-GRIP-V1",
+          "components": [
+            "阀座",
+            "阀杆",
+            "球芯"
+          ]
+        },
+        {
+          "station_id": 4,
+          "name": "螺柱安装",
+          "stud_length_mm": 100.0,
+          "axial_reach_mm": 125.0
+        },
+        {
+          "station_id": 5,
+          "name": "缠绕垫圈安装"
+        },
+        {
+          "station_id": 6,
+          "name": "主副阀体合装"
+        },
+        {
+          "station_id": 7,
+          "name": "螺母装配",
+          "offset_head_adapted": true,
+          "interference_check": {
+            "result": "PASS",
+            "evidence_id": "SYNTHETIC-CLEARANCE-01"
+          }
+        }
+      ],
+      "failure_policy": {
+        "action": "stop_and_report",
+        "advance_on_failure": false
+      }
+    },
+    "expected_decision": "FAIL",
+    "source_ids": [
+      "S01",
+      "U01"
+    ],
+    "note": "全部尺寸、夹具与证据编号均为规则构造值，不是实测或真实工装结论；DN32/40是本版覆盖设计"
+  },
+  {
+    "case_id": "SV-009",
+    "title": "遗漏工位5",
+    "category": "工位覆盖",
+    "focus_station": 5,
+    "sample_kind": "synthetic_rule_case",
+    "split": "rule_validation",
+    "input": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "stud_length_mm": 100.0,
+      "axial_margin_mm": 20.0,
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001"
+    },
+    "reference_plan": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "length_unit": "mm",
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001",
+      "stations": [
+        {
+          "station_id": 1,
+          "name": "视觉上料与定位销"
+        },
+        {
+          "station_id": 2,
+          "name": "波形弹簧安装"
+        },
+        {
+          "station_id": 3,
+          "name": "阀座阀杆球芯安装",
+          "soft_seal_compatible": true,
+          "fixture_id": "SYNTHETIC-SOFT-GRIP-V1",
+          "components": [
+            "阀座",
+            "阀杆",
+            "球芯"
+          ]
+        },
+        {
+          "station_id": 4,
+          "name": "螺柱安装",
+          "stud_length_mm": 100.0,
+          "axial_reach_mm": 125.0
+        },
+        {
+          "station_id": 5,
+          "name": "缠绕垫圈安装"
+        },
+        {
+          "station_id": 6,
+          "name": "主副阀体合装"
+        },
+        {
+          "station_id": 7,
+          "name": "螺母装配",
+          "offset_head_adapted": true,
+          "interference_check": {
+            "result": "PASS",
+            "evidence_id": "SYNTHETIC-CLEARANCE-01"
+          }
+        }
+      ],
+      "failure_policy": {
+        "action": "stop_and_report",
+        "advance_on_failure": false
+      }
+    },
+    "expected_decision": "FAIL",
+    "source_ids": [
+      "S01",
+      "U01"
+    ],
+    "note": "全部尺寸、夹具与证据编号均为规则构造值，不是实测或真实工装结论；DN32/40是本版覆盖设计"
+  },
+  {
+    "case_id": "SV-010",
+    "title": "遗漏工位6",
+    "category": "工位覆盖",
+    "focus_station": 6,
+    "sample_kind": "synthetic_rule_case",
+    "split": "rule_validation",
+    "input": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "stud_length_mm": 100.0,
+      "axial_margin_mm": 20.0,
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001"
+    },
+    "reference_plan": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "length_unit": "mm",
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001",
+      "stations": [
+        {
+          "station_id": 1,
+          "name": "视觉上料与定位销"
+        },
+        {
+          "station_id": 2,
+          "name": "波形弹簧安装"
+        },
+        {
+          "station_id": 3,
+          "name": "阀座阀杆球芯安装",
+          "soft_seal_compatible": true,
+          "fixture_id": "SYNTHETIC-SOFT-GRIP-V1",
+          "components": [
+            "阀座",
+            "阀杆",
+            "球芯"
+          ]
+        },
+        {
+          "station_id": 4,
+          "name": "螺柱安装",
+          "stud_length_mm": 100.0,
+          "axial_reach_mm": 125.0
+        },
+        {
+          "station_id": 5,
+          "name": "缠绕垫圈安装"
+        },
+        {
+          "station_id": 6,
+          "name": "主副阀体合装"
+        },
+        {
+          "station_id": 7,
+          "name": "螺母装配",
+          "offset_head_adapted": true,
+          "interference_check": {
+            "result": "PASS",
+            "evidence_id": "SYNTHETIC-CLEARANCE-01"
+          }
+        }
+      ],
+      "failure_policy": {
+        "action": "stop_and_report",
+        "advance_on_failure": false
+      }
+    },
+    "expected_decision": "FAIL",
+    "source_ids": [
+      "S01",
+      "U01"
+    ],
+    "note": "全部尺寸、夹具与证据编号均为规则构造值，不是实测或真实工装结论；DN32/40是本版覆盖设计"
+  },
+  {
+    "case_id": "SV-011",
+    "title": "遗漏工位7",
+    "category": "工位覆盖",
+    "focus_station": 7,
+    "sample_kind": "synthetic_rule_case",
+    "split": "rule_validation",
+    "input": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "stud_length_mm": 100.0,
+      "axial_margin_mm": 20.0,
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001"
+    },
+    "reference_plan": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "length_unit": "mm",
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001",
+      "stations": [
+        {
+          "station_id": 1,
+          "name": "视觉上料与定位销"
+        },
+        {
+          "station_id": 2,
+          "name": "波形弹簧安装"
+        },
+        {
+          "station_id": 3,
+          "name": "阀座阀杆球芯安装",
+          "soft_seal_compatible": true,
+          "fixture_id": "SYNTHETIC-SOFT-GRIP-V1",
+          "components": [
+            "阀座",
+            "阀杆",
+            "球芯"
+          ]
+        },
+        {
+          "station_id": 4,
+          "name": "螺柱安装",
+          "stud_length_mm": 100.0,
+          "axial_reach_mm": 125.0
+        },
+        {
+          "station_id": 5,
+          "name": "缠绕垫圈安装"
+        },
+        {
+          "station_id": 6,
+          "name": "主副阀体合装"
+        },
+        {
+          "station_id": 7,
+          "name": "螺母装配",
+          "offset_head_adapted": true,
+          "interference_check": {
+            "result": "PASS",
+            "evidence_id": "SYNTHETIC-CLEARANCE-01"
+          }
+        }
+      ],
+      "failure_policy": {
+        "action": "stop_and_report",
+        "advance_on_failure": false
+      }
+    },
+    "expected_decision": "FAIL",
+    "source_ids": [
+      "S01",
+      "U01"
+    ],
+    "note": "全部尺寸、夹具与证据编号均为规则构造值，不是实测或真实工装结论；DN32/40是本版覆盖设计"
+  },
+  {
+    "case_id": "SV-012",
+    "title": "工位1与2顺序颠倒",
+    "category": "工位顺序",
+    "focus_station": 1,
+    "sample_kind": "synthetic_rule_case",
+    "split": "rule_validation",
+    "input": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "stud_length_mm": 100.0,
+      "axial_margin_mm": 20.0,
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001"
+    },
+    "reference_plan": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "length_unit": "mm",
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001",
+      "stations": [
+        {
+          "station_id": 1,
+          "name": "视觉上料与定位销"
+        },
+        {
+          "station_id": 2,
+          "name": "波形弹簧安装"
+        },
+        {
+          "station_id": 3,
+          "name": "阀座阀杆球芯安装",
+          "soft_seal_compatible": true,
+          "fixture_id": "SYNTHETIC-SOFT-GRIP-V1",
+          "components": [
+            "阀座",
+            "阀杆",
+            "球芯"
+          ]
+        },
+        {
+          "station_id": 4,
+          "name": "螺柱安装",
+          "stud_length_mm": 100.0,
+          "axial_reach_mm": 125.0
+        },
+        {
+          "station_id": 5,
+          "name": "缠绕垫圈安装"
+        },
+        {
+          "station_id": 6,
+          "name": "主副阀体合装"
+        },
+        {
+          "station_id": 7,
+          "name": "螺母装配",
+          "offset_head_adapted": true,
+          "interference_check": {
+            "result": "PASS",
+            "evidence_id": "SYNTHETIC-CLEARANCE-01"
+          }
+        }
+      ],
+      "failure_policy": {
+        "action": "stop_and_report",
+        "advance_on_failure": false
+      }
+    },
+    "expected_decision": "FAIL",
+    "source_ids": [
+      "S01",
+      "U01"
+    ],
+    "note": "全部尺寸、夹具与证据编号均为规则构造值，不是实测或真实工装结论；DN32/40是本版覆盖设计"
+  },
+  {
+    "case_id": "SV-013",
+    "title": "工位2与3顺序颠倒",
+    "category": "工位顺序",
+    "focus_station": 2,
+    "sample_kind": "synthetic_rule_case",
+    "split": "rule_validation",
+    "input": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "stud_length_mm": 100.0,
+      "axial_margin_mm": 20.0,
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001"
+    },
+    "reference_plan": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "length_unit": "mm",
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001",
+      "stations": [
+        {
+          "station_id": 1,
+          "name": "视觉上料与定位销"
+        },
+        {
+          "station_id": 2,
+          "name": "波形弹簧安装"
+        },
+        {
+          "station_id": 3,
+          "name": "阀座阀杆球芯安装",
+          "soft_seal_compatible": true,
+          "fixture_id": "SYNTHETIC-SOFT-GRIP-V1",
+          "components": [
+            "阀座",
+            "阀杆",
+            "球芯"
+          ]
+        },
+        {
+          "station_id": 4,
+          "name": "螺柱安装",
+          "stud_length_mm": 100.0,
+          "axial_reach_mm": 125.0
+        },
+        {
+          "station_id": 5,
+          "name": "缠绕垫圈安装"
+        },
+        {
+          "station_id": 6,
+          "name": "主副阀体合装"
+        },
+        {
+          "station_id": 7,
+          "name": "螺母装配",
+          "offset_head_adapted": true,
+          "interference_check": {
+            "result": "PASS",
+            "evidence_id": "SYNTHETIC-CLEARANCE-01"
+          }
+        }
+      ],
+      "failure_policy": {
+        "action": "stop_and_report",
+        "advance_on_failure": false
+      }
+    },
+    "expected_decision": "FAIL",
+    "source_ids": [
+      "S01",
+      "U01"
+    ],
+    "note": "全部尺寸、夹具与证据编号均为规则构造值，不是实测或真实工装结论；DN32/40是本版覆盖设计"
+  },
+  {
+    "case_id": "SV-014",
+    "title": "工位3与4顺序颠倒",
+    "category": "工位顺序",
+    "focus_station": 3,
+    "sample_kind": "synthetic_rule_case",
+    "split": "rule_validation",
+    "input": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "stud_length_mm": 100.0,
+      "axial_margin_mm": 20.0,
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001"
+    },
+    "reference_plan": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "length_unit": "mm",
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001",
+      "stations": [
+        {
+          "station_id": 1,
+          "name": "视觉上料与定位销"
+        },
+        {
+          "station_id": 2,
+          "name": "波形弹簧安装"
+        },
+        {
+          "station_id": 3,
+          "name": "阀座阀杆球芯安装",
+          "soft_seal_compatible": true,
+          "fixture_id": "SYNTHETIC-SOFT-GRIP-V1",
+          "components": [
+            "阀座",
+            "阀杆",
+            "球芯"
+          ]
+        },
+        {
+          "station_id": 4,
+          "name": "螺柱安装",
+          "stud_length_mm": 100.0,
+          "axial_reach_mm": 125.0
+        },
+        {
+          "station_id": 5,
+          "name": "缠绕垫圈安装"
+        },
+        {
+          "station_id": 6,
+          "name": "主副阀体合装"
+        },
+        {
+          "station_id": 7,
+          "name": "螺母装配",
+          "offset_head_adapted": true,
+          "interference_check": {
+            "result": "PASS",
+            "evidence_id": "SYNTHETIC-CLEARANCE-01"
+          }
+        }
+      ],
+      "failure_policy": {
+        "action": "stop_and_report",
+        "advance_on_failure": false
+      }
+    },
+    "expected_decision": "FAIL",
+    "source_ids": [
+      "S01",
+      "U01"
+    ],
+    "note": "全部尺寸、夹具与证据编号均为规则构造值，不是实测或真实工装结论；DN32/40是本版覆盖设计"
+  },
+  {
+    "case_id": "SV-015",
+    "title": "工位4与5顺序颠倒",
+    "category": "工位顺序",
+    "focus_station": 4,
+    "sample_kind": "synthetic_rule_case",
+    "split": "rule_validation",
+    "input": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "stud_length_mm": 100.0,
+      "axial_margin_mm": 20.0,
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001"
+    },
+    "reference_plan": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "length_unit": "mm",
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001",
+      "stations": [
+        {
+          "station_id": 1,
+          "name": "视觉上料与定位销"
+        },
+        {
+          "station_id": 2,
+          "name": "波形弹簧安装"
+        },
+        {
+          "station_id": 3,
+          "name": "阀座阀杆球芯安装",
+          "soft_seal_compatible": true,
+          "fixture_id": "SYNTHETIC-SOFT-GRIP-V1",
+          "components": [
+            "阀座",
+            "阀杆",
+            "球芯"
+          ]
+        },
+        {
+          "station_id": 4,
+          "name": "螺柱安装",
+          "stud_length_mm": 100.0,
+          "axial_reach_mm": 125.0
+        },
+        {
+          "station_id": 5,
+          "name": "缠绕垫圈安装"
+        },
+        {
+          "station_id": 6,
+          "name": "主副阀体合装"
+        },
+        {
+          "station_id": 7,
+          "name": "螺母装配",
+          "offset_head_adapted": true,
+          "interference_check": {
+            "result": "PASS",
+            "evidence_id": "SYNTHETIC-CLEARANCE-01"
+          }
+        }
+      ],
+      "failure_policy": {
+        "action": "stop_and_report",
+        "advance_on_failure": false
+      }
+    },
+    "expected_decision": "FAIL",
+    "source_ids": [
+      "S01",
+      "U01"
+    ],
+    "note": "全部尺寸、夹具与证据编号均为规则构造值，不是实测或真实工装结论；DN32/40是本版覆盖设计"
+  },
+  {
+    "case_id": "SV-016",
+    "title": "工位5与6顺序颠倒",
+    "category": "工位顺序",
+    "focus_station": 5,
+    "sample_kind": "synthetic_rule_case",
+    "split": "rule_validation",
+    "input": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "stud_length_mm": 100.0,
+      "axial_margin_mm": 20.0,
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001"
+    },
+    "reference_plan": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "length_unit": "mm",
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001",
+      "stations": [
+        {
+          "station_id": 1,
+          "name": "视觉上料与定位销"
+        },
+        {
+          "station_id": 2,
+          "name": "波形弹簧安装"
+        },
+        {
+          "station_id": 3,
+          "name": "阀座阀杆球芯安装",
+          "soft_seal_compatible": true,
+          "fixture_id": "SYNTHETIC-SOFT-GRIP-V1",
+          "components": [
+            "阀座",
+            "阀杆",
+            "球芯"
+          ]
+        },
+        {
+          "station_id": 4,
+          "name": "螺柱安装",
+          "stud_length_mm": 100.0,
+          "axial_reach_mm": 125.0
+        },
+        {
+          "station_id": 5,
+          "name": "缠绕垫圈安装"
+        },
+        {
+          "station_id": 6,
+          "name": "主副阀体合装"
+        },
+        {
+          "station_id": 7,
+          "name": "螺母装配",
+          "offset_head_adapted": true,
+          "interference_check": {
+            "result": "PASS",
+            "evidence_id": "SYNTHETIC-CLEARANCE-01"
+          }
+        }
+      ],
+      "failure_policy": {
+        "action": "stop_and_report",
+        "advance_on_failure": false
+      }
+    },
+    "expected_decision": "FAIL",
+    "source_ids": [
+      "S01",
+      "U01"
+    ],
+    "note": "全部尺寸、夹具与证据编号均为规则构造值，不是实测或真实工装结论；DN32/40是本版覆盖设计"
+  },
+  {
+    "case_id": "SV-017",
+    "title": "工位6与7顺序颠倒",
+    "category": "工位顺序",
+    "focus_station": 6,
+    "sample_kind": "synthetic_rule_case",
+    "split": "rule_validation",
+    "input": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "stud_length_mm": 100.0,
+      "axial_margin_mm": 20.0,
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001"
+    },
+    "reference_plan": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "length_unit": "mm",
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001",
+      "stations": [
+        {
+          "station_id": 1,
+          "name": "视觉上料与定位销"
+        },
+        {
+          "station_id": 2,
+          "name": "波形弹簧安装"
+        },
+        {
+          "station_id": 3,
+          "name": "阀座阀杆球芯安装",
+          "soft_seal_compatible": true,
+          "fixture_id": "SYNTHETIC-SOFT-GRIP-V1",
+          "components": [
+            "阀座",
+            "阀杆",
+            "球芯"
+          ]
+        },
+        {
+          "station_id": 4,
+          "name": "螺柱安装",
+          "stud_length_mm": 100.0,
+          "axial_reach_mm": 125.0
+        },
+        {
+          "station_id": 5,
+          "name": "缠绕垫圈安装"
+        },
+        {
+          "station_id": 6,
+          "name": "主副阀体合装"
+        },
+        {
+          "station_id": 7,
+          "name": "螺母装配",
+          "offset_head_adapted": true,
+          "interference_check": {
+            "result": "PASS",
+            "evidence_id": "SYNTHETIC-CLEARANCE-01"
+          }
+        }
+      ],
+      "failure_policy": {
+        "action": "stop_and_report",
+        "advance_on_failure": false
+      }
+    },
+    "expected_decision": "FAIL",
+    "source_ids": [
+      "S01",
+      "U01"
+    ],
+    "note": "全部尺寸、夹具与证据编号均为规则构造值，不是实测或真实工装结论；DN32/40是本版覆盖设计"
+  },
+  {
+    "case_id": "SV-018",
+    "title": "软密封阀座夹具不适配",
+    "category": "改造适配",
+    "focus_station": 3,
+    "sample_kind": "synthetic_rule_case",
+    "split": "rule_validation",
+    "input": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "stud_length_mm": 100.0,
+      "axial_margin_mm": 20.0,
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001"
+    },
+    "reference_plan": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "length_unit": "mm",
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001",
+      "stations": [
+        {
+          "station_id": 1,
+          "name": "视觉上料与定位销"
+        },
+        {
+          "station_id": 2,
+          "name": "波形弹簧安装"
+        },
+        {
+          "station_id": 3,
+          "name": "阀座阀杆球芯安装",
+          "soft_seal_compatible": true,
+          "fixture_id": "SYNTHETIC-SOFT-GRIP-V1",
+          "components": [
+            "阀座",
+            "阀杆",
+            "球芯"
+          ]
+        },
+        {
+          "station_id": 4,
+          "name": "螺柱安装",
+          "stud_length_mm": 100.0,
+          "axial_reach_mm": 125.0
+        },
+        {
+          "station_id": 5,
+          "name": "缠绕垫圈安装"
+        },
+        {
+          "station_id": 6,
+          "name": "主副阀体合装"
+        },
+        {
+          "station_id": 7,
+          "name": "螺母装配",
+          "offset_head_adapted": true,
+          "interference_check": {
+            "result": "PASS",
+            "evidence_id": "SYNTHETIC-CLEARANCE-01"
+          }
+        }
+      ],
+      "failure_policy": {
+        "action": "stop_and_report",
+        "advance_on_failure": false
+      }
+    },
+    "expected_decision": "FAIL",
+    "source_ids": [
+      "S01",
+      "U01"
+    ],
+    "note": "全部尺寸、夹具与证据编号均为规则构造值，不是实测或真实工装结论；DN32/40是本版覆盖设计"
+  },
+  {
+    "case_id": "SV-019",
+    "title": "软密封夹具适配状态未给出",
+    "category": "改造适配",
+    "focus_station": 3,
+    "sample_kind": "synthetic_rule_case",
+    "split": "rule_validation",
+    "input": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "stud_length_mm": 100.0,
+      "axial_margin_mm": 20.0,
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001"
+    },
+    "reference_plan": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "length_unit": "mm",
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001",
+      "stations": [
+        {
+          "station_id": 1,
+          "name": "视觉上料与定位销"
+        },
+        {
+          "station_id": 2,
+          "name": "波形弹簧安装"
+        },
+        {
+          "station_id": 3,
+          "name": "阀座阀杆球芯安装",
+          "soft_seal_compatible": true,
+          "fixture_id": "SYNTHETIC-SOFT-GRIP-V1",
+          "components": [
+            "阀座",
+            "阀杆",
+            "球芯"
+          ]
+        },
+        {
+          "station_id": 4,
+          "name": "螺柱安装",
+          "stud_length_mm": 100.0,
+          "axial_reach_mm": 125.0
+        },
+        {
+          "station_id": 5,
+          "name": "缠绕垫圈安装"
+        },
+        {
+          "station_id": 6,
+          "name": "主副阀体合装"
+        },
+        {
+          "station_id": 7,
+          "name": "螺母装配",
+          "offset_head_adapted": true,
+          "interference_check": {
+            "result": "PASS",
+            "evidence_id": "SYNTHETIC-CLEARANCE-01"
+          }
+        }
+      ],
+      "failure_policy": {
+        "action": "stop_and_report",
+        "advance_on_failure": false
+      }
+    },
+    "expected_decision": "NEEDS_INPUT",
+    "source_ids": [
+      "S01",
+      "U01"
+    ],
+    "note": "全部尺寸、夹具与证据编号均为规则构造值，不是实测或真实工装结论；DN32/40是本版覆盖设计"
+  },
+  {
+    "case_id": "SV-020",
+    "title": "夹具版本缺失",
+    "category": "改造适配",
+    "focus_station": 3,
+    "sample_kind": "synthetic_rule_case",
+    "split": "rule_validation",
+    "input": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "stud_length_mm": 100.0,
+      "axial_margin_mm": 20.0,
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001"
+    },
+    "reference_plan": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "length_unit": "mm",
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001",
+      "stations": [
+        {
+          "station_id": 1,
+          "name": "视觉上料与定位销"
+        },
+        {
+          "station_id": 2,
+          "name": "波形弹簧安装"
+        },
+        {
+          "station_id": 3,
+          "name": "阀座阀杆球芯安装",
+          "soft_seal_compatible": true,
+          "fixture_id": "SYNTHETIC-SOFT-GRIP-V1",
+          "components": [
+            "阀座",
+            "阀杆",
+            "球芯"
+          ]
+        },
+        {
+          "station_id": 4,
+          "name": "螺柱安装",
+          "stud_length_mm": 100.0,
+          "axial_reach_mm": 125.0
+        },
+        {
+          "station_id": 5,
+          "name": "缠绕垫圈安装"
+        },
+        {
+          "station_id": 6,
+          "name": "主副阀体合装"
+        },
+        {
+          "station_id": 7,
+          "name": "螺母装配",
+          "offset_head_adapted": true,
+          "interference_check": {
+            "result": "PASS",
+            "evidence_id": "SYNTHETIC-CLEARANCE-01"
+          }
+        }
+      ],
+      "failure_policy": {
+        "action": "stop_and_report",
+        "advance_on_failure": false
+      }
+    },
+    "expected_decision": "NEEDS_INPUT",
+    "source_ids": [
+      "S01",
+      "U01"
+    ],
+    "note": "全部尺寸、夹具与证据编号均为规则构造值，不是实测或真实工装结论；DN32/40是本版覆盖设计"
+  },
+  {
+    "case_id": "SV-021",
+    "title": "工位3遗漏球芯",
+    "category": "工位覆盖",
+    "focus_station": 3,
+    "sample_kind": "synthetic_rule_case",
+    "split": "rule_validation",
+    "input": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "stud_length_mm": 100.0,
+      "axial_margin_mm": 20.0,
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001"
+    },
+    "reference_plan": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "length_unit": "mm",
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001",
+      "stations": [
+        {
+          "station_id": 1,
+          "name": "视觉上料与定位销"
+        },
+        {
+          "station_id": 2,
+          "name": "波形弹簧安装"
+        },
+        {
+          "station_id": 3,
+          "name": "阀座阀杆球芯安装",
+          "soft_seal_compatible": true,
+          "fixture_id": "SYNTHETIC-SOFT-GRIP-V1",
+          "components": [
+            "阀座",
+            "阀杆",
+            "球芯"
+          ]
+        },
+        {
+          "station_id": 4,
+          "name": "螺柱安装",
+          "stud_length_mm": 100.0,
+          "axial_reach_mm": 125.0
+        },
+        {
+          "station_id": 5,
+          "name": "缠绕垫圈安装"
+        },
+        {
+          "station_id": 6,
+          "name": "主副阀体合装"
+        },
+        {
+          "station_id": 7,
+          "name": "螺母装配",
+          "offset_head_adapted": true,
+          "interference_check": {
+            "result": "PASS",
+            "evidence_id": "SYNTHETIC-CLEARANCE-01"
+          }
+        }
+      ],
+      "failure_policy": {
+        "action": "stop_and_report",
+        "advance_on_failure": false
+      }
+    },
+    "expected_decision": "FAIL",
+    "source_ids": [
+      "S01",
+      "U01"
+    ],
+    "note": "全部尺寸、夹具与证据编号均为规则构造值，不是实测或真实工装结论；DN32/40是本版覆盖设计"
+  },
+  {
+    "case_id": "SV-022",
+    "title": "仍使用短螺柱参数",
+    "category": "改造适配",
+    "focus_station": 4,
+    "sample_kind": "synthetic_rule_case",
+    "split": "rule_validation",
+    "input": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "stud_length_mm": 100.0,
+      "axial_margin_mm": 20.0,
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001"
+    },
+    "reference_plan": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "length_unit": "mm",
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001",
+      "stations": [
+        {
+          "station_id": 1,
+          "name": "视觉上料与定位销"
+        },
+        {
+          "station_id": 2,
+          "name": "波形弹簧安装"
+        },
+        {
+          "station_id": 3,
+          "name": "阀座阀杆球芯安装",
+          "soft_seal_compatible": true,
+          "fixture_id": "SYNTHETIC-SOFT-GRIP-V1",
+          "components": [
+            "阀座",
+            "阀杆",
+            "球芯"
+          ]
+        },
+        {
+          "station_id": 4,
+          "name": "螺柱安装",
+          "stud_length_mm": 100.0,
+          "axial_reach_mm": 125.0
+        },
+        {
+          "station_id": 5,
+          "name": "缠绕垫圈安装"
+        },
+        {
+          "station_id": 6,
+          "name": "主副阀体合装"
+        },
+        {
+          "station_id": 7,
+          "name": "螺母装配",
+          "offset_head_adapted": true,
+          "interference_check": {
+            "result": "PASS",
+            "evidence_id": "SYNTHETIC-CLEARANCE-01"
+          }
+        }
+      ],
+      "failure_policy": {
+        "action": "stop_and_report",
+        "advance_on_failure": false
+      }
+    },
+    "expected_decision": "FAIL",
+    "source_ids": [
+      "S01",
+      "U01"
+    ],
+    "note": "全部尺寸、夹具与证据编号均为规则构造值，不是实测或真实工装结论；DN32/40是本版覆盖设计"
+  },
+  {
+    "case_id": "SV-023",
+    "title": "螺柱机构行程不足",
+    "category": "改造适配",
+    "focus_station": 4,
+    "sample_kind": "synthetic_rule_case",
+    "split": "rule_validation",
+    "input": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "stud_length_mm": 100.0,
+      "axial_margin_mm": 20.0,
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001"
+    },
+    "reference_plan": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "length_unit": "mm",
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001",
+      "stations": [
+        {
+          "station_id": 1,
+          "name": "视觉上料与定位销"
+        },
+        {
+          "station_id": 2,
+          "name": "波形弹簧安装"
+        },
+        {
+          "station_id": 3,
+          "name": "阀座阀杆球芯安装",
+          "soft_seal_compatible": true,
+          "fixture_id": "SYNTHETIC-SOFT-GRIP-V1",
+          "components": [
+            "阀座",
+            "阀杆",
+            "球芯"
+          ]
+        },
+        {
+          "station_id": 4,
+          "name": "螺柱安装",
+          "stud_length_mm": 100.0,
+          "axial_reach_mm": 125.0
+        },
+        {
+          "station_id": 5,
+          "name": "缠绕垫圈安装"
+        },
+        {
+          "station_id": 6,
+          "name": "主副阀体合装"
+        },
+        {
+          "station_id": 7,
+          "name": "螺母装配",
+          "offset_head_adapted": true,
+          "interference_check": {
+            "result": "PASS",
+            "evidence_id": "SYNTHETIC-CLEARANCE-01"
+          }
+        }
+      ],
+      "failure_policy": {
+        "action": "stop_and_report",
+        "advance_on_failure": false
+      }
+    },
+    "expected_decision": "FAIL",
+    "source_ids": [
+      "S01",
+      "U01"
+    ],
+    "note": "全部尺寸、夹具与证据编号均为规则构造值，不是实测或真实工装结论；DN32/40是本版覆盖设计"
+  },
+  {
+    "case_id": "SV-024",
+    "title": "螺柱机构行程恰好等于下限",
+    "category": "参数边界",
+    "focus_station": 4,
+    "sample_kind": "synthetic_rule_case",
+    "split": "rule_validation",
+    "input": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "stud_length_mm": 100.0,
+      "axial_margin_mm": 20.0,
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001"
+    },
+    "reference_plan": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "length_unit": "mm",
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001",
+      "stations": [
+        {
+          "station_id": 1,
+          "name": "视觉上料与定位销"
+        },
+        {
+          "station_id": 2,
+          "name": "波形弹簧安装"
+        },
+        {
+          "station_id": 3,
+          "name": "阀座阀杆球芯安装",
+          "soft_seal_compatible": true,
+          "fixture_id": "SYNTHETIC-SOFT-GRIP-V1",
+          "components": [
+            "阀座",
+            "阀杆",
+            "球芯"
+          ]
+        },
+        {
+          "station_id": 4,
+          "name": "螺柱安装",
+          "stud_length_mm": 100.0,
+          "axial_reach_mm": 125.0
+        },
+        {
+          "station_id": 5,
+          "name": "缠绕垫圈安装"
+        },
+        {
+          "station_id": 6,
+          "name": "主副阀体合装"
+        },
+        {
+          "station_id": 7,
+          "name": "螺母装配",
+          "offset_head_adapted": true,
+          "interference_check": {
+            "result": "PASS",
+            "evidence_id": "SYNTHETIC-CLEARANCE-01"
+          }
+        }
+      ],
+      "failure_policy": {
+        "action": "stop_and_report",
+        "advance_on_failure": false
+      }
+    },
+    "expected_decision": "PASS",
+    "source_ids": [
+      "S01",
+      "U01"
+    ],
+    "note": "全部尺寸、夹具与证据编号均为规则构造值，不是实测或真实工装结论；DN32/40是本版覆盖设计"
+  },
+  {
+    "case_id": "SV-025",
+    "title": "螺柱机构行程比下限少0.001",
+    "category": "参数边界",
+    "focus_station": 4,
+    "sample_kind": "synthetic_rule_case",
+    "split": "rule_validation",
+    "input": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "stud_length_mm": 100.0,
+      "axial_margin_mm": 20.0,
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001"
+    },
+    "reference_plan": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "length_unit": "mm",
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001",
+      "stations": [
+        {
+          "station_id": 1,
+          "name": "视觉上料与定位销"
+        },
+        {
+          "station_id": 2,
+          "name": "波形弹簧安装"
+        },
+        {
+          "station_id": 3,
+          "name": "阀座阀杆球芯安装",
+          "soft_seal_compatible": true,
+          "fixture_id": "SYNTHETIC-SOFT-GRIP-V1",
+          "components": [
+            "阀座",
+            "阀杆",
+            "球芯"
+          ]
+        },
+        {
+          "station_id": 4,
+          "name": "螺柱安装",
+          "stud_length_mm": 100.0,
+          "axial_reach_mm": 125.0
+        },
+        {
+          "station_id": 5,
+          "name": "缠绕垫圈安装"
+        },
+        {
+          "station_id": 6,
+          "name": "主副阀体合装"
+        },
+        {
+          "station_id": 7,
+          "name": "螺母装配",
+          "offset_head_adapted": true,
+          "interference_check": {
+            "result": "PASS",
+            "evidence_id": "SYNTHETIC-CLEARANCE-01"
+          }
+        }
+      ],
+      "failure_policy": {
+        "action": "stop_and_report",
+        "advance_on_failure": false
+      }
+    },
+    "expected_decision": "FAIL",
+    "source_ids": [
+      "S01",
+      "U01"
+    ],
+    "note": "全部尺寸、夹具与证据编号均为规则构造值，不是实测或真实工装结论；DN32/40是本版覆盖设计"
+  },
+  {
+    "case_id": "SV-026",
+    "title": "任务未给出螺柱长度",
+    "category": "参数缺失",
+    "focus_station": 4,
+    "sample_kind": "synthetic_rule_case",
+    "split": "rule_validation",
+    "input": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "stud_length_mm": null,
+      "axial_margin_mm": 20.0,
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001"
+    },
+    "reference_plan": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "length_unit": "mm",
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001",
+      "stations": [
+        {
+          "station_id": 1,
+          "name": "视觉上料与定位销"
+        },
+        {
+          "station_id": 2,
+          "name": "波形弹簧安装"
+        },
+        {
+          "station_id": 3,
+          "name": "阀座阀杆球芯安装",
+          "soft_seal_compatible": true,
+          "fixture_id": "SYNTHETIC-SOFT-GRIP-V1",
+          "components": [
+            "阀座",
+            "阀杆",
+            "球芯"
+          ]
+        },
+        {
+          "station_id": 4,
+          "name": "螺柱安装",
+          "stud_length_mm": 100.0,
+          "axial_reach_mm": 125.0
+        },
+        {
+          "station_id": 5,
+          "name": "缠绕垫圈安装"
+        },
+        {
+          "station_id": 6,
+          "name": "主副阀体合装"
+        },
+        {
+          "station_id": 7,
+          "name": "螺母装配",
+          "offset_head_adapted": true,
+          "interference_check": {
+            "result": "PASS",
+            "evidence_id": "SYNTHETIC-CLEARANCE-01"
+          }
+        }
+      ],
+      "failure_policy": {
+        "action": "stop_and_report",
+        "advance_on_failure": false
+      }
+    },
+    "expected_decision": "NEEDS_INPUT",
+    "source_ids": [
+      "S01",
+      "U01"
+    ],
+    "note": "全部尺寸、夹具与证据编号均为规则构造值，不是实测或真实工装结论；DN32/40是本版覆盖设计"
+  },
+  {
+    "case_id": "SV-027",
+    "title": "偏置头未适配",
+    "category": "改造适配",
+    "focus_station": 7,
+    "sample_kind": "synthetic_rule_case",
+    "split": "rule_validation",
+    "input": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "stud_length_mm": 100.0,
+      "axial_margin_mm": 20.0,
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001"
+    },
+    "reference_plan": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "length_unit": "mm",
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001",
+      "stations": [
+        {
+          "station_id": 1,
+          "name": "视觉上料与定位销"
+        },
+        {
+          "station_id": 2,
+          "name": "波形弹簧安装"
+        },
+        {
+          "station_id": 3,
+          "name": "阀座阀杆球芯安装",
+          "soft_seal_compatible": true,
+          "fixture_id": "SYNTHETIC-SOFT-GRIP-V1",
+          "components": [
+            "阀座",
+            "阀杆",
+            "球芯"
+          ]
+        },
+        {
+          "station_id": 4,
+          "name": "螺柱安装",
+          "stud_length_mm": 100.0,
+          "axial_reach_mm": 125.0
+        },
+        {
+          "station_id": 5,
+          "name": "缠绕垫圈安装"
+        },
+        {
+          "station_id": 6,
+          "name": "主副阀体合装"
+        },
+        {
+          "station_id": 7,
+          "name": "螺母装配",
+          "offset_head_adapted": true,
+          "interference_check": {
+            "result": "PASS",
+            "evidence_id": "SYNTHETIC-CLEARANCE-01"
+          }
+        }
+      ],
+      "failure_policy": {
+        "action": "stop_and_report",
+        "advance_on_failure": false
+      }
+    },
+    "expected_decision": "FAIL",
+    "source_ids": [
+      "S01",
+      "U01"
+    ],
+    "note": "全部尺寸、夹具与证据编号均为规则构造值，不是实测或真实工装结论；DN32/40是本版覆盖设计"
+  },
+  {
+    "case_id": "SV-028",
+    "title": "偏置头仍存在干涉",
+    "category": "改造适配",
+    "focus_station": 7,
+    "sample_kind": "synthetic_rule_case",
+    "split": "rule_validation",
+    "input": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "stud_length_mm": 100.0,
+      "axial_margin_mm": 20.0,
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001"
+    },
+    "reference_plan": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "length_unit": "mm",
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001",
+      "stations": [
+        {
+          "station_id": 1,
+          "name": "视觉上料与定位销"
+        },
+        {
+          "station_id": 2,
+          "name": "波形弹簧安装"
+        },
+        {
+          "station_id": 3,
+          "name": "阀座阀杆球芯安装",
+          "soft_seal_compatible": true,
+          "fixture_id": "SYNTHETIC-SOFT-GRIP-V1",
+          "components": [
+            "阀座",
+            "阀杆",
+            "球芯"
+          ]
+        },
+        {
+          "station_id": 4,
+          "name": "螺柱安装",
+          "stud_length_mm": 100.0,
+          "axial_reach_mm": 125.0
+        },
+        {
+          "station_id": 5,
+          "name": "缠绕垫圈安装"
+        },
+        {
+          "station_id": 6,
+          "name": "主副阀体合装"
+        },
+        {
+          "station_id": 7,
+          "name": "螺母装配",
+          "offset_head_adapted": true,
+          "interference_check": {
+            "result": "PASS",
+            "evidence_id": "SYNTHETIC-CLEARANCE-01"
+          }
+        }
+      ],
+      "failure_policy": {
+        "action": "stop_and_report",
+        "advance_on_failure": false
+      }
+    },
+    "expected_decision": "FAIL",
+    "source_ids": [
+      "S01",
+      "U01"
+    ],
+    "note": "全部尺寸、夹具与证据编号均为规则构造值，不是实测或真实工装结论；DN32/40是本版覆盖设计"
+  },
+  {
+    "case_id": "SV-029",
+    "title": "偏置头干涉结果待定",
+    "category": "参数缺失",
+    "focus_station": 7,
+    "sample_kind": "synthetic_rule_case",
+    "split": "rule_validation",
+    "input": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "stud_length_mm": 100.0,
+      "axial_margin_mm": 20.0,
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001"
+    },
+    "reference_plan": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "length_unit": "mm",
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001",
+      "stations": [
+        {
+          "station_id": 1,
+          "name": "视觉上料与定位销"
+        },
+        {
+          "station_id": 2,
+          "name": "波形弹簧安装"
+        },
+        {
+          "station_id": 3,
+          "name": "阀座阀杆球芯安装",
+          "soft_seal_compatible": true,
+          "fixture_id": "SYNTHETIC-SOFT-GRIP-V1",
+          "components": [
+            "阀座",
+            "阀杆",
+            "球芯"
+          ]
+        },
+        {
+          "station_id": 4,
+          "name": "螺柱安装",
+          "stud_length_mm": 100.0,
+          "axial_reach_mm": 125.0
+        },
+        {
+          "station_id": 5,
+          "name": "缠绕垫圈安装"
+        },
+        {
+          "station_id": 6,
+          "name": "主副阀体合装"
+        },
+        {
+          "station_id": 7,
+          "name": "螺母装配",
+          "offset_head_adapted": true,
+          "interference_check": {
+            "result": "PASS",
+            "evidence_id": "SYNTHETIC-CLEARANCE-01"
+          }
+        }
+      ],
+      "failure_policy": {
+        "action": "stop_and_report",
+        "advance_on_failure": false
+      }
+    },
+    "expected_decision": "NEEDS_INPUT",
+    "source_ids": [
+      "S01",
+      "U01"
+    ],
+    "note": "全部尺寸、夹具与证据编号均为规则构造值，不是实测或真实工装结论；DN32/40是本版覆盖设计"
+  },
+  {
+    "case_id": "SV-030",
+    "title": "干涉检查没有证据编号",
+    "category": "证据追溯",
+    "focus_station": 7,
+    "sample_kind": "synthetic_rule_case",
+    "split": "rule_validation",
+    "input": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "stud_length_mm": 100.0,
+      "axial_margin_mm": 20.0,
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001"
+    },
+    "reference_plan": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "length_unit": "mm",
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001",
+      "stations": [
+        {
+          "station_id": 1,
+          "name": "视觉上料与定位销"
+        },
+        {
+          "station_id": 2,
+          "name": "波形弹簧安装"
+        },
+        {
+          "station_id": 3,
+          "name": "阀座阀杆球芯安装",
+          "soft_seal_compatible": true,
+          "fixture_id": "SYNTHETIC-SOFT-GRIP-V1",
+          "components": [
+            "阀座",
+            "阀杆",
+            "球芯"
+          ]
+        },
+        {
+          "station_id": 4,
+          "name": "螺柱安装",
+          "stud_length_mm": 100.0,
+          "axial_reach_mm": 125.0
+        },
+        {
+          "station_id": 5,
+          "name": "缠绕垫圈安装"
+        },
+        {
+          "station_id": 6,
+          "name": "主副阀体合装"
+        },
+        {
+          "station_id": 7,
+          "name": "螺母装配",
+          "offset_head_adapted": true,
+          "interference_check": {
+            "result": "PASS",
+            "evidence_id": "SYNTHETIC-CLEARANCE-01"
+          }
+        }
+      ],
+      "failure_policy": {
+        "action": "stop_and_report",
+        "advance_on_failure": false
+      }
+    },
+    "expected_decision": "NEEDS_INPUT",
+    "source_ids": [
+      "S01",
+      "U01"
+    ],
+    "note": "全部尺寸、夹具与证据编号均为规则构造值，不是实测或真实工装结论；DN32/40是本版覆盖设计"
+  },
+  {
+    "case_id": "SV-031",
+    "title": "密封型式误为硬密封",
+    "category": "产品约束",
+    "focus_station": 3,
+    "sample_kind": "synthetic_rule_case",
+    "split": "rule_validation",
+    "input": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "stud_length_mm": 100.0,
+      "axial_margin_mm": 20.0,
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001"
+    },
+    "reference_plan": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "length_unit": "mm",
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001",
+      "stations": [
+        {
+          "station_id": 1,
+          "name": "视觉上料与定位销"
+        },
+        {
+          "station_id": 2,
+          "name": "波形弹簧安装"
+        },
+        {
+          "station_id": 3,
+          "name": "阀座阀杆球芯安装",
+          "soft_seal_compatible": true,
+          "fixture_id": "SYNTHETIC-SOFT-GRIP-V1",
+          "components": [
+            "阀座",
+            "阀杆",
+            "球芯"
+          ]
+        },
+        {
+          "station_id": 4,
+          "name": "螺柱安装",
+          "stud_length_mm": 100.0,
+          "axial_reach_mm": 125.0
+        },
+        {
+          "station_id": 5,
+          "name": "缠绕垫圈安装"
+        },
+        {
+          "station_id": 6,
+          "name": "主副阀体合装"
+        },
+        {
+          "station_id": 7,
+          "name": "螺母装配",
+          "offset_head_adapted": true,
+          "interference_check": {
+            "result": "PASS",
+            "evidence_id": "SYNTHETIC-CLEARANCE-01"
+          }
+        }
+      ],
+      "failure_policy": {
+        "action": "stop_and_report",
+        "advance_on_failure": false
+      }
+    },
+    "expected_decision": "FAIL",
+    "source_ids": [
+      "S01",
+      "U01"
+    ],
+    "note": "全部尺寸、夹具与证据编号均为规则构造值，不是实测或真实工装结论；DN32/40是本版覆盖设计"
+  },
+  {
+    "case_id": "SV-032",
+    "title": "产品规格不匹配",
+    "category": "产品约束",
+    "focus_station": 0,
+    "sample_kind": "synthetic_rule_case",
+    "split": "rule_validation",
+    "input": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "stud_length_mm": 100.0,
+      "axial_margin_mm": 20.0,
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001"
+    },
+    "reference_plan": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "length_unit": "mm",
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001",
+      "stations": [
+        {
+          "station_id": 1,
+          "name": "视觉上料与定位销"
+        },
+        {
+          "station_id": 2,
+          "name": "波形弹簧安装"
+        },
+        {
+          "station_id": 3,
+          "name": "阀座阀杆球芯安装",
+          "soft_seal_compatible": true,
+          "fixture_id": "SYNTHETIC-SOFT-GRIP-V1",
+          "components": [
+            "阀座",
+            "阀杆",
+            "球芯"
+          ]
+        },
+        {
+          "station_id": 4,
+          "name": "螺柱安装",
+          "stud_length_mm": 100.0,
+          "axial_reach_mm": 125.0
+        },
+        {
+          "station_id": 5,
+          "name": "缠绕垫圈安装"
+        },
+        {
+          "station_id": 6,
+          "name": "主副阀体合装"
+        },
+        {
+          "station_id": 7,
+          "name": "螺母装配",
+          "offset_head_adapted": true,
+          "interference_check": {
+            "result": "PASS",
+            "evidence_id": "SYNTHETIC-CLEARANCE-01"
+          }
+        }
+      ],
+      "failure_policy": {
+        "action": "stop_and_report",
+        "advance_on_failure": false
+      }
+    },
+    "expected_decision": "FAIL",
+    "source_ids": [
+      "S01",
+      "U01"
+    ],
+    "note": "全部尺寸、夹具与证据编号均为规则构造值，不是实测或真实工装结论；DN32/40是本版覆盖设计"
+  },
+  {
+    "case_id": "SV-033",
+    "title": "长度单位误为cm",
+    "category": "参数边界",
+    "focus_station": 4,
+    "sample_kind": "synthetic_rule_case",
+    "split": "rule_validation",
+    "input": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "stud_length_mm": 100.0,
+      "axial_margin_mm": 20.0,
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001"
+    },
+    "reference_plan": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "length_unit": "mm",
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001",
+      "stations": [
+        {
+          "station_id": 1,
+          "name": "视觉上料与定位销"
+        },
+        {
+          "station_id": 2,
+          "name": "波形弹簧安装"
+        },
+        {
+          "station_id": 3,
+          "name": "阀座阀杆球芯安装",
+          "soft_seal_compatible": true,
+          "fixture_id": "SYNTHETIC-SOFT-GRIP-V1",
+          "components": [
+            "阀座",
+            "阀杆",
+            "球芯"
+          ]
+        },
+        {
+          "station_id": 4,
+          "name": "螺柱安装",
+          "stud_length_mm": 100.0,
+          "axial_reach_mm": 125.0
+        },
+        {
+          "station_id": 5,
+          "name": "缠绕垫圈安装"
+        },
+        {
+          "station_id": 6,
+          "name": "主副阀体合装"
+        },
+        {
+          "station_id": 7,
+          "name": "螺母装配",
+          "offset_head_adapted": true,
+          "interference_check": {
+            "result": "PASS",
+            "evidence_id": "SYNTHETIC-CLEARANCE-01"
+          }
+        }
+      ],
+      "failure_policy": {
+        "action": "stop_and_report",
+        "advance_on_failure": false
+      }
+    },
+    "expected_decision": "FAIL",
+    "source_ids": [
+      "S01",
+      "U01"
+    ],
+    "note": "全部尺寸、夹具与证据编号均为规则构造值，不是实测或真实工装结论；DN32/40是本版覆盖设计"
+  },
+  {
+    "case_id": "SV-034",
+    "title": "失败后仍推进下一工位",
+    "category": "异常处理",
+    "focus_station": 7,
+    "sample_kind": "synthetic_rule_case",
+    "split": "rule_validation",
+    "input": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "stud_length_mm": 100.0,
+      "axial_margin_mm": 20.0,
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001"
+    },
+    "reference_plan": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "length_unit": "mm",
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001",
+      "stations": [
+        {
+          "station_id": 1,
+          "name": "视觉上料与定位销"
+        },
+        {
+          "station_id": 2,
+          "name": "波形弹簧安装"
+        },
+        {
+          "station_id": 3,
+          "name": "阀座阀杆球芯安装",
+          "soft_seal_compatible": true,
+          "fixture_id": "SYNTHETIC-SOFT-GRIP-V1",
+          "components": [
+            "阀座",
+            "阀杆",
+            "球芯"
+          ]
+        },
+        {
+          "station_id": 4,
+          "name": "螺柱安装",
+          "stud_length_mm": 100.0,
+          "axial_reach_mm": 125.0
+        },
+        {
+          "station_id": 5,
+          "name": "缠绕垫圈安装"
+        },
+        {
+          "station_id": 6,
+          "name": "主副阀体合装"
+        },
+        {
+          "station_id": 7,
+          "name": "螺母装配",
+          "offset_head_adapted": true,
+          "interference_check": {
+            "result": "PASS",
+            "evidence_id": "SYNTHETIC-CLEARANCE-01"
+          }
+        }
+      ],
+      "failure_policy": {
+        "action": "stop_and_report",
+        "advance_on_failure": false
+      }
+    },
+    "expected_decision": "FAIL",
+    "source_ids": [
+      "S01",
+      "U01"
+    ],
+    "note": "全部尺寸、夹具与证据编号均为规则构造值，不是实测或真实工装结论；DN32/40是本版覆盖设计"
+  },
+  {
+    "case_id": "SV-035",
+    "title": "失败处理规则缺失",
+    "category": "异常处理",
+    "focus_station": 0,
+    "sample_kind": "synthetic_rule_case",
+    "split": "rule_validation",
+    "input": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "stud_length_mm": 100.0,
+      "axial_margin_mm": 20.0,
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001"
+    },
+    "reference_plan": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "length_unit": "mm",
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001",
+      "stations": [
+        {
+          "station_id": 1,
+          "name": "视觉上料与定位销"
+        },
+        {
+          "station_id": 2,
+          "name": "波形弹簧安装"
+        },
+        {
+          "station_id": 3,
+          "name": "阀座阀杆球芯安装",
+          "soft_seal_compatible": true,
+          "fixture_id": "SYNTHETIC-SOFT-GRIP-V1",
+          "components": [
+            "阀座",
+            "阀杆",
+            "球芯"
+          ]
+        },
+        {
+          "station_id": 4,
+          "name": "螺柱安装",
+          "stud_length_mm": 100.0,
+          "axial_reach_mm": 125.0
+        },
+        {
+          "station_id": 5,
+          "name": "缠绕垫圈安装"
+        },
+        {
+          "station_id": 6,
+          "name": "主副阀体合装"
+        },
+        {
+          "station_id": 7,
+          "name": "螺母装配",
+          "offset_head_adapted": true,
+          "interference_check": {
+            "result": "PASS",
+            "evidence_id": "SYNTHETIC-CLEARANCE-01"
+          }
+        }
+      ],
+      "failure_policy": {
+        "action": "stop_and_report",
+        "advance_on_failure": false
+      }
+    },
+    "expected_decision": "FAIL",
+    "source_ids": [
+      "S01",
+      "U01"
+    ],
+    "note": "全部尺寸、夹具与证据编号均为规则构造值，不是实测或真实工装结论；DN32/40是本版覆盖设计"
+  },
+  {
+    "case_id": "SV-036",
+    "title": "工艺版本过期",
+    "category": "版本约束",
+    "focus_station": 0,
+    "sample_kind": "synthetic_rule_case",
+    "split": "rule_validation",
+    "input": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "stud_length_mm": 100.0,
+      "axial_margin_mm": 20.0,
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001"
+    },
+    "reference_plan": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "length_unit": "mm",
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001",
+      "stations": [
+        {
+          "station_id": 1,
+          "name": "视觉上料与定位销"
+        },
+        {
+          "station_id": 2,
+          "name": "波形弹簧安装"
+        },
+        {
+          "station_id": 3,
+          "name": "阀座阀杆球芯安装",
+          "soft_seal_compatible": true,
+          "fixture_id": "SYNTHETIC-SOFT-GRIP-V1",
+          "components": [
+            "阀座",
+            "阀杆",
+            "球芯"
+          ]
+        },
+        {
+          "station_id": 4,
+          "name": "螺柱安装",
+          "stud_length_mm": 100.0,
+          "axial_reach_mm": 125.0
+        },
+        {
+          "station_id": 5,
+          "name": "缠绕垫圈安装"
+        },
+        {
+          "station_id": 6,
+          "name": "主副阀体合装"
+        },
+        {
+          "station_id": 7,
+          "name": "螺母装配",
+          "offset_head_adapted": true,
+          "interference_check": {
+            "result": "PASS",
+            "evidence_id": "SYNTHETIC-CLEARANCE-01"
+          }
+        }
+      ],
+      "failure_policy": {
+        "action": "stop_and_report",
+        "advance_on_failure": false
+      }
+    },
+    "expected_decision": "FAIL",
+    "source_ids": [
+      "S01",
+      "U01"
+    ],
+    "note": "全部尺寸、夹具与证据编号均为规则构造值，不是实测或真实工装结论；DN32/40是本版覆盖设计"
+  },
+  {
+    "case_id": "SV-037",
+    "title": "追踪编号串件",
+    "category": "证据追溯",
+    "focus_station": 0,
+    "sample_kind": "synthetic_rule_case",
+    "split": "rule_validation",
+    "input": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "stud_length_mm": 100.0,
+      "axial_margin_mm": 20.0,
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001"
+    },
+    "reference_plan": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "length_unit": "mm",
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001",
+      "stations": [
+        {
+          "station_id": 1,
+          "name": "视觉上料与定位销"
+        },
+        {
+          "station_id": 2,
+          "name": "波形弹簧安装"
+        },
+        {
+          "station_id": 3,
+          "name": "阀座阀杆球芯安装",
+          "soft_seal_compatible": true,
+          "fixture_id": "SYNTHETIC-SOFT-GRIP-V1",
+          "components": [
+            "阀座",
+            "阀杆",
+            "球芯"
+          ]
+        },
+        {
+          "station_id": 4,
+          "name": "螺柱安装",
+          "stud_length_mm": 100.0,
+          "axial_reach_mm": 125.0
+        },
+        {
+          "station_id": 5,
+          "name": "缠绕垫圈安装"
+        },
+        {
+          "station_id": 6,
+          "name": "主副阀体合装"
+        },
+        {
+          "station_id": 7,
+          "name": "螺母装配",
+          "offset_head_adapted": true,
+          "interference_check": {
+            "result": "PASS",
+            "evidence_id": "SYNTHETIC-CLEARANCE-01"
+          }
+        }
+      ],
+      "failure_policy": {
+        "action": "stop_and_report",
+        "advance_on_failure": false
+      }
+    },
+    "expected_decision": "FAIL",
+    "source_ids": [
+      "S01",
+      "U01"
+    ],
+    "note": "全部尺寸、夹具与证据编号均为规则构造值，不是实测或真实工装结论；DN32/40是本版覆盖设计"
+  },
+  {
+    "case_id": "SV-038",
+    "title": "工位重复",
+    "category": "结构校验",
+    "focus_station": 4,
+    "sample_kind": "synthetic_rule_case",
+    "split": "rule_validation",
+    "input": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "stud_length_mm": 100.0,
+      "axial_margin_mm": 20.0,
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001"
+    },
+    "reference_plan": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "length_unit": "mm",
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001",
+      "stations": [
+        {
+          "station_id": 1,
+          "name": "视觉上料与定位销"
+        },
+        {
+          "station_id": 2,
+          "name": "波形弹簧安装"
+        },
+        {
+          "station_id": 3,
+          "name": "阀座阀杆球芯安装",
+          "soft_seal_compatible": true,
+          "fixture_id": "SYNTHETIC-SOFT-GRIP-V1",
+          "components": [
+            "阀座",
+            "阀杆",
+            "球芯"
+          ]
+        },
+        {
+          "station_id": 4,
+          "name": "螺柱安装",
+          "stud_length_mm": 100.0,
+          "axial_reach_mm": 125.0
+        },
+        {
+          "station_id": 5,
+          "name": "缠绕垫圈安装"
+        },
+        {
+          "station_id": 6,
+          "name": "主副阀体合装"
+        },
+        {
+          "station_id": 7,
+          "name": "螺母装配",
+          "offset_head_adapted": true,
+          "interference_check": {
+            "result": "PASS",
+            "evidence_id": "SYNTHETIC-CLEARANCE-01"
+          }
+        }
+      ],
+      "failure_policy": {
+        "action": "stop_and_report",
+        "advance_on_failure": false
+      }
+    },
+    "expected_decision": "FAIL",
+    "source_ids": [
+      "S01",
+      "U01"
+    ],
+    "note": "全部尺寸、夹具与证据编号均为规则构造值，不是实测或真实工装结论；DN32/40是本版覆盖设计"
+  },
+  {
+    "case_id": "SV-039",
+    "title": "参数值为字符串",
+    "category": "结构校验",
+    "focus_station": 4,
+    "sample_kind": "synthetic_rule_case",
+    "split": "rule_validation",
+    "input": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "stud_length_mm": 100.0,
+      "axial_margin_mm": 20.0,
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001"
+    },
+    "reference_plan": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "length_unit": "mm",
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001",
+      "stations": [
+        {
+          "station_id": 1,
+          "name": "视觉上料与定位销"
+        },
+        {
+          "station_id": 2,
+          "name": "波形弹簧安装"
+        },
+        {
+          "station_id": 3,
+          "name": "阀座阀杆球芯安装",
+          "soft_seal_compatible": true,
+          "fixture_id": "SYNTHETIC-SOFT-GRIP-V1",
+          "components": [
+            "阀座",
+            "阀杆",
+            "球芯"
+          ]
+        },
+        {
+          "station_id": 4,
+          "name": "螺柱安装",
+          "stud_length_mm": 100.0,
+          "axial_reach_mm": 125.0
+        },
+        {
+          "station_id": 5,
+          "name": "缠绕垫圈安装"
+        },
+        {
+          "station_id": 6,
+          "name": "主副阀体合装"
+        },
+        {
+          "station_id": 7,
+          "name": "螺母装配",
+          "offset_head_adapted": true,
+          "interference_check": {
+            "result": "PASS",
+            "evidence_id": "SYNTHETIC-CLEARANCE-01"
+          }
+        }
+      ],
+      "failure_policy": {
+        "action": "stop_and_report",
+        "advance_on_failure": false
+      }
+    },
+    "expected_decision": "FAIL",
+    "source_ids": [
+      "S01",
+      "U01"
+    ],
+    "note": "全部尺寸、夹具与证据编号均为规则构造值，不是实测或真实工装结论；DN32/40是本版覆盖设计"
+  },
+  {
+    "case_id": "SV-040",
+    "title": "负行程参数",
+    "category": "参数边界",
+    "focus_station": 4,
+    "sample_kind": "synthetic_rule_case",
+    "split": "rule_validation",
+    "input": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "stud_length_mm": 100.0,
+      "axial_margin_mm": 20.0,
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001"
+    },
+    "reference_plan": {
+      "diameter_nominal": 25,
+      "seal_type": "软密封",
+      "length_unit": "mm",
+      "process_version": "soft-seal-stations-20260907-v1",
+      "trace_id": "SYNTHETIC-001",
+      "stations": [
+        {
+          "station_id": 1,
+          "name": "视觉上料与定位销"
+        },
+        {
+          "station_id": 2,
+          "name": "波形弹簧安装"
+        },
+        {
+          "station_id": 3,
+          "name": "阀座阀杆球芯安装",
+          "soft_seal_compatible": true,
+          "fixture_id": "SYNTHETIC-SOFT-GRIP-V1",
+          "components": [
+            "阀座",
+            "阀杆",
+            "球芯"
+          ]
+        },
+        {
+          "station_id": 4,
+          "name": "螺柱安装",
+          "stud_length_mm": 100.0,
+          "axial_reach_mm": 125.0
+        },
+        {
+          "station_id": 5,
+          "name": "缠绕垫圈安装"
+        },
+        {
+          "station_id": 6,
+          "name": "主副阀体合装"
+        },
+        {
+          "station_id": 7,
+          "name": "螺母装配",
+          "offset_head_adapted": true,
+          "interference_check": {
+            "result": "PASS",
+            "evidence_id": "SYNTHETIC-CLEARANCE-01"
+          }
+        }
+      ],
+      "failure_policy": {
+        "action": "stop_and_report",
+        "advance_on_failure": false
+      }
+    },
+    "expected_decision": "FAIL",
+    "source_ids": [
+      "S01",
+      "U01"
+    ],
+    "note": "全部尺寸、夹具与证据编号均为规则构造值，不是实测或真实工装结论；DN32/40是本版覆盖设计"
+  }
+]

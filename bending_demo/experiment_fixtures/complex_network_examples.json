@@ -1,0 +1,2417 @@
+[
+  {
+    "algorithm": "eit_star",
+    "clearance_mm": 3,
+    "diameter_mm": 8,
+    "evaluation": {
+      "compactness_weight": 0,
+      "large_b_deg": 60,
+      "large_c_deg": 90,
+      "profile": "balanced",
+      "regularity_weight": 0,
+      "weights": {
+        "bends": 0.4,
+        "connections": 0,
+        "fittings": 0,
+        "large_b": 0,
+        "large_c": 0,
+        "length": 0.6
+      }
+    },
+    "min_straight_mm": 10,
+    "name": "C01 双三通阶梯支路与中央障碍",
+    "network_options": {
+      "allow_kinds": [
+        "tee",
+        "cross"
+      ],
+      "beam_width": 2,
+      "bounds": [
+        [
+          -474.0,
+          -130.0,
+          -130.0
+        ],
+        [
+          767.0,
+          474.0,
+          380.0
+        ]
+      ],
+      "effort_policy": "adaptive",
+      "joint_pose_search": false,
+      "layout_step_mm": 20,
+      "layout_strategy": "feedback",
+      "max_layouts": 64,
+      "mounting_zones": [
+        {
+          "group": "G1",
+          "max": [
+            405,
+            85,
+            335
+          ],
+          "min": [
+            -85,
+            -85,
+            75
+          ],
+          "name": "双三通阶梯支路与中央障碍安装区G1"
+        }
+      ],
+      "stop_after_first_solution": false,
+      "time_limit_s": 24
+    },
+    "obstacles": [
+      {
+        "id": "blocking-solid-1",
+        "max": [
+          -170.0,
+          82.0,
+          172.0
+        ],
+        "min": [
+          -194.0,
+          58.0,
+          148.0
+        ]
+      },
+      {
+        "id": "blocking-solid-2",
+        "max": [
+          12.0,
+          189.5,
+          92.0
+        ],
+        "min": [
+          -12.0,
+          165.5,
+          68.0
+        ]
+      },
+      {
+        "id": "blocking-solid-3",
+        "max": [
+          500.5,
+          82.0,
+          262.0
+        ],
+        "min": [
+          476.5,
+          58.0,
+          238.0
+        ]
+      },
+      {
+        "id": "blocking-solid-4",
+        "max": [
+          332.0,
+          194.0,
+          182.0
+        ],
+        "min": [
+          308.0,
+          170.0,
+          158.0
+        ]
+      }
+    ],
+    "planner_options": {
+      "attempts": 1,
+      "grid_step_mm": 20,
+      "max_iterations": 12000,
+      "seed": 7,
+      "time_limit_s": 0.6
+    },
+    "ports": [
+      {
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "group": "G1",
+        "id": "G1P1",
+        "label": "G1P1",
+        "min_straight_mm": 25,
+        "position": [
+          -344.0,
+          140.0,
+          160.0
+        ]
+      },
+      {
+        "axis": [
+          0,
+          -1,
+          0
+        ],
+        "group": "G1",
+        "id": "G1P2",
+        "label": "G1P2",
+        "min_straight_mm": 25,
+        "position": [
+          0.0,
+          335.0,
+          0.0
+        ]
+      },
+      {
+        "axis": [
+          -1,
+          0,
+          0
+        ],
+        "group": "G1",
+        "id": "G1P3",
+        "label": "G1P3",
+        "min_straight_mm": 25,
+        "position": [
+          637.0,
+          140.0,
+          250.0
+        ]
+      },
+      {
+        "axis": [
+          0,
+          -1,
+          0
+        ],
+        "group": "G1",
+        "id": "G1P4",
+        "label": "G1P4",
+        "min_straight_mm": 25,
+        "position": [
+          320.0,
+          344.0,
+          90.0
+        ]
+      }
+    ],
+    "radius_mm": 18,
+    "routing_style": "algorithm_default",
+    "wall_mm": 1,
+    "example_category": "接头优化复杂场景",
+    "description": "双三通阶梯支路与中央障碍；接头与尺寸为合成示意，可比较位置、方向及两类走管要求。"
+  },
+  {
+    "algorithm": "eit_star",
+    "clearance_mm": 3,
+    "diameter_mm": 8,
+    "evaluation": {
+      "compactness_weight": 0,
+      "large_b_deg": 60,
+      "large_c_deg": 90,
+      "profile": "balanced",
+      "regularity_weight": 0,
+      "weights": {
+        "bends": 0.4,
+        "connections": 0,
+        "fittings": 0,
+        "large_b": 0,
+        "large_c": 0,
+        "length": 0.6
+      }
+    },
+    "min_straight_mm": 10,
+    "name": "C02 两气路跨层与不同接头平面",
+    "network_options": {
+      "allow_kinds": [
+        "tee",
+        "cross"
+      ],
+      "beam_width": 2,
+      "bounds": [
+        [
+          -550.0,
+          -370.0,
+          -100.0
+        ],
+        [
+          450.0,
+          587.0,
+          660.0
+        ]
+      ],
+      "effort_policy": "adaptive",
+      "joint_pose_search": false,
+      "layout_step_mm": 20,
+      "layout_strategy": "feedback",
+      "max_layouts": 64,
+      "mounting_zones": [
+        {
+          "group": "G1",
+          "max": [
+            -15,
+            -15,
+            235
+          ],
+          "min": [
+            -185,
+            -185,
+            65
+          ],
+          "name": "两气路跨层与不同接头平面安装区G1"
+        },
+        {
+          "group": "G2",
+          "max": [
+            245,
+            225,
+            495
+          ],
+          "min": [
+            75,
+            55,
+            325
+          ],
+          "name": "两气路跨层与不同接头平面安装区G2"
+        }
+      ],
+      "stop_after_first_solution": false,
+      "time_limit_s": 24
+    },
+    "obstacles": [
+      {
+        "id": "blocking-solid-1",
+        "max": [
+          -258.0,
+          -158.0,
+          162.0
+        ],
+        "min": [
+          -282.0,
+          -182.0,
+          138.0
+        ]
+      },
+      {
+        "id": "blocking-solid-2",
+        "max": [
+          -88.0,
+          86.5,
+          102.0
+        ],
+        "min": [
+          -112.0,
+          62.5,
+          78.0
+        ]
+      },
+      {
+        "id": "blocking-solid-3",
+        "max": [
+          102.0,
+          -25.5,
+          422.0
+        ],
+        "min": [
+          78.0,
+          -49.5,
+          398.0
+        ]
+      },
+      {
+        "id": "blocking-solid-4",
+        "max": [
+          -10.0,
+          152.0,
+          482.0
+        ],
+        "min": [
+          -34.0,
+          128.0,
+          458.0
+        ]
+      }
+    ],
+    "planner_options": {
+      "attempts": 1,
+      "grid_step_mm": 20,
+      "max_iterations": 12000,
+      "seed": 7,
+      "time_limit_s": 0.6
+    },
+    "ports": [
+      {
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "group": "G1",
+        "id": "G1P1",
+        "label": "G1P1",
+        "min_straight_mm": 25,
+        "position": [
+          -420.0,
+          -240.0,
+          150.0
+        ]
+      },
+      {
+        "axis": [
+          -1,
+          0,
+          0
+        ],
+        "group": "G1",
+        "id": "G1P2",
+        "label": "G1P2",
+        "min_straight_mm": 25,
+        "position": [
+          247.0,
+          60.0,
+          150.0
+        ]
+      },
+      {
+        "axis": [
+          0,
+          -1,
+          0
+        ],
+        "group": "G1",
+        "id": "G1P3",
+        "label": "G1P3",
+        "min_straight_mm": 25,
+        "position": [
+          -100.0,
+          229.0,
+          30.0
+        ]
+      },
+      {
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "group": "G2",
+        "id": "G2P1",
+        "label": "G2P1",
+        "min_straight_mm": 25,
+        "position": [
+          20.0,
+          -195.0,
+          410.0
+        ]
+      },
+      {
+        "axis": [
+          0,
+          -1,
+          0
+        ],
+        "group": "G2",
+        "id": "G2P2",
+        "label": "G2P2",
+        "min_straight_mm": 25,
+        "position": [
+          320.0,
+          457.0,
+          410.0
+        ]
+      },
+      {
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "group": "G2",
+        "id": "G2P3",
+        "label": "G2P3",
+        "min_straight_mm": 25,
+        "position": [
+          -184.0,
+          140.0,
+          530.0
+        ]
+      }
+    ],
+    "radius_mm": 22,
+    "routing_style": "algorithm_default",
+    "wall_mm": 1,
+    "example_category": "接头优化复杂场景",
+    "description": "两气路跨层与不同接头平面；接头与尺寸为合成示意，可比较位置、方向及两类走管要求。"
+  },
+  {
+    "algorithm": "eit_star",
+    "clearance_mm": 3,
+    "diameter_mm": 8,
+    "evaluation": {
+      "compactness_weight": 0,
+      "large_b_deg": 60,
+      "large_c_deg": 90,
+      "profile": "balanced",
+      "regularity_weight": 0,
+      "weights": {
+        "bends": 0.4,
+        "connections": 0,
+        "fittings": 0,
+        "large_b": 0,
+        "large_c": 0,
+        "length": 0.6
+      }
+    },
+    "min_straight_mm": 10,
+    "name": "C03 五口三三通与侧向错层",
+    "network_options": {
+      "allow_kinds": [
+        "tee",
+        "cross"
+      ],
+      "beam_width": 2,
+      "bounds": [
+        [
+          -782.0,
+          -130.0,
+          -90.0
+        ],
+        [
+          782.0,
+          649.0,
+          470.0
+        ]
+      ],
+      "effort_policy": "adaptive",
+      "joint_pose_search": false,
+      "layout_step_mm": 20,
+      "layout_strategy": "feedback",
+      "max_layouts": 64,
+      "mounting_zones": [
+        {
+          "group": "G1",
+          "max": [
+            405,
+            245,
+            285
+          ],
+          "min": [
+            -405,
+            -85,
+            115
+          ],
+          "name": "五口三三通与侧向错层安装区G1"
+        }
+      ],
+      "stop_after_first_solution": false,
+      "time_limit_s": 24
+    },
+    "obstacles": [
+      {
+        "id": "blocking-solid-1",
+        "max": [
+          -484.0,
+          82.0,
+          212.0
+        ],
+        "min": [
+          -508.0,
+          58.0,
+          188.0
+        ]
+      },
+      {
+        "id": "blocking-solid-2",
+        "max": [
+          -308.0,
+          201.5,
+          132.0
+        ],
+        "min": [
+          -332.0,
+          177.5,
+          108.0
+        ]
+      },
+      {
+        "id": "blocking-solid-3",
+        "max": [
+          12.0,
+          254.5,
+          282.0
+        ],
+        "min": [
+          -12.0,
+          230.5,
+          258.0
+        ]
+      },
+      {
+        "id": "blocking-solid-4",
+        "max": [
+          508.0,
+          112.0,
+          212.0
+        ],
+        "min": [
+          484.0,
+          88.0,
+          188.0
+        ]
+      },
+      {
+        "id": "blocking-solid-5",
+        "max": [
+          332.0,
+          361.5,
+          282.0
+        ],
+        "min": [
+          308.0,
+          337.5,
+          258.0
+        ]
+      }
+    ],
+    "planner_options": {
+      "attempts": 1,
+      "grid_step_mm": 20,
+      "max_iterations": 12000,
+      "seed": 7,
+      "time_limit_s": 0.6
+    },
+    "ports": [
+      {
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "group": "G1",
+        "id": "G1P1",
+        "label": "G1P1",
+        "min_straight_mm": 25,
+        "position": [
+          -652.0,
+          140.0,
+          200.0
+        ]
+      },
+      {
+        "axis": [
+          0,
+          -1,
+          0
+        ],
+        "group": "G1",
+        "id": "G1P2",
+        "label": "G1P2",
+        "min_straight_mm": 25,
+        "position": [
+          -320.0,
+          359.0,
+          40.0
+        ]
+      },
+      {
+        "axis": [
+          0,
+          -1,
+          0
+        ],
+        "group": "G1",
+        "id": "G1P3",
+        "label": "G1P3",
+        "min_straight_mm": 25,
+        "position": [
+          0.0,
+          385.0,
+          340.0
+        ]
+      },
+      {
+        "axis": [
+          -1,
+          0,
+          0
+        ],
+        "group": "G1",
+        "id": "G1P4",
+        "label": "G1P4",
+        "min_straight_mm": 25,
+        "position": [
+          652.0,
+          40.0,
+          200.0
+        ]
+      },
+      {
+        "axis": [
+          0,
+          -1,
+          0
+        ],
+        "group": "G1",
+        "id": "G1P5",
+        "label": "G1P5",
+        "min_straight_mm": 25,
+        "position": [
+          320.0,
+          519.0,
+          340.0
+        ]
+      }
+    ],
+    "radius_mm": 20,
+    "routing_style": "algorithm_default",
+    "wall_mm": 1,
+    "example_category": "接头优化复杂场景",
+    "description": "五口三三通与侧向错层；接头与尺寸为合成示意，可比较位置、方向及两类走管要求。"
+  },
+  {
+    "algorithm": "eit_star",
+    "clearance_mm": 3,
+    "diameter_mm": 8,
+    "evaluation": {
+      "compactness_weight": 0,
+      "large_b_deg": 60,
+      "large_c_deg": 90,
+      "profile": "balanced",
+      "regularity_weight": 0,
+      "weights": {
+        "bends": 0.4,
+        "connections": 0,
+        "fittings": 0,
+        "large_b": 0,
+        "large_c": 0,
+        "length": 0.6
+      }
+    },
+    "min_straight_mm": 10,
+    "name": "C04 四通与三通混合双气路",
+    "network_options": {
+      "allow_kinds": [
+        "tee",
+        "cross"
+      ],
+      "beam_width": 2,
+      "bounds": [
+        [
+          -474.0,
+          -539.0,
+          -70.0
+        ],
+        [
+          465.0,
+          447.0,
+          932.0
+        ]
+      ],
+      "effort_policy": "adaptive",
+      "joint_pose_search": false,
+      "layout_step_mm": 20,
+      "layout_strategy": "feedback",
+      "max_layouts": 64,
+      "mounting_zones": [
+        {
+          "group": "G1",
+          "max": [
+            85,
+            85,
+            265
+          ],
+          "min": [
+            -85,
+            -85,
+            95
+          ],
+          "name": "四通与三通混合双气路安装区G1"
+        },
+        {
+          "group": "G2",
+          "max": [
+            165,
+            35,
+            555
+          ],
+          "min": [
+            -5,
+            -135,
+            385
+          ],
+          "name": "四通与三通混合双气路安装区G2"
+        }
+      ],
+      "stop_after_first_solution": false,
+      "time_limit_s": 24
+    },
+    "obstacles": [
+      {
+        "id": "blocking-solid-1",
+        "max": [
+          -170.0,
+          -58.0,
+          192.0
+        ],
+        "min": [
+          -194.0,
+          -82.0,
+          168.0
+        ]
+      },
+      {
+        "id": "blocking-solid-2",
+        "max": [
+          12.0,
+          180.5,
+          132.0
+        ],
+        "min": [
+          -12.0,
+          156.5,
+          108.0
+        ]
+      },
+      {
+        "id": "blocking-solid-3",
+        "max": [
+          92.0,
+          -227.5,
+          552.0
+        ],
+        "min": [
+          68.0,
+          -251.5,
+          528.0
+        ]
+      },
+      {
+        "id": "blocking-solid-4",
+        "max": [
+          152.0,
+          -38.0,
+          658.0
+        ],
+        "min": [
+          128.0,
+          -62.0,
+          634.0
+        ]
+      }
+    ],
+    "planner_options": {
+      "attempts": 1,
+      "grid_step_mm": 20,
+      "max_iterations": 12000,
+      "seed": 7,
+      "time_limit_s": 0.6
+    },
+    "ports": [
+      {
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "group": "G1",
+        "id": "G1P1",
+        "label": "G1P1",
+        "min_straight_mm": 25,
+        "position": [
+          -344.0,
+          -140.0,
+          180.0
+        ]
+      },
+      {
+        "axis": [
+          -1,
+          0,
+          0
+        ],
+        "group": "G1",
+        "id": "G1P2",
+        "label": "G1P2",
+        "min_straight_mm": 25,
+        "position": [
+          335.0,
+          160.0,
+          180.0
+        ]
+      },
+      {
+        "axis": [
+          0,
+          -1,
+          0
+        ],
+        "group": "G1",
+        "id": "G1P3",
+        "label": "G1P3",
+        "min_straight_mm": 25,
+        "position": [
+          0.0,
+          317.0,
+          60.0
+        ]
+      },
+      {
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "group": "G1",
+        "id": "G1P4",
+        "label": "G1P4",
+        "min_straight_mm": 25,
+        "position": [
+          0.0,
+          -344.0,
+          320.0
+        ]
+      },
+      {
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "group": "G2",
+        "id": "G2P1",
+        "label": "G2P1",
+        "min_straight_mm": 25,
+        "position": [
+          80.0,
+          -409.0,
+          610.0
+        ]
+      },
+      {
+        "axis": [
+          0,
+          -1,
+          0
+        ],
+        "group": "G2",
+        "id": "G2P2",
+        "label": "G2P2",
+        "min_straight_mm": 25,
+        "position": [
+          80.0,
+          255.0,
+          310.0
+        ]
+      },
+      {
+        "axis": [
+          0,
+          0,
+          -1
+        ],
+        "group": "G2",
+        "id": "G2P3",
+        "label": "G2P3",
+        "min_straight_mm": 25,
+        "position": [
+          200.0,
+          -50.0,
+          802.0
+        ]
+      }
+    ],
+    "radius_mm": 16,
+    "routing_style": "algorithm_default",
+    "wall_mm": 1,
+    "example_category": "接头优化复杂场景",
+    "description": "四通与三通混合双气路；接头与尺寸为合成示意，可比较位置、方向及两类走管要求。"
+  },
+  {
+    "algorithm": "eit_star",
+    "clearance_mm": 3,
+    "diameter_mm": 8,
+    "evaluation": {
+      "compactness_weight": 0,
+      "large_b_deg": 60,
+      "large_c_deg": 90,
+      "profile": "balanced",
+      "regularity_weight": 0,
+      "weights": {
+        "bends": 0.4,
+        "connections": 0,
+        "fittings": 0,
+        "large_b": 0,
+        "large_c": 0,
+        "length": 0.6
+      }
+    },
+    "min_straight_mm": 10,
+    "name": "C05 六口混合接头链与纵向错层",
+    "network_options": {
+      "allow_kinds": [
+        "tee",
+        "cross"
+      ],
+      "beam_width": 2,
+      "bounds": [
+        [
+          -790.0,
+          -510.0,
+          -110.0
+        ],
+        [
+          777.0,
+          417.0,
+          560.0
+        ]
+      ],
+      "effort_policy": "adaptive",
+      "joint_pose_search": false,
+      "layout_step_mm": 20,
+      "layout_strategy": "feedback",
+      "max_layouts": 64,
+      "mounting_zones": [
+        {
+          "group": "G1",
+          "max": [
+            385,
+            25,
+            485
+          ],
+          "min": [
+            -425,
+            -145,
+            95
+          ],
+          "name": "六口混合接头链与纵向错层安装区G1"
+        }
+      ],
+      "stop_after_first_solution": false,
+      "time_limit_s": 24
+    },
+    "obstacles": [
+      {
+        "id": "blocking-solid-1",
+        "max": [
+          -498.0,
+          22.0,
+          192.0
+        ],
+        "min": [
+          -522.0,
+          -2.0,
+          168.0
+        ]
+      },
+      {
+        "id": "blocking-solid-2",
+        "max": [
+          -328.0,
+          135.5,
+          112.0
+        ],
+        "min": [
+          -352.0,
+          111.5,
+          88.0
+        ]
+      },
+      {
+        "id": "blocking-solid-3",
+        "max": [
+          -8.0,
+          126.5,
+          372.0
+        ],
+        "min": [
+          -32.0,
+          102.5,
+          348.0
+        ]
+      },
+      {
+        "id": "blocking-solid-4",
+        "max": [
+          -8.0,
+          -218.0,
+          222.0
+        ],
+        "min": [
+          -32.0,
+          -242.0,
+          198.0
+        ]
+      },
+      {
+        "id": "blocking-solid-5",
+        "max": [
+          495.5,
+          22.0,
+          412.0
+        ],
+        "min": [
+          471.5,
+          -2.0,
+          388.0
+        ]
+      },
+      {
+        "id": "blocking-solid-6",
+        "max": [
+          312.0,
+          126.5,
+          332.0
+        ],
+        "min": [
+          288.0,
+          102.5,
+          308.0
+        ]
+      }
+    ],
+    "planner_options": {
+      "attempts": 1,
+      "grid_step_mm": 20,
+      "max_iterations": 12000,
+      "seed": 7,
+      "time_limit_s": 0.6
+    },
+    "ports": [
+      {
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "group": "G1",
+        "id": "G1P1",
+        "label": "G1P1",
+        "min_straight_mm": 25,
+        "position": [
+          -660.0,
+          80.0,
+          180.0
+        ]
+      },
+      {
+        "axis": [
+          0,
+          -1,
+          0
+        ],
+        "group": "G1",
+        "id": "G1P2",
+        "label": "G1P2",
+        "min_straight_mm": 25,
+        "position": [
+          -340.0,
+          287.0,
+          20.0
+        ]
+      },
+      {
+        "axis": [
+          0,
+          -1,
+          0
+        ],
+        "group": "G1",
+        "id": "G1P3",
+        "label": "G1P3",
+        "min_straight_mm": 25,
+        "position": [
+          -20.0,
+          269.0,
+          430.0
+        ]
+      },
+      {
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "group": "G1",
+        "id": "G1P4",
+        "label": "G1P4",
+        "min_straight_mm": 25,
+        "position": [
+          -20.0,
+          -380.0,
+          130.0
+        ]
+      },
+      {
+        "axis": [
+          -1,
+          0,
+          0
+        ],
+        "group": "G1",
+        "id": "G1P5",
+        "label": "G1P5",
+        "min_straight_mm": 25,
+        "position": [
+          647.0,
+          80.0,
+          400.0
+        ]
+      },
+      {
+        "axis": [
+          0,
+          -1,
+          0
+        ],
+        "group": "G1",
+        "id": "G1P6",
+        "label": "G1P6",
+        "min_straight_mm": 25,
+        "position": [
+          300.0,
+          269.0,
+          240.0
+        ]
+      }
+    ],
+    "radius_mm": 24,
+    "routing_style": "algorithm_default",
+    "wall_mm": 1,
+    "example_category": "接头优化复杂场景",
+    "description": "六口混合接头链与纵向错层；接头与尺寸为合成示意，可比较位置、方向及两类走管要求。"
+  },
+  {
+    "algorithm": "eit_star",
+    "clearance_mm": 3,
+    "diameter_mm": 8,
+    "evaluation": {
+      "compactness_weight": 0,
+      "large_b_deg": 60,
+      "large_c_deg": 90,
+      "profile": "balanced",
+      "regularity_weight": 0,
+      "weights": {
+        "bends": 0.4,
+        "connections": 0,
+        "fittings": 0,
+        "large_b": 0,
+        "large_c": 0,
+        "length": 0.6
+      }
+    },
+    "min_straight_mm": 10,
+    "name": "C06 双链八口交叠投影与受限安装",
+    "network_options": {
+      "allow_kinds": [
+        "tee",
+        "cross"
+      ],
+      "beam_width": 2,
+      "bounds": [
+        [
+          -702.0,
+          -597.0,
+          40.0
+        ],
+        [
+          515.0,
+          650.0,
+          700.0
+        ]
+      ],
+      "effort_policy": "adaptive",
+      "joint_pose_search": false,
+      "layout_step_mm": 20,
+      "layout_strategy": "feedback",
+      "max_layouts": 64,
+      "mounting_zones": [
+        {
+          "group": "G1",
+          "max": [
+            165,
+            85,
+            335
+          ],
+          "min": [
+            -325,
+            -85,
+            85
+          ],
+          "name": "双链八口交叠投影与受限安装安装区G1"
+        },
+        {
+          "group": "G2",
+          "max": [
+            245,
+            285,
+            655
+          ],
+          "min": [
+            75,
+            -205,
+            415
+          ],
+          "name": "双链八口交叠投影与受限安装安装区G2"
+        }
+      ],
+      "stop_after_first_solution": false,
+      "time_limit_s": 24
+    },
+    "obstacles": [
+      {
+        "id": "blocking-solid-1",
+        "max": [
+          -404.0,
+          -58.0,
+          182.0
+        ],
+        "min": [
+          -428.0,
+          -82.0,
+          158.0
+        ]
+      },
+      {
+        "id": "blocking-solid-2",
+        "max": [
+          254.5,
+          -58.0,
+          262.0
+        ],
+        "min": [
+          230.5,
+          -82.0,
+          238.0
+        ]
+      },
+      {
+        "id": "blocking-solid-3",
+        "max": [
+          102.0,
+          -291.5,
+          512.0
+        ],
+        "min": [
+          78.0,
+          -315.5,
+          488.0
+        ]
+      },
+      {
+        "id": "blocking-solid-4",
+        "max": [
+          102.0,
+          382.0,
+          582.0
+        ],
+        "min": [
+          78.0,
+          358.0,
+          558.0
+        ]
+      }
+    ],
+    "planner_options": {
+      "attempts": 1,
+      "grid_step_mm": 20,
+      "max_iterations": 12000,
+      "seed": 7,
+      "time_limit_s": 0.6
+    },
+    "ports": [
+      {
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "group": "G1",
+        "id": "G1P1",
+        "label": "G1P1",
+        "min_straight_mm": 25,
+        "position": [
+          -572.0,
+          -140.0,
+          170.0
+        ]
+      },
+      {
+        "axis": [
+          0,
+          -1,
+          0
+        ],
+        "group": "G1",
+        "id": "G1P2",
+        "label": "G1P2",
+        "min_straight_mm": 25,
+        "position": [
+          -240.0,
+          359.0,
+          330.0
+        ]
+      },
+      {
+        "axis": [
+          -1,
+          0,
+          0
+        ],
+        "group": "G1",
+        "id": "G1P3",
+        "label": "G1P3",
+        "min_straight_mm": 25,
+        "position": [
+          385.0,
+          -140.0,
+          250.0
+        ]
+      },
+      {
+        "axis": [
+          0,
+          -1,
+          0
+        ],
+        "group": "G1",
+        "id": "G1P4",
+        "label": "G1P4",
+        "min_straight_mm": 25,
+        "position": [
+          80.0,
+          332.0,
+          410.0
+        ]
+      },
+      {
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "group": "G2",
+        "id": "G2P1",
+        "label": "G2P1",
+        "min_straight_mm": 25,
+        "position": [
+          20.0,
+          -467.0,
+          500.0
+        ]
+      },
+      {
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "group": "G2",
+        "id": "G2P2",
+        "label": "G2P2",
+        "min_straight_mm": 25,
+        "position": [
+          -169.0,
+          -120.0,
+          340.0
+        ]
+      },
+      {
+        "axis": [
+          0,
+          -1,
+          0
+        ],
+        "group": "G2",
+        "id": "G2P3",
+        "label": "G2P3",
+        "min_straight_mm": 25,
+        "position": [
+          20.0,
+          520.0,
+          570.0
+        ]
+      },
+      {
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "group": "G2",
+        "id": "G2P4",
+        "label": "G2P4",
+        "min_straight_mm": 25,
+        "position": [
+          -187.0,
+          200.0,
+          410.0
+        ]
+      }
+    ],
+    "radius_mm": 18,
+    "routing_style": "algorithm_default",
+    "wall_mm": 1,
+    "example_category": "接头优化复杂场景",
+    "description": "双链八口交叠投影与受限安装；接头与尺寸为合成示意，可比较位置、方向及两类走管要求。"
+  },
+  {
+    "algorithm": "eit_star",
+    "clearance_mm": 3,
+    "diameter_mm": 8,
+    "evaluation": {
+      "compactness_weight": 0,
+      "large_b_deg": 60,
+      "large_c_deg": 90,
+      "profile": "balanced",
+      "regularity_weight": 0,
+      "weights": {
+        "bends": 0.4,
+        "connections": 0,
+        "fittings": 0,
+        "large_b": 0,
+        "large_c": 0,
+        "length": 0.6
+      }
+    },
+    "min_straight_mm": 10,
+    "name": "C07 双四通六支路与连续侧向障碍",
+    "network_options": {
+      "allow_kinds": [
+        "tee",
+        "cross"
+      ],
+      "beam_width": 2,
+      "bounds": [
+        [
+          -604.0,
+          -447.0,
+          -130.0
+        ],
+        [
+          664.0,
+          465.0,
+          490.0
+        ]
+      ],
+      "effort_policy": "adaptive",
+      "joint_pose_search": false,
+      "layout_step_mm": 20,
+      "layout_strategy": "feedback",
+      "max_layouts": 64,
+      "mounting_zones": [
+        {
+          "group": "G1",
+          "max": [
+            275,
+            85,
+            325
+          ],
+          "min": [
+            -215,
+            -85,
+            55
+          ],
+          "name": "双四通六支路与连续侧向障碍安装区G1"
+        }
+      ],
+      "stop_after_first_solution": false,
+      "time_limit_s": 24
+    },
+    "obstacles": [
+      {
+        "id": "blocking-solid-1",
+        "max": [
+          -300.0,
+          82.0,
+          252.0
+        ],
+        "min": [
+          -324.0,
+          58.0,
+          228.0
+        ]
+      },
+      {
+        "id": "blocking-solid-2",
+        "max": [
+          -118.0,
+          189.5,
+          172.0
+        ],
+        "min": [
+          -142.0,
+          165.5,
+          148.0
+        ]
+      },
+      {
+        "id": "blocking-solid-3",
+        "max": [
+          -118.0,
+          -156.5,
+          312.0
+        ],
+        "min": [
+          -142.0,
+          -180.5,
+          288.0
+        ]
+      },
+      {
+        "id": "blocking-solid-4",
+        "max": [
+          384.0,
+          -68.0,
+          152.0
+        ],
+        "min": [
+          360.0,
+          -92.0,
+          128.0
+        ]
+      },
+      {
+        "id": "blocking-solid-5",
+        "max": [
+          202.0,
+          189.5,
+          212.0
+        ],
+        "min": [
+          178.0,
+          165.5,
+          188.0
+        ]
+      },
+      {
+        "id": "blocking-solid-6",
+        "max": [
+          202.0,
+          -156.5,
+          82.0
+        ],
+        "min": [
+          178.0,
+          -180.5,
+          58.0
+        ]
+      }
+    ],
+    "planner_options": {
+      "attempts": 1,
+      "grid_step_mm": 20,
+      "max_iterations": 12000,
+      "seed": 7,
+      "time_limit_s": 0.6
+    },
+    "ports": [
+      {
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "group": "G1",
+        "id": "G1P1",
+        "label": "G1P1",
+        "min_straight_mm": 25,
+        "position": [
+          -474.0,
+          140.0,
+          240.0
+        ]
+      },
+      {
+        "axis": [
+          0,
+          -1,
+          0
+        ],
+        "group": "G1",
+        "id": "G1P2",
+        "label": "G1P2",
+        "min_straight_mm": 25,
+        "position": [
+          -130.0,
+          335.0,
+          80.0
+        ]
+      },
+      {
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "group": "G1",
+        "id": "G1P3",
+        "label": "G1P3",
+        "min_straight_mm": 25,
+        "position": [
+          -130.0,
+          -317.0,
+          360.0
+        ]
+      },
+      {
+        "axis": [
+          -1,
+          0,
+          0
+        ],
+        "group": "G1",
+        "id": "G1P4",
+        "label": "G1P4",
+        "min_straight_mm": 25,
+        "position": [
+          534.0,
+          -160.0,
+          140.0
+        ]
+      },
+      {
+        "axis": [
+          0,
+          -1,
+          0
+        ],
+        "group": "G1",
+        "id": "G1P5",
+        "label": "G1P5",
+        "min_straight_mm": 25,
+        "position": [
+          190.0,
+          335.0,
+          260.0
+        ]
+      },
+      {
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "group": "G1",
+        "id": "G1P6",
+        "label": "G1P6",
+        "min_straight_mm": 25,
+        "position": [
+          190.0,
+          -317.0,
+          0.0
+        ]
+      }
+    ],
+    "radius_mm": 20,
+    "routing_style": "algorithm_default",
+    "wall_mm": 1,
+    "example_category": "接头优化复杂场景",
+    "description": "双四通六支路与连续侧向障碍；接头与尺寸为合成示意，可比较位置、方向及两类走管要求。"
+  },
+  {
+    "algorithm": "eit_star",
+    "capsules": [
+      {
+        "a": [
+          -520,
+          -180,
+          335
+        ],
+        "b": [
+          520,
+          260,
+          335
+        ],
+        "id": "existing-supply",
+        "radius": 8
+      }
+    ],
+    "clearance_mm": 3,
+    "diameter_mm": 8,
+    "evaluation": {
+      "compactness_weight": 0,
+      "large_b_deg": 60,
+      "large_c_deg": 90,
+      "profile": "balanced",
+      "regularity_weight": 0,
+      "weights": {
+        "bends": 0.4,
+        "connections": 0,
+        "fittings": 0,
+        "large_b": 0,
+        "large_c": 0,
+        "length": 0.6
+      }
+    },
+    "min_straight_mm": 10,
+    "name": "C08 三气路十口跨平面与既有管道",
+    "network_options": {
+      "allow_kinds": [
+        "tee",
+        "cross"
+      ],
+      "beam_width": 2,
+      "bounds": [
+        [
+          -610.0,
+          -350.0,
+          -70.0
+        ],
+        [
+          595.0,
+          567.0,
+          1269.0
+        ]
+      ],
+      "effort_policy": "adaptive",
+      "joint_pose_search": false,
+      "layout_step_mm": 20,
+      "layout_strategy": "feedback",
+      "max_layouts": 64,
+      "mounting_zones": [
+        {
+          "group": "G1",
+          "max": [
+            -75,
+            5,
+            265
+          ],
+          "min": [
+            -245,
+            -165,
+            95
+          ],
+          "name": "三气路十口跨平面与既有管道安装区G1"
+        },
+        {
+          "group": "G2",
+          "max": [
+            215,
+            205,
+            555
+          ],
+          "min": [
+            45,
+            35,
+            385
+          ],
+          "name": "三气路十口跨平面与既有管道安装区G2"
+        },
+        {
+          "group": "G3",
+          "max": [
+            165,
+            45,
+            865
+          ],
+          "min": [
+            -5,
+            -125,
+            695
+          ],
+          "name": "三气路十口跨平面与既有管道安装区G3"
+        }
+      ],
+      "stop_after_first_solution": false,
+      "time_limit_s": 24
+    },
+    "obstacles": [
+      {
+        "id": "blocking-solid-1",
+        "max": [
+          -318.0,
+          -138.0,
+          192.0
+        ],
+        "min": [
+          -342.0,
+          -162.0,
+          168.0
+        ]
+      },
+      {
+        "id": "blocking-solid-2",
+        "max": [
+          -148.0,
+          106.5,
+          132.0
+        ],
+        "min": [
+          -172.0,
+          82.5,
+          108.0
+        ]
+      },
+      {
+        "id": "blocking-solid-3",
+        "max": [
+          72.0,
+          -45.5,
+          482.0
+        ],
+        "min": [
+          48.0,
+          -69.5,
+          458.0
+        ]
+      },
+      {
+        "id": "blocking-solid-4",
+        "max": [
+          -40.0,
+          132.0,
+          542.0
+        ],
+        "min": [
+          -64.0,
+          108.0,
+          518.0
+        ]
+      },
+      {
+        "id": "blocking-solid-5",
+        "max": [
+          -70.5,
+          -28.0,
+          722.0
+        ],
+        "min": [
+          -94.5,
+          -52.0,
+          698.0
+        ]
+      },
+      {
+        "id": "blocking-solid-6",
+        "max": [
+          92.0,
+          32.0,
+          981.5
+        ],
+        "min": [
+          68.0,
+          8.0,
+          957.5
+        ]
+      }
+    ],
+    "planner_options": {
+      "attempts": 1,
+      "grid_step_mm": 20,
+      "max_iterations": 12000,
+      "seed": 7,
+      "time_limit_s": 0.6
+    },
+    "ports": [
+      {
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "group": "G1",
+        "id": "G1P1",
+        "label": "G1P1",
+        "min_straight_mm": 25,
+        "position": [
+          -480.0,
+          -220.0,
+          180.0
+        ]
+      },
+      {
+        "axis": [
+          -1,
+          0,
+          0
+        ],
+        "group": "G1",
+        "id": "G1P2",
+        "label": "G1P2",
+        "min_straight_mm": 25,
+        "position": [
+          187.0,
+          80.0,
+          180.0
+        ]
+      },
+      {
+        "axis": [
+          0,
+          -1,
+          0
+        ],
+        "group": "G1",
+        "id": "G1P3",
+        "label": "G1P3",
+        "min_straight_mm": 25,
+        "position": [
+          -160.0,
+          249.0,
+          60.0
+        ]
+      },
+      {
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "group": "G2",
+        "id": "G2P1",
+        "label": "G2P1",
+        "min_straight_mm": 25,
+        "position": [
+          -10.0,
+          -215.0,
+          470.0
+        ]
+      },
+      {
+        "axis": [
+          0,
+          -1,
+          0
+        ],
+        "group": "G2",
+        "id": "G2P2",
+        "label": "G2P2",
+        "min_straight_mm": 25,
+        "position": [
+          290.0,
+          437.0,
+          470.0
+        ]
+      },
+      {
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "group": "G2",
+        "id": "G2P3",
+        "label": "G2P3",
+        "min_straight_mm": 25,
+        "position": [
+          -214.0,
+          120.0,
+          590.0
+        ]
+      },
+      {
+        "axis": [
+          -1,
+          0,
+          0
+        ],
+        "group": "G2",
+        "id": "G2P4",
+        "label": "G2P4",
+        "min_straight_mm": 25,
+        "position": [
+          465.0,
+          120.0,
+          330.0
+        ]
+      },
+      {
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "group": "G3",
+        "id": "G3P1",
+        "label": "G3P1",
+        "min_straight_mm": 25,
+        "position": [
+          -225.0,
+          -40.0,
+          640.0
+        ]
+      },
+      {
+        "axis": [
+          -1,
+          0,
+          0
+        ],
+        "group": "G3",
+        "id": "G3P2",
+        "label": "G3P2",
+        "min_straight_mm": 25,
+        "position": [
+          412.0,
+          -40.0,
+          940.0
+        ]
+      },
+      {
+        "axis": [
+          0,
+          0,
+          -1
+        ],
+        "group": "G3",
+        "id": "G3P3",
+        "label": "G3P3",
+        "min_straight_mm": 25,
+        "position": [
+          80.0,
+          80.0,
+          1139.0
+        ]
+      }
+    ],
+    "radius_mm": 16,
+    "routing_style": "algorithm_default",
+    "wall_mm": 1,
+    "example_category": "接头优化复杂场景",
+    "description": "三气路十口跨平面与既有管道；接头与尺寸为合成示意，可比较位置、方向及两类走管要求。"
+  },
+  {
+    "algorithm": "eit_star",
+    "clearance_mm": 3,
+    "diameter_mm": 8,
+    "evaluation": {
+      "compactness_weight": 0,
+      "large_b_deg": 60,
+      "large_c_deg": 90,
+      "profile": "balanced",
+      "regularity_weight": 0,
+      "weights": {
+        "bends": 0.4,
+        "connections": 0,
+        "fittings": 0,
+        "large_b": 0,
+        "large_c": 0,
+        "length": 0.6
+      }
+    },
+    "min_straight_mm": 10,
+    "name": "C09 空间斜向设备口与交错支路",
+    "network_options": {
+      "allow_kinds": [
+        "tee",
+        "cross"
+      ],
+      "beam_width": 2,
+      "bounds": [
+        [
+          -437.8621021919462,
+          -290.0,
+          70.0
+        ],
+        [
+          489.0,
+          422.12580435934666,
+          450.0
+        ]
+      ],
+      "effort_policy": "adaptive",
+      "joint_pose_search": false,
+      "layout_step_mm": 20,
+      "layout_strategy": "feedback",
+      "max_layouts": 64,
+      "mounting_zones": [
+        {
+          "group": "G1",
+          "max": [
+            85,
+            85,
+            285
+          ],
+          "min": [
+            -85,
+            -85,
+            115
+          ],
+          "name": "空间斜向设备口与交错支路安装区G1"
+        }
+      ],
+      "stop_after_first_solution": false,
+      "time_limit_s": 24
+    },
+    "obstacles": [
+      {
+        "id": "blocking-solid-1",
+        "max": [
+          -151.9310510959731,
+          128.9870781027852,
+          212.0
+        ],
+        "min": [
+          -175.9310510959731,
+          104.9870781027852,
+          188.0
+        ]
+      },
+      {
+        "id": "blocking-solid-2",
+        "max": [
+          201.5,
+          -68.0,
+          212.0
+        ],
+        "min": [
+          177.5,
+          -92.0,
+          188.0
+        ]
+      },
+      {
+        "id": "blocking-solid-3",
+        "max": [
+          12.0,
+          168.06290217967333,
+          238.57483912813066
+        ],
+        "min": [
+          -12.0,
+          144.06290217967333,
+          214.57483912813066
+        ]
+      }
+    ],
+    "planner_options": {
+      "attempts": 1,
+      "grid_step_mm": 20,
+      "max_iterations": 12000,
+      "seed": 7,
+      "time_limit_s": 0.6
+    },
+    "ports": [
+      {
+        "axis": [
+          0.876215908676647,
+          -0.4819187497721559,
+          -0.0
+        ],
+        "group": "G1",
+        "id": "G1P1",
+        "label": "G1P1",
+        "min_straight_mm": 25,
+        "position": [
+          -307.8621021919462,
+          233.9741562055704,
+          200.0
+        ]
+      },
+      {
+        "axis": [
+          -1,
+          0,
+          0
+        ],
+        "group": "G1",
+        "id": "G1P2",
+        "label": "G1P2",
+        "min_straight_mm": 25,
+        "position": [
+          359.0,
+          -160.0,
+          200.0
+        ]
+      },
+      {
+        "axis": [
+          -0.0,
+          -0.9284766908852592,
+          0.3713906763541037
+        ],
+        "group": "G1",
+        "id": "G1P3",
+        "label": "G1P3",
+        "min_straight_mm": 25,
+        "position": [
+          0.0,
+          292.12580435934666,
+          253.14967825626132
+        ]
+      }
+    ],
+    "radius_mm": 18,
+    "routing_style": "algorithm_default",
+    "wall_mm": 1,
+    "example_category": "接头优化复杂场景",
+    "description": "空间斜向设备口与交错支路；接头与尺寸为合成示意，可比较位置、方向及两类走管要求。 含斜向设备口，仅适用于空间走管。"
+  },
+  {
+    "algorithm": "eit_star",
+    "clearance_mm": 3,
+    "diameter_mm": 8,
+    "evaluation": {
+      "compactness_weight": 0,
+      "large_b_deg": 60,
+      "large_c_deg": 90,
+      "profile": "balanced",
+      "regularity_weight": 0,
+      "weights": {
+        "bends": 0.4,
+        "connections": 0,
+        "fittings": 0,
+        "large_b": 0,
+        "large_c": 0,
+        "length": 0.6
+      }
+    },
+    "min_straight_mm": 10,
+    "name": "C10 空间双三通跨层及两种斜向端口",
+    "network_options": {
+      "allow_kinds": [
+        "tee",
+        "cross"
+      ],
+      "beam_width": 2,
+      "bounds": [
+        [
+          -589.8621021919462,
+          -363.9741562055704,
+          90.0
+        ],
+        [
+          614.1258043593466,
+          474.0,
+          630.0
+        ]
+      ],
+      "effort_policy": "adaptive",
+      "joint_pose_search": false,
+      "layout_step_mm": 20,
+      "layout_strategy": "feedback",
+      "max_layouts": 64,
+      "mounting_zones": [
+        {
+          "group": "G1",
+          "max": [
+            265,
+            85,
+            425
+          ],
+          "min": [
+            -225,
+            -85,
+            135
+          ],
+          "name": "空间双三通跨层及两种斜向端口安装区G1"
+        }
+      ],
+      "stop_after_first_solution": false,
+      "time_limit_s": 24
+    },
+    "obstacles": [
+      {
+        "id": "blocking-solid-2",
+        "max": [
+          -128.0,
+          189.5,
+          312.0
+        ],
+        "min": [
+          -152.0,
+          165.5,
+          288.0
+        ]
+      },
+      {
+        "id": "blocking-solid-3",
+        "max": [
+          354.0629021796733,
+          -24.574839128130662,
+          352.0
+        ],
+        "min": [
+          330.0629021796733,
+          -48.57483912813066,
+          328.0
+        ]
+      },
+      {
+        "id": "blocking-solid-4",
+        "max": [
+          192.0,
+          194.0,
+          432.0
+        ],
+        "min": [
+          168.0,
+          170.0,
+          408.0
+        ]
+      }
+    ],
+    "planner_options": {
+      "attempts": 1,
+      "grid_step_mm": 20,
+      "max_iterations": 12000,
+      "seed": 7,
+      "time_limit_s": 0.6
+    },
+    "ports": [
+      {
+        "axis": [
+          0.876215908676647,
+          0.4819187497721559,
+          -0.0
+        ],
+        "group": "G1",
+        "id": "G1P1",
+        "label": "G1P1",
+        "min_straight_mm": 25,
+        "position": [
+          -459.8621021919462,
+          -233.9741562055704,
+          220.0
+        ]
+      },
+      {
+        "axis": [
+          0,
+          -1,
+          0
+        ],
+        "group": "G1",
+        "id": "G1P2",
+        "label": "G1P2",
+        "min_straight_mm": 25,
+        "position": [
+          -140.0,
+          335.0,
+          380.0
+        ]
+      },
+      {
+        "axis": [
+          -0.9284766908852592,
+          -0.3713906763541037,
+          -0.0
+        ],
+        "group": "G1",
+        "id": "G1P3",
+        "label": "G1P3",
+        "min_straight_mm": 25,
+        "position": [
+          484.12580435934666,
+          -73.14967825626132,
+          340.0
+        ]
+      },
+      {
+        "axis": [
+          0,
+          -1,
+          0
+        ],
+        "group": "G1",
+        "id": "G1P4",
+        "label": "G1P4",
+        "min_straight_mm": 25,
+        "position": [
+          180.0,
+          344.0,
+          500.0
+        ]
+      }
+    ],
+    "radius_mm": 22,
+    "routing_style": "algorithm_default",
+    "wall_mm": 1,
+    "example_category": "接头优化复杂场景",
+    "description": "空间双三通跨层及两种斜向端口；接头与尺寸为合成示意，可比较位置、方向及两类走管要求。 含斜向设备口，仅适用于空间走管。"
+  }
+]

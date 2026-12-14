@@ -1,0 +1,560 @@
+{
+  "schema_version": "bending-open-source/1.0",
+  "platform": "Windows x64 / CPython 3.12",
+  "ompl_git_commit": "c509861210a63ec962bbec72c52823abc16b102e",
+  "ompl_version": "2.0.1",
+  "lazy_theta_git_commit": "dbe4d65010bff51fc090187f1fbf2705dbb3a208",
+  "archives": [
+    {
+      "file": "ompl-2.0.1.tar.gz",
+      "url": "https://codeload.github.com/ompl/ompl/tar.gz/refs/tags/2.0.1",
+      "sha256": "365f052d5fb4419ed016394ddb26ab83dee6514b90565ad30af044a09b122aef",
+      "bytes": 77133753
+    },
+    {
+      "file": "boost_1_85_0.tar.bz2",
+      "url": "https://archives.boost.io/release/1.85.0/source/boost_1_85_0.tar.bz2",
+      "sha256": "7009fe1faa1697476bdc7027703a2badb84e849b7b0baad5086b087b971f8617",
+      "bytes": 124015250
+    },
+    {
+      "file": "eigen-3.4.0.tar.gz",
+      "url": "https://gitlab.com/libeigen/eigen/-/archive/3.4.0/eigen-3.4.0.tar.gz",
+      "sha256": "8586084f71f9bde545ee7fa6d00288b264a2b7ac3607b974e54d13e7162c1c72",
+      "bytes": 2705005
+    }
+  ],
+  "python_packages": [
+    {
+      "name": "numpy",
+      "version": "2.5.3",
+      "wheel_url": "https://files.pythonhosted.org/packages/3c/a1/accf6d4f0c80c5d9ba9735d6b1550e444180599f34dec69ca01360f717ad/numpy-2.5.3-cp312-cp312-win_amd64.whl",
+      "filename": "numpy-2.5.3-cp312-cp312-win_amd64.whl",
+      "sha256": "0a59a421a32580a009e8a1751345bf829631b990dc1794b80514ab722b435def"
+    },
+    {
+      "name": "scipy",
+      "version": "1.16.2",
+      "wheel_url": "https://files.pythonhosted.org/packages/34/95/20e02ca66fb495a95fba0642fd48e0c390d0ece9b9b14c6e931a60a12dea/scipy-1.16.2-cp312-cp312-win_amd64.whl",
+      "filename": "scipy-1.16.2-cp312-cp312-win_amd64.whl",
+      "sha256": "0ce54e07bbb394b417457409a64fd015be623f36e330ac49306433ffe04bc97e"
+    },
+    {
+      "name": "networkx",
+      "version": "3.5",
+      "wheel_url": "https://files.pythonhosted.org/packages/eb/8d/776adee7bbf76365fdd7f2552710282c79a4ead5d2a46408c9043a2b70ba/networkx-3.5-py3-none-any.whl",
+      "filename": "networkx-3.5-py3-none-any.whl",
+      "sha256": "0030d386a9a06dee3565298b4a734b68589749a544acbb6c412dc9e2489ec6ec"
+    },
+    {
+      "name": "pathfinding3d",
+      "version": "0.7.2",
+      "wheel_url": "https://files.pythonhosted.org/packages/f1/2c/1972b527e0120ca32540ab389b82dabd787fd4221fcb991aee51473e9695/pathfinding3d-0.7.2-py3-none-any.whl",
+      "filename": "pathfinding3d-0.7.2-py3-none-any.whl",
+      "sha256": "e7c9286a504607a12e89f5c43d6e973480a3ed81952e148f7934f0a9b3a0bbc9"
+    }
+  ],
+  "native_worker_sha256": "25bc0ceae6b94fc695a1860ec0329462b3a8f90140ce21673fbd70e596664167",
+  "compiler": "MSVC 14.44.35207, Visual Studio 2022 x64, Release, C++17",
+  "upstream_solver_modifications": "AORRTC: pinned upstream PR1471 and local numerical guards. EIT*: local continuous-motion validation patch. PRM: local terminal exact-path extraction patch. Other planner search implementations unchanged; CMake dependency discovery adapted.",
+  "vendored_files": [
+    {
+      "path": "third_party/json-3.12.0/json.hpp",
+      "bytes": 953436,
+      "sha256": "aaf127c04cb31c406e5b04a63f1ae89369fccde6d8fa7cdda1ed4f32dfc5de63"
+    },
+    {
+      "path": "third_party/lazy_theta/CHANGES.md",
+      "bytes": 1294,
+      "sha256": "b9c0231950d678021bab6f89cdd15547a71f5c542881e1501e0f512d8b89f8f4"
+    },
+    {
+      "path": "third_party/lazy_theta/include/Planners/LazyThetaStar.hpp",
+      "bytes": 860,
+      "sha256": "11854f4395593e05bd05cd72e363f413434eff46fc88bf16fc636ac78aaeb109"
+    },
+    {
+      "path": "third_party/lazy_theta/LICENSE",
+      "bytes": 1098,
+      "sha256": "b5cdaa2bdfad6cd35cb2d11910a10077da0b204452387755011d8097bed273b7"
+    },
+    {
+      "path": "third_party/lazy_theta/README.md",
+      "bytes": 1857,
+      "sha256": "bcce999d64921c20d97bb1b9091075c645558274214cd714b4a2e573fbc51971"
+    },
+    {
+      "path": "third_party/lazy_theta/src/Planners/AStar.cpp",
+      "bytes": 6383,
+      "sha256": "43538cc21ea05aeae71616b04115736b4d1f550ed485e3d9792651f30217b2da"
+    },
+    {
+      "path": "third_party/lazy_theta/src/Planners/LazyThetaStar.cpp",
+      "bytes": 8335,
+      "sha256": "6dddf405837a36b67977899b505ac10af09a72a1aed2beb04d1421a9e068e4b4"
+    },
+    {
+      "path": "third_party/lazy_theta/src/Planners/ThetaStar.cpp",
+      "bytes": 3665,
+      "sha256": "e3fe31551c483c140211fb416e91d33daa546f363a835194224523fb224a3c98"
+    },
+    {
+      "path": "third_party/licenses/boost_1_85_0/LICENSE_1_0.txt",
+      "bytes": 1338,
+      "sha256": "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566"
+    },
+    {
+      "path": "third_party/licenses/eigen-3.4.0/COPYING.MPL2",
+      "bytes": 16726,
+      "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85"
+    },
+    {
+      "path": "third_party/licenses/json/LICENSE.MIT",
+      "bytes": 1076,
+      "sha256": "46a65cffd1ea955132d95a8dd921640714a8d6b537d2e4e482d31145ae95b603"
+    },
+    {
+      "path": "third_party/licenses/networkx/LICENSE.txt",
+      "bytes": 1763,
+      "sha256": "3cf7c3a179d817b23b8b8568211769fefdf93797d207d984b8b2fa24d0220b33"
+    },
+    {
+      "path": "third_party/licenses/networkx/METADATA",
+      "bytes": 6336,
+      "sha256": "18b28258a7a706532cc5e97549a0f1beb39ba7b299c085904367c4930d4f8b94"
+    },
+    {
+      "path": "third_party/licenses/numpy/LICENSE.txt",
+      "bytes": 45831,
+      "sha256": "a804dff0ead9fadc5293456410bcbfc32bf024be9c4513459663fb7b442d2341"
+    },
+    {
+      "path": "third_party/licenses/numpy/METADATA",
+      "bytes": 6635,
+      "sha256": "451a9b8028000588e66b0b415587b6aef0bbc51a96d8e8a0cba0dc23acf64f99"
+    },
+    {
+      "path": "third_party/licenses/numpy/numpy/_core/include/numpy/libdivide/LICENSE.txt",
+      "bytes": 1039,
+      "sha256": "d544761558b510866c21f7e8a2d5716fca76e0b98117e3b6b86314db7244d150"
+    },
+    {
+      "path": "third_party/licenses/numpy/numpy/_core/src/common/pythoncapi-compat/COPYING",
+      "bytes": 704,
+      "sha256": "aea41976c720f91bd19725c16916a1ace40eb1ea42620d340e587a5de4bbcea0"
+    },
+    {
+      "path": "third_party/licenses/numpy/numpy/_core/src/highway/LICENSE",
+      "bytes": 21155,
+      "sha256": "d208152e2777ffd0126eacc1bd21c0320d69e4e6b622d21a2a12a47e8ef73763"
+    },
+    {
+      "path": "third_party/licenses/numpy/numpy/_core/src/multiarray/dragon4_LICENSE.txt",
+      "bytes": 1441,
+      "sha256": "b0fd592d4ead563148e3977e7b589169d46a5ef2ff133c755a81af880a3fc919"
+    },
+    {
+      "path": "third_party/licenses/numpy/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md",
+      "bytes": 1542,
+      "sha256": "a732977853530066790c42817087f4829b518dd98d340c916acbfd227e39d3cb"
+    },
+    {
+      "path": "third_party/licenses/numpy/numpy/_core/src/umath/svml/LICENSE",
+      "bytes": 1573,
+      "sha256": "585483905b13d4b42f800c55ba99e89d6e2e33ccd5f503e201c07531d148ff41"
+    },
+    {
+      "path": "third_party/licenses/numpy/numpy/fft/pocketfft/LICENSE.md",
+      "bytes": 1523,
+      "sha256": "8db000e158c162e7249787852d8c69764706502ccee725c06641b31c1e95c8af"
+    },
+    {
+      "path": "third_party/licenses/numpy/numpy/linalg/lapack_lite/LICENSE.txt",
+      "bytes": 2314,
+      "sha256": "19060ef465e1797d682ee0fc3081bd25ab1395e995e43d25c9d13c95d9a3cd6b"
+    },
+    {
+      "path": "third_party/licenses/numpy/numpy/ma/LICENSE",
+      "bytes": 1616,
+      "sha256": "d78dbb208b80d92b4d333e41a4baae50d12444f46e53199fa7726a91de6e2da7"
+    },
+    {
+      "path": "third_party/licenses/numpy/numpy/random/LICENSE.md",
+      "bytes": 3582,
+      "sha256": "b4bc2f4fa1c95778f1ed3dd8f14706bece399475b978f9f34b5d3cd72521b48a"
+    },
+    {
+      "path": "third_party/licenses/numpy/numpy/random/src/distributions/LICENSE.md",
+      "bytes": 2805,
+      "sha256": "cf5619f25b112d5ce7c896efffc8e610bcb345dfadcc19f2c1460aa48fff2c9e"
+    },
+    {
+      "path": "third_party/licenses/numpy/numpy/random/src/mt19937/LICENSE.md",
+      "bytes": 2986,
+      "sha256": "92c10699884321f1c2947fe2a70ab23b0fbf1507f756d89dd08f38c61fc3d4fa"
+    },
+    {
+      "path": "third_party/licenses/numpy/numpy/random/src/pcg64/LICENSE.md",
+      "bytes": 1176,
+      "sha256": "41190663b77bee5302386495a07b7eabfbfa571aa0ae2f11da6764162062fc4f"
+    },
+    {
+      "path": "third_party/licenses/numpy/numpy/random/src/philox/LICENSE.md",
+      "bytes": 1540,
+      "sha256": "322ac46d870c8aeead6c53adcccc839296fb3c8e456eae155081297daf7f8013"
+    },
+    {
+      "path": "third_party/licenses/numpy/numpy/random/src/sfc64/LICENSE.md",
+      "bytes": 1253,
+      "sha256": "28cad82ce1379dc529df30da78ec012d7d0d1d576b03ddcb93388aee53659f59"
+    },
+    {
+      "path": "third_party/licenses/numpy/numpy/random/src/splitmix64/LICENSE.md",
+      "bytes": 340,
+      "sha256": "454ec7350e478e037061850b67395753b425b1cb0a34bbc26290b020bf89d763"
+    },
+    {
+      "path": "third_party/licenses/ompl-2.0.1/LICENSE",
+      "bytes": 1607,
+      "sha256": "f1b0b41dbea7d46f34a723e827b5ef50070d006b34d5463f77a0a06d3dccdf2d"
+    },
+    {
+      "path": "third_party/licenses/pathfinding3d/LICENSE",
+      "bytes": 1082,
+      "sha256": "d1740aab49737697b45cadd3d05d74b27bf2a7e0c70813899570237cac5b7780"
+    },
+    {
+      "path": "third_party/licenses/pathfinding3d/METADATA",
+      "bytes": 10129,
+      "sha256": "26a18094396825ded53cf16b98be7ec8dd0f5c57369dd642b414151813cdb589"
+    },
+    {
+      "path": "third_party/licenses/scipy/LICENSE.txt",
+      "bytes": 46756,
+      "sha256": "564d63dbef2ef3eb1dec94908966d3edf5f11c487ee2cf2baf8bf3faef01bdd9"
+    },
+    {
+      "path": "third_party/licenses/scipy/METADATA",
+      "bytes": 60811,
+      "sha256": "36375ac4f59f154919a41a3c08ab7f3c17d6169eabed5ce2db8c85fbc0d59e07"
+    },
+    {
+      "path": "third_party/ompl-2.0.1/src/ompl/geometric/planners/informedtrees/BITstar.h",
+      "bytes": 28433,
+      "sha256": "e2edb6138bd1c13a3f0b6f59f5280f15b677eff642a8f40bee340b442b29d450"
+    },
+    {
+      "path": "third_party/ompl-2.0.1/src/ompl/geometric/planners/informedtrees/src/BITstar.cpp",
+      "bytes": 63185,
+      "sha256": "6871ac1c85b6102bbd1b4d79270f699a75f08ce70b44b66591ddb129979cd3d9"
+    },
+    {
+      "path": "third_party/ompl-2.0.1/src/ompl/geometric/planners/prm/LazyPRM.h",
+      "bytes": 16366,
+      "sha256": "57f9665bd2d8af28cad1b3e04d567fef155301b5b2a82939578be1c9301c3626"
+    },
+    {
+      "path": "third_party/ompl-2.0.1/src/ompl/geometric/planners/prm/LazyPRMstar.h",
+      "bytes": 3444,
+      "sha256": "43b563a6d1ce99d2bed3d2e8349526e5159e5f8c53d9a260e7eb19499e9a8feb"
+    },
+    {
+      "path": "third_party/ompl-2.0.1/src/ompl/geometric/planners/prm/PRM.h",
+      "bytes": 20447,
+      "sha256": "2acd83c0a806d92ee43d19e207b8358b2fffdb589296c70814799615267c786a"
+    },
+    {
+      "path": "third_party/ompl-2.0.1/src/ompl/geometric/planners/prm/PRMstar.h",
+      "bytes": 3390,
+      "sha256": "9d4aad1eca36a5f383bc58ad8a6cd4f4f65ef49a5fe23227d27051672b5ac963"
+    },
+    {
+      "path": "third_party/ompl-2.0.1/src/ompl/geometric/planners/prm/src/LazyPRM.cpp",
+      "bytes": 23857,
+      "sha256": "9b6c03a7ad3366e31e7bee26e1442db990f3540a374c88a3d7995d0b48295f15"
+    },
+    {
+      "path": "third_party/ompl-2.0.1/src/ompl/geometric/planners/prm/src/LazyPRMstar.cpp",
+      "bytes": 2328,
+      "sha256": "cd75a18be74cd03f6bdd15c728a93d9de67951219c64dd705bb5352207808de5"
+    },
+    {
+      "path": "third_party/ompl-2.0.1/src/ompl/geometric/planners/prm/src/PRM.cpp",
+      "bytes": 28545,
+      "sha256": "b68bd0a7b3e399396e7a3da907bd6c15b2fa68781ebec8aecb3ea42b725544c3"
+    },
+    {
+      "path": "third_party/ompl-2.0.1/src/ompl/geometric/planners/prm/src/PRMstar.cpp",
+      "bytes": 2230,
+      "sha256": "951d90c5dd5ba845a9bf2ab85a279e31fa28ff463e089c873efb04431c6773f1"
+    },
+    {
+      "path": "third_party/ompl-2.0.1/src/ompl/geometric/planners/rrt/InformedRRTstar.h",
+      "bytes": 3509,
+      "sha256": "b7e487c0519aa75c7e0b964ba2d2a39e63a328534b14e331be346928eb423472"
+    },
+    {
+      "path": "third_party/ompl-2.0.1/src/ompl/geometric/planners/rrt/RRTConnect.h",
+      "bytes": 7915,
+      "sha256": "61b3b327add39d45c5741f9cb757adf307ba0aa95a7075b1071f26f40e586f76"
+    },
+    {
+      "path": "third_party/ompl-2.0.1/src/ompl/geometric/planners/rrt/RRTstar.h",
+      "bytes": 22013,
+      "sha256": "80c7b6d1ff88081c5396af2b17b7d829de0d868c70bfc55b1e280aae64761815"
+    },
+    {
+      "path": "third_party/ompl-2.0.1/src/ompl/geometric/planners/rrt/src/InformedRRTstar.cpp",
+      "bytes": 2681,
+      "sha256": "aa57d6f560fbbb9f11793ddf6ca2b09a7bd0fd277d0be45634779b89cdd86ecb"
+    },
+    {
+      "path": "third_party/ompl-2.0.1/src/ompl/geometric/planners/rrt/src/RRTConnect.cpp",
+      "bytes": 15586,
+      "sha256": "252181090e0b65473dd7d251d411ca43174f9312d0096d7dee52ba007260f98b"
+    },
+    {
+      "path": "third_party/ompl-2.0.1/src/ompl/geometric/planners/rrt/src/RRTstar.cpp",
+      "bytes": 44744,
+      "sha256": "6f7e2d4258f80eb1c1738a11480018cae6482d256c5a7e19c1f49a780f8ec8a0"
+    },
+    {
+      "path": "third_party/pathfinding3d-0.7.2/theta_star.py",
+      "bytes": 3793,
+      "sha256": "75ea32e457338ef7e4204cb6a7a32aae3f264603a28e39dfdaa3e4f6f78f4254"
+    },
+    {
+      "path": "third_party/ompl-2.0.1/src/ompl/geometric/planners/rrt/AORRTC.h",
+      "bytes": 6139,
+      "sha256": "cadf9cb12773a25950de6b58f10a2d5e1102efe5ae499ec62391f938254ef6dc"
+    },
+    {
+      "path": "third_party/ompl-2.0.1/src/ompl/geometric/planners/rrt/AOXRRTConnect.h",
+      "bytes": 11625,
+      "sha256": "7ffb1c362d92a77246b7d4ee8d18c859ec3504f4664e17ae450c9800ca17020a"
+    },
+    {
+      "path": "third_party/ompl-2.0.1/src/ompl/geometric/planners/rrt/src/AORRTC.cpp",
+      "bytes": 7859,
+      "sha256": "9be81288aa96a29c7135535181b260e229290304aa6f637a611ed20960d02025"
+    },
+    {
+      "path": "third_party/ompl-2.0.1/src/ompl/geometric/planners/rrt/src/AOXRRTConnect.cpp",
+      "bytes": 20235,
+      "sha256": "eb7e6ca541a6bb198650e30671213033b1f4c0243830597d6faa3a9a2324769d"
+    }
+  ],
+  "native_adapter_files": [
+    {
+      "path": "native/worker.cpp",
+      "bytes": 12787,
+      "sha256": "3655b581f9f24adb65b72cba6a71b8bd35793ba6cf8f482aecc54f345044aa21"
+    },
+    {
+      "path": "native/CMakeLists.txt",
+      "bytes": 2477,
+      "sha256": "ce51e79eaa71e19977a711d3f1324558b97221ddd950f29b2b8f86cdb34990d6"
+    },
+    {
+      "path": "native/build_worker.py",
+      "bytes": 4029,
+      "sha256": "1fc36c8ad61c70890965ffbae3f0a6a514a48b04ba6e1cc61ce27b28d6f87315"
+    },
+    {
+      "path": "native/build_solid.py",
+      "bytes": 3075,
+      "sha256": "d910e0c0ead6951d115fa9b4a975a44333e08dcdb01eff323445fab891af9ec7"
+    },
+    {
+      "path": "native/solid_collision/binding.cpp",
+      "bytes": 1546,
+      "sha256": "18da29df313b3bc0cd7aecebd20e97f1afd1e092788f31730792c950eab27399"
+    },
+    {
+      "path": "native/solid_collision/CMakeLists.txt",
+      "bytes": 787,
+      "sha256": "e3ad287fd51c283620616957352b0b2ce3176c1cec4046506473b89259a989db"
+    },
+    {
+      "path": "native/solid_collision/solid_geometry.cpp",
+      "bytes": 10233,
+      "sha256": "905d56b9e8e3dd6be824f2b9551b52ec9a5cf4b4c1c48bdd49de7a1b4c465251"
+    },
+    {
+      "path": "native/solid_collision/solid_geometry.h",
+      "bytes": 648,
+      "sha256": "44b0913a1c1bbdefce8645ae9f7628ef6b4830f4ab61d659a2fabdb3da67d4f6"
+    }
+  ],
+  "network_extension": {
+    "version": "tube-network/1.0",
+    "networkx": "3.5",
+    "graph_methods": [
+      "minimum_spanning_tree",
+      "steiner_tree(method=mehlhorn)"
+    ],
+    "socket_assignment": "scipy.optimize.linear_sum_assignment",
+    "collision_adapter": "Shared FCL solid/BVH distance for attached geometry, legacy segment-AABB and capsule checks for box-only data; all planner adapters and final verification use the same obstacle geometry.",
+    "native_worker_source_sha256": "3655b581f9f24adb65b72cba6a71b8bd35793ba6cf8f482aecc54f345044aa21",
+    "fitting_dimensions": "illustrative, editable; not manufacturer catalogue dimensions",
+    "layout_strategy": "Baseline or regional-sobol-feedback/4.4; exact connected-socket plane alignment and compatible two-plane moves, prioritized using zero/one-bend tangent and net-straight conditions; at most six alignment proposals; regional seeds, partial continuation, physical poses and conflict rerouting share one bounded orchestration queue and unchanged final geometry checks",
+    "fitting_count_policy": "all_physical_fittings/2.0; fittings score and Pareto dimension include mounted device elbows; physical BOM and sealing connections remain counted; tube bends exclude purchased elbows",
+    "template_budget": "local.templates/1.4; explicit templates require equipment-axis straight runs and 90-degree bends, enforced again by shared geometry validation including route reuse and full-network verification; auto and SLSQP retain spatial seed candidates; one cooperative single-tube deadline with bounded first-feasible phase and refinement",
+    "clearance_evaluation": "Intermediate routes skip redundant detailed clearance metrics; accepted networks retain shared full geometry and clearance validation",
+    "assembly_postprocess": "Local bounded orthogonal variants of backend paths; original paths retained; native OMPL modifications are listed in patches; all paths share fillet and collision validation",
+    "layout_sampling": {
+      "implementation": "scipy.stats.qmc.Sobol",
+      "version": "1.16.2",
+      "documentation": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.qmc.Sobol.html",
+      "adaptation": "Scrambled power-of-two draws, then grid snapping, collision filtering and finite truncation. No continuous coverage or optimality certificate."
+    },
+    "native_statistics": "Public PRM/LazyPRM milestoneCount for vertex statistics; statistics do not modify search; planner patches are listed separately; statistics time reported separately"
+  },
+  "actuator_network_extension": {
+    "implementation": "Custom parametric mounted ports and bounded installation regions; NetworkX 3.5 topology and OMPL 2.0.1 with the separately recorded AORRTC and EIT* patches reused",
+    "changes": [
+      "Reject fitting orientations with obstructed axial leads",
+      "Reserve other device-port exit corridors during search",
+      "Extend synthetic search leads beyond conservative padding then revalidate physical tubes",
+      "Interleave layout families before repeated pipe ordering"
+    ],
+    "model_source": "User supplied actuator photograph, layout inspiration only; all dimensions and pneumatic groups illustrative"
+  },
+  "patches": [
+    {
+      "id": "ompl-pr-1471",
+      "path": "native/patches/aorrtc-1471.patch",
+      "sha256": "007893f29e788770cc58d045200d4afb14b0f819467b09734a545b1507215a4a",
+      "upstream_url": "https://github.com/ompl/ompl/pull/1471",
+      "head_commit": "0a0cf8dabbaaafbba964ca0ebc34a950f81f1d7e",
+      "status_at_integration": "open",
+      "merged_at_integration": false,
+      "target": "src/ompl/geometric/planners/rrt/src/AOXRRTConnect.cpp",
+      "before_sha256": "eb7e6ca541a6bb198650e30671213033b1f4c0243830597d6faa3a9a2324769d",
+      "after_sha256": "daa468213b89e34ea0526f39ecb52eb5a45034e4312b24406f7209d53041c979",
+      "reason": "Fix start-tree root on initial connection, guard duplicate-root removal, and check termination in connect loop; upstream PR backport",
+      "line_endings": "crlf"
+    },
+    {
+      "id": "aorrtc-numerical-guards",
+      "path": "native/patches/aorrtc-numerical-guards.patch",
+      "sha256": "3edd30789a89db059afcf419e9c645fcd8e9835d02f16d2e91acefbde0d67159",
+      "target": "src/ompl/geometric/planners/rrt/src/AOXRRTConnect.cpp",
+      "before_sha256": "daa468213b89e34ea0526f39ecb52eb5a45034e4312b24406f7209d53041c979",
+      "after_sha256": "a7e0f1d89058dfd309b2f45e6ca5db7b04d933639b839ffa5ae7da0c8db7de5a",
+      "source": "Local minimal adapter-support fix",
+      "reason": "Round float nearest-neighbour radius outward; bound candidate index and guard null result. Reproduced MSVC access violation in AOXRRTConnect::findNeighbour on mm-scale input; see benchmark_runs/layout_upgrade_20260923/native_crash_stack.txt.",
+      "line_endings": "crlf"
+    },
+    {
+      "id": "eitstar-continuous-motion",
+      "path": "native/patches/eitstar-continuous-motion.patch",
+      "sha256": "9a10e3c699dd0d8cb465c6d8f129387e2e7d872ade0f68dde8457552641242fc",
+      "target": "src/ompl/geometric/planners/informedtrees/src/EITstar.cpp",
+      "before_sha256": "e3a15e6998d26f5b5bb08f93def8297472458e24124a4c7b1c91605738f1e006",
+      "after_sha256": "b2cb83a3fe7c4c54f03f95516b1dd43795ca4a2875c119b1f8f1d9d9d2b5a5ba",
+      "source": "Local continuous-motion integration; not an upstream OMPL patch",
+      "reason": "EIT* full-resolution edges use the configured continuous MotionValidator, preserving sparse heuristic checks and the original geometry-query cap; prevents thin AABB/capsule crossings missed by discrete state checks.",
+      "line_endings": "lf"
+    },
+    {
+      "id": "prm-final-exact-extraction",
+      "path": "native/patches/prm-final-exact.patch",
+      "sha256": "74a17c310e6d3eeaeee54d20c84e1d27bf49e2130e4c2ff5c76ff414f7393397",
+      "target": "src/ompl/geometric/planners/prm/src/PRM.cpp",
+      "before_sha256": "b68bd0a7b3e399396e7a3da907bd6c15b2fa68781ebec8aecb3ea42b725544c3",
+      "after_sha256": "080cec2d1aa3a494bac6a06149762fda3958397a0acc276589f2530de8a88f91",
+      "line_endings": "lf",
+      "source": "Local exact-path extraction after PRM solution-checking thread joins; not an upstream OMPL patch",
+      "reason": "When no exact solution was retrieved before termination, inspect the already-built roadmap once. Does not add vertices, edges or collision queries. Extraction time is included in native elapsed time and remains subject to the outer deadline."
+    }
+  ],
+  "eit_extension": {
+    "version": "OMPL 2.0.1 + local continuous-motion patch",
+    "upstream_url": "https://robotic-esp.com/code/eitstar/",
+    "paper_year": 2022,
+    "replanning_evidence": "https://arxiv.org/abs/2510.21074v2",
+    "verified_source_files": 15,
+    "verification": "../benchmark_runs/reliability_20260923/eit-source-verification.json",
+    "source_modifications": "Full edge validation uses configured continuous MotionValidator; sparse heuristic remains upstream.",
+    "verification_note": "The prior source verification covers the original upstream files; local patch before/after hashes are recorded in patches."
+  },
+  "local_search_extension": {
+    "version": "tube-additive/2.1; local.bounded_astar/1.1",
+    "date": "2026-10-14",
+    "implementation": "graph_search.py + tube_astar.py + tube_lattice.py + search_cost.py",
+    "origin": "Local code. Replaces the former NetworkX A* lattice adapter; NetworkX Dijkstra is an independent test oracle. Not a C-HD implementation or a Lean-verified program.",
+    "objective": "Nonnegative exact filleted-length accounting, bend count and signed YBC plane state. Continuous total-C cost per 90-degree bend plus the once-only peak-C cost on the first bend. Fixed network evaluation normalization. The heuristic omits the nonnegative once-only peak charge. Compactness stays in final ranking. Per-bend acute-corner effort uses the bend-count weight; it is zero on 90-degree graph edges and included in finished candidate scoring.",
+    "pruning": "Only verified whole-tube incumbents; same-state cost dominance; lower bounds before edge validation. No proxy-based permanent deletion.",
+    "work": "Generated edges plus segment collision queries, including failures; per-search limits and per-layout effort trace. Adaptive wall-time shares never mark a family infeasible.",
+    "references": [
+      "https://www.vals.ai/blogs/faster-shortest-path-algorithm",
+      "https://github.com/spicylemonade/c-hd-proof",
+      "https://networkx.org/documentation/stable/reference/algorithms/shortest_paths.html"
+    ]
+  },
+  "graph_collision": {
+    "version": "1.0",
+    "origin": "local exact translation of planner.py/collision.py predicates",
+    "platform": "Windows x64 / CPython 3.12",
+    "abi": 1,
+    "compiler_flags": "MSVC /O2 /fp:strict /W4 /utf-8",
+    "source": "native/graph_collision/collision_kernel.cpp",
+    "source_sha256": "e3cc7d4301a4aaaffcbb52cdd13e73ba4ec8785a6b1361a422b71d3744eeb12d",
+    "binary": "native/bin/graph_collision.dll",
+    "binary_sha256": "409476ae42738c0db919b09a17db4e7d322a2a62f1c9d959612e9d9bbabb9401",
+    "fallback": "original Python collision predicates when the native runtime is unsupported or unavailable",
+    "confirmation": "benchmark_runs/layout_cost_order_20261021/confirmation",
+    "shaped_geometry": "Any shaped obstacle routes through shared FCL predicates; the legacy box DLL refuses shaped input."
+  },
+  "network_acceleration": {
+    "version": "1.0",
+    "axis_connector": "strict A* only; additive physical-endpoint certificate",
+    "bound": "manufacturing necessary straight reserves; equal-value arithmetic",
+    "clearance": "batched broad phase; unchanged narrow phase and order",
+    "layout": "strict-axis A* without local spatial bends only: existing predicted_cost first for complete-parent proposals; all other modes retain previous order",
+    "budget": "existing deadlines and limits; bounded precheck usage deducted before fallback"
+  },
+  "solid_geometry": {
+    "backend": "FCL",
+    "version": "0.7.0",
+    "license": "BSD-3-Clause",
+    "upstream": "https://github.com/flexible-collision-library/fcl",
+    "dependencies": [
+      {
+        "name": "fcl-0.7.0",
+        "url": "https://codeload.github.com/flexible-collision-library/fcl/tar.gz/refs/tags/0.7.0",
+        "sha256": "90409e940b24045987506a6b239424a4222e2daf648c86dd146cbcb692ebdcbc",
+        "bytes": 6231480
+      },
+      {
+        "name": "libccd-2.1",
+        "url": "https://codeload.github.com/danfis/libccd/tar.gz/refs/tags/v2.1",
+        "sha256": "542b6c47f522d581fbf39e51df32c7d1256ac0c626e7c2b41f1040d4b9d50d1e",
+        "bytes": 73971
+      }
+    ],
+    "compiler": "MSVC 19.44.35221.0 x64",
+    "libccd_double_precision": true,
+    "libccd_static_define": true,
+    "fcl_octomap_enabled": false,
+    "source_changes": "none; local adapter in native/solid_collision",
+    "build_script": "native/build_solid.py",
+    "binary_sha256": "18e9592f575c93264dd712cbbefcd6a37f3080acee5c02aeb3fd865bf28ea8b1",
+    "worker_sha256": "25bc0ceae6b94fc695a1860ec0329462b3a8f90140ce21673fbd70e596664167",
+    "compiled_ompl_patch_targets": [
+      {
+        "path": "src/ompl/geometric/planners/rrt/src/AOXRRTConnect.cpp",
+        "sha256": "a7e0f1d89058dfd309b2f45e6ca5db7b04d933639b839ffa5ae7da0c8db7de5a"
+      },
+      {
+        "path": "src/ompl/geometric/planners/informedtrees/src/EITstar.cpp",
+        "sha256": "b2cb83a3fe7c4c54f03f95516b1dd43795ca4a2875c119b1f8f1d9d9d2b5a5ba"
+      },
+      {
+        "path": "src/ompl/geometric/planners/prm/src/PRM.cpp",
+        "sha256": "080cec2d1aa3a494bac6a06149762fda3958397a0acc276589f2530de8a88f91"
+      }
+    ]
+  }
+}

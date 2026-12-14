@@ -1,0 +1,104 @@
+/* Network components share the laboratory VI tokens from style.css. */
+.mode-bar { display: flex; gap: 2px; align-items: center; border-bottom: 1px solid #d6dfe9; margin: 0 0 18px; min-height: 44px; }
+.mode-bar button { position: relative; background: transparent; border: 0; border-radius: 0; font-size: 14px; color: #63748a; padding: 10px 24px 12px; font-weight: 500; }
+.mode-bar button:hover:not(:disabled) { background: #e9eff6; }
+.mode-bar button.active { color: var(--blue); font-weight: 650; }
+.mode-bar button.active::after { content: ''; height: 3px; position: absolute; bottom: -1px; left: 20px; right: 20px; background: var(--brand-orange); }
+.mode-bar > span { font-size: 11px; color: var(--muted); margin-left: auto; }
+.network-mode .single-only { display: none; }
+.network-mode .layout { grid-template-columns: 390px minmax(0, 1fr); }
+.network-mode aside { padding: 22px; }
+.network-mode .scene-toolbar > span { font-size: 0; }
+.network-mode .scene-toolbar > span::after { content: '同色：同一气路 · 点击管件查看 YBC'; font-size: 11px; }
+.network-mode article > .details { display: none; }
+.network-mode .legend { font-size: 0; }
+.network-mode .legend::after { content: '管路按气路着色 · 金色为接头 · 灰蓝色为已有管路'; font-size: 10px; }
+.network-mode .legend span { display: none; }
+.port-table { overflow-x: auto; margin: 13px 0 0; border: 1px solid var(--line); border-radius: 4px; }
+.port-table table { min-width: 326px; table-layout: fixed; }
+.port-table th { font-size: 12px; padding: 9px 4px; text-align: left; white-space: normal; }
+.port-table td { padding: 8px 3px; vertical-align: top; }
+.port-table td:nth-child(1), .port-table th:nth-child(1) { width: 26%; padding-left: 6px; }
+.port-table td:nth-child(2), .port-table th:nth-child(2) { width: 24%; }
+.port-table td:nth-child(3), .port-table th:nth-child(3) { width: 20%; }
+.port-table td:nth-child(4), .port-table th:nth-child(4) { width: 21%; }
+.port-table td:last-child, .port-table th:last-child { width: 9%; padding-right: 5px; }
+.port-table input, .port-table select { display: block; width: 100%; min-width: 0; padding: 6px 5px; font-size: 12px; line-height: 1.5; margin: 3px 0; background: white; border-color: #dde4ec; }
+.port-table td:first-child input:first-child { font-weight: 650; color: var(--blue); border-color: #becfe1; }
+.port-table td:first-child input:nth-child(2) { color: #526881; background: #f2f6fa; }
+.port-table td:first-child input:nth-child(3) { font-size: 10px; color: var(--muted); }
+.port-table button { min-width: 32px; min-height: 32px; padding: 6px 8px; font-size: 14px; margin-top: 3px; border-color: transparent; color: #7b899b; }
+.port-table button:hover:not(:disabled) { border-color: #efcbb9; background: var(--orange-soft); color: #a83910; }
+.port-table input[type=number] { appearance: textfield; }
+.port-table input::-webkit-inner-spin-button { display: none; }
+.kind-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px 10px; }
+.kind-options .check-label { margin: 7px 0; font-size: 11px; }
+#net-cancel { margin-top: 9px; width: 100%; color: #a63b12; border-color: #e1c3b5; background: #fffaf7; }
+#network-results { padding: 22px 24px; border-top: 1px solid var(--line); }
+#net-diagnostics { font-size: 11px; line-height: 1.85; color: #876245; margin-bottom: 15px; overflow-wrap: anywhere; }
+.metric-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.metric-grid > div { background: #f5f8fc; border: 1px solid #e0e7ef; padding: 13px 14px; border-radius: 4px; }
+.metric-grid span { display: block; font-size: 11px; color: var(--muted); }
+.metric-grid b { display: block; font-size: 16px; font-weight: 600; color: var(--blue); margin-top: 5px; font-variant-numeric: tabular-nums; }
+.score-bars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 17px 0; }
+.score-bars > div { background: #f0f4f8; position: relative; border-radius: 3px; overflow: hidden; padding: 8px 10px; }
+.score-bars span { position: relative; z-index: 1; font-size: 11px; color: #324f70; }
+.score-bars i { position: absolute; left: 0; top: 0; bottom: 0; background: #d5e4f3; z-index: 0; border-right: 2px solid #9cbad8; }
+#net-pipe { max-width: 540px; }
+#net-bom { font-size: 12px; line-height: 2; margin-top: 10px; }
+#net-checks { margin-top: 10px; }
+#net-tubes td { font-size: 11px; }
+#net-tubes td button { padding: 4px 8px; font-size: 11px; }
+#network-controls textarea { max-width: 100%; }
+#network-controls details > summary, #evaluation-controls details > summary { padding: 7px 0; }
+#network-controls details, #evaluation-controls details { border-top: 1px dashed var(--line); padding-top: 5px; }
+#single-metrics { font-size: 11px; line-height: 1.9; }
+.network-mode #candidates { max-height: 206px; overflow: auto; }
+#network-alternatives { padding: 22px 24px; border-top: 1px solid var(--line); }
+#net-diversity { font-size: 11px; color: var(--muted); }
+#net-representatives { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+.net-plan-card { padding: 0 0 14px; overflow: hidden; text-align: left; white-space: normal; border: 1px solid #d5e0eb; background: white; color: var(--text); }
+.net-plan-card.selected { border-color: var(--blue); box-shadow: inset 0 -3px var(--brand-orange); }
+.net-plan-card svg { display: block; width: 100%; background: #f4f7fa; border-bottom: 1px solid #e0e7ef; }
+.net-plan-card b, .net-plan-card span, .net-plan-card small { display: block; margin: 8px 13px 0; line-height: 1.65; }
+.net-plan-card b { font-size: 11px; color: var(--blue); }
+.net-plan-card span { font-size: 11px; }
+.net-plan-card small { font-size: 10px; color: var(--muted); }
+.net-plan-card .net-plan-badge { color: #6d4b25; background: #fff3e5; font-size: 10px; padding: 3px 7px; border-left: 2px solid var(--brand-orange); }
+.network-mode .candidate-bar h2 { white-space: nowrap; }
+@media (max-width: 1240px) {
+  .network-mode .layout { grid-template-columns: 355px minmax(0, 1fr); }
+  .network-mode aside { padding: 16px; }
+  .metric-grid, .score-bars, #net-representatives { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 960px) {
+  .mode-bar > span { font-size: 10px; max-width: 200px; }
+  .network-mode .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 0; }
+  .network-mode .stats > div:nth-child(2) { border: 0; }
+  #net-representatives { grid-template-columns: 1fr; }
+}
+@media (max-width: 820px) {
+  .network-mode .layout { grid-template-columns: minmax(0, 1fr); }
+  .mode-bar { flex-wrap: wrap; gap: 0; }
+  .mode-bar button { padding-left: 18px; padding-right: 18px; }
+  .mode-bar > span { width: 100%; max-width: none; margin: 8px 0 10px 18px; }
+  .metric-grid, .score-bars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #network-alternatives, #network-results { padding: 20px 16px; }
+  #net-representatives { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 440px) {
+  .network-mode aside { padding: 14px; }
+  .port-table table { min-width: 318px; }
+  #net-representatives { grid-template-columns: 1fr; }
+  .metric-grid > div { padding: 11px; }
+  .metric-grid b { font-size: 14px; }
+}
+/* Position comparison remains visible beside the actual model. */
+.placement-comparison{padding:12px 20px;background:#edf5fa;border-bottom:1px solid #c9dce8;font-size:13px;}
+.placement-comparison .section-title{margin:0 0 7px;gap:10px;flex-wrap:wrap;}
+.placement-comparison .section-title>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.placement-comparison p{margin:6px 0;line-height:1.6;}
+.placement-comparison button{padding:5px 10px;}
+.placement-comparison button.active{background:#005195;color:white;}
+.placement-comparison .help{font-size:11px;color:#597189;}
+.model-label.placement{color:#a62920;border-color:#e58b83;background:#fff0ed;font-weight:600;}

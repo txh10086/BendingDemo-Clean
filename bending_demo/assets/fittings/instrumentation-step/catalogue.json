@@ -1,0 +1,1990 @@
+{
+  "version": "instrumentation-316-rt/3.0",
+  "date": "2026-11-14",
+  "units": "mm",
+  "models": [
+    {
+      "part_number": "SS-8M0-1-4RT",
+      "manufacturer": "Swagelok",
+      "material": "316 stainless steel",
+      "catalogue_kind": "male_connector",
+      "kind": "union",
+      "diameter_mm": 8,
+      "dimension_status": "manufacturer_reference_finger_tight",
+      "catalogue_dimensions_mm": {
+        "A": 38.7,
+        "D": 16.2,
+        "E_min": 6.4,
+        "nut_G": 16.0
+      },
+      "dimension_source": {
+        "url": "https://www.swagelok.com/downloads/webcatalogs/en/ms-01-140.pdf",
+        "page": 18,
+        "nut_page": 57
+      },
+      "ports": [
+        {
+          "index": 0,
+          "kind": "male_thread",
+          "position": [
+            19.35,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "insertion_mm": 0.0,
+          "position_source": "STEP analytic bore axis / end plane"
+        },
+        {
+          "index": 1,
+          "kind": "tube_socket",
+          "position": [
+            -19.35,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            -1,
+            0,
+            0
+          ],
+          "insertion_mm": 16.2,
+          "position_source": "STEP analytic bore axis / end plane"
+        }
+      ],
+      "thread": {
+        "equipment_thread": "Rc1/4",
+        "male_thread": "R1/4",
+        "major_diameter_mm": 13.157,
+        "gauge_length_mm": 6.0,
+        "max_model_engagement_mm": 13.974,
+        "engagement_basis": "ISO 7 basic gauge plane; editable reference, not final installed engagement",
+        "gauge_reference_url": "https://emsalvana.com/en/iso-7-1",
+        "contact_scope": "Only cylindrical thread neck against the designated equipment behind its mouth plane"
+      },
+      "mesh_file": "SS-8M0-1-4RT.json",
+      "mesh_sha256": "3143343ed617c313d3a8030d1f5442f47d850a3666a1d9f50e7e2f5036e54820",
+      "source_url": "https://cad.swagelok.com/item/category-2556/category-2361/ss-8m0-1-4rt",
+      "source_format": "STEP AP214",
+      "mesh_vertices": 1236,
+      "mesh_triangles": 2472,
+      "model_error_allowance_mm": 0.2,
+      "step_file": "SS-8M0-1-4RT.stp",
+      "step_sha256": "00889a498dc100fea99b447aa12a9cd12d8cdfcbe0d984c16c767b898da577ed",
+      "source_units": "mm",
+      "tessellation": {
+        "engine": "Open CASCADE 7.8.1 / cadquery-ocp 7.8.1.1.post1",
+        "linear_deflection_mm": 0.05,
+        "angular_deflection_rad": 0.25,
+        "coordinate_rounding_mm": 1e-06,
+        "closed": true,
+        "collapsed_seam_triangles_removed": 0
+      },
+      "display_file": "SS-8M0-1-4RT.display.json",
+      "display_sha256": "5b2853dded2b0c4ddf5ceca545fef2e25ab2cba1bfa3a27e0ec4bc2331406a30",
+      "display_triangles": 6260,
+      "validation_file": "SS-8M0-1-4RT.validation.json",
+      "validation_sha256": "29856355a47cd9bbe7398c5a7360f19cd936a12b9cc331dbb6a9f11ebd0462f4",
+      "resource_catalogue": "swagelok-316-rt/2.0"
+    },
+    {
+      "part_number": "SS-8M0-2-4RT",
+      "manufacturer": "Swagelok",
+      "material": "316 stainless steel",
+      "catalogue_kind": "male_elbow",
+      "kind": "elbow",
+      "diameter_mm": 8,
+      "dimension_status": "manufacturer_reference_finger_tight",
+      "catalogue_dimensions_mm": {
+        "A": 28.8,
+        "D": 16.2,
+        "E_min": 6.4,
+        "nut_G": 16.0
+      },
+      "dimension_source": {
+        "url": "https://www.swagelok.com/downloads/webcatalogs/en/ms-01-140.pdf",
+        "page": 35,
+        "nut_page": 57
+      },
+      "ports": [
+        {
+          "index": 0,
+          "kind": "male_thread",
+          "position": [
+            24.4,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "insertion_mm": 0.0,
+          "position_source": "STEP analytic bore axis / end plane"
+        },
+        {
+          "index": 1,
+          "kind": "tube_socket",
+          "position": [
+            0.0,
+            28.8,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "insertion_mm": 16.2,
+          "position_source": "STEP analytic bore axis / end plane"
+        }
+      ],
+      "thread": {
+        "equipment_thread": "Rc1/4",
+        "male_thread": "R1/4",
+        "major_diameter_mm": 13.157,
+        "gauge_length_mm": 6.0,
+        "max_model_engagement_mm": 13.974,
+        "engagement_basis": "ISO 7 basic gauge plane; editable reference, not final installed engagement",
+        "gauge_reference_url": "https://emsalvana.com/en/iso-7-1",
+        "contact_scope": "Only cylindrical thread neck against the designated equipment behind its mouth plane"
+      },
+      "mesh_file": "SS-8M0-2-4RT.json",
+      "mesh_sha256": "5cd0b43980b0f9bc9d405e041d15356908714d7f06aacd0c1fb87840ef766a9c",
+      "source_url": "https://cad.swagelok.com/item/elbow-connects-tubing-to-female-thread/category-2329/ss-8m0-2-4rt",
+      "source_format": "STEP AP214",
+      "mesh_vertices": 1284,
+      "mesh_triangles": 2568,
+      "model_error_allowance_mm": 0.2,
+      "step_file": "SS-8M0-2-4RT.stp",
+      "step_sha256": "d9388b89227c2d35ca621f1012131cc06fac4c70d1639ed74b2be1b1f74cd72a",
+      "source_units": "mm",
+      "tessellation": {
+        "engine": "Open CASCADE 7.8.1 / cadquery-ocp 7.8.1.1.post1",
+        "linear_deflection_mm": 0.05,
+        "angular_deflection_rad": 0.25,
+        "coordinate_rounding_mm": 1e-06,
+        "closed": true,
+        "collapsed_seam_triangles_removed": 2
+      },
+      "display_file": "SS-8M0-2-4RT.display.json",
+      "display_sha256": "291cf566a42264bf322b52cd60b0703b9864fe367acae607d993ad150bd724d9",
+      "display_triangles": 8012,
+      "validation_file": "SS-8M0-2-4RT.validation.json",
+      "validation_sha256": "d69551c96dd01f2b385313310a2263a73a6f3d7084a72bc521deff80ac769b87",
+      "resource_catalogue": "swagelok-316-rt/2.0"
+    },
+    {
+      "part_number": "SS-8M0-1-6RT",
+      "manufacturer": "Swagelok",
+      "material": "316 stainless steel",
+      "catalogue_kind": "male_connector",
+      "kind": "union",
+      "diameter_mm": 8,
+      "dimension_status": "manufacturer_reference_finger_tight",
+      "catalogue_dimensions_mm": {
+        "A": 39.2,
+        "D": 16.2,
+        "E_min": 6.4,
+        "nut_G": 16.0
+      },
+      "dimension_source": {
+        "url": "https://www.swagelok.com/downloads/webcatalogs/en/ms-01-140.pdf",
+        "page": 18,
+        "nut_page": 57
+      },
+      "ports": [
+        {
+          "index": 0,
+          "kind": "male_thread",
+          "position": [
+            19.6,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "insertion_mm": 0.0,
+          "position_source": "STEP analytic bore axis / end plane"
+        },
+        {
+          "index": 1,
+          "kind": "tube_socket",
+          "position": [
+            -19.6,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            -1,
+            0,
+            0
+          ],
+          "insertion_mm": 16.2,
+          "position_source": "STEP analytic bore axis / end plane"
+        }
+      ],
+      "thread": {
+        "equipment_thread": "Rc3/8",
+        "male_thread": "R3/8",
+        "major_diameter_mm": 16.662,
+        "gauge_length_mm": 6.4,
+        "max_model_engagement_mm": 13.974,
+        "engagement_basis": "ISO 7 basic gauge plane; editable reference, not final installed engagement",
+        "gauge_reference_url": "https://emsalvana.com/en/iso-7-1",
+        "contact_scope": "Only cylindrical thread neck against the designated equipment behind its mouth plane"
+      },
+      "mesh_file": "SS-8M0-1-6RT.json",
+      "mesh_sha256": "c78f229d543dbc344525b81292d6e6a1706cdfac628920371887916418d8af82",
+      "source_url": "https://cad.swagelok.com/item/category-2556/category-2361/ss-8m0-1-6rt",
+      "source_format": "STEP AP214",
+      "mesh_vertices": 1272,
+      "mesh_triangles": 2544,
+      "model_error_allowance_mm": 0.2,
+      "step_file": "SS-8M0-1-6RT.stp",
+      "step_sha256": "9eeb06d45f40cef4d7d38bb762034771d0212fa38ebddaec99c08597c43b4eda",
+      "source_units": "mm",
+      "tessellation": {
+        "engine": "Open CASCADE 7.8.1 / cadquery-ocp 7.8.1.1.post1",
+        "linear_deflection_mm": 0.05,
+        "angular_deflection_rad": 0.25,
+        "coordinate_rounding_mm": 1e-06,
+        "closed": true,
+        "collapsed_seam_triangles_removed": 0
+      },
+      "display_file": "SS-8M0-1-6RT.display.json",
+      "display_sha256": "9c42bd02fd0a695f75b34ca50dcfc7563b93ad808d080bd477d9a662464d99e8",
+      "display_triangles": 6012,
+      "validation_file": "SS-8M0-1-6RT.validation.json",
+      "validation_sha256": "b1c00d444dd2c6c2d3605a35e8e5830e86945465a0b494ba4b460863b355ffc9",
+      "resource_catalogue": "swagelok-316-rt/2.0"
+    },
+    {
+      "part_number": "SS-8M0-2-6RT",
+      "manufacturer": "Swagelok",
+      "material": "316 stainless steel",
+      "catalogue_kind": "male_elbow",
+      "kind": "elbow",
+      "diameter_mm": 8,
+      "dimension_status": "manufacturer_reference_finger_tight",
+      "catalogue_dimensions_mm": {
+        "A": 30.6,
+        "D": 16.2,
+        "E_min": 6.4,
+        "nut_G": 16.0
+      },
+      "dimension_source": {
+        "url": "https://www.swagelok.com/downloads/webcatalogs/en/ms-01-140.pdf",
+        "page": 35,
+        "nut_page": 57
+      },
+      "ports": [
+        {
+          "index": 0,
+          "kind": "male_thread",
+          "position": [
+            26.2,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "insertion_mm": 0.0,
+          "position_source": "STEP analytic bore axis / end plane"
+        },
+        {
+          "index": 1,
+          "kind": "tube_socket",
+          "position": [
+            0.0,
+            30.6,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "insertion_mm": 16.2,
+          "position_source": "STEP analytic bore axis / end plane"
+        }
+      ],
+      "thread": {
+        "equipment_thread": "Rc3/8",
+        "male_thread": "R3/8",
+        "major_diameter_mm": 16.662,
+        "gauge_length_mm": 6.4,
+        "max_model_engagement_mm": 13.974,
+        "engagement_basis": "ISO 7 basic gauge plane; editable reference, not final installed engagement",
+        "gauge_reference_url": "https://emsalvana.com/en/iso-7-1",
+        "contact_scope": "Only cylindrical thread neck against the designated equipment behind its mouth plane"
+      },
+      "mesh_file": "SS-8M0-2-6RT.json",
+      "mesh_sha256": "718a17d9b4f0215df102300456cbfd0394fb2a185fa3375e5ac14bf6de689f0e",
+      "source_url": "https://cad.swagelok.com/item/elbow-connects-tubing-to-female-thread/category-2329/ss-8m0-2-6rt",
+      "source_format": "STEP AP214",
+      "mesh_vertices": 1296,
+      "mesh_triangles": 2592,
+      "model_error_allowance_mm": 0.2,
+      "step_file": "SS-8M0-2-6RT.stp",
+      "step_sha256": "a4d0de1ebe8c8ca785944d940ed2025b8c27e8d64adc5b9876b4e2e389fccef1",
+      "source_units": "mm",
+      "tessellation": {
+        "engine": "Open CASCADE 7.8.1 / cadquery-ocp 7.8.1.1.post1",
+        "linear_deflection_mm": 0.05,
+        "angular_deflection_rad": 0.25,
+        "coordinate_rounding_mm": 1e-06,
+        "closed": true,
+        "collapsed_seam_triangles_removed": 2
+      },
+      "display_file": "SS-8M0-2-6RT.display.json",
+      "display_sha256": "68fa93f1af5bf6fda4be19422bedf44584e621f1c96824091424906a0f88ea77",
+      "display_triangles": 7764,
+      "validation_file": "SS-8M0-2-6RT.validation.json",
+      "validation_sha256": "2efa214c501e407306bbd6ee21bdf41d5aaec745e3742c1c55668872b5cac3c5",
+      "resource_catalogue": "swagelok-316-rt/2.0"
+    },
+    {
+      "part_number": "SS-8M0-1-8RT",
+      "manufacturer": "Swagelok",
+      "material": "316 stainless steel",
+      "catalogue_kind": "male_connector",
+      "kind": "union",
+      "diameter_mm": 8,
+      "dimension_status": "manufacturer_reference_finger_tight",
+      "catalogue_dimensions_mm": {
+        "A": 45.6,
+        "D": 16.2,
+        "E_min": 6.4,
+        "nut_G": 16.0
+      },
+      "dimension_source": {
+        "url": "https://www.swagelok.com/downloads/webcatalogs/en/ms-01-140.pdf",
+        "page": 18,
+        "nut_page": 57
+      },
+      "ports": [
+        {
+          "index": 0,
+          "kind": "male_thread",
+          "position": [
+            22.8,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "insertion_mm": 0.0,
+          "position_source": "STEP analytic bore axis / end plane"
+        },
+        {
+          "index": 1,
+          "kind": "tube_socket",
+          "position": [
+            -22.8,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            -1,
+            0,
+            0
+          ],
+          "insertion_mm": 16.2,
+          "position_source": "STEP analytic bore axis / end plane"
+        }
+      ],
+      "thread": {
+        "equipment_thread": "Rc1/2",
+        "male_thread": "R1/2",
+        "major_diameter_mm": 20.955,
+        "gauge_length_mm": 8.2,
+        "max_model_engagement_mm": 18.8,
+        "engagement_basis": "ISO 7 basic gauge plane; editable reference, not final installed engagement",
+        "gauge_reference_url": "https://emsalvana.com/en/iso-7-1",
+        "contact_scope": "Only cylindrical thread neck against the designated equipment behind its mouth plane"
+      },
+      "mesh_file": "SS-8M0-1-8RT.json",
+      "mesh_sha256": "b4f08bb1faa06a8487ac7def46f2c16448a1a3060846194ede98f0358cf051fd",
+      "source_url": "https://cad.swagelok.com/item/category-2556/category-2361/ss-8m0-1-8rt",
+      "source_format": "STEP AP214",
+      "mesh_vertices": 1284,
+      "mesh_triangles": 2568,
+      "model_error_allowance_mm": 0.2,
+      "step_file": "SS-8M0-1-8RT.stp",
+      "step_sha256": "3488fae3ae89b2aa6766938ccb030fc4f2d6211b9ca9b0f5b8ad6eb9d3747e09",
+      "source_units": "mm",
+      "tessellation": {
+        "engine": "Open CASCADE 7.8.1 / cadquery-ocp 7.8.1.1.post1",
+        "linear_deflection_mm": 0.05,
+        "angular_deflection_rad": 0.25,
+        "coordinate_rounding_mm": 1e-06,
+        "closed": true,
+        "collapsed_seam_triangles_removed": 0
+      },
+      "display_file": "SS-8M0-1-8RT.display.json",
+      "display_sha256": "a809db2d87f9e514c4edef60bfe952a13361fde7948918ed392e25b40697167c",
+      "display_triangles": 6108,
+      "validation_file": "SS-8M0-1-8RT.validation.json",
+      "validation_sha256": "f0fb40c60eed6358f774052b6edf24de2d2619b636a5b6d79d07bae627f4f120",
+      "resource_catalogue": "swagelok-316-rt/2.0"
+    },
+    {
+      "part_number": "SS-8M0-2-8RT",
+      "manufacturer": "Swagelok",
+      "material": "316 stainless steel",
+      "catalogue_kind": "male_elbow",
+      "kind": "elbow",
+      "diameter_mm": 8,
+      "dimension_status": "manufacturer_reference_finger_tight",
+      "catalogue_dimensions_mm": {
+        "A": 32.6,
+        "D": 16.2,
+        "E_min": 6.4,
+        "nut_G": 16.0
+      },
+      "dimension_source": {
+        "url": "https://www.swagelok.com/downloads/webcatalogs/en/ms-01-140.pdf",
+        "page": 35,
+        "nut_page": 57
+      },
+      "ports": [
+        {
+          "index": 0,
+          "kind": "male_thread",
+          "position": [
+            33.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "insertion_mm": 0.0,
+          "position_source": "STEP analytic bore axis / end plane"
+        },
+        {
+          "index": 1,
+          "kind": "tube_socket",
+          "position": [
+            0.0,
+            32.6,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "insertion_mm": 16.2,
+          "position_source": "STEP analytic bore axis / end plane"
+        }
+      ],
+      "thread": {
+        "equipment_thread": "Rc1/2",
+        "male_thread": "R1/2",
+        "major_diameter_mm": 20.955,
+        "gauge_length_mm": 8.2,
+        "max_model_engagement_mm": 18.8,
+        "engagement_basis": "ISO 7 basic gauge plane; editable reference, not final installed engagement",
+        "gauge_reference_url": "https://emsalvana.com/en/iso-7-1",
+        "contact_scope": "Only cylindrical thread neck against the designated equipment behind its mouth plane"
+      },
+      "mesh_file": "SS-8M0-2-8RT.json",
+      "mesh_sha256": "5ae356acaa6784e169e89e17c593c57d1eeaf3fe9c81af971606af1115ec2249",
+      "source_url": "https://cad.swagelok.com/item/elbow-connects-tubing-to-female-thread/category-2329/ss-8m0-2-8rt",
+      "source_format": "STEP AP214",
+      "mesh_vertices": 1312,
+      "mesh_triangles": 2624,
+      "model_error_allowance_mm": 0.2,
+      "step_file": "SS-8M0-2-8RT.stp",
+      "step_sha256": "d704e402ba9e2913de7adf518f03faf1fa96d80a775b579271c4bee473de6739",
+      "source_units": "mm",
+      "tessellation": {
+        "engine": "Open CASCADE 7.8.1 / cadquery-ocp 7.8.1.1.post1",
+        "linear_deflection_mm": 0.05,
+        "angular_deflection_rad": 0.25,
+        "coordinate_rounding_mm": 1e-06,
+        "closed": true,
+        "collapsed_seam_triangles_removed": 2
+      },
+      "display_file": "SS-8M0-2-8RT.display.json",
+      "display_sha256": "9c21c0d1b637f35dc043bcd61dfe170a186710f8e2bf6efe4920d9a7bd7f09c5",
+      "display_triangles": 7768,
+      "validation_file": "SS-8M0-2-8RT.validation.json",
+      "validation_sha256": "64454b0d64cec364b9890d7a3d8742355e94f585beb21e7e1c46c78a8542eab5",
+      "resource_catalogue": "swagelok-316-rt/2.0"
+    },
+    {
+      "part_number": "SS-10M0-1-4RT",
+      "manufacturer": "Swagelok",
+      "material": "316 stainless steel",
+      "catalogue_kind": "male_connector",
+      "kind": "union",
+      "diameter_mm": 10,
+      "dimension_status": "manufacturer_reference_finger_tight",
+      "catalogue_dimensions_mm": {
+        "A": 40.9,
+        "D": 17.2,
+        "E_min": 7.1,
+        "nut_G": 19.0
+      },
+      "dimension_source": {
+        "url": "https://www.swagelok.com/downloads/webcatalogs/en/ms-01-140.pdf",
+        "page": 18,
+        "nut_page": 57
+      },
+      "ports": [
+        {
+          "index": 0,
+          "kind": "male_thread",
+          "position": [
+            20.45,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "insertion_mm": 0.0,
+          "position_source": "STEP analytic bore axis / end plane"
+        },
+        {
+          "index": 1,
+          "kind": "tube_socket",
+          "position": [
+            -20.45,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            -1,
+            0,
+            0
+          ],
+          "insertion_mm": 17.2,
+          "position_source": "STEP analytic bore axis / end plane"
+        }
+      ],
+      "thread": {
+        "equipment_thread": "Rc1/4",
+        "male_thread": "R1/4",
+        "major_diameter_mm": 13.157,
+        "gauge_length_mm": 6.0,
+        "max_model_engagement_mm": 13.974,
+        "engagement_basis": "ISO 7 basic gauge plane; editable reference, not final installed engagement",
+        "gauge_reference_url": "https://emsalvana.com/en/iso-7-1",
+        "contact_scope": "Only cylindrical thread neck against the designated equipment behind its mouth plane"
+      },
+      "mesh_file": "SS-10M0-1-4RT.json",
+      "mesh_sha256": "36e98d55048f05e6ac28c4400d48d0e49772e03345e038c776443859a79a77de",
+      "source_url": "https://cad.swagelok.com/item/category-2556/category-2361/ss-10m0-1-4rt",
+      "source_format": "STEP AP214",
+      "mesh_vertices": 1262,
+      "mesh_triangles": 2524,
+      "model_error_allowance_mm": 0.2,
+      "step_file": "SS-10M0-1-4RT.stp",
+      "step_sha256": "8332dcc6304a5ec25052e5b21fcaa0ed6cb451c533137a7ee8d596a53c6858ed",
+      "source_units": "mm",
+      "tessellation": {
+        "engine": "Open CASCADE 7.8.1 / cadquery-ocp 7.8.1.1.post1",
+        "linear_deflection_mm": 0.05,
+        "angular_deflection_rad": 0.25,
+        "coordinate_rounding_mm": 1e-06,
+        "closed": true,
+        "collapsed_seam_triangles_removed": 0
+      },
+      "display_file": "SS-10M0-1-4RT.display.json",
+      "display_sha256": "f5bb843807be19473347bb17c0c7a52755f708f34dc80c353446b097ce59fe6d",
+      "display_triangles": 6260,
+      "validation_file": "SS-10M0-1-4RT.validation.json",
+      "validation_sha256": "9dd49baa8867112f91de6eb367038bad168c9a5ba7fc5abafa5d3c14e5b8b690",
+      "resource_catalogue": "swagelok-316-rt/2.0"
+    },
+    {
+      "part_number": "SS-10M0-2-4RT",
+      "manufacturer": "Swagelok",
+      "material": "316 stainless steel",
+      "catalogue_kind": "male_elbow",
+      "kind": "elbow",
+      "diameter_mm": 10,
+      "dimension_status": "manufacturer_reference_finger_tight",
+      "catalogue_dimensions_mm": {
+        "A": 31.5,
+        "D": 17.2,
+        "E_min": 7.1,
+        "nut_G": 19.0
+      },
+      "dimension_source": {
+        "url": "https://www.swagelok.com/downloads/webcatalogs/en/ms-01-140.pdf",
+        "page": 35,
+        "nut_page": 57
+      },
+      "ports": [
+        {
+          "index": 0,
+          "kind": "male_thread",
+          "position": [
+            26.2,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "insertion_mm": 0.0,
+          "position_source": "STEP analytic bore axis / end plane"
+        },
+        {
+          "index": 1,
+          "kind": "tube_socket",
+          "position": [
+            0.0,
+            31.5,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "insertion_mm": 17.2,
+          "position_source": "STEP analytic bore axis / end plane"
+        }
+      ],
+      "thread": {
+        "equipment_thread": "Rc1/4",
+        "male_thread": "R1/4",
+        "major_diameter_mm": 13.157,
+        "gauge_length_mm": 6.0,
+        "max_model_engagement_mm": 13.974,
+        "engagement_basis": "ISO 7 basic gauge plane; editable reference, not final installed engagement",
+        "gauge_reference_url": "https://emsalvana.com/en/iso-7-1",
+        "contact_scope": "Only cylindrical thread neck against the designated equipment behind its mouth plane"
+      },
+      "mesh_file": "SS-10M0-2-4RT.json",
+      "mesh_sha256": "e5d219281c9e5a6ae8022627f18a28addcfeafbf67a844ccb08b912c4b2971a7",
+      "source_url": "https://cad.swagelok.com/item/elbow-connects-tubing-to-female-thread/category-2329/ss-10m0-2-4rt",
+      "source_format": "STEP AP214",
+      "mesh_vertices": 1287,
+      "mesh_triangles": 2574,
+      "model_error_allowance_mm": 0.2,
+      "step_file": "SS-10M0-2-4RT.stp",
+      "step_sha256": "f3c960536d6ef7244e1ae9b8562956c626c3a572323715d2a64fb4b2e1686126",
+      "source_units": "mm",
+      "tessellation": {
+        "engine": "Open CASCADE 7.8.1 / cadquery-ocp 7.8.1.1.post1",
+        "linear_deflection_mm": 0.05,
+        "angular_deflection_rad": 0.25,
+        "coordinate_rounding_mm": 1e-06,
+        "closed": true,
+        "collapsed_seam_triangles_removed": 2
+      },
+      "display_file": "SS-10M0-2-4RT.display.json",
+      "display_sha256": "dd18b3538d80ee852125afe64fb372680561a363f35c1058d7e0f15e89ed69f0",
+      "display_triangles": 8060,
+      "validation_file": "SS-10M0-2-4RT.validation.json",
+      "validation_sha256": "04f93c6e609d46f61b3edd836b593f4d1f5291d43cf78a1355522273f645f546",
+      "resource_catalogue": "swagelok-316-rt/2.0"
+    },
+    {
+      "part_number": "SS-10M0-1-6RT",
+      "manufacturer": "Swagelok",
+      "material": "316 stainless steel",
+      "catalogue_kind": "male_connector",
+      "kind": "union",
+      "diameter_mm": 10,
+      "dimension_status": "manufacturer_reference_finger_tight",
+      "catalogue_dimensions_mm": {
+        "A": 40.9,
+        "D": 17.2,
+        "E_min": 7.9,
+        "nut_G": 19.0
+      },
+      "dimension_source": {
+        "url": "https://www.swagelok.com/downloads/webcatalogs/en/ms-01-140.pdf",
+        "page": 18,
+        "nut_page": 57
+      },
+      "ports": [
+        {
+          "index": 0,
+          "kind": "male_thread",
+          "position": [
+            20.45,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "insertion_mm": 0.0,
+          "position_source": "STEP analytic bore axis / end plane"
+        },
+        {
+          "index": 1,
+          "kind": "tube_socket",
+          "position": [
+            -20.45,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            -1,
+            0,
+            0
+          ],
+          "insertion_mm": 17.2,
+          "position_source": "STEP analytic bore axis / end plane"
+        }
+      ],
+      "thread": {
+        "equipment_thread": "Rc3/8",
+        "male_thread": "R3/8",
+        "major_diameter_mm": 16.662,
+        "gauge_length_mm": 6.4,
+        "max_model_engagement_mm": 13.974,
+        "engagement_basis": "ISO 7 basic gauge plane; editable reference, not final installed engagement",
+        "gauge_reference_url": "https://emsalvana.com/en/iso-7-1",
+        "contact_scope": "Only cylindrical thread neck against the designated equipment behind its mouth plane"
+      },
+      "mesh_file": "SS-10M0-1-6RT.json",
+      "mesh_sha256": "98e32ceee13dac656ce79834f48373f5a3fd098775a9927a7e99890ba9a1b1d2",
+      "source_url": "https://cad.swagelok.com/item/category-2556/category-2361/ss-10m0-1-6rt",
+      "source_format": "STEP AP214",
+      "mesh_vertices": 1274,
+      "mesh_triangles": 2548,
+      "model_error_allowance_mm": 0.2,
+      "step_file": "SS-10M0-1-6RT.stp",
+      "step_sha256": "10cdedcb35fe9871ab1fc0991aa6cff40b2e3a33213b28939c287a69a5a45821",
+      "source_units": "mm",
+      "tessellation": {
+        "engine": "Open CASCADE 7.8.1 / cadquery-ocp 7.8.1.1.post1",
+        "linear_deflection_mm": 0.05,
+        "angular_deflection_rad": 0.25,
+        "coordinate_rounding_mm": 1e-06,
+        "closed": true,
+        "collapsed_seam_triangles_removed": 0
+      },
+      "display_file": "SS-10M0-1-6RT.display.json",
+      "display_sha256": "10730049e0cee8ace332360d918bd1de473d4b83bbef38a15f06cf9d2ec6fc49",
+      "display_triangles": 6012,
+      "validation_file": "SS-10M0-1-6RT.validation.json",
+      "validation_sha256": "88a33475f8807a85c480aad52986cd495b298bc44b107794e36bf9dd7ee9d838",
+      "resource_catalogue": "swagelok-316-rt/2.0"
+    },
+    {
+      "part_number": "SS-10M0-2-6RT",
+      "manufacturer": "Swagelok",
+      "material": "316 stainless steel",
+      "catalogue_kind": "male_elbow",
+      "kind": "elbow",
+      "diameter_mm": 10,
+      "dimension_status": "manufacturer_reference_finger_tight",
+      "catalogue_dimensions_mm": {
+        "A": 31.5,
+        "D": 17.2,
+        "E_min": 7.9,
+        "nut_G": 19.0
+      },
+      "dimension_source": {
+        "url": "https://www.swagelok.com/downloads/webcatalogs/en/ms-01-140.pdf",
+        "page": 35,
+        "nut_page": 57
+      },
+      "ports": [
+        {
+          "index": 0,
+          "kind": "male_thread",
+          "position": [
+            26.2,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "insertion_mm": 0.0,
+          "position_source": "STEP analytic bore axis / end plane"
+        },
+        {
+          "index": 1,
+          "kind": "tube_socket",
+          "position": [
+            0.0,
+            31.5,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "insertion_mm": 17.2,
+          "position_source": "STEP analytic bore axis / end plane"
+        }
+      ],
+      "thread": {
+        "equipment_thread": "Rc3/8",
+        "male_thread": "R3/8",
+        "major_diameter_mm": 16.662,
+        "gauge_length_mm": 6.4,
+        "max_model_engagement_mm": 13.974,
+        "engagement_basis": "ISO 7 basic gauge plane; editable reference, not final installed engagement",
+        "gauge_reference_url": "https://emsalvana.com/en/iso-7-1",
+        "contact_scope": "Only cylindrical thread neck against the designated equipment behind its mouth plane"
+      },
+      "mesh_file": "SS-10M0-2-6RT.json",
+      "mesh_sha256": "9bcdcbec3a8e680800ef43f0789b104d771b599d4f62f5052ffd4f59ed49d008",
+      "source_url": "https://cad.swagelok.com/item/elbow-connects-tubing-to-female-thread/category-2329/ss-10m0-2-6rt",
+      "source_format": "STEP AP214",
+      "mesh_vertices": 1298,
+      "mesh_triangles": 2596,
+      "model_error_allowance_mm": 0.2,
+      "step_file": "SS-10M0-2-6RT.stp",
+      "step_sha256": "e539d61301bf60fee03f59fb6718d0a73831b260fb7e25b98b41e8e8d9cc0403",
+      "source_units": "mm",
+      "tessellation": {
+        "engine": "Open CASCADE 7.8.1 / cadquery-ocp 7.8.1.1.post1",
+        "linear_deflection_mm": 0.05,
+        "angular_deflection_rad": 0.25,
+        "coordinate_rounding_mm": 1e-06,
+        "closed": true,
+        "collapsed_seam_triangles_removed": 2
+      },
+      "display_file": "SS-10M0-2-6RT.display.json",
+      "display_sha256": "2f361d015f04158a728fee60b4eb5a1ae02bdb89580c5913e4df7a7ae4b95c92",
+      "display_triangles": 7812,
+      "validation_file": "SS-10M0-2-6RT.validation.json",
+      "validation_sha256": "37e725a0112c9b777747b01a98449599e460b81fd9fb6dfa4f1ccae45111f62f",
+      "resource_catalogue": "swagelok-316-rt/2.0"
+    },
+    {
+      "part_number": "SS-10M0-1-8RT",
+      "manufacturer": "Swagelok",
+      "material": "316 stainless steel",
+      "catalogue_kind": "male_connector",
+      "kind": "union",
+      "diameter_mm": 10,
+      "dimension_status": "manufacturer_reference_finger_tight",
+      "catalogue_dimensions_mm": {
+        "A": 46.5,
+        "D": 17.2,
+        "E_min": 7.9,
+        "nut_G": 19.0
+      },
+      "dimension_source": {
+        "url": "https://www.swagelok.com/downloads/webcatalogs/en/ms-01-140.pdf",
+        "page": 18,
+        "nut_page": 57
+      },
+      "ports": [
+        {
+          "index": 0,
+          "kind": "male_thread",
+          "position": [
+            23.25,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "insertion_mm": 0.0,
+          "position_source": "STEP analytic bore axis / end plane"
+        },
+        {
+          "index": 1,
+          "kind": "tube_socket",
+          "position": [
+            -23.25,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            -1,
+            0,
+            0
+          ],
+          "insertion_mm": 17.2,
+          "position_source": "STEP analytic bore axis / end plane"
+        }
+      ],
+      "thread": {
+        "equipment_thread": "Rc1/2",
+        "male_thread": "R1/2",
+        "major_diameter_mm": 20.955,
+        "gauge_length_mm": 8.2,
+        "max_model_engagement_mm": 18.8,
+        "engagement_basis": "ISO 7 basic gauge plane; editable reference, not final installed engagement",
+        "gauge_reference_url": "https://emsalvana.com/en/iso-7-1",
+        "contact_scope": "Only cylindrical thread neck against the designated equipment behind its mouth plane"
+      },
+      "mesh_file": "SS-10M0-1-8RT.json",
+      "mesh_sha256": "d09d44a9af2fa4300c959cc7d25a135495e4db6ff4a4e147daec23965011c70a",
+      "source_url": "https://cad.swagelok.com/item/category-2556/category-2361/ss-10m0-1-8rt",
+      "source_format": "STEP AP214",
+      "mesh_vertices": 1286,
+      "mesh_triangles": 2572,
+      "model_error_allowance_mm": 0.2,
+      "step_file": "SS-10M0-1-8RT.stp",
+      "step_sha256": "cc54b31b0dd6d469da247fa93050c96ce3377864c82f74a9c9769ea3f79b5987",
+      "source_units": "mm",
+      "tessellation": {
+        "engine": "Open CASCADE 7.8.1 / cadquery-ocp 7.8.1.1.post1",
+        "linear_deflection_mm": 0.05,
+        "angular_deflection_rad": 0.25,
+        "coordinate_rounding_mm": 1e-06,
+        "closed": true,
+        "collapsed_seam_triangles_removed": 0
+      },
+      "display_file": "SS-10M0-1-8RT.display.json",
+      "display_sha256": "81fb4059e1f09ea46f17ac160ff84026a065c6c28eb95db4dd418a046cb9620b",
+      "display_triangles": 6108,
+      "validation_file": "SS-10M0-1-8RT.validation.json",
+      "validation_sha256": "f2dcad1690e1d6d1d95db29c416565aff43f5c361f3657076ff497b4112b4d21",
+      "resource_catalogue": "swagelok-316-rt/2.0"
+    },
+    {
+      "part_number": "SS-10M0-2-8RT",
+      "manufacturer": "Swagelok",
+      "material": "316 stainless steel",
+      "catalogue_kind": "male_elbow",
+      "kind": "elbow",
+      "diameter_mm": 10,
+      "dimension_status": "manufacturer_reference_finger_tight",
+      "catalogue_dimensions_mm": {
+        "A": 33.5,
+        "D": 17.2,
+        "E_min": 7.9,
+        "nut_G": 19.0
+      },
+      "dimension_source": {
+        "url": "https://www.swagelok.com/downloads/webcatalogs/en/ms-01-140.pdf",
+        "page": 35,
+        "nut_page": 57
+      },
+      "ports": [
+        {
+          "index": 0,
+          "kind": "male_thread",
+          "position": [
+            33.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "insertion_mm": 0.0,
+          "position_source": "STEP analytic bore axis / end plane"
+        },
+        {
+          "index": 1,
+          "kind": "tube_socket",
+          "position": [
+            0.0,
+            33.5,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "insertion_mm": 17.2,
+          "position_source": "STEP analytic bore axis / end plane"
+        }
+      ],
+      "thread": {
+        "equipment_thread": "Rc1/2",
+        "male_thread": "R1/2",
+        "major_diameter_mm": 20.955,
+        "gauge_length_mm": 8.2,
+        "max_model_engagement_mm": 18.8,
+        "engagement_basis": "ISO 7 basic gauge plane; editable reference, not final installed engagement",
+        "gauge_reference_url": "https://emsalvana.com/en/iso-7-1",
+        "contact_scope": "Only cylindrical thread neck against the designated equipment behind its mouth plane"
+      },
+      "mesh_file": "SS-10M0-2-8RT.json",
+      "mesh_sha256": "bb5e828d6479dfb2a48837c678905a4d971106e3e00152ebea8c76a56d825926",
+      "source_url": "https://cad.swagelok.com/item/elbow-connects-tubing-to-female-thread/category-2329/ss-10m0-2-8rt",
+      "source_format": "STEP AP214",
+      "mesh_vertices": 1314,
+      "mesh_triangles": 2628,
+      "model_error_allowance_mm": 0.2,
+      "step_file": "SS-10M0-2-8RT.stp",
+      "step_sha256": "5e9d6125af38b4d9e63f53e16ea483a083e6410d4fff0011d227f24a80b147f4",
+      "source_units": "mm",
+      "tessellation": {
+        "engine": "Open CASCADE 7.8.1 / cadquery-ocp 7.8.1.1.post1",
+        "linear_deflection_mm": 0.05,
+        "angular_deflection_rad": 0.25,
+        "coordinate_rounding_mm": 1e-06,
+        "closed": true,
+        "collapsed_seam_triangles_removed": 2
+      },
+      "display_file": "SS-10M0-2-8RT.display.json",
+      "display_sha256": "9a68626913068ccc0cff0ecaf75a83629d56974bbee2c27ad41a4cd24fa82752",
+      "display_triangles": 7816,
+      "validation_file": "SS-10M0-2-8RT.validation.json",
+      "validation_sha256": "d503593d3384648d5af99ec85bb2bc4109e328eafd3484957cba1c03fd75b533",
+      "resource_catalogue": "swagelok-316-rt/2.0"
+    },
+    {
+      "part_number": "SS-12M0-1-4RT",
+      "manufacturer": "Swagelok",
+      "material": "316 stainless steel",
+      "catalogue_kind": "male_connector",
+      "kind": "union",
+      "diameter_mm": 12,
+      "dimension_status": "manufacturer_reference_finger_tight",
+      "catalogue_dimensions_mm": {
+        "A": 43.4,
+        "D": 22.8,
+        "E_min": 7.1,
+        "nut_G": 22.0
+      },
+      "dimension_source": {
+        "url": "https://www.swagelok.com/downloads/webcatalogs/en/ms-01-140.pdf",
+        "page": 18,
+        "nut_page": 57
+      },
+      "ports": [
+        {
+          "index": 0,
+          "kind": "male_thread",
+          "position": [
+            21.7,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "insertion_mm": 0.0,
+          "position_source": "STEP analytic bore axis / end plane"
+        },
+        {
+          "index": 1,
+          "kind": "tube_socket",
+          "position": [
+            -21.7,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            -1,
+            0,
+            0
+          ],
+          "insertion_mm": 22.8,
+          "position_source": "STEP analytic bore axis / end plane"
+        }
+      ],
+      "thread": {
+        "equipment_thread": "Rc1/4",
+        "male_thread": "R1/4",
+        "major_diameter_mm": 13.157,
+        "gauge_length_mm": 6.0,
+        "max_model_engagement_mm": 13.974,
+        "engagement_basis": "ISO 7 basic gauge plane; editable reference, not final installed engagement",
+        "gauge_reference_url": "https://emsalvana.com/en/iso-7-1",
+        "contact_scope": "Only cylindrical thread neck against the designated equipment behind its mouth plane"
+      },
+      "mesh_file": "SS-12M0-1-4RT.json",
+      "mesh_sha256": "8714af53c55ebf2406dd24d66c747b9ad5be928236bb66668fa2712b18cc402b",
+      "source_url": "https://cad.swagelok.com/item/category-2556/category-2361/ss-12m0-1-4rt",
+      "source_format": "STEP AP214",
+      "mesh_vertices": 1266,
+      "mesh_triangles": 2532,
+      "model_error_allowance_mm": 0.2,
+      "step_file": "SS-12M0-1-4RT.stp",
+      "step_sha256": "915532e17c1035eea9b083cc1f33bc9aac052f1161c4580961cbc0c5cdb6138a",
+      "source_units": "mm",
+      "tessellation": {
+        "engine": "Open CASCADE 7.8.1 / cadquery-ocp 7.8.1.1.post1",
+        "linear_deflection_mm": 0.05,
+        "angular_deflection_rad": 0.25,
+        "coordinate_rounding_mm": 1e-06,
+        "closed": true,
+        "collapsed_seam_triangles_removed": 0
+      },
+      "display_file": "SS-12M0-1-4RT.display.json",
+      "display_sha256": "d75d3690c9e5b761d34a8c55cce31f84650b4776f4a6818df39033565bde4524",
+      "display_triangles": 6452,
+      "validation_file": "SS-12M0-1-4RT.validation.json",
+      "validation_sha256": "4c17cdeb503ecec3263270bf2e0e660cc24c548aee7af8ef1daba8ec62ee83c4",
+      "resource_catalogue": "swagelok-316-rt/2.0"
+    },
+    {
+      "part_number": "SS-12M0-2-4RT",
+      "manufacturer": "Swagelok",
+      "material": "316 stainless steel",
+      "catalogue_kind": "male_elbow",
+      "kind": "elbow",
+      "diameter_mm": 12,
+      "dimension_status": "manufacturer_reference_finger_tight",
+      "catalogue_dimensions_mm": {
+        "A": 36.0,
+        "D": 22.8,
+        "E_min": 7.1,
+        "nut_G": 22.0
+      },
+      "dimension_source": {
+        "url": "https://www.swagelok.com/downloads/webcatalogs/en/ms-01-140.pdf",
+        "page": 35,
+        "nut_page": 57
+      },
+      "ports": [
+        {
+          "index": 0,
+          "kind": "male_thread",
+          "position": [
+            28.2,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "insertion_mm": 0.0,
+          "position_source": "STEP analytic bore axis / end plane"
+        },
+        {
+          "index": 1,
+          "kind": "tube_socket",
+          "position": [
+            0.0,
+            36.0,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "insertion_mm": 22.8,
+          "position_source": "STEP analytic bore axis / end plane"
+        }
+      ],
+      "thread": {
+        "equipment_thread": "Rc1/4",
+        "male_thread": "R1/4",
+        "major_diameter_mm": 13.157,
+        "gauge_length_mm": 6.0,
+        "max_model_engagement_mm": 13.974,
+        "engagement_basis": "ISO 7 basic gauge plane; editable reference, not final installed engagement",
+        "gauge_reference_url": "https://emsalvana.com/en/iso-7-1",
+        "contact_scope": "Only cylindrical thread neck against the designated equipment behind its mouth plane"
+      },
+      "mesh_file": "SS-12M0-2-4RT.json",
+      "mesh_sha256": "3a3de0df4d5b2f2a2dc864f9f4324d518dba694832ecd7886a0a9324b34c3ba7",
+      "source_url": "https://cad.swagelok.com/item/elbow-connects-tubing-to-female-thread/category-2329/ss-12m0-2-4rt",
+      "source_format": "STEP AP214",
+      "mesh_vertices": 1291,
+      "mesh_triangles": 2582,
+      "model_error_allowance_mm": 0.2,
+      "step_file": "SS-12M0-2-4RT.stp",
+      "step_sha256": "6b762fa37ac65c81de13bac204e2fceec2930f155240de15532884087238190d",
+      "source_units": "mm",
+      "tessellation": {
+        "engine": "Open CASCADE 7.8.1 / cadquery-ocp 7.8.1.1.post1",
+        "linear_deflection_mm": 0.05,
+        "angular_deflection_rad": 0.25,
+        "coordinate_rounding_mm": 1e-06,
+        "closed": true,
+        "collapsed_seam_triangles_removed": 2
+      },
+      "display_file": "SS-12M0-2-4RT.display.json",
+      "display_sha256": "d70bcdbaa574f5b1432a4a5380155594c1c9b30d613c58749bec21714293bb7a",
+      "display_triangles": 8036,
+      "validation_file": "SS-12M0-2-4RT.validation.json",
+      "validation_sha256": "a0551e71a6e14a99ce2af9ae32b00b22520871496eb65c303cc7c899ce7931eb",
+      "resource_catalogue": "swagelok-316-rt/2.0"
+    },
+    {
+      "part_number": "SS-12M0-1-6RT",
+      "manufacturer": "Swagelok",
+      "material": "316 stainless steel",
+      "catalogue_kind": "male_connector",
+      "kind": "union",
+      "diameter_mm": 12,
+      "dimension_status": "manufacturer_reference_finger_tight",
+      "catalogue_dimensions_mm": {
+        "A": 43.4,
+        "D": 22.8,
+        "E_min": 9.5,
+        "nut_G": 22.0
+      },
+      "dimension_source": {
+        "url": "https://www.swagelok.com/downloads/webcatalogs/en/ms-01-140.pdf",
+        "page": 18,
+        "nut_page": 57
+      },
+      "ports": [
+        {
+          "index": 0,
+          "kind": "male_thread",
+          "position": [
+            21.7,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "insertion_mm": 0.0,
+          "position_source": "STEP analytic bore axis / end plane"
+        },
+        {
+          "index": 1,
+          "kind": "tube_socket",
+          "position": [
+            -21.7,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            -1,
+            0,
+            0
+          ],
+          "insertion_mm": 22.8,
+          "position_source": "STEP analytic bore axis / end plane"
+        }
+      ],
+      "thread": {
+        "equipment_thread": "Rc3/8",
+        "male_thread": "R3/8",
+        "major_diameter_mm": 16.662,
+        "gauge_length_mm": 6.4,
+        "max_model_engagement_mm": 13.974,
+        "engagement_basis": "ISO 7 basic gauge plane; editable reference, not final installed engagement",
+        "gauge_reference_url": "https://emsalvana.com/en/iso-7-1",
+        "contact_scope": "Only cylindrical thread neck against the designated equipment behind its mouth plane"
+      },
+      "mesh_file": "SS-12M0-1-6RT.json",
+      "mesh_sha256": "6c89f08aafc1b954a9096f65155e41e27c5e1a0607fc1e00bb576cb34b39c743",
+      "source_url": "https://cad.swagelok.com/item/category-2556/category-2361/ss-12m0-1-6rt",
+      "source_format": "STEP AP214",
+      "mesh_vertices": 1278,
+      "mesh_triangles": 2556,
+      "model_error_allowance_mm": 0.2,
+      "step_file": "SS-12M0-1-6RT.stp",
+      "step_sha256": "a5819b4ca2b1ae965d9b3925f0cd9817267d97b2f8be863ffdc7a0189ab07e5a",
+      "source_units": "mm",
+      "tessellation": {
+        "engine": "Open CASCADE 7.8.1 / cadquery-ocp 7.8.1.1.post1",
+        "linear_deflection_mm": 0.05,
+        "angular_deflection_rad": 0.25,
+        "coordinate_rounding_mm": 1e-06,
+        "closed": true,
+        "collapsed_seam_triangles_removed": 0
+      },
+      "display_file": "SS-12M0-1-6RT.display.json",
+      "display_sha256": "b78c7f79973157f3b09d9d67e9807a81fb587660d4df7c2b8ff23ef5ebbc1423",
+      "display_triangles": 6204,
+      "validation_file": "SS-12M0-1-6RT.validation.json",
+      "validation_sha256": "147268f5621f77e34428202902940a69101144b2bddbaa0c7c6180184216a1e9",
+      "resource_catalogue": "swagelok-316-rt/2.0"
+    },
+    {
+      "part_number": "SS-12M0-2-6RT",
+      "manufacturer": "Swagelok",
+      "material": "316 stainless steel",
+      "catalogue_kind": "male_elbow",
+      "kind": "elbow",
+      "diameter_mm": 12,
+      "dimension_status": "manufacturer_reference_finger_tight",
+      "catalogue_dimensions_mm": {
+        "A": 36.0,
+        "D": 22.8,
+        "E_min": 9.5,
+        "nut_G": 22.0
+      },
+      "dimension_source": {
+        "url": "https://www.swagelok.com/downloads/webcatalogs/en/ms-01-140.pdf",
+        "page": 35,
+        "nut_page": 57
+      },
+      "ports": [
+        {
+          "index": 0,
+          "kind": "male_thread",
+          "position": [
+            28.2,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "insertion_mm": 0.0,
+          "position_source": "STEP analytic bore axis / end plane"
+        },
+        {
+          "index": 1,
+          "kind": "tube_socket",
+          "position": [
+            0.0,
+            36.0,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "insertion_mm": 22.8,
+          "position_source": "STEP analytic bore axis / end plane"
+        }
+      ],
+      "thread": {
+        "equipment_thread": "Rc3/8",
+        "male_thread": "R3/8",
+        "major_diameter_mm": 16.662,
+        "gauge_length_mm": 6.4,
+        "max_model_engagement_mm": 13.974,
+        "engagement_basis": "ISO 7 basic gauge plane; editable reference, not final installed engagement",
+        "gauge_reference_url": "https://emsalvana.com/en/iso-7-1",
+        "contact_scope": "Only cylindrical thread neck against the designated equipment behind its mouth plane"
+      },
+      "mesh_file": "SS-12M0-2-6RT.json",
+      "mesh_sha256": "4171a91dfd69071f78001311a6a9eadb13b46cd2c9b3a11d3c54bd46e4d3b55e",
+      "source_url": "https://cad.swagelok.com/item/elbow-connects-tubing-to-female-thread/category-2329/ss-12m0-2-6rt",
+      "source_format": "STEP AP214",
+      "mesh_vertices": 1302,
+      "mesh_triangles": 2604,
+      "model_error_allowance_mm": 0.2,
+      "step_file": "SS-12M0-2-6RT.stp",
+      "step_sha256": "f26e33753e03483683d4a12d57dc590feadcffe11a74f235999c6e3f2e5a5361",
+      "source_units": "mm",
+      "tessellation": {
+        "engine": "Open CASCADE 7.8.1 / cadquery-ocp 7.8.1.1.post1",
+        "linear_deflection_mm": 0.05,
+        "angular_deflection_rad": 0.25,
+        "coordinate_rounding_mm": 1e-06,
+        "closed": true,
+        "collapsed_seam_triangles_removed": 2
+      },
+      "display_file": "SS-12M0-2-6RT.display.json",
+      "display_sha256": "a9f02ac8fb88ede209afd913246a5123fad0ff3572b1eb165d9646ee18f9511a",
+      "display_triangles": 7794,
+      "validation_file": "SS-12M0-2-6RT.validation.json",
+      "validation_sha256": "f3261f8f526175580231d23d4b510ae0be5fc9ee809e654f11eee35bfb11f1ac",
+      "resource_catalogue": "swagelok-316-rt/2.0"
+    },
+    {
+      "part_number": "SS-12M0-1-8RT",
+      "manufacturer": "Swagelok",
+      "material": "316 stainless steel",
+      "catalogue_kind": "male_connector",
+      "kind": "union",
+      "diameter_mm": 12,
+      "dimension_status": "manufacturer_reference_finger_tight",
+      "catalogue_dimensions_mm": {
+        "A": 49.0,
+        "D": 22.8,
+        "E_min": 9.5,
+        "nut_G": 22.0
+      },
+      "dimension_source": {
+        "url": "https://www.swagelok.com/downloads/webcatalogs/en/ms-01-140.pdf",
+        "page": 18,
+        "nut_page": 57
+      },
+      "ports": [
+        {
+          "index": 0,
+          "kind": "male_thread",
+          "position": [
+            24.5,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "insertion_mm": 0.0,
+          "position_source": "STEP analytic bore axis / end plane"
+        },
+        {
+          "index": 1,
+          "kind": "tube_socket",
+          "position": [
+            -24.5,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            -1,
+            0,
+            0
+          ],
+          "insertion_mm": 22.8,
+          "position_source": "STEP analytic bore axis / end plane"
+        }
+      ],
+      "thread": {
+        "equipment_thread": "Rc1/2",
+        "male_thread": "R1/2",
+        "major_diameter_mm": 20.955,
+        "gauge_length_mm": 8.2,
+        "max_model_engagement_mm": 18.8,
+        "engagement_basis": "ISO 7 basic gauge plane; editable reference, not final installed engagement",
+        "gauge_reference_url": "https://emsalvana.com/en/iso-7-1",
+        "contact_scope": "Only cylindrical thread neck against the designated equipment behind its mouth plane"
+      },
+      "mesh_file": "SS-12M0-1-8RT.json",
+      "mesh_sha256": "466507db97b29fcfce7ad7f0281182a3cc3762169c7609b9792e836e7decb6de",
+      "source_url": "https://cad.swagelok.com/item/category-2556/category-2361/ss-12m0-1-8rt",
+      "source_format": "STEP AP214",
+      "mesh_vertices": 1290,
+      "mesh_triangles": 2580,
+      "model_error_allowance_mm": 0.2,
+      "step_file": "SS-12M0-1-8RT.stp",
+      "step_sha256": "4ac23f40930459b894f7aef4e791a0a2416a1d3b2efc56c46f924e9e4051fcac",
+      "source_units": "mm",
+      "tessellation": {
+        "engine": "Open CASCADE 7.8.1 / cadquery-ocp 7.8.1.1.post1",
+        "linear_deflection_mm": 0.05,
+        "angular_deflection_rad": 0.25,
+        "coordinate_rounding_mm": 1e-06,
+        "closed": true,
+        "collapsed_seam_triangles_removed": 0
+      },
+      "display_file": "SS-12M0-1-8RT.display.json",
+      "display_sha256": "ae9b76dfff9f8f1fc6bf04343634e9e032c4b801ebc02847ce34937eb840085f",
+      "display_triangles": 6204,
+      "validation_file": "SS-12M0-1-8RT.validation.json",
+      "validation_sha256": "b7fc319576452df555b62d770f37b7fb89c25d0448f15b2ca9f488fcafb868cc",
+      "resource_catalogue": "swagelok-316-rt/2.0"
+    },
+    {
+      "part_number": "SS-12M0-2-8RT",
+      "manufacturer": "Swagelok",
+      "material": "316 stainless steel",
+      "catalogue_kind": "male_elbow",
+      "kind": "elbow",
+      "diameter_mm": 12,
+      "dimension_status": "manufacturer_reference_finger_tight",
+      "catalogue_dimensions_mm": {
+        "A": 36.0,
+        "D": 22.8,
+        "E_min": 9.5,
+        "nut_G": 22.0
+      },
+      "dimension_source": {
+        "url": "https://www.swagelok.com/downloads/webcatalogs/en/ms-01-140.pdf",
+        "page": 35,
+        "nut_page": 57
+      },
+      "ports": [
+        {
+          "index": 0,
+          "kind": "male_thread",
+          "position": [
+            33.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "insertion_mm": 0.0,
+          "position_source": "STEP analytic bore axis / end plane"
+        },
+        {
+          "index": 1,
+          "kind": "tube_socket",
+          "position": [
+            0.0,
+            36.0,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "insertion_mm": 22.8,
+          "position_source": "STEP analytic bore axis / end plane"
+        }
+      ],
+      "thread": {
+        "equipment_thread": "Rc1/2",
+        "male_thread": "R1/2",
+        "major_diameter_mm": 20.955,
+        "gauge_length_mm": 8.2,
+        "max_model_engagement_mm": 18.8,
+        "engagement_basis": "ISO 7 basic gauge plane; editable reference, not final installed engagement",
+        "gauge_reference_url": "https://emsalvana.com/en/iso-7-1",
+        "contact_scope": "Only cylindrical thread neck against the designated equipment behind its mouth plane"
+      },
+      "mesh_file": "SS-12M0-2-8RT.json",
+      "mesh_sha256": "8aafc5a1ff163631f9dd03ddf26510abb0cef96c0cbcbae0aca5f2b358a10c84",
+      "source_url": "https://cad.swagelok.com/item/elbow-connects-tubing-to-female-thread/category-2329/ss-12m0-2-8rt",
+      "source_format": "STEP AP214",
+      "mesh_vertices": 1318,
+      "mesh_triangles": 2636,
+      "model_error_allowance_mm": 0.2,
+      "step_file": "SS-12M0-2-8RT.stp",
+      "step_sha256": "b8b5d6c1aff1b79399fbd9351823c07a0acb938baee8bd1fe035adca0d04ddca",
+      "source_units": "mm",
+      "tessellation": {
+        "engine": "Open CASCADE 7.8.1 / cadquery-ocp 7.8.1.1.post1",
+        "linear_deflection_mm": 0.05,
+        "angular_deflection_rad": 0.25,
+        "coordinate_rounding_mm": 1e-06,
+        "closed": true,
+        "collapsed_seam_triangles_removed": 2
+      },
+      "display_file": "SS-12M0-2-8RT.display.json",
+      "display_sha256": "b1b8e0172011f14a4367edd4392ab7b84010d27ec33535ec018eac89a12dee42",
+      "display_triangles": 7798,
+      "validation_file": "SS-12M0-2-8RT.validation.json",
+      "validation_sha256": "c3f480953fabf2b8261c15ee1baa275dde8e3e8646a8cbf4f802ab151a306e15",
+      "resource_catalogue": "swagelok-316-rt/2.0"
+    },
+    {
+      "part_number": "SS-8M0-3",
+      "manufacturer": "Swagelok",
+      "material": "316 stainless steel",
+      "catalogue_kind": "tee",
+      "kind": "tee",
+      "diameter_mm": 8,
+      "dimension_status": "manufacturer_reference_finger_tight",
+      "catalogue_dimensions_mm": {
+        "A": 59.7,
+        "D": 16.2,
+        "E_min": 6.4,
+        "nut_G": 16.0,
+        "Ax": 29.9
+      },
+      "dimension_source": {
+        "url": "https://www.swagelok.com/downloads/webcatalogs/en/ms-01-140.pdf",
+        "page": 40,
+        "nut_page": 57
+      },
+      "ports": [
+        {
+          "index": 0,
+          "kind": "tube_socket",
+          "position": [
+            -29.9,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            -1,
+            0,
+            0
+          ],
+          "insertion_mm": 16.2,
+          "position_source": "STEP analytic bore axis / end plane"
+        },
+        {
+          "index": 1,
+          "kind": "tube_socket",
+          "position": [
+            29.8,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "insertion_mm": 16.2,
+          "position_source": "STEP analytic bore axis / end plane"
+        },
+        {
+          "index": 2,
+          "kind": "tube_socket",
+          "position": [
+            0.0,
+            29.9,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "insertion_mm": 16.2,
+          "position_source": "STEP analytic bore axis / end plane"
+        }
+      ],
+      "mesh_file": "SS-8M0-3.json",
+      "mesh_sha256": "b3415fe2c48c76d0b51240cb50a669cd8676f4b6a3d14174600e08108584a60f",
+      "source_url": "https://cad.swagelok.com/item/tee-connects-tubing-to-tubing/category-2403/ss-8m0-3",
+      "source_format": "STEP AP214",
+      "mesh_vertices": 2130,
+      "mesh_triangles": 4264,
+      "model_error_allowance_mm": 0.2,
+      "step_file": "SS-8M0-3.stp",
+      "step_sha256": "b8a942486a727b4f16272d0a986b027c0085b05dc1eb0ab537bd9be47c8db285",
+      "source_units": "mm",
+      "tessellation": {
+        "engine": "Open CASCADE 7.8.1 / cadquery-ocp 7.8.1.1.post1",
+        "linear_deflection_mm": 0.05,
+        "angular_deflection_rad": 0.25,
+        "coordinate_rounding_mm": 1e-06,
+        "closed": true,
+        "collapsed_seam_triangles_removed": 0
+      },
+      "display_file": "SS-8M0-3.display.json",
+      "display_sha256": "53f30a43761aa600b5fb68c13053494821d445d873093e02d230fadceabfdf39",
+      "display_triangles": 9820,
+      "validation_file": "SS-8M0-3.validation.json",
+      "validation_sha256": "62bee6cca42b371481975f3ba107da0a5d8a371e46fd5d383683ed960e563d16",
+      "resource_catalogue": "swagelok-316-rt/2.0"
+    },
+    {
+      "part_number": "SS-10M0-3",
+      "manufacturer": "Swagelok",
+      "material": "316 stainless steel",
+      "catalogue_kind": "tee",
+      "kind": "tee",
+      "diameter_mm": 10,
+      "dimension_status": "manufacturer_reference_finger_tight",
+      "catalogue_dimensions_mm": {
+        "A": 63.0,
+        "D": 17.2,
+        "E_min": 7.9,
+        "nut_G": 19.0,
+        "Ax": 31.5
+      },
+      "dimension_source": {
+        "url": "https://www.swagelok.com/downloads/webcatalogs/en/ms-01-140.pdf",
+        "page": 40,
+        "nut_page": 57
+      },
+      "ports": [
+        {
+          "index": 0,
+          "kind": "tube_socket",
+          "position": [
+            -31.5,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            -1,
+            0,
+            0
+          ],
+          "insertion_mm": 17.2,
+          "position_source": "STEP analytic bore axis / end plane"
+        },
+        {
+          "index": 1,
+          "kind": "tube_socket",
+          "position": [
+            31.5,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "insertion_mm": 17.2,
+          "position_source": "STEP analytic bore axis / end plane"
+        },
+        {
+          "index": 2,
+          "kind": "tube_socket",
+          "position": [
+            0.0,
+            31.5,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "insertion_mm": 17.2,
+          "position_source": "STEP analytic bore axis / end plane"
+        }
+      ],
+      "mesh_file": "SS-10M0-3.json",
+      "mesh_sha256": "11ec103b2fa35c7e9cb853a6ae977a6559f6fffd7e88379673c951fa6b7a4d6e",
+      "source_url": "https://cad.swagelok.com/item/tee-connects-tubing-to-tubing/category-2403/ss-10m0-3",
+      "source_format": "STEP AP214",
+      "mesh_vertices": 2136,
+      "mesh_triangles": 4276,
+      "model_error_allowance_mm": 0.2,
+      "step_file": "SS-10M0-3.stp",
+      "step_sha256": "727c6c87b70afa1facadc502fca4e6565391245093eeb297995baffcff8cb97d",
+      "source_units": "mm",
+      "tessellation": {
+        "engine": "Open CASCADE 7.8.1 / cadquery-ocp 7.8.1.1.post1",
+        "linear_deflection_mm": 0.05,
+        "angular_deflection_rad": 0.25,
+        "coordinate_rounding_mm": 1e-06,
+        "closed": true,
+        "collapsed_seam_triangles_removed": 0
+      },
+      "display_file": "SS-10M0-3.display.json",
+      "display_sha256": "916ded1ce50d1702a1a84933519c5ef7f7b87ff1dbcfda9acb1ed128289d481e",
+      "display_triangles": 9964,
+      "validation_file": "SS-10M0-3.validation.json",
+      "validation_sha256": "d98eb254634ef0e60b14ecd98db743a89b8b2d3434529e3065c60195bd1e2d0d",
+      "resource_catalogue": "swagelok-316-rt/2.0"
+    },
+    {
+      "part_number": "SS-12M0-3",
+      "manufacturer": "Swagelok",
+      "material": "316 stainless steel",
+      "catalogue_kind": "tee",
+      "kind": "tee",
+      "diameter_mm": 12,
+      "dimension_status": "manufacturer_reference_finger_tight",
+      "catalogue_dimensions_mm": {
+        "A": 72.0,
+        "D": 22.8,
+        "E_min": 9.5,
+        "nut_G": 22.0,
+        "Ax": 36.0
+      },
+      "dimension_source": {
+        "url": "https://www.swagelok.com/downloads/webcatalogs/en/ms-01-140.pdf",
+        "page": 40,
+        "nut_page": 57
+      },
+      "ports": [
+        {
+          "index": 0,
+          "kind": "tube_socket",
+          "position": [
+            -36.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            -1,
+            0,
+            0
+          ],
+          "insertion_mm": 22.8,
+          "position_source": "STEP analytic bore axis / end plane"
+        },
+        {
+          "index": 1,
+          "kind": "tube_socket",
+          "position": [
+            36.0,
+            0.0,
+            0.0
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "insertion_mm": 22.8,
+          "position_source": "STEP analytic bore axis / end plane"
+        },
+        {
+          "index": 2,
+          "kind": "tube_socket",
+          "position": [
+            0.0,
+            36.0,
+            0.0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "insertion_mm": 22.8,
+          "position_source": "STEP analytic bore axis / end plane"
+        }
+      ],
+      "mesh_file": "SS-12M0-3.json",
+      "mesh_sha256": "63774946482d392b56197cd39caa1325bb4e29de15ab31a10be335e97194a682",
+      "source_url": "https://cad.swagelok.com/item/tee-connects-tubing-to-tubing/category-2403/ss-12m0-3",
+      "source_format": "STEP AP214",
+      "mesh_vertices": 2148,
+      "mesh_triangles": 4300,
+      "model_error_allowance_mm": 0.2,
+      "step_file": "SS-12M0-3.stp",
+      "step_sha256": "eca5669644a749b1e0a486096faaf6094fa474d9d29878e742a527e619566d4a",
+      "source_units": "mm",
+      "tessellation": {
+        "engine": "Open CASCADE 7.8.1 / cadquery-ocp 7.8.1.1.post1",
+        "linear_deflection_mm": 0.05,
+        "angular_deflection_rad": 0.25,
+        "coordinate_rounding_mm": 1e-06,
+        "closed": true,
+        "collapsed_seam_triangles_removed": 0
+      },
+      "display_file": "SS-12M0-3.display.json",
+      "display_sha256": "520824e69fe00b4b5660ebb49a872017e593d41cc357e4240eba624e28504776",
+      "display_triangles": 9904,
+      "validation_file": "SS-12M0-3.validation.json",
+      "validation_sha256": "d8e216b9ce18a1ca525f7ec2cbc6623a64607a93235c69e215268827c02f1621",
+      "resource_catalogue": "swagelok-316-rt/2.0"
+    },
+    {
+      "part_number": "CBTM8M-4R-S316",
+      "manufacturer": "Hy-Lok",
+      "material": "316 stainless steel",
+      "catalogue_kind": "male_branch_tee",
+      "kind": "tee",
+      "diameter_mm": 8,
+      "dimension_status": "manufacturer_reference_finger_tight",
+      "catalogue_dimensions_mm": {
+        "A": 58.0,
+        "L": 29.0,
+        "L1": 24.5,
+        "D": 16.2,
+        "E_min": 6.3,
+        "nut_G": 16.0,
+        "body_hex": 14.3
+      },
+      "dimension_source": {
+        "url": "https://www.hylokusa.com/catalog/male-branch-tee/CBTM8M-4R-S316",
+        "basis": "Current product page and exact STEP; older H-200TF PDF page 28 gives L=28.8 and L1=24.4; current CAD is not scaled",
+        "independent_check": "Mouth spacing 58 mm; branch tip 24.5 mm; tube shoulder 12.8 mm; insertion 29-12.8=16.2 mm"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "kind": "male_thread",
+          "position": [
+            24.5,
+            0,
+            0
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "insertion_mm": 0,
+          "position_source": "STEP analytic bore axis / end plane; tube shoulder at native +/-12.8 mm"
+        },
+        {
+          "index": 1,
+          "kind": "tube_socket",
+          "position": [
+            0,
+            -29,
+            0
+          ],
+          "axis": [
+            0,
+            -1,
+            0
+          ],
+          "insertion_mm": 16.2,
+          "position_source": "STEP analytic bore axis / end plane; tube shoulder at native +/-12.8 mm"
+        },
+        {
+          "index": 2,
+          "kind": "tube_socket",
+          "position": [
+            0,
+            29,
+            0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "insertion_mm": 16.2,
+          "position_source": "STEP analytic bore axis / end plane; tube shoulder at native +/-12.8 mm"
+        }
+      ],
+      "thread": {
+        "equipment_thread": "Rc1/4",
+        "male_thread": "R1/4",
+        "major_diameter_mm": 13.157,
+        "gauge_length_mm": 6.0,
+        "max_model_engagement_mm": 7.3068,
+        "engagement_basis": "ISO 7 basic gauge plane; editable reference, not verified installed engagement",
+        "contact_scope": "Only measured male-thread neck against designated equipment behind mouth plane"
+      },
+      "tessellation": {
+        "engine": "Open CASCADE 7.8.1",
+        "linear_deflection_mm": 0.1,
+        "angular_deflection_rad": 0.4,
+        "closed": true,
+        "solids": 7,
+        "coordinate_rounding_mm": 1e-06
+      },
+      "model_error_allowance_mm": 0.2,
+      "name": "Hy-Lok 设备口直装三通",
+      "mesh_file": "CBTM8M-4R-S316.json",
+      "mesh_sha256": "31af62f3fff2eb4907fdb7280bc238d679c63d5a2d5c08370af3bf7c3630f9cd",
+      "source_url": "https://www.hylokusa.com/catalog/male-branch-tee/CBTM8M-4R-S316",
+      "source_format": "STEP AP214",
+      "source_units": "mm",
+      "mesh_vertices": 25082,
+      "mesh_triangles": 50168,
+      "step_file": "hylok_CBTM8M-4R-S316.stp",
+      "step_sha256": "878997b6216dadde5874e4f83652987abed67a9c16854e9f7902f223d9d02296",
+      "display_file": "CBTM8M-4R-S316.display.json",
+      "display_sha256": "5b8a3217c55dc9ef9bbb65ce35b42014007687c53bc846504eb0de7eea37152c",
+      "display_triangles": 202560,
+      "validation_file": "CBTM8M-4R-S316.validation.json",
+      "validation_sha256": "132fbf9842463962f7cf005159f45de2dd326bf5184a104be9d3778c69bd11af"
+    }
+  ],
+  "default_threads": {
+    "8": "Rc1/4",
+    "10": "Rc3/8",
+    "12": "Rc1/2"
+  },
+  "machine_ready": false,
+  "notes": "21 unchanged Swagelok STEP models plus one Hy-Lok male branch tee; old catalogues stay replayable.",
+  "source_format": "STEP AP214"
+}

@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+const source=await readFile(new URL('./web/fitting-snap.js',import.meta.url),'utf8');
+const {snapFitting}=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
+const fitting={id:'T',group:'G',center:[0,0,0],ports:[{id:'T/0',position:[22,0,0]},{id:'T/1',position:[0,0,22]}]};
+const ports=[{id:'P',group:'G',position:[60,-100,50]},{id:'OTHER',group:'H',position:[62,-120,53]}];
+const edges=[['T/0','P']];
+let r=snapFitting(fitting,[32,4,45],ports,edges,{axes:[0,2],tolerance:8});
+assert.deepEqual(r.center,[38,4,50]);assert.equal(r.events[0].socket_id,'T/0');assert.equal(r.events[0].target_id,'P');
+assert.deepEqual(fitting.center,[0,0,0]);assert.equal(r.events[0].point[0],60);
+r=snapFitting(fitting,[32,4,45],ports,edges,{enabled:false});assert.deepEqual(r.center,[32,4,45]);
+r=snapFitting(fitting,[32,4,45],ports,edges,{axes:[2],tolerance:8});assert.deepEqual(r.center,[32,4,50]);
+r=snapFitting(fitting,[40,4,45],ports,edges,{axes:[0,2],target:'OTHER',tolerance:8});assert.deepEqual(r.center,[40,4,53]);
+r=snapFitting(fitting,[55,4,45],ports,edges,{axes:[0,2],mode:'center',tolerance:8});assert.deepEqual(r.center,[60,4,50]);
+r=snapFitting(fitting,[32,4,45],ports,edges,{axes:[0,2],tolerance:2});assert.deepEqual(r.center,[32,4,45]);
+console.log('PASS: actual sockets, center mode, group isolation, explicit target, tolerance, disabled snapping, inactive axis, immutable input.');
