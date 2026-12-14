@@ -1,0 +1,215 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Industrial 3D Camera &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Camera" href="camera.html" />
+    <link rel="prev" title="C++ Documentation" href="../index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">C++ Documentation</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Industrial 3D Camera</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="camera.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="camera_event.html">Camera Event</a></li>
+<li class="toctree-l3"><a class="reference internal" href="camera_properties.html">Camera Properties</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_2d.html">Frame2D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_3d.html">Frame3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_2d_and_3d.html">Frame2DAnd3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hand_eye_calibration.html">Hand-Eye Calibration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mapping_2d_to_depth.html">Mapping2DToDepth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="point_cloud_transformation.html">PointCloudTransformation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parameters/index.html">Industrial 3D Camera Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../profiler/index.html">3D Laser Profiler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/README.html">Mech-Eye API C++ Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../csharp/index.html">C# Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">C++ Documentation</a></li>
+      <li class="breadcrumb-item active">Industrial 3D Camera</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="industrial-3d-camera">
+<h1>Industrial 3D Camera<a class="headerlink" href="#industrial-3d-camera" title="Link to this heading"></a></h1>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="camera.html">Camera</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="camera.html#_CPPv4N5mmind3eye6CameraE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::Camera</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="camera_event.html">Camera Event</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="camera_event.html#_CPPv4N5mmind3eye9EventDataE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::EventData</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_event.html#_CPPv4N5mmind3eye11CameraEventE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::CameraEvent</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="camera_properties.html">Camera Properties</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#_CPPv4N5mmind3eye10CameraInfoE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::CameraInfo</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#_CPPv4N5mmind3eye16CameraDistortionE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::CameraDistortion</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#_CPPv4N5mmind3eye12CameraMatrixE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::CameraMatrix</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#_CPPv4N5mmind3eye18Intrinsics2DCameraE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::Intrinsics2DCamera</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#_CPPv4N5mmind3eye14TransformationE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::Transformation</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#_CPPv4N5mmind3eye17DeviceTemperatureE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::DeviceTemperature</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#_CPPv4N5mmind3eye12CameraStatusE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::CameraStatus</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#_CPPv4N5mmind3eye16CameraIntrinsicsE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::CameraIntrinsics</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#_CPPv4N5mmind3eye17CameraResolutionsE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::CameraResolutions</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#_CPPv4N5mmind3eye19ColorTypeOf2DCameraE"><code class="docutils literal notranslate"><span class="pre">ColorTypeOf2DCamera</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="frame_2d.html">Frame2D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d.html#_CPPv4N5mmind3eye4GrayE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::Gray</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d.html#_CPPv4N5mmind3eye8ColorBGRE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::ColorBGR</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d.html#_CPPv4N5mmind3eye16GrayScale2DImageE"><code class="docutils literal notranslate"><span class="pre">GrayScale2DImage</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d.html#_CPPv4N5mmind3eye12Color2DImageE"><code class="docutils literal notranslate"><span class="pre">Color2DImage</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d.html#_CPPv4N5mmind3eye7Frame2DE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::Frame2D</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="frame_3d.html">Frame3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#_CPPv4N5mmind3eye6PointZE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::PointZ</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#_CPPv4N5mmind3eye8PointXYZE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::PointXYZ</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#_CPPv4N5mmind3eye12NormalVectorE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::NormalVector</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#_CPPv4N5mmind3eye19PointXYZWithNormalsE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::PointXYZWithNormals</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#_CPPv4N5mmind3eye8DepthMapE"><code class="docutils literal notranslate"><span class="pre">DepthMap</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#_CPPv4N5mmind3eye20UntexturedPointCloudE"><code class="docutils literal notranslate"><span class="pre">UntexturedPointCloud</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#_CPPv4N5mmind3eye31UntexturedPointCloudWithNormalsE"><code class="docutils literal notranslate"><span class="pre">UntexturedPointCloudWithNormals</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#_CPPv4N5mmind3eye10PointCloudE"><code class="docutils literal notranslate"><span class="pre">PointCloud</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#_CPPv4N5mmind3eye21PointCloudWithNormalsE"><code class="docutils literal notranslate"><span class="pre">PointCloudWithNormals</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#_CPPv4N5mmind3eye10FileFormatE"><code class="docutils literal notranslate"><span class="pre">FileFormat</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#_CPPv4N5mmind3eye7Frame3DE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::Frame3D</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="frame_2d_and_3d.html">Frame2DAnd3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d_and_3d.html#_CPPv4N5mmind3eye11PointXYZBGRE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::PointXYZBGR</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d_and_3d.html#_CPPv4N5mmind3eye22PointXYZBGRWithNormalsE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::PointXYZBGRWithNormals</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d_and_3d.html#_CPPv4N5mmind3eye18TexturedPointCloudE"><code class="docutils literal notranslate"><span class="pre">TexturedPointCloud</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d_and_3d.html#_CPPv4N5mmind3eye29TexturedPointCloudWithNormalsE"><code class="docutils literal notranslate"><span class="pre">TexturedPointCloudWithNormals</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d_and_3d.html#_CPPv4N5mmind3eye12Frame2DAnd3DE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::Frame2DAnd3D</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="hand_eye_calibration.html">Hand-Eye Calibration</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="hand_eye_calibration.html#_CPPv4N5mmind3eye18HandEyeCalibrationE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::HandEyeCalibration</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="mapping_2d_to_depth.html">Mapping2DToDepth</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="mapping_2d_to_depth.html#_CPPv4N5mmind3eye25getPointCloudAfterMappingERK8DepthMapRK16GrayScale2DImageRK16CameraIntrinsicsR10PointCloud"><code class="docutils literal notranslate"><span class="pre">getPointCloudAfterMapping()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="mapping_2d_to_depth.html#_CPPv4N5mmind3eye25getPointCloudAfterMappingERK8DepthMapRK16GrayScale2DImageRK12Color2DImageRK16CameraIntrinsicsR18TexturedPointCloud"><code class="docutils literal notranslate"><span class="pre">getPointCloudAfterMapping()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="point_cloud_transformation.html">PointCloudTransformation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="point_cloud_transformation.html#_CPPv4N5mmind3eye19transformPointCloudERK19FrameTransformationRK10PointCloud"><code class="docutils literal notranslate"><span class="pre">transformPointCloud()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="point_cloud_transformation.html#_CPPv4N5mmind3eye30transformPointCloudWithNormalsERK19FrameTransformationRK10PointCloud"><code class="docutils literal notranslate"><span class="pre">transformPointCloudWithNormals()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="point_cloud_transformation.html#_CPPv4N5mmind3eye27transformTexturedPointCloudERK19FrameTransformationRK18TexturedPointCloud"><code class="docutils literal notranslate"><span class="pre">transformTexturedPointCloud()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="point_cloud_transformation.html#_CPPv4N5mmind3eye38transformTexturedPointCloudWithNormalsERK19FrameTransformationRK18TexturedPointCloud"><code class="docutils literal notranslate"><span class="pre">transformTexturedPointCloudWithNormals()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="point_cloud_transformation.html#_CPPv4N5mmind3eye23getTransformationParamsER6Camera"><code class="docutils literal notranslate"><span class="pre">getTransformationParams()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="parameters/index.html">Industrial 3D Camera Parameters</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="parameters/scanning2d.html">2D Scanning Parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameters/scanning3d.html">3D Scanning Parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameters/point_cloud_processing.html">Point Cloud Processing Parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameters/projector.html">Projector Parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameters/laser.html">Laser Parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameters/uhp.html">Parameters for UHP-140 Camera</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../index.html" class="btn btn-neutral float-left" title="C++ Documentation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="camera.html" class="btn btn-neutral float-right" title="Camera" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

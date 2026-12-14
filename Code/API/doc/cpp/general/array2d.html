@@ -1,0 +1,282 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Array 2D &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Common Types" href="common_types.html" />
+    <link rel="prev" title="Shared Contents" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">C++ Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../area_scan_3d_camera/index.html">Industrial 3D Camera</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../profiler/index.html">3D Laser Profiler</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Shared Contents</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Array 2D</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4I0EN5mmind3eye7Array2DE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::Array2D</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye7Array2D7Array2DEv"><code class="docutils literal notranslate"><span class="pre">Array2D()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye7Array2DD0Ev"><code class="docutils literal notranslate"><span class="pre">~Array2D()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye7Array2D5widthEv"><code class="docutils literal notranslate"><span class="pre">width()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye7Array2D6heightEv"><code class="docutils literal notranslate"><span class="pre">height()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye7Array2D7isEmptyEv"><code class="docutils literal notranslate"><span class="pre">isEmpty()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye7Array2D4dataEv"><code class="docutils literal notranslate"><span class="pre">data()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye7Array2D4dataEv"><code class="docutils literal notranslate"><span class="pre">data()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye7Array2DixENSt6size_tE"><code class="docutils literal notranslate"><span class="pre">operator[]()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye7Array2DixENSt6size_tE"><code class="docutils literal notranslate"><span class="pre">operator[]()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye7Array2D2atE8uint32_t8uint32_t"><code class="docutils literal notranslate"><span class="pre">at()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye7Array2D2atE8uint32_t8uint32_t"><code class="docutils literal notranslate"><span class="pre">at()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye7Array2D5cloneEv"><code class="docutils literal notranslate"><span class="pre">clone()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye7Array2D6resizeE6size_t6size_t"><code class="docutils literal notranslate"><span class="pre">resize()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye7Array2D7releaseEv"><code class="docutils literal notranslate"><span class="pre">release()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="common_types.html">Common Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="error_status.html">Error Status</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parameter.html">Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_set.html">User Set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="virtual_user_set.html">Virtual User Set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_set_manager.html">User Set Manager</a></li>
+<li class="toctree-l3"><a class="reference internal" href="version.html">Version</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/README.html">Mech-Eye API C++ Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../csharp/index.html">C# Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">C++ Documentation</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Shared Contents</a></li>
+      <li class="breadcrumb-item active">Array 2D</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="array-2d">
+<h1>Array 2D<a class="headerlink" href="#array-2d" title="Link to this heading"></a></h1>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4I0EN5mmind3eye7Array2DE">
+<span id="_CPPv3I0EN5mmind3eye7Array2DE"></span><span id="_CPPv2I0EN5mmind3eye7Array2DE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ElementData</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classmmind_1_1eye_1_1_array2_d"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Array2D</span></span></span><a class="headerlink" href="#_CPPv4I0EN5mmind3eye7Array2DE" title="Link to this definition"></a><br /></dt>
+<dd><p>Represents a 2D container of data. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye7Array2D7Array2DEv">
+<span id="_CPPv3N5mmind3eye7Array2D7Array2DEv"></span><span id="_CPPv2N5mmind3eye7Array2D7Array2DEv"></span><span id="mmind::eye::Array2D::Array2D"></span><span class="target" id="classmmind_1_1eye_1_1_array2_d_1ab30e41803cbff7bdaa775b8180657abd"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Array2D</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye7Array2D7Array2DEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Constructor. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye7Array2DD0Ev">
+<span id="_CPPv3N5mmind3eye7Array2DD0Ev"></span><span id="_CPPv2N5mmind3eye7Array2DD0Ev"></span><span id="mmind::eye::Array2D::~Array2D"></span><span class="target" id="classmmind_1_1eye_1_1_array2_d_1af3c9e98258fa00321b53001f18950eb9"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">~Array2D</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye7Array2DD0Ev" title="Link to this definition"></a><br /></dt>
+<dd><p>Describes a destructor. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye7Array2D5widthEv">
+<span id="_CPPv3NK5mmind3eye7Array2D5widthEv"></span><span id="_CPPv2NK5mmind3eye7Array2D5widthEv"></span><span id="mmind::eye::Array2D::widthC"></span><span class="target" id="classmmind_1_1eye_1_1_array2_d_1acfa2f7369652956ed87f3ea76cc636f2"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">width</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye7Array2D5widthEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the width of the <a class="reference internal" href="#classmmind_1_1eye_1_1_array2_d"><span class="std std-ref">Array2D</span></a> object. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye7Array2D6heightEv">
+<span id="_CPPv3NK5mmind3eye7Array2D6heightEv"></span><span id="_CPPv2NK5mmind3eye7Array2D6heightEv"></span><span id="mmind::eye::Array2D::heightC"></span><span class="target" id="classmmind_1_1eye_1_1_array2_d_1a1434e41d959889662e10da4df7a99ac3"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">height</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye7Array2D6heightEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the height of the <a class="reference internal" href="#classmmind_1_1eye_1_1_array2_d"><span class="std std-ref">Array2D</span></a> object. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye7Array2D7isEmptyEv">
+<span id="_CPPv3NK5mmind3eye7Array2D7isEmptyEv"></span><span id="_CPPv2NK5mmind3eye7Array2D7isEmptyEv"></span><span id="mmind::eye::Array2D::isEmptyC"></span><span class="target" id="classmmind_1_1eye_1_1_array2_d_1ad466705e0a58c5a1fac4660278fc4db2"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">isEmpty</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye7Array2D7isEmptyEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns true if the <a class="reference internal" href="#classmmind_1_1eye_1_1_array2_d"><span class="std std-ref">Array2D</span></a> object has no elements. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye7Array2D4dataEv">
+<span id="_CPPv3NK5mmind3eye7Array2D4dataEv"></span><span id="_CPPv2NK5mmind3eye7Array2D4dataEv"></span><span id="mmind::eye::Array2D::dataC"></span><span class="target" id="classmmind_1_1eye_1_1_array2_d_1a9ba97d649b000479373a87a3b0c80c2d"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0EN5mmind3eye7Array2DE" title="mmind::eye::Array2D::ElementData"><span class="n"><span class="pre">ElementData</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">data</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye7Array2D4dataEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the pointer to an element in the <a class="reference internal" href="#classmmind_1_1eye_1_1_array2_d"><span class="std std-ref">Array2D</span></a> object. The returned pointer will be invalidated after <a class="reference internal" href="#classmmind_1_1eye_1_1_array2_d_1a974304a942440bdc3ed269859686fae9"><span class="std std-ref">resize</span></a> or <a class="reference internal" href="#classmmind_1_1eye_1_1_array2_d_1aef4ebefbaa8655464d0403142b0e86e5"><span class="std std-ref">release</span></a> is called. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye7Array2D4dataEv">
+<span id="_CPPv3N5mmind3eye7Array2D4dataEv"></span><span id="_CPPv2N5mmind3eye7Array2D4dataEv"></span><span id="mmind::eye::Array2D::data"></span><span class="target" id="classmmind_1_1eye_1_1_array2_d_1a52d1f18ca44415c75117053e923269d4"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0EN5mmind3eye7Array2DE" title="mmind::eye::Array2D::ElementData"><span class="n"><span class="pre">ElementData</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">data</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye7Array2D4dataEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the pointer to an element in the <a class="reference internal" href="#classmmind_1_1eye_1_1_array2_d"><span class="std std-ref">Array2D</span></a> object. The returned pointer will be invalidated after <a class="reference internal" href="#classmmind_1_1eye_1_1_array2_d_1a974304a942440bdc3ed269859686fae9"><span class="std std-ref">resize</span></a> or <a class="reference internal" href="#classmmind_1_1eye_1_1_array2_d_1aef4ebefbaa8655464d0403142b0e86e5"><span class="std std-ref">release</span></a> is called. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye7Array2DixENSt6size_tE">
+<span id="_CPPv3NK5mmind3eye7Array2DixENSt6size_tE"></span><span id="_CPPv2NK5mmind3eye7Array2DixENSt6size_tE"></span><span id="mmind::eye::Array2D::subscript-operator__std::sC"></span><span class="target" id="classmmind_1_1eye_1_1_array2_d_1a529f0f0633adcddbf480f517450eef7a"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0EN5mmind3eye7Array2DE" title="mmind::eye::Array2D::ElementData"><span class="n"><span class="pre">ElementData</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">[]</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">n</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye7Array2DixENSt6size_tE" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns a reference to the constant element with the specified index in the <a class="reference internal" href="#classmmind_1_1eye_1_1_array2_d"><span class="std std-ref">Array2D</span></a> object using the operator []. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>n</strong> – <strong>[in]</strong> The index of an element. An exception is thrown if the input n is greater than <a class="reference internal" href="#classmmind_1_1eye_1_1_array2_d_1acfa2f7369652956ed87f3ea76cc636f2"><span class="std std-ref">width</span></a> * <a class="reference internal" href="#classmmind_1_1eye_1_1_array2_d_1a1434e41d959889662e10da4df7a99ac3"><span class="std std-ref">height</span></a>. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye7Array2DixENSt6size_tE">
+<span id="_CPPv3N5mmind3eye7Array2DixENSt6size_tE"></span><span id="_CPPv2N5mmind3eye7Array2DixENSt6size_tE"></span><span id="mmind::eye::Array2D::subscript-operator__std::s"></span><span class="target" id="classmmind_1_1eye_1_1_array2_d_1a1f3ed1cd0caf87e1e32f8df1903e6413"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0EN5mmind3eye7Array2DE" title="mmind::eye::Array2D::ElementData"><span class="n"><span class="pre">ElementData</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">[]</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye7Array2DixENSt6size_tE" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns a reference to the constant element with the specified index in the <a class="reference internal" href="#classmmind_1_1eye_1_1_array2_d"><span class="std std-ref">Array2D</span></a> object using the operator []. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>n</strong> – <strong>[in]</strong> The index of an element. An exception is thrown if the input n is greater than <a class="reference internal" href="#classmmind_1_1eye_1_1_array2_d_1acfa2f7369652956ed87f3ea76cc636f2"><span class="std std-ref">width</span></a> * <a class="reference internal" href="#classmmind_1_1eye_1_1_array2_d_1a1434e41d959889662e10da4df7a99ac3"><span class="std std-ref">height</span></a>. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye7Array2D2atE8uint32_t8uint32_t">
+<span id="_CPPv3NK5mmind3eye7Array2D2atE8uint32_t8uint32_t"></span><span id="_CPPv2NK5mmind3eye7Array2D2atE8uint32_t8uint32_t"></span><span id="mmind::eye::Array2D::at__uint32_t.uint32_tC"></span><span class="target" id="classmmind_1_1eye_1_1_array2_d_1a693d5057514b2dcd99e5858c30ab32ff"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0EN5mmind3eye7Array2DE" title="mmind::eye::Array2D::ElementData"><span class="n"><span class="pre">ElementData</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">at</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">row</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">col</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye7Array2D2atE8uint32_t8uint32_t" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns a reference to the constant element at the specified row and column in the <a class="reference internal" href="#classmmind_1_1eye_1_1_array2_d"><span class="std std-ref">Array2D</span></a> object. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>row</strong> – <strong>[in]</strong> The index along the height dimension. An exception is thrown if the input row is greater than <a class="reference internal" href="#classmmind_1_1eye_1_1_array2_d_1acfa2f7369652956ed87f3ea76cc636f2"><span class="std std-ref">width</span></a>. </p></li>
+<li><p><strong>col</strong> – <strong>[in]</strong> The index along the width dimension. An exception is thrown if the input col is greater than <a class="reference internal" href="#classmmind_1_1eye_1_1_array2_d_1a1434e41d959889662e10da4df7a99ac3"><span class="std std-ref">height</span></a>. </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye7Array2D2atE8uint32_t8uint32_t">
+<span id="_CPPv3N5mmind3eye7Array2D2atE8uint32_t8uint32_t"></span><span id="_CPPv2N5mmind3eye7Array2D2atE8uint32_t8uint32_t"></span><span id="mmind::eye::Array2D::at__uint32_t.uint32_t"></span><span class="target" id="classmmind_1_1eye_1_1_array2_d_1ac65e7323055100ec4ada14cbd399db4f"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0EN5mmind3eye7Array2DE" title="mmind::eye::Array2D::ElementData"><span class="n"><span class="pre">ElementData</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">at</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">row</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">col</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye7Array2D2atE8uint32_t8uint32_t" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns a reference to the element at the specified row and column in the <a class="reference internal" href="#classmmind_1_1eye_1_1_array2_d"><span class="std std-ref">Array2D</span></a> object. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>row</strong> – The index along the height dimension. An exception is thrown if the input row is greater than <a class="reference internal" href="#classmmind_1_1eye_1_1_array2_d_1acfa2f7369652956ed87f3ea76cc636f2"><span class="std std-ref">width</span></a>. </p></li>
+<li><p><strong>col</strong> – The index along the width dimension. An exception is thrown if the input col is greater than <a class="reference internal" href="#classmmind_1_1eye_1_1_array2_d_1a1434e41d959889662e10da4df7a99ac3"><span class="std std-ref">height</span></a>. </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye7Array2D5cloneEv">
+<span id="_CPPv3NK5mmind3eye7Array2D5cloneEv"></span><span id="_CPPv2NK5mmind3eye7Array2D5cloneEv"></span><span id="mmind::eye::Array2D::cloneC"></span><span class="target" id="classmmind_1_1eye_1_1_array2_d_1a91bcbcb383facb4bc8a6b94f954b6634"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0EN5mmind3eye7Array2DE" title="mmind::eye::Array2D"><span class="n"><span class="pre">Array2D</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0EN5mmind3eye7Array2DE" title="mmind::eye::Array2D::ElementData"><span class="n"><span class="pre">ElementData</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clone</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye7Array2D5cloneEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Creates a deep copy of the <a class="reference internal" href="#classmmind_1_1eye_1_1_array2_d"><span class="std std-ref">Array2D</span></a> object. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye7Array2D6resizeE6size_t6size_t">
+<span id="_CPPv3N5mmind3eye7Array2D6resizeE6size_t6size_t"></span><span id="_CPPv2N5mmind3eye7Array2D6resizeE6size_t6size_t"></span><span id="mmind::eye::Array2D::resize__s.s"></span><span class="target" id="classmmind_1_1eye_1_1_array2_d_1a974304a942440bdc3ed269859686fae9"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">resize</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">width</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">height</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye7Array2D6resizeE6size_t6size_t" title="Link to this definition"></a><br /></dt>
+<dd><p>Changes the size of the <a class="reference internal" href="#classmmind_1_1eye_1_1_array2_d"><span class="std std-ref">Array2D</span></a> object. It destroys the existing data and reallocates memory according to the new size, if the new size is different from the old size. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>width</strong> – <strong>[in]</strong> The new width of the <a class="reference internal" href="#classmmind_1_1eye_1_1_array2_d"><span class="std std-ref">Array2D</span></a> object. </p></li>
+<li><p><strong>height</strong> – <strong>[in]</strong> The new height of the <a class="reference internal" href="#classmmind_1_1eye_1_1_array2_d"><span class="std std-ref">Array2D</span></a> object. </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye7Array2D7releaseEv">
+<span id="_CPPv3N5mmind3eye7Array2D7releaseEv"></span><span id="_CPPv2N5mmind3eye7Array2D7releaseEv"></span><span id="mmind::eye::Array2D::release"></span><span class="target" id="classmmind_1_1eye_1_1_array2_d_1aef4ebefbaa8655464d0403142b0e86e5"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">release</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye7Array2D7releaseEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Deallocates the data in the <a class="reference internal" href="#classmmind_1_1eye_1_1_array2_d"><span class="std std-ref">Array2D</span></a> object. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Shared Contents" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="common_types.html" class="btn btn-neutral float-right" title="Common Types" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

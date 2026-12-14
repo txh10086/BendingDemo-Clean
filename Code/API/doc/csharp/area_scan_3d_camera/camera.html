@@ -1,0 +1,657 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Camera &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Camera Event" href="camera_event.html" />
+    <link rel="prev" title="Industrial 3D Camera" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../cpp/index.html">C++ Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">C# Documentation</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Industrial 3D Camera</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Camera</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#class-MMind.Eye.Camera"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::Camera</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Camera.Camera"><code class="docutils literal notranslate"><span class="pre">Camera()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Camera.Connect"><code class="docutils literal notranslate"><span class="pre">Connect()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Camera.Disconnect"><code class="docutils literal notranslate"><span class="pre">Disconnect()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Camera.SetHeartbeatInterval"><code class="docutils literal notranslate"><span class="pre">SetHeartbeatInterval()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Camera.GetCameraInfo"><code class="docutils literal notranslate"><span class="pre">GetCameraInfo()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Camera.GetCameraStatus"><code class="docutils literal notranslate"><span class="pre">GetCameraStatus()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Camera.GetCameraIntrinsics"><code class="docutils literal notranslate"><span class="pre">GetCameraIntrinsics()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Camera.GetCameraResolutions"><code class="docutils literal notranslate"><span class="pre">GetCameraResolutions()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Camera.CurrentUserSet"><code class="docutils literal notranslate"><span class="pre">CurrentUserSet()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Camera.UserSetManager"><code class="docutils literal notranslate"><span class="pre">UserSetManager()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Camera.Capture3D"><code class="docutils literal notranslate"><span class="pre">Capture3D()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Camera.Capture3DWithNormal"><code class="docutils literal notranslate"><span class="pre">Capture3DWithNormal()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Camera.Capture2D"><code class="docutils literal notranslate"><span class="pre">Capture2D()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Camera.CaptureDepthSource2D"><code class="docutils literal notranslate"><span class="pre">CaptureDepthSource2D()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Camera.Capture2DAnd3D"><code class="docutils literal notranslate"><span class="pre">Capture2DAnd3D()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Camera.CaptureDepthSource2DAnd3D"><code class="docutils literal notranslate"><span class="pre">CaptureDepthSource2DAnd3D()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Camera.Capture2DAnd3DWithNormal"><code class="docutils literal notranslate"><span class="pre">Capture2DAnd3DWithNormal()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Camera.captureStereo2D"><code class="docutils literal notranslate"><span class="pre">captureStereo2D()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Camera.SetPointCloudUnit"><code class="docutils literal notranslate"><span class="pre">SetPointCloudUnit()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Camera.GetPointCloudUnit"><code class="docutils literal notranslate"><span class="pre">GetPointCloudUnit()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Camera.saveVirtualDeviceFile"><code class="docutils literal notranslate"><span class="pre">saveVirtualDeviceFile()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Camera.DiscoverCameras"><code class="docutils literal notranslate"><span class="pre">DiscoverCameras()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="camera_event.html">Camera Event</a></li>
+<li class="toctree-l3"><a class="reference internal" href="camera_properties.html">Camera Properties</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_2d.html">Frame2D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_3d.html">Frame3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_2d_and_3d.html">Frame2DAnd3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hand_eye_calibration.html">Hand-Eye Calibration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mapping_2d_to_depth.html">Mapping2DToDepth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="point_cloud_transformation.html">PointCloudTransformation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parameters/index.html">Industrial 3D Camera Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../profiler/index.html">3D Laser Profiler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/README.html">Mech-Eye API C# Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">C# Documentation</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Industrial 3D Camera</a></li>
+      <li class="breadcrumb-item active">Camera</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="camera">
+<h1>Camera<a class="headerlink" href="#camera" title="Link to this heading"></a></h1>
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.Camera">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.Camera</span></span><a class="headerlink" href="#class-MMind.Eye.Camera" title="Link to this definition"></a></dt>
+<dd><p>Operates the camera. Use <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_camera_1a0794636feea7b2eb9e75066f815eebbe"><span class="std std-ref">MMind.Eye.Camera.Connect(MMind.Eye.CameraInfo, uint)</span></a> and <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_camera_1a2f15ee1fd178441451e1e2e31da759fc"><span class="std std-ref">MMind.Eye.Camera.Connect(string, uint)</span></a> to connect an available camera, and then call the corresponding methods to perform data acquisition, configure parameters, and so on. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Camera.Camera">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_1a1e2628210ab9f0e28477f86df1deba1e"></span><span class="sig-name descname"><span class="pre">Camera</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Camera.Camera" title="Link to this definition"></a></dt>
+<dd><p>Constructor. </p>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_1af6eba4b501da1370c47452ecefbbf96c"></span><span class="sig-name descname"><span class="pre">Camera</span></span> <span class="sig-paren">(</span><a class="reference internal" href="#class-MMind.Eye.Camera" title="C# class: MMind.Eye.Camera"><span class="pre">Camera</span></a> <em><span class="pre">other</span></em><span class="sig-paren">)</span></dt>
+<dd><p>Copy constructor. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param other<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_camera"><span class="std std-ref">Camera</span></a> instance</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Camera.Connect">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_1a0794636feea7b2eb9e75066f815eebbe"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">Connect</span></span> <span class="sig-paren">(</span><a class="reference internal" href="camera_properties.html#class-MMind.Eye.CameraInfo" title="C# class: MMind.Eye.CameraInfo"><span class="pre">CameraInfo</span></a> <em><span class="pre">info</span></em>, <span class="pre">uint</span> <em><span class="pre">timeoutMs</span></em><em> <span class="pre">=</span> <span class="pre">5000</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Camera.Connect" title="Link to this definition"></a></dt>
+<dd><p>Connects to a camera using <a class="reference internal" href="camera_properties.html#class_m_mind_1_1_eye_1_1_camera_info"><span class="std std-ref">CameraInfo</span></a></p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param info<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The information of the camera to be connected. You can use <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_camera_1a21201776736a9a82d3d68c489403c735"><span class="std std-ref">MMind.Eye.Camera.DiscoverCameras</span></a> to discover all available cameras.</p>
+</dd>
+<dt class="field-even">Param timeoutMs<span class="colon">:</span></dt>
+<dd class="field-even"><p>The timeout period (in ms) for connecting to a camera. If the camera connection does not succeed after the timeout period has passed, this method returns <a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a>.</p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a>: Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a0761564fe69e3b7ddcb8497d1a4f9ecd"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_INPUT_ERROR</span></a>: IP address format error.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a>: IP address not corresponding to an available device.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ac23ed915f3307154e20b36347f087216"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_NO_SUPPORT_ERROR</span></a>: Not supported camera model or firmware version.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a>: Timeout error.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_1a2f15ee1fd178441451e1e2e31da759fc"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">Connect</span></span> <span class="sig-paren">(</span><span class="pre">string</span> <em><span class="pre">ipAddress</span></em>, <span class="pre">uint</span> <em><span class="pre">timeoutMs</span></em><em> <span class="pre">=</span> <span class="pre">5000</span></em><span class="sig-paren">)</span></dt>
+<dd><p>Connects to a camera using the IP address. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param ipAddress<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The IP address of the camera to be connected. The format of a valid IP address: 100.100.1.1.</p>
+</dd>
+<dt class="field-even">Param timeoutMs<span class="colon">:</span></dt>
+<dd class="field-even"><p>The timeout period (in ms) for connecting to a camera. If the camera connection does not succeed after the timeout period has passed, this method returns <a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a>.</p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a>: Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a0761564fe69e3b7ddcb8497d1a4f9ecd"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_INPUT_ERROR</span></a>: IP address format error.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a>: IP address not corresponding to an available device.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ac23ed915f3307154e20b36347f087216"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_NO_SUPPORT_ERROR</span></a>: Not supported camera model or firmware version.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a>: Timeout error.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Camera.Disconnect">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_1a236b0f4a9f86b0e09e046488be1d1fa7"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">Disconnect</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Camera.Disconnect" title="Link to this definition"></a></dt>
+<dd><p>Disconnects from the camera and releases the associated resources. </p>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Camera.SetHeartbeatInterval">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_1ab39204088c88ce7b520b9dbdb27dc6df"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">SetHeartbeatInterval</span></span> <span class="sig-paren">(</span><span class="pre">uint</span> <em><span class="pre">timeIntervalMs</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Camera.SetHeartbeatInterval" title="Link to this definition"></a></dt>
+<dd><p>Sets the time interval at which the client sends periodic heartbeat messages to the camera side. The default time interval is 10s. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param timeIntervalMs<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The time interval for periodic sending heartbeat messages in milliseconds.The valid setting range is from 1s to 3600s.</p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a>: Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a>: Invalid camera handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a>: <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_camera"><span class="std std-ref">Camera</span></a> disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aea3209b3bdc49c159e2535dd008fe36b"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_OUT_OF_RANGE_ERROR</span></a>: Invalid parameter input</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Camera.GetCameraInfo">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_1aef97f629b12ad6eb062d1b3767cea163"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetCameraInfo</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="camera_properties.html#class-MMind.Eye.CameraInfo" title="C# class: MMind.Eye.CameraInfo"><span class="pre">CameraInfo</span></a> <em><span class="pre">info</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Camera.GetCameraInfo" title="Link to this definition"></a></dt>
+<dd><p>Gets the basic information of the camera, such as the model, serial number, firmware version, and IP configuration. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param info<span class="colon">:</span></dt>
+<dd class="field-odd"><p>See <a class="reference internal" href="camera_properties.html#class_m_mind_1_1_eye_1_1_camera_info"><span class="std std-ref">MMind.Eye.CameraInfo</span></a> for details.</p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a>: Success,<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a>: Invalid camera handle,<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a>: <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_camera"><span class="std std-ref">Camera</span></a> disconnected.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Camera.GetCameraStatus">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_1a0993785154f65297a5fd774d30ec73ec"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetCameraStatus</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="camera_properties.html#struct-MMind.Eye.CameraStatus" title="C# struct: MMind.Eye.CameraStatus"><span class="pre">CameraStatus</span></a> <em><span class="pre">cameraStatus</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Camera.GetCameraStatus" title="Link to this definition"></a></dt>
+<dd><p>Gets various statuses of the camera. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param cameraStatus<span class="colon">:</span></dt>
+<dd class="field-odd"><p>See <a class="reference internal" href="camera_properties.html#struct_m_mind_1_1_eye_1_1_camera_status"><span class="std std-ref">MMind.Eye.CameraStatus</span></a> for details.</p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a>: Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a>: Invalid camera handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a>: <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_camera"><span class="std std-ref">Camera</span></a> disconnected.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Camera.GetCameraIntrinsics">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_1ac0f9a6ba0674ba71a4c558f9ca56fcf5"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetCameraIntrinsics</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="camera_properties.html#struct-MMind.Eye.CameraIntrinsics" title="C# struct: MMind.Eye.CameraIntrinsics"><span class="pre">CameraIntrinsics</span></a> <em><span class="pre">intrinsics</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Camera.GetCameraIntrinsics" title="Link to this definition"></a></dt>
+<dd><p>Gets the camera intrinsic parameters. The camera intrinsic parameters include the intrinsic parameters of the texture 2D camera and the intrinsic parameters of the depth 2D camera(s) based on the pinhole camera model, which correspond to the 2D and 3D capture results <a class="reference internal" href="frame_2d.html#class_m_mind_1_1_eye_1_1_frame2_d"><span class="std std-ref">MMind.Eye.Frame2D</span></a> and <a class="reference internal" href="frame_3d.html#class_m_mind_1_1_eye_1_1_frame3_d"><span class="std std-ref">MMind.Eye.Frame3D</span></a>.The camera intrinsic parameters also include the transformation relationship between the texture 2D camera and depth 2D camera(s). </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param intrinsics<span class="colon">:</span></dt>
+<dd class="field-odd"><p>See <a class="reference internal" href="camera_properties.html#struct_m_mind_1_1_eye_1_1_camera_intrinsics"><span class="std std-ref">MMind.Eye.CameraIntrinsics</span></a> for details.</p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a>: Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a>: Invalid camera handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a>: <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_camera"><span class="std std-ref">Camera</span></a> disconnected.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Camera.GetCameraResolutions">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_1a13b176662eb9e86084c1e2f66896d9dc"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetCameraResolutions</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="camera_properties.html#class-MMind.Eye.CameraResolutions" title="C# class: MMind.Eye.CameraResolutions"><span class="pre">CameraResolutions</span></a> <em><span class="pre">resolutions</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Camera.GetCameraResolutions" title="Link to this definition"></a></dt>
+<dd><p>Gets the image resolutions of the camera. Two image resolutions are provided, 2D image (texture) and depth map, which correspond to the 2D and 3D capture results <a class="reference internal" href="frame_2d.html#class_m_mind_1_1_eye_1_1_frame2_d"><span class="std std-ref">MMind.Eye.Frame2D</span></a> and <a class="reference internal" href="frame_3d.html#class_m_mind_1_1_eye_1_1_frame3_d"><span class="std std-ref">MMind.Eye.Frame3D</span></a>. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param resolutions<span class="colon">:</span></dt>
+<dd class="field-odd"><p>See <a class="reference internal" href="camera_properties.html#class_m_mind_1_1_eye_1_1_camera_resolutions"><span class="std std-ref">MMind.Eye.CameraResolutions</span></a> for details.</p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a>: Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a>: Invalid camera handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a>: <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_camera"><span class="std std-ref">Camera</span></a> disconnected.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Camera.CurrentUserSet">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_1af962b7448f615cfcf1e59ddddb8b82f3"></span><a class="reference internal" href="../general/user_set.html#class-MMind.Eye.UserSet" title="C# class: MMind.Eye.UserSet"><span class="pre">UserSet</span></a> <span class="sig-name descname"><span class="pre">CurrentUserSet</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Camera.CurrentUserSet" title="Link to this definition"></a></dt>
+<dd><p>Gets the <a class="reference internal" href="../general/user_set.html#class_m_mind_1_1_eye_1_1_user_set"><span class="std std-ref">MMind.Eye.UserSet</span></a> currently in use. Through <a class="reference internal" href="../general/user_set.html#class_m_mind_1_1_eye_1_1_user_set"><span class="std std-ref">MMind.Eye.UserSet</span></a> , you can access all parameters of the camera related to 2D and 3D acquisition. You can also use <a class="reference internal" href="../general/user_set.html#class_m_mind_1_1_eye_1_1_user_set"><span class="std std-ref">MMind.Eye.UserSet</span></a> to directly set and get the parameter values instead of using <a class="reference internal" href="../general/parameter.html#class_m_mind_1_1_eye_1_1_parameter"><span class="std std-ref">MMind.Eye.Parameter</span></a> interface. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p>See <a class="reference internal" href="../general/user_set.html#class_m_mind_1_1_eye_1_1_user_set"><span class="std std-ref">MMind.Eye.UserSet</span></a> for details.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Camera.UserSetManager">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_1aa9c63ec0d6db00ec65609a1b0a836525"></span><a class="reference internal" href="../general/user_set_manager.html#class-MMind.Eye.UserSetManager" title="C# class: MMind.Eye.UserSetManager"><span class="pre">UserSetManager</span></a> <span class="sig-name descname"><span class="pre">UserSetManager</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Camera.UserSetManager" title="Link to this definition"></a></dt>
+<dd><p>Gets the <a class="reference internal" href="../general/user_set_manager.html#class_m_mind_1_1_eye_1_1_user_set_manager"><span class="std std-ref">MMind.Eye.UserSetManager</span></a> of the camera. <a class="reference internal" href="../general/user_set_manager.html#class_m_mind_1_1_eye_1_1_user_set_manager"><span class="std std-ref">MMind.Eye.UserSetManager</span></a> provides various operations for managing all user sets saved in the camera, including adding and deleting user. sets and selecting the user set to be used. It also provides the methods for saving all user sets to a JSON file and load all user sets from a JSON file. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p>See <a class="reference internal" href="../general/user_set_manager.html#class_m_mind_1_1_eye_1_1_user_set_manager"><span class="std std-ref">MMind.Eye.UserSetManager</span></a> for details.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Camera.Capture3D">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_1ae5a2c05e2c356c4bfa58e46b77744d9e"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">Capture3D</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="frame_3d.html#class-MMind.Eye.Frame3D" title="C# class: MMind.Eye.Frame3D"><span class="pre">Frame3D</span></a> <em><span class="pre">frame3D</span></em>, <span class="pre">uint</span> <em><span class="pre">timeoutMs</span></em><em> <span class="pre">=</span> <span class="pre">5000</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Camera.Capture3D" title="Link to this definition"></a></dt>
+<dd><p>Projects structured light and captures a single 3D frame. 3D information is computed on the camera. The result is retrieved after the computation is completed. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param frame3D<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The capture result. See <a class="reference internal" href="frame_3d.html#class_m_mind_1_1_eye_1_1_frame3_d"><span class="std std-ref">MMind.Eye.Frame3D</span></a> for details.</p>
+</dd>
+<dt class="field-even">Param timeoutMs<span class="colon">:</span></dt>
+<dd class="field-even"><p>The timeout period (in ms) for the capturing process. If no data is received within the timeout period, this method returns <a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a>.</p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a>: Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a>: Invalid camera handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a>: <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_camera"><span class="std std-ref">Camera</span></a> disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aa65484c0792e8b56f919766d5e6272ed"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_NO_DATA_ERROR</span></a>: No frame data obtained. Some error may have occurred on the device.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ac23ed915f3307154e20b36347f087216"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_NO_SUPPORT_ERROR</span></a>Not supported camera model.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a>Timeout error.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Camera.Capture3DWithNormal">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_1a0090c45ed9685588a7109c644ebfff53"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">Capture3DWithNormal</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="frame_3d.html#class-MMind.Eye.Frame3D" title="C# class: MMind.Eye.Frame3D"><span class="pre">Frame3D</span></a> <em><span class="pre">frame3D</span></em>, <span class="pre">uint</span> <em><span class="pre">timeoutMs</span></em><em> <span class="pre">=</span> <span class="pre">10000</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Camera.Capture3DWithNormal" title="Link to this definition"></a></dt>
+<dd><p>Projects structured light and captures a single 3D frame. 3D information and normal vector are computed on the camera. The result is retrieved after the computation is completed. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param frame3D<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The capture result. See <a class="reference internal" href="frame_3d.html#class_m_mind_1_1_eye_1_1_frame3_d"><span class="std std-ref">MMind.Eye.Frame3D</span></a> for details.</p>
+</dd>
+<dt class="field-even">Param timeoutMs<span class="colon">:</span></dt>
+<dd class="field-even"><p>The timeout period (in ms) for the capturing process. If no data is received within the timeout period, this method returns <a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a>.</p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a>: Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a>: Invalid camera handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a>: <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_camera"><span class="std std-ref">Camera</span></a> disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aa65484c0792e8b56f919766d5e6272ed"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_NO_DATA_ERROR</span></a>: No frame data obtained. Some error may have occurred on the device.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ac23ed915f3307154e20b36347f087216"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_NO_SUPPORT_ERROR</span></a>Not supported camera model.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a>Timeout error.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Camera.Capture2D">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_1a32885212645be36615324d87e6c7e5a1"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">Capture2D</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="frame_2d.html#class-MMind.Eye.Frame2D" title="C# class: MMind.Eye.Frame2D"><span class="pre">Frame2D</span></a> <em><span class="pre">frame2D</span></em>, <span class="pre">uint</span> <em><span class="pre">timeoutMs</span></em><em> <span class="pre">=</span> <span class="pre">5000</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Camera.Capture2D" title="Link to this definition"></a></dt>
+<dd><p>Captures a single 2D frame using the 2D camera in the 3D camera. The result is retrieved after the capture is completed. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param frame2D<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The capture result. See <a class="reference internal" href="frame_2d.html#class_m_mind_1_1_eye_1_1_frame2_d"><span class="std std-ref">MMind.Eye.Frame2D</span></a> for details.</p>
+</dd>
+<dt class="field-even">Param timeoutMs<span class="colon">:</span></dt>
+<dd class="field-even"><p>The timeout period (in ms) for the capturing process. If no data is received within the timeout period, this method returns <a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a>.</p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a>: Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a>: Invalid camera handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a>: <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_camera"><span class="std std-ref">Camera</span></a> disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aa65484c0792e8b56f919766d5e6272ed"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_NO_DATA_ERROR</span></a>: No frame data obtained. Some error may have occurred on the device.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ac23ed915f3307154e20b36347f087216"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_NO_SUPPORT_ERROR</span></a>Not supported camera model.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a>Timeout error.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Camera.CaptureDepthSource2D">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_1aa03d1ca46b8568b243a32a0bda23c5d2"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">CaptureDepthSource2D</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="frame_2d.html#class-MMind.Eye.Frame2D" title="C# class: MMind.Eye.Frame2D"><span class="pre">Frame2D</span></a> <em><span class="pre">frame2D</span></em>, <span class="pre">uint</span> <em><span class="pre">timeoutMs</span></em><em> <span class="pre">=</span> <span class="pre">5000</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Camera.CaptureDepthSource2D" title="Link to this definition"></a></dt>
+<dd><p>Captures a single depth-source 2D frame. This method is only available for camera models that provide a dedicated depth-source 2D image. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param frame2D<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The capture result. See <a class="reference internal" href="frame_2d.html#class_m_mind_1_1_eye_1_1_frame2_d"><span class="std std-ref">MMind.Eye.Frame2D</span></a> for details.</p>
+</dd>
+<dt class="field-even">Param timeoutMs<span class="colon">:</span></dt>
+<dd class="field-even"><p>The timeout period (in ms) for the capturing process. If no data is received within the timeout period, this method returns <a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a>.</p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a>: Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a>: Invalid camera handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a>: <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_camera"><span class="std std-ref">Camera</span></a> disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aa65484c0792e8b56f919766d5e6272ed"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_NO_DATA_ERROR</span></a>: No frame data obtained. Some error may have occurred on the device.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ac23ed915f3307154e20b36347f087216"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_NO_SUPPORT_ERROR</span></a>: Not supported camera model or firmware version.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a>: Timeout error.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Camera.Capture2DAnd3D">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_1aa765e0da465a8df1256b196f155a2158"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">Capture2DAnd3D</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="frame_2d_and_3d.html#class-MMind.Eye.Frame2DAnd3D" title="C# class: MMind.Eye.Frame2DAnd3D"><span class="pre">Frame2DAnd3D</span></a> <em><span class="pre">frame2DAnd3D</span></em>, <span class="pre">uint</span> <em><span class="pre">timeoutMs</span></em><em> <span class="pre">=</span> <span class="pre">10000</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Camera.Capture2DAnd3D" title="Link to this definition"></a></dt>
+<dd><p>Simultaneously captures a single 2D frame and 3D frame. 3D information is computed on the camera. Both 2D and 3D capture results are retrieved after the capturing and computation processes are completed. Using this method, you can easily generate the textured point cloud from both 2D and 3D data. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param frame2DAnd3D<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The capture result containing <a class="reference internal" href="frame_2d.html#class_m_mind_1_1_eye_1_1_frame2_d"><span class="std std-ref">MMind.Eye.Frame2D</span></a> and <a class="reference internal" href="frame_3d.html#class_m_mind_1_1_eye_1_1_frame3_d"><span class="std std-ref">MMind.Eye.Frame3D</span></a>. See <a class="reference internal" href="frame_2d_and_3d.html#class_m_mind_1_1_eye_1_1_frame2_d_and3_d"><span class="std std-ref">MMind.Eye.Frame2DAnd3D</span></a> for details.</p>
+</dd>
+<dt class="field-even">Param timeoutMs<span class="colon">:</span></dt>
+<dd class="field-even"><p>The timeout period (in ms) for the capturing process. If no data is received within the timeout period, this method returns <a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a>.</p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a>: Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a>: Invalid camera handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a>: <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_camera"><span class="std std-ref">Camera</span></a> disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aa65484c0792e8b56f919766d5e6272ed"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_NO_DATA_ERROR</span></a>: No frame data obtained. Some error may have occurred on the device.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ac23ed915f3307154e20b36347f087216"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_NO_SUPPORT_ERROR</span></a>Not supported camera model.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a>Timeout error.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Camera.CaptureDepthSource2DAnd3D">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_1a37dc71989bf0559e25b1637a12fa2d9f"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">CaptureDepthSource2DAnd3D</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="frame_2d_and_3d.html#class-MMind.Eye.Frame2DAnd3D" title="C# class: MMind.Eye.Frame2DAnd3D"><span class="pre">Frame2DAnd3D</span></a> <em><span class="pre">frame2DAnd3D</span></em>, <span class="pre">uint</span> <em><span class="pre">timeoutMs</span></em><em> <span class="pre">=</span> <span class="pre">10000</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Camera.CaptureDepthSource2DAnd3D" title="Link to this definition"></a></dt>
+<dd><p>Simultaneously captures a single depth-source 2D frame and 3D frame. This method is only available for camera models that provide a dedicated depth-source 2D image. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param frame2DAnd3D<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The capture result containing <a class="reference internal" href="frame_2d.html#class_m_mind_1_1_eye_1_1_frame2_d"><span class="std std-ref">MMind.Eye.Frame2D</span></a> and <a class="reference internal" href="frame_3d.html#class_m_mind_1_1_eye_1_1_frame3_d"><span class="std std-ref">MMind.Eye.Frame3D</span></a>. See <a class="reference internal" href="frame_2d_and_3d.html#class_m_mind_1_1_eye_1_1_frame2_d_and3_d"><span class="std std-ref">MMind.Eye.Frame2DAnd3D</span></a> for details.</p>
+</dd>
+<dt class="field-even">Param timeoutMs<span class="colon">:</span></dt>
+<dd class="field-even"><p>The timeout period (in ms) for the capturing process. If no data is received within the timeout period, this method returns <a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a>.</p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a>: Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a>: Invalid camera handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a>: <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_camera"><span class="std std-ref">Camera</span></a> disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aa65484c0792e8b56f919766d5e6272ed"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_NO_DATA_ERROR</span></a>: No frame data obtained. Some error may have occurred on the device.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ac23ed915f3307154e20b36347f087216"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_NO_SUPPORT_ERROR</span></a>: Not supported camera model or firmware version.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a>: Timeout error.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Camera.Capture2DAnd3DWithNormal">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_1a51ef5d02f2374bb80110385155a1a822"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">Capture2DAnd3DWithNormal</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="frame_2d_and_3d.html#class-MMind.Eye.Frame2DAnd3D" title="C# class: MMind.Eye.Frame2DAnd3D"><span class="pre">Frame2DAnd3D</span></a> <em><span class="pre">frame2DAnd3D</span></em>, <span class="pre">uint</span> <em><span class="pre">timeoutMs</span></em><em> <span class="pre">=</span> <span class="pre">15000</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Camera.Capture2DAnd3DWithNormal" title="Link to this definition"></a></dt>
+<dd><p>Simultaneously captures a single 2D frame and 3D frame. 3D information and normal vector are computed on the camera. Both 2D and 3D capture results are retrieved after the capturing and computation processes are completed. Using this method, you can easily generate the texture point cloud from both 2D and 3D data. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param frame2DAnd3D<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The capture result containing <a class="reference internal" href="frame_2d.html#class_m_mind_1_1_eye_1_1_frame2_d"><span class="std std-ref">MMind.Eye.Frame2D</span></a> and <a class="reference internal" href="frame_3d.html#class_m_mind_1_1_eye_1_1_frame3_d"><span class="std std-ref">MMind.Eye.Frame3D</span></a>. See <a class="reference internal" href="frame_2d_and_3d.html#class_m_mind_1_1_eye_1_1_frame2_d_and3_d"><span class="std std-ref">MMind.Eye.Frame2DAnd3D</span></a> for details.</p>
+</dd>
+<dt class="field-even">Param timeoutMs<span class="colon">:</span></dt>
+<dd class="field-even"><p>The timeout period (in ms) for the capturing process. If no data is received within the timeout period, this method returns <a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a>.</p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a>: Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a>: Invalid camera handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a>: <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_camera"><span class="std std-ref">Camera</span></a> disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aa65484c0792e8b56f919766d5e6272ed"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_NO_DATA_ERROR</span></a>: No frame data obtained. Some error may have occurred on the device.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ac23ed915f3307154e20b36347f087216"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_NO_SUPPORT_ERROR</span></a>Not supported camera model.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a>Timeout error.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Camera.captureStereo2D">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_1a9dddd0af03f4df8e602301d90d39fc50"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">captureStereo2D</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="frame_2d.html#class-MMind.Eye.Frame2D" title="C# class: MMind.Eye.Frame2D"><span class="pre">Frame2D</span></a> <em><span class="pre">left</span></em>, <em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="frame_2d.html#class-MMind.Eye.Frame2D" title="C# class: MMind.Eye.Frame2D"><span class="pre">Frame2D</span></a> <em><span class="pre">right</span></em>, <span class="pre">bool</span> <em><span class="pre">isRectified</span></em><em> <span class="pre">=</span> <span class="pre">false</span></em>, <span class="pre">uint</span> <em><span class="pre">timeoutMs</span></em><em> <span class="pre">=</span> <span class="pre">5000</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Camera.captureStereo2D" title="Link to this definition"></a></dt>
+<dd><p>Since V2.2.1. Captures the 2D images from both 2D cameras in the 3D camera. This method is only available for DEEP, LSR S, LSR L, and PRO XS. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<p>Different camera models have different parameters for adjusting the exposure of these 2D images. For DEEP, LSR S, and LSR L, adjust <a class="reference internal" href="parameters/scanning2d.html#class_m_mind_1_1_eye_1_1_scanning2_d_setting_1_1_depth_source_exposure_mode"><span class="std std-ref">MMind.Eye.Scanning2DSetting.DepthSourceExposureMode</span></a> and <a class="reference internal" href="parameters/scanning2d.html#class_m_mind_1_1_eye_1_1_scanning2_d_setting_1_1_depth_source_exposure_time"><span class="std std-ref">MMind.Eye.Scanning2DSetting.DepthSourceExposureTime</span></a>. For the other models, adjust <a class="reference internal" href="parameters/scanning2d.html#class_m_mind_1_1_eye_1_1_scanning2_d_setting_1_1_exposure_mode"><span class="std std-ref">MMind.Eye.Scanning2DSetting.ExposureMode</span></a> and <a class="reference internal" href="parameters/scanning2d.html#class_m_mind_1_1_eye_1_1_scanning2_d_setting_1_1_exposure_time"><span class="std std-ref">MMind.Eye.Scanning2DSetting.ExposureTime</span></a>. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param left<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The 2D image of the left 2D camera. See <a class="reference internal" href="frame_2d.html#class_m_mind_1_1_eye_1_1_frame2_d"><span class="std std-ref">MMind.Eye.Frame2D</span></a> for details.</p>
+</dd>
+<dt class="field-even">Param right<span class="colon">:</span></dt>
+<dd class="field-even"><p>The 2D image of the right 2D camera. See <a class="reference internal" href="frame_2d.html#class_m_mind_1_1_eye_1_1_frame2_d"><span class="std std-ref">MMind.Eye.Frame2D</span></a> for details.</p>
+</dd>
+<dt class="field-odd">Param isRectified<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Whether to perform stereo rectification. After the rectification, The left image and the depth map are aligned pixel-to-pixel. If true, the rectified 2D images are returned. If false, the origin images are returned.</p>
+</dd>
+<dt class="field-even">Param timeoutMs<span class="colon">:</span></dt>
+<dd class="field-even"><p>The timeout period (in ms) for the capturing process. If no data is received within the timeout period, this method returns <a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a>.</p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a>: Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a>: Invalid camera handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a>: <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_camera"><span class="std std-ref">Camera</span></a> disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aa65484c0792e8b56f919766d5e6272ed"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_NO_DATA_ERROR</span></a>: No frame data obtained. Some error may have occurred on the device.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ac23ed915f3307154e20b36347f087216"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_NO_SUPPORT_ERROR</span></a>Not supported camera model or firmware version.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a>Timeout error.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Camera.SetPointCloudUnit">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_1a6fbfa22a0a3409300ae61314815a6c90"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">SetPointCloudUnit</span></span> <span class="sig-paren">(</span><span class="pre">CoordinateUnit</span> <em><span class="pre">unit</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Camera.SetPointCloudUnit" title="Link to this definition"></a></dt>
+<dd><p>Sets the unit of the point cloud. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param unit<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The new MMind.Eye.CoordinateUnit of the point cloud.</p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a>: Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a>: Invalid camera handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a>: <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_camera"><span class="std std-ref">Camera</span></a> disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aa65484c0792e8b56f919766d5e6272ed"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_NO_DATA_ERROR</span></a>: No frame data obtained. Some error may have occurred on the device.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ac23ed915f3307154e20b36347f087216"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_NO_SUPPORT_ERROR</span></a>Not supported camera model.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a>Timeout error.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Camera.GetPointCloudUnit">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_1a1f15202b2c5d1ca85c2449f14c010186"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetPointCloudUnit</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <span class="pre">CoordinateUnit</span> <em><span class="pre">unit</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Camera.GetPointCloudUnit" title="Link to this definition"></a></dt>
+<dd><p>Gets the current unit of the point cloud. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param unit<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The current MMind.Eye.CoordinateUnit of the point cloud.</p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a>: Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a>: Invalid camera handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a>: <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_camera"><span class="std std-ref">Camera</span></a> disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aa65484c0792e8b56f919766d5e6272ed"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_NO_DATA_ERROR</span></a>: No frame data obtained. Some error may have occurred on the device.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ac23ed915f3307154e20b36347f087216"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_NO_SUPPORT_ERROR</span></a>Not supported camera model.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a>Timeout error.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Camera.saveVirtualDeviceFile">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_1ae4646b8fb50e8128bb1ddda4bfff9a94"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">saveVirtualDeviceFile</span></span> <span class="sig-paren">(</span><span class="pre">string</span> <em><span class="pre">fileName</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Camera.saveVirtualDeviceFile" title="Link to this definition"></a></dt>
+<dd><p>Saves the acquired data, <a class="reference internal" href="../general/parameter.html#class_m_mind_1_1_eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> s, and <a class="reference internal" href="camera_properties.html#class_m_mind_1_1_eye_1_1_camera_info"><span class="std std-ref">CameraInfo</span></a> in an MRAW format file that can be loaded as a virtual device in Mech-Eye Viewer. </p>
+<p> </p>
+<p>Depending on the parameter settings and amount of data to be saved, it may take up to a few minutes to save the virtual device file. Please ensure that the file name is encoded in UTF-8 format. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param fileName<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The name of the MRAW file to be saved. You can add a path before the name to specify the path for saving the file.</p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a>: Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a>: Invalid camera handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a>: <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_camera"><span class="std std-ref">Camera</span></a> disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a>: Timeout error.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a4859108f8d287e65a4d73a4a563d03f1"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a>: Parse response error.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ae4b42c37d8482274ee235adb31a228b2"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_REPLY_WITH_ERROR</span></a>: There are errors in reply.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a4d8441d3beffc755327867afee80fc94"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_FILE_IO_ERROR</span></a>: Failed to create the virtual device file.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aa65484c0792e8b56f919766d5e6272ed"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_NO_DATA_ERROR</span></a>: No data available for saving.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Camera.DiscoverCameras">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_1a21201776736a9a82d3d68c489403c735"></span><a class="reference external" href="https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.List-1" title="C# type: msdn ~&gt; System.Collections.Generic.List"><span class="pre">List</span></a><span class="pre">&lt;</span><a class="reference internal" href="camera_properties.html#class-MMind.Eye.CameraInfo" title="C# class: MMind.Eye.CameraInfo"><span class="pre">CameraInfo</span></a><span class="pre">&gt;</span> <span class="sig-name descname"><span class="pre">DiscoverCameras</span></span> <span class="sig-paren">(</span><span class="pre">uint</span> <em><span class="pre">timeoutMs</span></em><em> <span class="pre">=</span> <span class="pre">5000</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Camera.DiscoverCameras" title="Link to this definition"></a></dt>
+<dd><p>Discovers all available cameras and returns the list of information of all available cameras. If a camera is not successfully discovered, please check the network connection and indicator lights on the camera. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param timeoutMs<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The timeout period (in ms) for discovering cameras. If no cameras are discovered after the timeout period has passed, this method returns an empty list.</p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p>The list of information of all available cameras.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Industrial 3D Camera" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="camera_event.html" class="btn btn-neutral float-right" title="Camera Event" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

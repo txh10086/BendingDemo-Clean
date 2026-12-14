@@ -1,0 +1,502 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profiler Event &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Profiler Info" href="profiler_info.html" />
+    <link rel="prev" title="Virtual Profiler" href="virtual_profiler.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../cpp/index.html">C++ Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../csharp/index.html">C# Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Python Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../area_scan_3d_camera/index.html">Industrial 3D Camera</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">3D Laser Profiler</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="profiler.html">Profiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="virtual_profiler.html">Virtual Profiler</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Profiler Event</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#init__"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#thisown"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#event_id"><code class="docutils literal notranslate"><span class="pre">event_id</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#event_name"><code class="docutils literal notranslate"><span class="pre">event_name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#timestamp"><code class="docutils literal notranslate"><span class="pre">timestamp</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id3"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id0"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id1"><code class="docutils literal notranslate"><span class="pre">event_name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id2"><code class="docutils literal notranslate"><span class="pre">event_id</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id5"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id4"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#name"><code class="docutils literal notranslate"><span class="pre">name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#type"><code class="docutils literal notranslate"><span class="pre">type</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#value"><code class="docutils literal notranslate"><span class="pre">value</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Type__UInt32"><code class="docutils literal notranslate"><span class="pre">Type__UInt32</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Type__Int32"><code class="docutils literal notranslate"><span class="pre">Type__Int32</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Type__Int64"><code class="docutils literal notranslate"><span class="pre">Type__Int64</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Type__Float"><code class="docutils literal notranslate"><span class="pre">Type__Float</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Type__Double"><code class="docutils literal notranslate"><span class="pre">Type__Double</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Type__Bool"><code class="docutils literal notranslate"><span class="pre">Type__Bool</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Type__String"><code class="docutils literal notranslate"><span class="pre">Type__String</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#run"><code class="docutils literal notranslate"><span class="pre">run()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#process_event"><code class="docutils literal notranslate"><span class="pre">process_event()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id7"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#disown__"><code class="docutils literal notranslate"><span class="pre">__disown__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id6"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#register_profiler_event_callback"><code class="docutils literal notranslate"><span class="pre">register_profiler_event_callback()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#unregister_profiler_event_callback"><code class="docutils literal notranslate"><span class="pre">unregister_profiler_event_callback()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id9"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id8"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#get_supported_events"><code class="docutils literal notranslate"><span class="pre">get_supported_events()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#PROFILER_EVENT_DISCONNECTED"><code class="docutils literal notranslate"><span class="pre">PROFILER_EVENT_DISCONNECTED</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#PROFILER_EVENT_ALL"><code class="docutils literal notranslate"><span class="pre">PROFILER_EVENT_ALL</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="profiler_info.html">Profiler Info</a></li>
+<li class="toctree-l3"><a class="reference internal" href="profile_data.html">Profile Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="point_cloud_transformation.html">PointCloudTransformation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parameters/index.html">3D Laser Profiler Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/README.html">Mech-Eye API Python Samples</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Python Documentation</a></li>
+          <li class="breadcrumb-item"><a href="index.html">3D Laser Profiler</a></li>
+      <li class="breadcrumb-item active">Profiler Event</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="profiler-event">
+<h1>Profiler Event<a class="headerlink" href="#profiler-event" title="Link to this heading"></a></h1>
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="target" id="classmecheye_1_1profiler_1_1_event_data"></span><span class="sig-name descname"><span class="pre">mecheye.profiler.EventData</span> <span class="pre">:</span> <span class="pre">public</span> <span class="pre">object</span></span></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Proxy</span> <span class="n">of</span> <span class="n">C</span><span class="o">++</span> <span class="n">mmind</span><span class="p">::</span><span class="n">eye</span><span class="p">::</span><span class="n">ProfilerEvent</span><span class="p">::</span><span class="n">EventData</span> <span class="n">class</span><span class="o">.</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="init__">
+<span class="target" id="classmecheye_1_1profiler_1_1_event_data_1af4135cd75d034f7f23945eeef7137406"></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#init__" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="fm">__init__</span><span class="p">(</span><span class="n">EventData</span> <span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">EventData</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="thisown">
+<span class="target" id="classmecheye_1_1profiler_1_1_event_data_1a8b6fc09b96f3fa664c48e7b7b481888f"></span><span class="sig-name descname"><span class="pre">thisown</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(lambda</span> <span class="pre">x:</span> <span class="pre">x.this.own(),</span> <span class="pre">lambda</span> <span class="pre">x,</span> <span class="pre">v:</span> <span class="pre">x.this.own(v),</span> <span class="pre">doc=&quot;The</span> <span class="pre">membership</span> <span class="pre">flag&quot;)</span></em><a class="headerlink" href="#thisown" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="event_id">
+<span class="target" id="classmecheye_1_1profiler_1_1_event_data_1a605eaa0d93ac75808e2272b907f5ca2a"></span><span class="sig-name descname"><span class="pre">event_id</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(_profiler.EventData_event_id_get,</span> <span class="pre">_profiler.EventData_event_id_set,</span> <span class="pre">doc=)</span></em><a class="headerlink" href="#event_id" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="event_name">
+<span class="target" id="classmecheye_1_1profiler_1_1_event_data_1aec2ef0eb490878900d71ecbd963b84cc"></span><span class="sig-name descname"><span class="pre">event_name</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(_profiler.EventData_event_name_get,</span> <span class="pre">_profiler.EventData_event_name_set,</span> <span class="pre">doc=)</span></em><a class="headerlink" href="#event_name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="timestamp">
+<span class="target" id="classmecheye_1_1profiler_1_1_event_data_1a936f015187d8c8e287e966a9c280fb97"></span><span class="sig-name descname"><span class="pre">timestamp</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(_profiler.EventData_timestamp_get,</span> <span class="pre">_profiler.EventData_timestamp_set,</span> <span class="pre">doc=)</span></em><a class="headerlink" href="#timestamp" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="target" id="classmecheye_1_1profiler_1_1_event_info"></span><span class="sig-name descname"><span class="pre">mecheye.profiler.EventInfo</span> <span class="pre">:</span> <span class="pre">public</span> <span class="pre">object</span></span></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Describes</span> <span class="n">the</span> <span class="n">event</span> <span class="n">information</span><span class="o">.</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="id3">
+<span class="target" id="classmecheye_1_1profiler_1_1_event_info_1ab7e085d3d85aec29efd7839c1e827407"></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id3" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="fm">__init__</span><span class="p">(</span><span class="n">EventInfo</span> <span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">EventInfo</span>
+    <span class="fm">__init__</span><span class="p">(</span><span class="n">EventInfo</span> <span class="bp">self</span><span class="p">,</span> <span class="n">std</span><span class="p">::</span><span class="n">string</span> <span class="n">const</span> <span class="o">&amp;</span> <span class="n">eventName</span><span class="p">,</span> <span class="n">uint16_t</span> <span class="n">eventId</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">EventInfo</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="id0">
+<span class="target" id="classmecheye_1_1profiler_1_1_event_info_1ae38492dc64b01f870ec2441113a246cd"></span><span class="sig-name descname"><span class="pre">thisown</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(lambda</span> <span class="pre">x:</span> <span class="pre">x.this.own(),</span> <span class="pre">lambda</span> <span class="pre">x,</span> <span class="pre">v:</span> <span class="pre">x.this.own(v),</span> <span class="pre">doc=&quot;The</span> <span class="pre">membership</span> <span class="pre">flag&quot;)</span></em><a class="headerlink" href="#id0" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="id1">
+<span class="target" id="classmecheye_1_1profiler_1_1_event_info_1a422ef826f477e2a4b4b71679cf200948"></span><span class="sig-name descname"><span class="pre">event_name</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(_profiler.EventInfo_event_name_get,</span> <span class="pre">_profiler.EventInfo_event_name_set,</span> <span class="pre">doc=)</span></em><a class="headerlink" href="#id1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="id2">
+<span class="target" id="classmecheye_1_1profiler_1_1_event_info_1a189340af597996516ce92ea3745bebc5"></span><span class="sig-name descname"><span class="pre">event_id</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(_profiler.EventInfo_event_id_get,</span> <span class="pre">_profiler.EventInfo_event_id_set,</span> <span class="pre">doc=)</span></em><a class="headerlink" href="#id2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="target" id="classmecheye_1_1profiler_1_1_payload_member"></span><span class="sig-name descname"><span class="pre">mecheye.profiler.PayloadMember</span> <span class="pre">:</span> <span class="pre">public</span> <span class="pre">object</span></span></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Describes</span> <span class="n">the</span> <span class="n">data</span> <span class="n">member</span> <span class="n">of</span> <span class="n">the</span> <span class="n">event</span><span class="s1">&#39;s payload</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="id5">
+<span class="target" id="classmecheye_1_1profiler_1_1_payload_member_1a7115d581ac7e7223f8571ff0673fe165"></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id5" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="fm">__init__</span><span class="p">(</span><span class="n">PayloadMember</span> <span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PayloadMember</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="id4">
+<span class="target" id="classmecheye_1_1profiler_1_1_payload_member_1a9e18219027bdc441b223ffac20573d47"></span><span class="sig-name descname"><span class="pre">thisown</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(lambda</span> <span class="pre">x:</span> <span class="pre">x.this.own(),</span> <span class="pre">lambda</span> <span class="pre">x,</span> <span class="pre">v:</span> <span class="pre">x.this.own(v),</span> <span class="pre">doc=&quot;The</span> <span class="pre">membership</span> <span class="pre">flag&quot;)</span></em><a class="headerlink" href="#id4" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="name">
+<span class="target" id="classmecheye_1_1profiler_1_1_payload_member_1a54bd4776526c0a7ff6f94205b8d6a1e1"></span><span class="sig-name descname"><span class="pre">name</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(_profiler.PayloadMember_name_get,</span> <span class="pre">_profiler.PayloadMember_name_set,</span> <span class="pre">doc=)</span></em><a class="headerlink" href="#name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="type">
+<span class="target" id="classmecheye_1_1profiler_1_1_payload_member_1ae976e1c65a0a65ba17bedc03d8a6432b"></span><span class="sig-name descname"><span class="pre">type</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(_profiler.PayloadMember_type_get,</span> <span class="pre">_profiler.PayloadMember_type_set,</span> <span class="pre">doc=)</span></em><a class="headerlink" href="#type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="value">
+<span class="target" id="classmecheye_1_1profiler_1_1_payload_member_1ac3f892064b2795371252a9e66770ae59"></span><span class="sig-name descname"><span class="pre">value</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(_profiler.PayloadMember_value_get,</span> <span class="pre">_profiler.PayloadMember_value_set,</span> <span class="pre">doc=)</span></em><a class="headerlink" href="#value" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Type__UInt32">
+<span class="target" id="classmecheye_1_1profiler_1_1_payload_member_1aafeeebc5c841cfca732fac84c1c1f404"></span><span class="sig-name descname"><span class="pre">Type__UInt32</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.PayloadMember_Type__UInt32</span></em><a class="headerlink" href="#Type__UInt32" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Type__Int32">
+<span class="target" id="classmecheye_1_1profiler_1_1_payload_member_1af0b15db31d83e7cec6a5ce2a3d62b5bf"></span><span class="sig-name descname"><span class="pre">Type__Int32</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.PayloadMember_Type__Int32</span></em><a class="headerlink" href="#Type__Int32" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Type__Int64">
+<span class="target" id="classmecheye_1_1profiler_1_1_payload_member_1af5b2796f3be38fe2ed8039c593edc326"></span><span class="sig-name descname"><span class="pre">Type__Int64</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.PayloadMember_Type__Int64</span></em><a class="headerlink" href="#Type__Int64" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Type__Float">
+<span class="target" id="classmecheye_1_1profiler_1_1_payload_member_1ac8ccc70c2fe186021c7a92af3ff98d78"></span><span class="sig-name descname"><span class="pre">Type__Float</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.PayloadMember_Type__Float</span></em><a class="headerlink" href="#Type__Float" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Type__Double">
+<span class="target" id="classmecheye_1_1profiler_1_1_payload_member_1aac9dfde9c213f370b624cbe9d569f405"></span><span class="sig-name descname"><span class="pre">Type__Double</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.PayloadMember_Type__Double</span></em><a class="headerlink" href="#Type__Double" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Type__Bool">
+<span class="target" id="classmecheye_1_1profiler_1_1_payload_member_1a11d688a9d39c0379a69c9e4561e0f8fe"></span><span class="sig-name descname"><span class="pre">Type__Bool</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.PayloadMember_Type__Bool</span></em><a class="headerlink" href="#Type__Bool" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Type__String">
+<span class="target" id="classmecheye_1_1profiler_1_1_payload_member_1ae118b349b1c62136c3e7ffadaf5e776a"></span><span class="sig-name descname"><span class="pre">Type__String</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.PayloadMember_Type__String</span></em><a class="headerlink" href="#Type__String" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="target" id="classmecheye_1_1profiler_1_1_event_callback_base"></span><span class="sig-name descname"><span class="pre">mecheye.profiler.EventCallbackBase</span> <span class="pre">:</span> <span class="pre">public</span> <span class="pre">object</span></span></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Proxy</span> <span class="n">of</span> <span class="n">C</span><span class="o">++</span> <span class="n">EventCallbackBase</span> <span class="n">class</span><span class="o">.</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="run">
+<span class="target" id="classmecheye_1_1profiler_1_1_event_callback_base_1a9ebb81c7f42c61a653f21779b34b080a"></span><span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">event</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#run" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">run</span><span class="p">(</span><span class="n">EventCallbackBase</span> <span class="bp">self</span><span class="p">,</span> <span class="n">mmind</span><span class="p">::</span><span class="n">eye</span><span class="p">::</span><span class="n">ProfilerEvent</span><span class="p">::</span><span class="n">Event</span> <span class="n">event</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="process_event">
+<span class="target" id="classmecheye_1_1profiler_1_1_event_callback_base_1a3def778120dad765e47b1ef4dabdb11e"></span><span class="sig-name descname"><span class="pre">process_event</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">eventData</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extraPayload</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#process_event" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">process_event</span><span class="p">(</span><span class="n">EventCallbackBase</span> <span class="bp">self</span><span class="p">,</span> <span class="n">EventData</span> <span class="n">eventData</span><span class="p">,</span> <span class="n">Payload</span> <span class="n">extraPayload</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id7">
+<span class="target" id="classmecheye_1_1profiler_1_1_event_callback_base_1a3c2722ff2f666072b619f7159cb0ae66"></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id7" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="fm">__init__</span><span class="p">(</span><span class="n">EventCallbackBase</span> <span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">EventCallbackBase</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="disown__">
+<span class="target" id="classmecheye_1_1profiler_1_1_event_callback_base_1a72a8e1340eae97934c437531534eff75"></span><span class="sig-name descname"><span class="pre">__disown__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#disown__" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="id6">
+<span class="target" id="classmecheye_1_1profiler_1_1_event_callback_base_1a62064c4b522c65320466ef465f3e55a7"></span><span class="sig-name descname"><span class="pre">thisown</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(lambda</span> <span class="pre">x:</span> <span class="pre">x.this.own(),</span> <span class="pre">lambda</span> <span class="pre">x,</span> <span class="pre">v:</span> <span class="pre">x.this.own(v),</span> <span class="pre">doc=&quot;The</span> <span class="pre">membership</span> <span class="pre">flag&quot;)</span></em><a class="headerlink" href="#id6" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="target" id="classmecheye_1_1profiler_1_1_profiler_event"></span><span class="sig-name descname"><span class="pre">mecheye.profiler.ProfilerEvent</span> <span class="pre">:</span> <span class="pre">public</span> <span class="pre">object</span></span></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Describes</span> <span class="n">the</span> <span class="n">event</span> <span class="n">of</span> <span class="n">profiler</span><span class="o">.</span>
+<span class="n">Use</span> <span class="s1">&#39;ProfilerEvent.registerProfilerEventCallback&#39;</span> <span class="n">to</span> <span class="n">register</span> <span class="n">an</span> <span class="n">event</span> <span class="n">of</span> <span class="n">interest</span><span class="o">.</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="register_profiler_event_callback">
+<span class="target" id="classmecheye_1_1profiler_1_1_profiler_event_1af83a89dd9d60a66751be0434abb2f163"></span><span class="sig-name descname"><span class="pre">register_profiler_event_callback</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#register_profiler_event_callback" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    register_profiler_event_callback(ProfilerEvent self, Profiler profiler, EventCallbackBase callback, unsigned int events) -&gt; ErrorStatus
+        :brief [deprecated] Registers a profiler event of interest.
+
+        :type profiler: :py:class:`Profiler`
+        :param profiler: The profiler object to unregister the callback for.
+        :type callback: :py:class:`EventCallbackBase`
+        :param callback: User-derived version of :py:class:`EventCallbackBase` for handling profiler events.
+        :type event: int
+        :param event: The profiler event. See :py:enum:`ProfilerEvent.Event` for details.
+
+        :rtype: :py:class:`ErrorStatus`
+        :return:
+             &#39;ErrorStatus.MMIND_STATUS_SUCCESS&#39; Success.
+
+             &#39;ErrorStatus.MMIND_STATUS_INVALID_DEVICE&#39; Invalid profiler handle, not connected to any
+                   device.
+
+             &#39;ErrorStatus.MMIND_STATUS_DEVICE_OFFLINE&#39; Profiler disconnected due to network issues.
+
+             &#39;ErrorStatus.MMIND_STATUS_NO_SUPPORT_ERROR&#39; Not supported profiler model or firmware.
+
+    register_profiler_event_callback(ProfilerEvent self, Profiler profiler, uint16_t event, EventCallbackBase callback) -&gt; ErrorStatus
+
+        :brief Registers a callback to handle a profiler event.
+        This function registers a callback function to be invoked when a specified event occurs
+        on the given profiler object.
+
+        :type profiler: :py:class:`Profiler`
+        :param profiler: The profiler object to unregister the callback for.
+        :type event: int
+        :param event: The profiler event. See `ProfilerEvent.get_supported_events` for details.
+        :type callback: :py:class:`EventCallbackBase`
+        :param callback: User-derived version of :py:class:`EventCallbackBase` for handling profiler events.
+
+        :rtype: :py:class:`ErrorStatus`
+        :return:
+            &#39;ErrorStatus.MMIND_STATUS_SUCCESS&#39; Success.
+
+            &#39;ErrorStatus.MMIND_STATUS_INVALID_DEVICE&#39; Invalid profiler handle, not connected to any
+                 device.
+
+            &#39;ErrorStatus.MMIND_STATUS_DEVICE_OFFLINE&#39; Profiler disconnected due to network issues.
+
+            &#39;ErrorStatus.MMIND_STATUS_NO_SUPPORT_ERROR&#39; Not supported profiler model or firmware.
+
+            &#39;ErrorStatus.MMIND_STATUS_INVALID_CALLBACKFUNC&#39; Callback function is null or has been
+                                                                                 registered already.
+
+            &#39;ErrorStatus.MMIND_STATUS_MESSAGE_CHANNEL_ERROR&#39; Failed to establish message channel
+                                                                                 for reporting events.
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="unregister_profiler_event_callback">
+<span class="target" id="classmecheye_1_1profiler_1_1_profiler_event_1aa7ce8d0d03c14c836f518d65680fc347"></span><span class="sig-name descname"><span class="pre">unregister_profiler_event_callback</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">profiler</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">event</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#unregister_profiler_event_callback" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">unregister_profiler_event_callback</span><span class="p">(</span><span class="n">ProfilerEvent</span> <span class="bp">self</span><span class="p">,</span> <span class="n">Profiler</span> <span class="n">profiler</span><span class="p">,</span> <span class="n">uint16_t</span> <span class="n">event</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ErrorStatus</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id9">
+<span class="target" id="classmecheye_1_1profiler_1_1_profiler_event_1a295d4922f66193c50efc7ff42d9adda2"></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id9" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="fm">__init__</span><span class="p">(</span><span class="n">ProfilerEvent</span> <span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ProfilerEvent</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="id8">
+<span class="target" id="classmecheye_1_1profiler_1_1_profiler_event_1a88cc63572d068c00876b390f49478d74"></span><span class="sig-name descname"><span class="pre">thisown</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(lambda</span> <span class="pre">x:</span> <span class="pre">x.this.own(),</span> <span class="pre">lambda</span> <span class="pre">x,</span> <span class="pre">v:</span> <span class="pre">x.this.own(v),</span> <span class="pre">doc=&quot;The</span> <span class="pre">membership</span> <span class="pre">flag&quot;)</span></em><a class="headerlink" href="#id8" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="get_supported_events">
+<span class="target" id="classmecheye_1_1profiler_1_1_profiler_event_1a311b52ab89413c0a3c16e3da8ecaf0be"></span><span class="sig-name descname"><span class="pre">get_supported_events</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">profiler</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">eventInfos</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#get_supported_events" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    Get supported events by the profiler
+
+    :type profiler: :py:class:`Profiler`
+    :param profiler: The profiler for which to get supported events.
+    :type eventInfos: std::vector&lt; mmind::eye::ProfilerEvent::EventInfo,std::allocator&lt; mmind::eye::ProfilerEvent::EventInfo &gt; &gt;
+    :param eventInfos: The information of the events supported.
+    :rtype: :py:class:`ErrorStatus`
+    :return: 
+         &#39;ErrorStatus.MMIND_STATUS_SUCCESS&#39; Success.
+
+         &#39;ErrorStatus.MMIND_STATUS_INVALID_DEVICE&#39; Invalid camera handle.
+
+         &#39;ErrorStatus.MMIND_STATUS_DEVICE_OFFLINE&#39; Camera disconnected.
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PROFILER_EVENT_DISCONNECTED">
+<span class="target" id="classmecheye_1_1profiler_1_1_profiler_event_1add81651eff86f408099b2be86cb0271d"></span><span class="sig-name descname"><span class="pre">PROFILER_EVENT_DISCONNECTED</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.ProfilerEvent_PROFILER_EVENT_DISCONNECTED</span></em><a class="headerlink" href="#PROFILER_EVENT_DISCONNECTED" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PROFILER_EVENT_ALL">
+<span class="target" id="classmecheye_1_1profiler_1_1_profiler_event_1a184cf03e31663ef62c5d1aa4a568500c"></span><span class="sig-name descname"><span class="pre">PROFILER_EVENT_ALL</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.ProfilerEvent_PROFILER_EVENT_ALL</span></em><a class="headerlink" href="#PROFILER_EVENT_ALL" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="virtual_profiler.html" class="btn btn-neutral float-left" title="Virtual Profiler" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="profiler_info.html" class="btn btn-neutral float-right" title="Profiler Info" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,499 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frame2D &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Frame3D" href="frame_3d.html" />
+    <link rel="prev" title="Camera Properties" href="camera_properties.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../cpp/index.html">C++ Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">C# Documentation</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Industrial 3D Camera</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="camera.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="camera_event.html">Camera Event</a></li>
+<li class="toctree-l3"><a class="reference internal" href="camera_properties.html">Camera Properties</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Frame2D</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#struct-MMind.Eye.Gray"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::Gray</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#var-MMind.Eye.Gray.GrayScale"><code class="docutils literal notranslate"><span class="pre">GrayScale</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#struct-MMind.Eye.ColorBGR"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::ColorBGR</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#var-MMind.Eye.ColorBGR.B"><code class="docutils literal notranslate"><span class="pre">B</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#var-MMind.Eye.ColorBGR.G"><code class="docutils literal notranslate"><span class="pre">G</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#var-MMind.Eye.ColorBGR.R"><code class="docutils literal notranslate"><span class="pre">R</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#class-MMind.Eye.GrayScale2DImage"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::GrayScale2DImage</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.GrayScale2DImage.GrayScale2DImage"><code class="docutils literal notranslate"><span class="pre">GrayScale2DImage()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.GrayScale2DImage.Width"><code class="docutils literal notranslate"><span class="pre">Width()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.GrayScale2DImage.Height"><code class="docutils literal notranslate"><span class="pre">Height()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.GrayScale2DImage.IsEmpty"><code class="docutils literal notranslate"><span class="pre">IsEmpty()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.GrayScale2DImage.Data"><code class="docutils literal notranslate"><span class="pre">Data()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.GrayScale2DImage.At"><code class="docutils literal notranslate"><span class="pre">At()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.GrayScale2DImage.Resize"><code class="docutils literal notranslate"><span class="pre">Resize()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.GrayScale2DImage.Clone"><code class="docutils literal notranslate"><span class="pre">Clone()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.GrayScale2DImage.Release"><code class="docutils literal notranslate"><span class="pre">Release()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.GrayScale2DImage.ToBitmap"><code class="docutils literal notranslate"><span class="pre">ToBitmap()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.GrayScale2DImage.Save"><code class="docutils literal notranslate"><span class="pre">Save()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.GrayScale2DImage.ImagePixels"><code class="docutils literal notranslate"><span class="pre">ImagePixels()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#class-MMind.Eye.Color2DImage"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::Color2DImage</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Color2DImage.Color2DImage"><code class="docutils literal notranslate"><span class="pre">Color2DImage()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Color2DImage.Width"><code class="docutils literal notranslate"><span class="pre">Width()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Color2DImage.Height"><code class="docutils literal notranslate"><span class="pre">Height()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Color2DImage.IsEmpty"><code class="docutils literal notranslate"><span class="pre">IsEmpty()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Color2DImage.Data"><code class="docutils literal notranslate"><span class="pre">Data()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Color2DImage.At"><code class="docutils literal notranslate"><span class="pre">At()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Color2DImage.Resize"><code class="docutils literal notranslate"><span class="pre">Resize()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Color2DImage.Clone"><code class="docutils literal notranslate"><span class="pre">Clone()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Color2DImage.Release"><code class="docutils literal notranslate"><span class="pre">Release()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Color2DImage.ToBitmap"><code class="docutils literal notranslate"><span class="pre">ToBitmap()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Color2DImage.Save"><code class="docutils literal notranslate"><span class="pre">Save()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Color2DImage.ImagePixels"><code class="docutils literal notranslate"><span class="pre">ImagePixels()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#class-MMind.Eye.Frame2D"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::Frame2D</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#enum-MMind.Eye.Frame2D.ColorTypeOf2DCamera"><code class="docutils literal notranslate"><span class="pre">ColorTypeOf2DCamera</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Frame2D.Frame2D"><code class="docutils literal notranslate"><span class="pre">Frame2D()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Frame2D.ImageSize"><code class="docutils literal notranslate"><span class="pre">ImageSize()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Frame2D.IsEmpty"><code class="docutils literal notranslate"><span class="pre">IsEmpty()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Frame2D.GetColorType"><code class="docutils literal notranslate"><span class="pre">GetColorType()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Frame2D.FrameId"><code class="docutils literal notranslate"><span class="pre">FrameId()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Frame2D.Clear"><code class="docutils literal notranslate"><span class="pre">Clear()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Frame2D.GetGrayScaleImage"><code class="docutils literal notranslate"><span class="pre">GetGrayScaleImage()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Frame2D.GetColorImage"><code class="docutils literal notranslate"><span class="pre">GetColorImage()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="frame_3d.html">Frame3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_2d_and_3d.html">Frame2DAnd3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hand_eye_calibration.html">Hand-Eye Calibration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mapping_2d_to_depth.html">Mapping2DToDepth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="point_cloud_transformation.html">PointCloudTransformation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parameters/index.html">Industrial 3D Camera Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../profiler/index.html">3D Laser Profiler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/README.html">Mech-Eye API C# Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">C# Documentation</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Industrial 3D Camera</a></li>
+      <li class="breadcrumb-item active">Frame2D</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="frame2d">
+<h1>Frame2D<a class="headerlink" href="#frame2d" title="Link to this heading"></a></h1>
+<dl class="cs struct">
+<dt class="sig sig-object cs" id="struct-MMind.Eye.Gray">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_gray"></span><em class="property"><span class="pre">struct</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.Gray</span></span><a class="headerlink" href="#struct-MMind.Eye.Gray" title="Link to this definition"></a></dt>
+<dd><p>The pixel element struct in <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_gray_scale2_d_image"><span class="std std-ref">MMind.Eye.GrayScale2DImage</span></a> with gray information. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Gray.GrayScale">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_gray_1afc9546d62b1a929d1c5baa8a8d3d988a"></span><span class="pre">byte</span> <span class="sig-name descname"><span class="pre">GrayScale</span></span><a class="headerlink" href="#var-MMind.Eye.Gray.GrayScale" title="Link to this definition"></a></dt>
+<dd><p><a class="reference internal" href="#struct_m_mind_1_1_eye_1_1_gray"><span class="std std-ref">Gray</span></a> channel. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs struct">
+<dt class="sig sig-object cs" id="struct-MMind.Eye.ColorBGR">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_color_b_g_r"></span><em class="property"><span class="pre">struct</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.ColorBGR</span></span><a class="headerlink" href="#struct-MMind.Eye.ColorBGR" title="Link to this definition"></a></dt>
+<dd><p>The pixel element struct in <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_color2_d_image"><span class="std std-ref">MMind.Eye.Color2DImage</span></a> with blue, green, and red informaiton. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ColorBGR.B">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_color_b_g_r_1adeb741239341ba534d2fe23fda97b056"></span><span class="pre">byte</span> <span class="sig-name descname"><span class="pre">B</span></span><a class="headerlink" href="#var-MMind.Eye.ColorBGR.B" title="Link to this definition"></a></dt>
+<dd><p>Blue channel. </p>
+</dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ColorBGR.G">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_color_b_g_r_1ae86bd37ac612c6739c283aa7d16f4b76"></span><span class="pre">byte</span> <span class="sig-name descname"><span class="pre">G</span></span><a class="headerlink" href="#var-MMind.Eye.ColorBGR.G" title="Link to this definition"></a></dt>
+<dd><p>Green channel. </p>
+</dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ColorBGR.R">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_color_b_g_r_1a1d62924445ed98cb3a08cbbdf08a6a35"></span><span class="pre">byte</span> <span class="sig-name descname"><span class="pre">R</span></span><a class="headerlink" href="#var-MMind.Eye.ColorBGR.R" title="Link to this definition"></a></dt>
+<dd><p>Red channel. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.GrayScale2DImage">
+<span class="target" id="class_m_mind_1_1_eye_1_1_gray_scale2_d_image"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.GrayScale2DImage</span></span><a class="headerlink" href="#class-MMind.Eye.GrayScale2DImage" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.GrayScale2DImage.GrayScale2DImage">
+<span class="target" id="class_m_mind_1_1_eye_1_1_gray_scale2_d_image_1a9e1d9d352ccdfdd8b9ebb8a1b15448f5"></span><span class="sig-name descname"><span class="pre">GrayScale2DImage</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.GrayScale2DImage.GrayScale2DImage" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.GrayScale2DImage.Width">
+<span class="target" id="class_m_mind_1_1_eye_1_1_gray_scale2_d_image_1a68ae474a1e8662274136be4233a4213e"></span><span class="pre">ulong</span> <span class="sig-name descname"><span class="pre">Width</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.GrayScale2DImage.Width" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.GrayScale2DImage.Height">
+<span class="target" id="class_m_mind_1_1_eye_1_1_gray_scale2_d_image_1aa5f9b864fad12d8f03b8d049596a0ced"></span><span class="pre">ulong</span> <span class="sig-name descname"><span class="pre">Height</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.GrayScale2DImage.Height" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.GrayScale2DImage.IsEmpty">
+<span class="target" id="class_m_mind_1_1_eye_1_1_gray_scale2_d_image_1ae1e99b1a5b2c1be9ea1bda2b982bb8a4"></span><span class="pre">bool</span> <span class="sig-name descname"><span class="pre">IsEmpty</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.GrayScale2DImage.IsEmpty" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.GrayScale2DImage.Data">
+<span class="target" id="class_m_mind_1_1_eye_1_1_gray_scale2_d_image_1a3b73fa498755d20dccb5d7ede2558fb8"></span><span class="pre">IntPtr</span> <span class="sig-name descname"><span class="pre">Data</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.GrayScale2DImage.Data" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.GrayScale2DImage.At">
+<span class="target" id="class_m_mind_1_1_eye_1_1_gray_scale2_d_image_1a8f5a875dfc80b77fef56d2abbb7291bf"></span><em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="#struct-MMind.Eye.Gray" title="C# struct: MMind.Eye.Gray"><span class="pre">Gray</span></a> <span class="sig-name descname"><span class="pre">At</span></span> <span class="sig-paren">(</span><span class="pre">ulong</span> <em><span class="pre">row</span></em>, <span class="pre">ulong</span> <em><span class="pre">col</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.GrayScale2DImage.At" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.GrayScale2DImage.Resize">
+<span class="target" id="class_m_mind_1_1_eye_1_1_gray_scale2_d_image_1afb35f8dfc038f6893893f1ad7b7a91ae"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">Resize</span></span> <span class="sig-paren">(</span><span class="pre">ulong</span> <em><span class="pre">width</span></em>, <span class="pre">ulong</span> <em><span class="pre">height</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.GrayScale2DImage.Resize" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.GrayScale2DImage.Clone">
+<span class="target" id="class_m_mind_1_1_eye_1_1_gray_scale2_d_image_1a2d97fba3bc6c8c3398ef244bffc8a374"></span><a class="reference internal" href="#class-MMind.Eye.GrayScale2DImage" title="C# class: MMind.Eye.GrayScale2DImage"><span class="pre">GrayScale2DImage</span></a> <span class="sig-name descname"><span class="pre">Clone</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.GrayScale2DImage.Clone" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.GrayScale2DImage.Release">
+<span class="target" id="class_m_mind_1_1_eye_1_1_gray_scale2_d_image_1a9842950f619461eb03dbdc88d847ada6"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">Release</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.GrayScale2DImage.Release" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.GrayScale2DImage.ToBitmap">
+<span class="target" id="class_m_mind_1_1_eye_1_1_gray_scale2_d_image_1aa16ec719a825e930fbf0d370c16953c6"></span><span class="pre">SKBitmap</span> <span class="sig-name descname"><span class="pre">ToBitmap</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.GrayScale2DImage.ToBitmap" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.GrayScale2DImage.Save">
+<span class="target" id="class_m_mind_1_1_eye_1_1_gray_scale2_d_image_1a08a4183a940a4eddbbf88ebf130988fc"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">Save</span></span> <span class="sig-paren">(</span><span class="pre">string</span> <em><span class="pre">fileName</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.GrayScale2DImage.Save" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.GrayScale2DImage.ImagePixels">
+<span class="target" id="class_m_mind_1_1_eye_1_1_gray_scale2_d_image_1a6d71cf231b073ce7a0ceb3a6e19e3a40"></span><span class="pre">byte</span><span class="pre">[,]</span> <span class="sig-name descname"><span class="pre">ImagePixels</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.GrayScale2DImage.ImagePixels" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="cs property">
+<dt class="sig sig-object cs">
+<span class="target" id="class_m_mind_1_1_eye_1_1_gray_scale2_d_image_1ac31e87c2811e35b35b837ef5c381d592"></span><span class="sig-name descname"><span class="pre">ref</span> <span class="pre">Gray</span> <span class="pre">this[ulong</span> <span class="pre">index]</span> <span class="pre">{get;set;}</span></span></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.Color2DImage">
+<span class="target" id="class_m_mind_1_1_eye_1_1_color2_d_image"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.Color2DImage</span></span><a class="headerlink" href="#class-MMind.Eye.Color2DImage" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Color2DImage.Color2DImage">
+<span class="target" id="class_m_mind_1_1_eye_1_1_color2_d_image_1a081b5a2288a79e5e78b6e120dde8e084"></span><span class="sig-name descname"><span class="pre">Color2DImage</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Color2DImage.Color2DImage" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Color2DImage.Width">
+<span class="target" id="class_m_mind_1_1_eye_1_1_color2_d_image_1a0a531b738dc484f7e36a1f1653f27d86"></span><span class="pre">ulong</span> <span class="sig-name descname"><span class="pre">Width</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Color2DImage.Width" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Color2DImage.Height">
+<span class="target" id="class_m_mind_1_1_eye_1_1_color2_d_image_1a0bc096f30000ee90b0399a5efe40a99d"></span><span class="pre">ulong</span> <span class="sig-name descname"><span class="pre">Height</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Color2DImage.Height" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Color2DImage.IsEmpty">
+<span class="target" id="class_m_mind_1_1_eye_1_1_color2_d_image_1a401d4c06e5e1b445ad5a07501f4d55bb"></span><span class="pre">bool</span> <span class="sig-name descname"><span class="pre">IsEmpty</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Color2DImage.IsEmpty" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Color2DImage.Data">
+<span class="target" id="class_m_mind_1_1_eye_1_1_color2_d_image_1ab6da80f59ccfa6fdbbdd843155b9190b"></span><span class="pre">IntPtr</span> <span class="sig-name descname"><span class="pre">Data</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Color2DImage.Data" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Color2DImage.At">
+<span class="target" id="class_m_mind_1_1_eye_1_1_color2_d_image_1ad4ea5eddd3ebe56caf42dc3140f36e78"></span><em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="#struct-MMind.Eye.ColorBGR" title="C# struct: MMind.Eye.ColorBGR"><span class="pre">ColorBGR</span></a> <span class="sig-name descname"><span class="pre">At</span></span> <span class="sig-paren">(</span><span class="pre">ulong</span> <em><span class="pre">row</span></em>, <span class="pre">ulong</span> <em><span class="pre">col</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Color2DImage.At" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Color2DImage.Resize">
+<span class="target" id="class_m_mind_1_1_eye_1_1_color2_d_image_1a38582d8444eec33e1f175d1b4e286267"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">Resize</span></span> <span class="sig-paren">(</span><span class="pre">ulong</span> <em><span class="pre">width</span></em>, <span class="pre">ulong</span> <em><span class="pre">height</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Color2DImage.Resize" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Color2DImage.Clone">
+<span class="target" id="class_m_mind_1_1_eye_1_1_color2_d_image_1ad10973b75d55b3d33eb71bbdfb06bfcc"></span><a class="reference internal" href="#class-MMind.Eye.Color2DImage" title="C# class: MMind.Eye.Color2DImage"><span class="pre">Color2DImage</span></a> <span class="sig-name descname"><span class="pre">Clone</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Color2DImage.Clone" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Color2DImage.Release">
+<span class="target" id="class_m_mind_1_1_eye_1_1_color2_d_image_1a42db43326d53825b8936e4a13f68bb7c"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">Release</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Color2DImage.Release" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Color2DImage.ToBitmap">
+<span class="target" id="class_m_mind_1_1_eye_1_1_color2_d_image_1a966177ba70558372d81c6521853046d0"></span><span class="pre">SKBitmap</span> <span class="sig-name descname"><span class="pre">ToBitmap</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Color2DImage.ToBitmap" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Color2DImage.Save">
+<span class="target" id="class_m_mind_1_1_eye_1_1_color2_d_image_1a798883c1b72e4eccfef8ac7f065352dd"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">Save</span></span> <span class="sig-paren">(</span><span class="pre">string</span> <em><span class="pre">fileName</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Color2DImage.Save" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Color2DImage.ImagePixels">
+<span class="target" id="class_m_mind_1_1_eye_1_1_color2_d_image_1ae3c6eb999984802a6b8e86eb2e2776e3"></span><span class="pre">Int32</span><span class="pre">[,]</span> <span class="sig-name descname"><span class="pre">ImagePixels</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Color2DImage.ImagePixels" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="cs property">
+<dt class="sig sig-object cs">
+<span class="target" id="class_m_mind_1_1_eye_1_1_color2_d_image_1aa45d528224334d13e3325194a56b1af8"></span><span class="sig-name descname"><span class="pre">ref</span> <span class="pre">ColorBGR</span> <span class="pre">this[ulong</span> <span class="pre">index]</span> <span class="pre">{get;set;}</span></span></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.Frame2D">
+<span class="target" id="class_m_mind_1_1_eye_1_1_frame2_d"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.Frame2D</span></span><a class="headerlink" href="#class-MMind.Eye.Frame2D" title="Link to this definition"></a></dt>
+<dd><p>Represents the 2D scanning result, which can be obtained by calling <a class="reference internal" href="camera.html#class_m_mind_1_1_eye_1_1_camera_1a32885212645be36615324d87e6c7e5a1"><span class="std std-ref">MMind.Eye.Camera.Capture2D</span></a>. The 2D data can be in the form of <a class="reference internal" href="#struct_m_mind_1_1_eye_1_1_gray"><span class="std std-ref">MMind.Eye.Gray</span></a> or <a class="reference internal" href="#struct_m_mind_1_1_eye_1_1_color_b_g_r"><span class="std std-ref">MMind.Eye.ColorBGR</span></a> and is stored in a 2D array, with each element in the array representing an image pixel. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cs enum">
+<dt class="sig sig-object cs" id="enum-MMind.Eye.Frame2D.ColorTypeOf2DCamera">
+<span class="target" id="class_m_mind_1_1_eye_1_1_frame2_d_1ac2b054c06fbf928c8bd069b741646662"></span><em class="property"><span class="pre">enum</span> </em><span class="sig-name descname"><span class="pre">ColorTypeOf2DCamera</span></span><a class="headerlink" href="#enum-MMind.Eye.Frame2D.ColorTypeOf2DCamera" title="Link to this definition"></a></dt>
+<dd><p>Defines the color type of the 2D camera mounted on the device. </p>
+<p><em>Values:</em></p>
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.Frame2D.ColorTypeOf2DCamera.Monochrome">
+<span class="target" id="class_m_mind_1_1_eye_1_1_frame2_d_1ac2b054c06fbf928c8bd069b741646662a7d51f2b8ce7130e9f9d023ad7f887589"></span><span class="sig-name descname"><span class="pre">Monochrome</span></span><a class="headerlink" href="#enumerator-MMind.Eye.Frame2D.ColorTypeOf2DCamera.Monochrome" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.Frame2D.ColorTypeOf2DCamera.Color">
+<span class="target" id="class_m_mind_1_1_eye_1_1_frame2_d_1ac2b054c06fbf928c8bd069b741646662acb5feb1b7314637725a2e73bdc9f7295"></span><span class="sig-name descname"><span class="pre">Color</span></span><a class="headerlink" href="#enumerator-MMind.Eye.Frame2D.ColorTypeOf2DCamera.Color" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.Frame2D.ColorTypeOf2DCamera.Undefined">
+<span class="target" id="class_m_mind_1_1_eye_1_1_frame2_d_1ac2b054c06fbf928c8bd069b741646662aec0fc0100c4fc1ce4eea230c3dc10360"></span><span class="sig-name descname"><span class="pre">Undefined</span></span><a class="headerlink" href="#enumerator-MMind.Eye.Frame2D.ColorTypeOf2DCamera.Undefined" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Frame2D.Frame2D">
+<span class="target" id="class_m_mind_1_1_eye_1_1_frame2_d_1a1db124a585cb3444b2d17d10d9371cda"></span><span class="sig-name descname"><span class="pre">Frame2D</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Frame2D.Frame2D" title="Link to this definition"></a></dt>
+<dd><p>Constructor. </p>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs">
+<span class="target" id="class_m_mind_1_1_eye_1_1_frame2_d_1a9bb6689020513a79b9b1add14a2c3eaf"></span><span class="sig-name descname"><span class="pre">Frame2D</span></span> <span class="sig-paren">(</span><a class="reference internal" href="#class-MMind.Eye.Frame2D" title="C# class: MMind.Eye.Frame2D"><span class="pre">Frame2D</span></a> <em><span class="pre">other</span></em><span class="sig-paren">)</span></dt>
+<dd><p>Copy constructor. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param other<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_frame2_d"><span class="std std-ref">MMind.Eye.Frame2D</span></a> instance.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Frame2D.ImageSize">
+<span class="target" id="class_m_mind_1_1_eye_1_1_frame2_d_1abdef3fd40d44ef6a0b3c36566fa207bd"></span><a class="reference internal" href="../general/common_types.html#class-MMind.Eye.Size" title="C# class: MMind.Eye.Size"><span class="pre">Size</span></a> <span class="sig-name descname"><span class="pre">ImageSize</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Frame2D.ImageSize" title="Link to this definition"></a></dt>
+<dd><p>Gets the image size of <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_frame2_d"><span class="std std-ref">MMind.Eye.Frame2D</span></a>. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p>See <a class="reference internal" href="../general/common_types.html#class_m_mind_1_1_eye_1_1_size"><span class="std std-ref">MMind.Eye.Size</span></a> for details.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Frame2D.IsEmpty">
+<span class="target" id="class_m_mind_1_1_eye_1_1_frame2_d_1a125d1748194ebef5189a7082d8b5b699"></span><span class="pre">bool</span> <span class="sig-name descname"><span class="pre">IsEmpty</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Frame2D.IsEmpty" title="Link to this definition"></a></dt>
+<dd><p>Judges whether <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_frame2_d"><span class="std std-ref">MMind.Eye.Frame2D</span></a> is empty. </p>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Frame2D.GetColorType">
+<span class="target" id="class_m_mind_1_1_eye_1_1_frame2_d_1a723fd5140a1a69a33be9b39b89903cb9"></span><a class="reference internal" href="#enum-MMind.Eye.Frame2D.ColorTypeOf2DCamera" title="C# enum: MMind.Eye.Frame2D.ColorTypeOf2DCamera"><span class="pre">ColorTypeOf2DCamera</span></a> <span class="sig-name descname"><span class="pre">GetColorType</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Frame2D.GetColorType" title="Link to this definition"></a></dt>
+<dd><p>Gets the color type of the 2D camera in the 3D camera. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p>See <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_frame2_d_1ac2b054c06fbf928c8bd069b741646662"><span class="std std-ref">MMind.Eye.Frame2D.ColorTypeOf2DCamera</span></a> for details.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Frame2D.FrameId">
+<span class="target" id="class_m_mind_1_1_eye_1_1_frame2_d_1a2329af8f6a109bff0b665b7d0ae7cef7"></span><span class="pre">ulong</span> <span class="sig-name descname"><span class="pre">FrameId</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Frame2D.FrameId" title="Link to this definition"></a></dt>
+<dd><p>The ID of the <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_frame2_d"><span class="std std-ref">MMind.Eye.Frame2D</span></a> frame. </p>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Frame2D.Clear">
+<span class="target" id="class_m_mind_1_1_eye_1_1_frame2_d_1ad93b41092df5091626a402a637a6d162"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">Clear</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Frame2D.Clear" title="Link to this definition"></a></dt>
+<dd><p>Clears the data in <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_frame2_d"><span class="std std-ref">MMind.Eye.Frame2D</span></a> and releases the associated resources. </p>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Frame2D.GetGrayScaleImage">
+<span class="target" id="class_m_mind_1_1_eye_1_1_frame2_d_1af3722e528c06f968a052490d8cc13a93"></span><a class="reference internal" href="#class-MMind.Eye.GrayScale2DImage" title="C# class: MMind.Eye.GrayScale2DImage"><span class="pre">GrayScale2DImage</span></a> <span class="sig-name descname"><span class="pre">GetGrayScaleImage</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Frame2D.GetGrayScaleImage" title="Link to this definition"></a></dt>
+<dd><p>Gets image data of the <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_frame2_d"><span class="std std-ref">MMind.Eye.Frame2D</span></a> with the <a class="reference internal" href="#struct_m_mind_1_1_eye_1_1_gray"><span class="std std-ref">MMind.Eye.Gray</span></a> pixel format. If the 2D camera’s color type (according to the return value of <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_frame2_d_1a723fd5140a1a69a33be9b39b89903cb9"><span class="std std-ref">MMind.Eye.Frame2D.GetColorType</span></a>) is <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_frame2_d_1ac2b054c06fbf928c8bd069b741646662a7d51f2b8ce7130e9f9d023ad7f887589"><span class="std std-ref">MMind.Eye.Frame2D.ColorTypeOf2DCamera.Monochrome</span></a>, this method gets the original data. If the color type is <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_frame2_d_1ac2b054c06fbf928c8bd069b741646662acb5feb1b7314637725a2e73bdc9f7295"><span class="std std-ref">MMind.Eye.Frame2D.ColorTypeOf2DCamera.Color</span></a> , this method converts <a class="reference internal" href="#struct_m_mind_1_1_eye_1_1_color_b_g_r"><span class="std std-ref">MMind.Eye.ColorBGR</span></a> values to <a class="reference internal" href="#struct_m_mind_1_1_eye_1_1_gray"><span class="std std-ref">MMind.Eye.Gray</span></a> value according to the following equation: <a class="reference internal" href="#struct_m_mind_1_1_eye_1_1_gray"><span class="std std-ref">Gray</span></a> = 0.299 * Red + 0.587 * Green + 0.114 * Blue. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p>See <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_gray_scale2_d_image"><span class="std std-ref">MMind.Eye.GrayScale2DImage</span></a> for details.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Frame2D.GetColorImage">
+<span class="target" id="class_m_mind_1_1_eye_1_1_frame2_d_1a6abf507cf5862f4716258e718c61aa42"></span><a class="reference internal" href="#class-MMind.Eye.Color2DImage" title="C# class: MMind.Eye.Color2DImage"><span class="pre">Color2DImage</span></a> <span class="sig-name descname"><span class="pre">GetColorImage</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Frame2D.GetColorImage" title="Link to this definition"></a></dt>
+<dd><p>Gets the image data of the <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_frame2_d"><span class="std std-ref">MMind.Eye.Frame2D</span></a> with the <a class="reference internal" href="#struct_m_mind_1_1_eye_1_1_color_b_g_r"><span class="std std-ref">MMind.Eye.ColorBGR</span></a> pixel format. If the 2D camera’s color type (according to the return value of <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_frame2_d_1a723fd5140a1a69a33be9b39b89903cb9"><span class="std std-ref">MMind.Eye.Frame2D.GetColorType</span></a>) is <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_frame2_d_1ac2b054c06fbf928c8bd069b741646662acb5feb1b7314637725a2e73bdc9f7295"><span class="std std-ref">MMind.Eye.Frame2D.ColorTypeOf2DCamera.Color</span></a>, this method gets the original data. If the color type is <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_frame2_d_1ac2b054c06fbf928c8bd069b741646662a7d51f2b8ce7130e9f9d023ad7f887589"><span class="std std-ref">MMind.Eye.Frame2D.ColorTypeOf2DCamera.Monochrome</span></a> , this method converts the <a class="reference internal" href="#struct_m_mind_1_1_eye_1_1_gray"><span class="std std-ref">MMind.Eye.Gray</span></a> value to <a class="reference internal" href="#struct_m_mind_1_1_eye_1_1_color_b_g_r"><span class="std std-ref">MMind.Eye.ColorBGR</span></a> values according to the following equation: Blue = <a class="reference internal" href="#struct_m_mind_1_1_eye_1_1_gray"><span class="std std-ref">Gray</span></a>, Green = <a class="reference internal" href="#struct_m_mind_1_1_eye_1_1_gray"><span class="std std-ref">Gray</span></a>, Red = <a class="reference internal" href="#struct_m_mind_1_1_eye_1_1_gray"><span class="std std-ref">Gray</span></a>. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p>See <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_color2_d_image"><span class="std std-ref">MMind.Eye.Color2DImage</span></a> for details.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="camera_properties.html" class="btn btn-neutral float-left" title="Camera Properties" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="frame_3d.html" class="btn btn-neutral float-right" title="Frame3D" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

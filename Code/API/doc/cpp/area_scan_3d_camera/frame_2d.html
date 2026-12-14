@@ -1,0 +1,300 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frame2D &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Frame3D" href="frame_3d.html" />
+    <link rel="prev" title="Camera Properties" href="camera_properties.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">C++ Documentation</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Industrial 3D Camera</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="camera.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="camera_event.html">Camera Event</a></li>
+<li class="toctree-l3"><a class="reference internal" href="camera_properties.html">Camera Properties</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Frame2D</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5mmind3eye4GrayE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::Gray</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye4Gray4grayE"><code class="docutils literal notranslate"><span class="pre">gray</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5mmind3eye8ColorBGRE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::ColorBGR</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye8ColorBGR1bE"><code class="docutils literal notranslate"><span class="pre">b</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye8ColorBGR1gE"><code class="docutils literal notranslate"><span class="pre">g</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye8ColorBGR1rE"><code class="docutils literal notranslate"><span class="pre">r</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5mmind3eye16GrayScale2DImageE"><code class="docutils literal notranslate"><span class="pre">GrayScale2DImage</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5mmind3eye12Color2DImageE"><code class="docutils literal notranslate"><span class="pre">Color2DImage</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5mmind3eye7Frame2DE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::Frame2D</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye7Frame2D7Frame2DEv"><code class="docutils literal notranslate"><span class="pre">Frame2D()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye7Frame2DD0Ev"><code class="docutils literal notranslate"><span class="pre">~Frame2D()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye7Frame2D7Frame2DERK7Frame2D"><code class="docutils literal notranslate"><span class="pre">Frame2D()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye7Frame2DaSERK7Frame2D"><code class="docutils literal notranslate"><span class="pre">operator=()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye7Frame2D9imageSizeEv"><code class="docutils literal notranslate"><span class="pre">imageSize()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye7Frame2D7isEmptyEv"><code class="docutils literal notranslate"><span class="pre">isEmpty()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye7Frame2D9colorTypeEv"><code class="docutils literal notranslate"><span class="pre">colorType()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye7Frame2D7frameIdEv"><code class="docutils literal notranslate"><span class="pre">frameId()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye7Frame2D5clearEv"><code class="docutils literal notranslate"><span class="pre">clear()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye7Frame2D17getGrayScaleImageEv"><code class="docutils literal notranslate"><span class="pre">getGrayScaleImage()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye7Frame2D13getColorImageEv"><code class="docutils literal notranslate"><span class="pre">getColorImage()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="frame_3d.html">Frame3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_2d_and_3d.html">Frame2DAnd3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hand_eye_calibration.html">Hand-Eye Calibration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mapping_2d_to_depth.html">Mapping2DToDepth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="point_cloud_transformation.html">PointCloudTransformation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parameters/index.html">Industrial 3D Camera Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../profiler/index.html">3D Laser Profiler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/README.html">Mech-Eye API C++ Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../csharp/index.html">C# Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">C++ Documentation</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Industrial 3D Camera</a></li>
+      <li class="breadcrumb-item active">Frame2D</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="frame2d">
+<h1>Frame2D<a class="headerlink" href="#frame2d" title="Link to this heading"></a></h1>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye4GrayE">
+<span id="_CPPv3N5mmind3eye4GrayE"></span><span id="_CPPv2N5mmind3eye4GrayE"></span><span id="mmind::eye::Gray"></span><span class="target" id="structmmind_1_1eye_1_1_gray"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Gray</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye4GrayE" title="Link to this definition"></a><br /></dt>
+<dd><p>Represents a pixel in <a class="reference internal" href="#namespacemmind_1_1eye_1a3b34b5a49a50b2532549bfb68b781bea"><span class="std std-ref">GrayScale2DImage</span></a> with grayscale channel information. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye4Gray4grayE">
+<span id="_CPPv3N5mmind3eye4Gray4grayE"></span><span id="_CPPv2N5mmind3eye4Gray4grayE"></span><span id="mmind::eye::Gray::gray__uint8_t"></span><span class="target" id="structmmind_1_1eye_1_1_gray_1a8fb85c2f672e66c6a762be9abaa901d4"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">gray</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye4Gray4grayE" title="Link to this definition"></a><br /></dt>
+<dd><p>Grayscale channel. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye8ColorBGRE">
+<span id="_CPPv3N5mmind3eye8ColorBGRE"></span><span id="_CPPv2N5mmind3eye8ColorBGRE"></span><span id="mmind::eye::ColorBGR"></span><span class="target" id="structmmind_1_1eye_1_1_color_b_g_r"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ColorBGR</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye8ColorBGRE" title="Link to this definition"></a><br /></dt>
+<dd><p>Represents a pixel in <a class="reference internal" href="#namespacemmind_1_1eye_1a13c663318af1fd8aaabb8d2c7121a57a"><span class="std std-ref">Color2DImage</span></a> with blue, green, and red channel information. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye8ColorBGR1bE">
+<span id="_CPPv3N5mmind3eye8ColorBGR1bE"></span><span id="_CPPv2N5mmind3eye8ColorBGR1bE"></span><span id="mmind::eye::ColorBGR::b__uint8_t"></span><span class="target" id="structmmind_1_1eye_1_1_color_b_g_r_1a9754b8dca88e8076eb312deb587356ff"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">b</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye8ColorBGR1bE" title="Link to this definition"></a><br /></dt>
+<dd><p>Blue channel. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye8ColorBGR1gE">
+<span id="_CPPv3N5mmind3eye8ColorBGR1gE"></span><span id="_CPPv2N5mmind3eye8ColorBGR1gE"></span><span id="mmind::eye::ColorBGR::g__uint8_t"></span><span class="target" id="structmmind_1_1eye_1_1_color_b_g_r_1aeacc3977f9e658bbb167a5b5a43fa59f"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">g</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye8ColorBGR1gE" title="Link to this definition"></a><br /></dt>
+<dd><p>Green channel. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye8ColorBGR1rE">
+<span id="_CPPv3N5mmind3eye8ColorBGR1rE"></span><span id="_CPPv2N5mmind3eye8ColorBGR1rE"></span><span id="mmind::eye::ColorBGR::r__uint8_t"></span><span class="target" id="structmmind_1_1eye_1_1_color_b_g_r_1ab6ad3026474d4da18b44fc143208b989"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">r</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye8ColorBGR1rE" title="Link to this definition"></a><br /></dt>
+<dd><p>Red channel. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16GrayScale2DImageE">
+<span id="_CPPv3N5mmind3eye16GrayScale2DImageE"></span><span id="_CPPv2N5mmind3eye16GrayScale2DImageE"></span><span class="target" id="namespacemmind_1_1eye_1a3b34b5a49a50b2532549bfb68b781bea"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">mmind</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">eye</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">GrayScale2DImage</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../general/array2d.html#_CPPv4I0EN5mmind3eye7Array2DE" title="mmind::eye::Array2D"><span class="n"><span class="pre">Array2D</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N5mmind3eye4GrayE" title="mmind::eye::Gray"><span class="n"><span class="pre">Gray</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16GrayScale2DImageE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye12Color2DImageE">
+<span id="_CPPv3N5mmind3eye12Color2DImageE"></span><span id="_CPPv2N5mmind3eye12Color2DImageE"></span><span class="target" id="namespacemmind_1_1eye_1a13c663318af1fd8aaabb8d2c7121a57a"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">mmind</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">eye</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">Color2DImage</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../general/array2d.html#_CPPv4I0EN5mmind3eye7Array2DE" title="mmind::eye::Array2D"><span class="n"><span class="pre">Array2D</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N5mmind3eye8ColorBGRE" title="mmind::eye::ColorBGR"><span class="n"><span class="pre">ColorBGR</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye12Color2DImageE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye7Frame2DE">
+<span id="_CPPv3N5mmind3eye7Frame2DE"></span><span id="_CPPv2N5mmind3eye7Frame2DE"></span><span id="mmind::eye::Frame2D"></span><span class="target" id="classmmind_1_1eye_1_1_frame2_d"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Frame2D</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye7Frame2DE" title="Link to this definition"></a><br /></dt>
+<dd><p>Represents the 2D capture result, which can be obtained by calling <a class="reference internal" href="camera.html#classmmind_1_1eye_1_1_camera_1aee0f6869b79522f6e634ea888bbc3be2"><span class="std std-ref">Camera::capture2D</span></a>. The 2D data can be in the form of <a class="reference internal" href="#structmmind_1_1eye_1_1_gray"><span class="std std-ref">Gray</span></a> or <a class="reference internal" href="#structmmind_1_1eye_1_1_color_b_g_r"><span class="std std-ref">ColorBGR</span></a> and is stored in a 2D array, with each element in the array representing an image pixel. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye7Frame2D7Frame2DEv">
+<span id="_CPPv3N5mmind3eye7Frame2D7Frame2DEv"></span><span id="_CPPv2N5mmind3eye7Frame2D7Frame2DEv"></span><span id="mmind::eye::Frame2D::Frame2D"></span><span class="target" id="classmmind_1_1eye_1_1_frame2_d_1aefc5a6432e6bf13f95feef82964070b5"></span><span class="sig-name descname"><span class="n"><span class="pre">Frame2D</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye7Frame2D7Frame2DEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Constructor. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye7Frame2DD0Ev">
+<span id="_CPPv3N5mmind3eye7Frame2DD0Ev"></span><span id="_CPPv2N5mmind3eye7Frame2DD0Ev"></span><span id="mmind::eye::Frame2D::~Frame2D"></span><span class="target" id="classmmind_1_1eye_1_1_frame2_d_1ab815c9dfebc66cbb8f0ee18794aac38c"></span><span class="sig-name descname"><span class="n"><span class="pre">~Frame2D</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye7Frame2DD0Ev" title="Link to this definition"></a><br /></dt>
+<dd><p>Destructor. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye7Frame2D7Frame2DERK7Frame2D">
+<span id="_CPPv3N5mmind3eye7Frame2D7Frame2DERK7Frame2D"></span><span id="_CPPv2N5mmind3eye7Frame2D7Frame2DERK7Frame2D"></span><span id="mmind::eye::Frame2D::Frame2D__Frame2DCR"></span><span class="target" id="classmmind_1_1eye_1_1_frame2_d_1a2dce196e81a197fa6c3fa5ae0fdbc5d3"></span><span class="sig-name descname"><span class="n"><span class="pre">Frame2D</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N5mmind3eye7Frame2D7Frame2DERK7Frame2D" title="mmind::eye::Frame2D::Frame2D"><span class="n"><span class="pre">Frame2D</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">other</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye7Frame2D7Frame2DERK7Frame2D" title="Link to this definition"></a><br /></dt>
+<dd><p>Constructor. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye7Frame2DaSERK7Frame2D">
+<span id="_CPPv3N5mmind3eye7Frame2DaSERK7Frame2D"></span><span id="_CPPv2N5mmind3eye7Frame2DaSERK7Frame2D"></span><span id="mmind::eye::Frame2D::assign-operator__Frame2DCR"></span><span class="target" id="classmmind_1_1eye_1_1_frame2_d_1a94a4abae3e42df16266311d5b3ee1699"></span><a class="reference internal" href="#_CPPv4N5mmind3eye7Frame2DE" title="mmind::eye::Frame2D"><span class="n"><span class="pre">Frame2D</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">=</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N5mmind3eye7Frame2DE" title="mmind::eye::Frame2D"><span class="n"><span class="pre">Frame2D</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">other</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye7Frame2DaSERK7Frame2D" title="Link to this definition"></a><br /></dt>
+<dd><p>Copy assignment. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye7Frame2D9imageSizeEv">
+<span id="_CPPv3NK5mmind3eye7Frame2D9imageSizeEv"></span><span id="_CPPv2NK5mmind3eye7Frame2D9imageSizeEv"></span><span id="mmind::eye::Frame2D::imageSizeC"></span><span class="target" id="classmmind_1_1eye_1_1_frame2_d_1ab31ed45bc53703bdfb51bf11d6c3634d"></span><a class="reference internal" href="../general/common_types.html#_CPPv4N5mmind3eye4SizeE" title="mmind::eye::Size"><span class="n"><span class="pre">Size</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">imageSize</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye7Frame2D9imageSizeEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the image size of <a class="reference internal" href="#classmmind_1_1eye_1_1_frame2_d"><span class="std std-ref">Frame2D</span></a>. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye7Frame2D7isEmptyEv">
+<span id="_CPPv3NK5mmind3eye7Frame2D7isEmptyEv"></span><span id="_CPPv2NK5mmind3eye7Frame2D7isEmptyEv"></span><span id="mmind::eye::Frame2D::isEmptyC"></span><span class="target" id="classmmind_1_1eye_1_1_frame2_d_1a560963000fddf79c4f82579911910b77"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">isEmpty</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye7Frame2D7isEmptyEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Judges whether <a class="reference internal" href="#classmmind_1_1eye_1_1_frame2_d"><span class="std std-ref">Frame2D</span></a> is empty. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye7Frame2D9colorTypeEv">
+<span id="_CPPv3NK5mmind3eye7Frame2D9colorTypeEv"></span><span id="_CPPv2NK5mmind3eye7Frame2D9colorTypeEv"></span><span id="mmind::eye::Frame2D::colorTypeC"></span><span class="target" id="classmmind_1_1eye_1_1_frame2_d_1a1e117be1cb12e129a63eca44d5b0da39"></span><a class="reference internal" href="camera_properties.html#_CPPv4N5mmind3eye19ColorTypeOf2DCameraE" title="mmind::eye::ColorTypeOf2DCamera"><span class="n"><span class="pre">ColorTypeOf2DCamera</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">colorType</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye7Frame2D9colorTypeEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the color type of the 2D camera in the 3D camera. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye7Frame2D7frameIdEv">
+<span id="_CPPv3NK5mmind3eye7Frame2D7frameIdEv"></span><span id="_CPPv2NK5mmind3eye7Frame2D7frameIdEv"></span><span id="mmind::eye::Frame2D::frameIdC"></span><span class="target" id="classmmind_1_1eye_1_1_frame2_d_1a2c4afbebf77a0c85fb23164b4f5d3ee5"></span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">frameId</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye7Frame2D7frameIdEv" title="Link to this definition"></a><br /></dt>
+<dd><p>The ID of the <a class="reference internal" href="#classmmind_1_1eye_1_1_frame2_d"><span class="std std-ref">Frame2D</span></a> frame. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye7Frame2D5clearEv">
+<span id="_CPPv3N5mmind3eye7Frame2D5clearEv"></span><span id="_CPPv2N5mmind3eye7Frame2D5clearEv"></span><span id="mmind::eye::Frame2D::clear"></span><span class="target" id="classmmind_1_1eye_1_1_frame2_d_1a9a90eba54a2df2b992f9febaa34bbd2d"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye7Frame2D5clearEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Clears the data in <a class="reference internal" href="#classmmind_1_1eye_1_1_frame2_d"><span class="std std-ref">Frame2D</span></a> and releases the associated resources. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye7Frame2D17getGrayScaleImageEv">
+<span id="_CPPv3NK5mmind3eye7Frame2D17getGrayScaleImageEv"></span><span id="_CPPv2NK5mmind3eye7Frame2D17getGrayScaleImageEv"></span><span id="mmind::eye::Frame2D::getGrayScaleImageC"></span><span class="target" id="classmmind_1_1eye_1_1_frame2_d_1aaab95eccc4c5860bd5c272c798226021"></span><a class="reference internal" href="#_CPPv4N5mmind3eye16GrayScale2DImageE" title="mmind::eye::GrayScale2DImage"><span class="n"><span class="pre">GrayScale2DImage</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getGrayScaleImage</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye7Frame2D17getGrayScaleImageEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets image data of the <a class="reference internal" href="#classmmind_1_1eye_1_1_frame2_d"><span class="std std-ref">Frame2D</span></a> with the <a class="reference internal" href="#structmmind_1_1eye_1_1_gray"><span class="std std-ref">Gray</span></a> pixel format. If the 2D camera’s color type (according to the return value of <a class="reference internal" href="#classmmind_1_1eye_1_1_frame2_d_1a1e117be1cb12e129a63eca44d5b0da39"><span class="std std-ref">Frame2D::colorType</span></a>) is Frame2DColorType.Monochrome, this method gets the original data. If the color type is Frame2DColorType.Color, this method converts <a class="reference internal" href="#structmmind_1_1eye_1_1_color_b_g_r"><span class="std std-ref">ColorBGR</span></a> values to <a class="reference internal" href="#structmmind_1_1eye_1_1_gray"><span class="std std-ref">Gray</span></a> values according to the following equation: <a class="reference internal" href="#structmmind_1_1eye_1_1_gray"><span class="std std-ref">Gray</span></a> = 0.299 * Red + 0.587 * Green + 0.114 * Blue. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>See <a class="reference internal" href="#namespacemmind_1_1eye_1a3b34b5a49a50b2532549bfb68b781bea"><span class="std std-ref">GrayScale2DImage</span></a> for details. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye7Frame2D13getColorImageEv">
+<span id="_CPPv3NK5mmind3eye7Frame2D13getColorImageEv"></span><span id="_CPPv2NK5mmind3eye7Frame2D13getColorImageEv"></span><span id="mmind::eye::Frame2D::getColorImageC"></span><span class="target" id="classmmind_1_1eye_1_1_frame2_d_1a357022de639767dce539e20b33ae7c5a"></span><a class="reference internal" href="#_CPPv4N5mmind3eye12Color2DImageE" title="mmind::eye::Color2DImage"><span class="n"><span class="pre">Color2DImage</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getColorImage</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye7Frame2D13getColorImageEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the image data of the <a class="reference internal" href="#classmmind_1_1eye_1_1_frame2_d"><span class="std std-ref">Frame2D</span></a> with the <a class="reference internal" href="#structmmind_1_1eye_1_1_color_b_g_r"><span class="std std-ref">ColorBGR</span></a> pixel format. If the 2D camera’s color type (according to the return value of <a class="reference internal" href="#classmmind_1_1eye_1_1_frame2_d_1a1e117be1cb12e129a63eca44d5b0da39"><span class="std std-ref">Frame2D::colorType</span></a>) is Frame2DColorType.Color, this method gets the original data. If the color type is Frame2DColorType.Monochrome, this method converts the <a class="reference internal" href="#structmmind_1_1eye_1_1_gray"><span class="std std-ref">Gray</span></a> values to <a class="reference internal" href="#structmmind_1_1eye_1_1_color_b_g_r"><span class="std std-ref">ColorBGR</span></a> values according to the following equation: Blue = <a class="reference internal" href="#structmmind_1_1eye_1_1_gray"><span class="std std-ref">Gray</span></a>, Green = <a class="reference internal" href="#structmmind_1_1eye_1_1_gray"><span class="std std-ref">Gray</span></a>, Red = <a class="reference internal" href="#structmmind_1_1eye_1_1_gray"><span class="std std-ref">Gray</span></a>. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>See <a class="reference internal" href="#namespacemmind_1_1eye_1a13c663318af1fd8aaabb8d2c7121a57a"><span class="std std-ref">Color2DImage</span></a> for details. </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="camera_properties.html" class="btn btn-neutral float-left" title="Camera Properties" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="frame_3d.html" class="btn btn-neutral float-right" title="Frame3D" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

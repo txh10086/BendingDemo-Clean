@@ -1,0 +1,343 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scan Parameters &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../../../_static/favicon.ico"/>
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="Point Cloud Resolution Parameters" href="point_cloud_resolutions.html" />
+    <link rel="prev" title="Trigger Parameters" href="trigger_settings.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../../cpp/index.html">C++ Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../csharp/index.html">C# Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../index.html">Python Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../area_scan_3d_camera/index.html">Industrial 3D Camera</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../index.html">3D Laser Profiler</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../../profiler.html">Profiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../virtual_profiler.html">Virtual Profiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../profiler_event.html">Profiler Event</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../profiler_info.html">Profiler Info</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../profile_data.html">Profile Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../point_cloud_transformation.html">PointCloudTransformation</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../index.html">3D Laser Profiler Parameters</a><ul class="current">
+<li class="toctree-l4 current"><a class="reference internal" href="index.html">Scan Parameters</a><ul class="current">
+<li class="toctree-l5"><a class="reference internal" href="trigger_settings.html">Trigger Parameters</a></li>
+<li class="toctree-l5 current"><a class="current reference internal" href="#">Scan Parameters</a></li>
+<li class="toctree-l5"><a class="reference internal" href="point_cloud_resolutions.html">Point Cloud Resolution Parameters</a></li>
+<li class="toctree-l5"><a class="reference internal" href="correction.html">Correction Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="../raw_image_parameters/index.html">Raw Image Parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../profile_extraction.html">Profile Extraction Parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../profile_processing.html">Profile Processing Parameters</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../samples/README.html">Mech-Eye API Python Samples</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Python Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">3D Laser Profiler</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">3D Laser Profiler Parameters</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Scan Parameters</a></li>
+      <li class="breadcrumb-item active">Scan Parameters</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="scan-parameters">
+<h1>Scan Parameters<a class="headerlink" href="#scan-parameters" title="Link to this heading"></a></h1>
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="target" id="classmecheye_1_1profiler_1_1_scan_line_count"></span><span class="sig-name descname"><span class="pre">mecheye.profiler.ScanLineCount</span> <span class="pre">:</span> <span class="pre">public</span> <span class="pre">object</span></span></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Proxy</span> <span class="n">of</span> <span class="n">C</span><span class="o">++</span> <span class="n">mmind</span><span class="p">::</span><span class="n">eye</span><span class="p">::</span><span class="n">scan_settings</span><span class="p">::</span><span class="n">ScanLineCount</span> <span class="n">class</span><span class="o">.</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="init__">
+<span class="target" id="classmecheye_1_1profiler_1_1_scan_line_count_1abed1fd46b0697d3c6dae8af019b54ff7"></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#init__" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="fm">__init__</span><span class="p">(</span><span class="n">ScanLineCount</span> <span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ScanLineCount</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="thisown">
+<span class="target" id="classmecheye_1_1profiler_1_1_scan_line_count_1a4959f2f9713604b78a16b49223c832bf"></span><span class="sig-name descname"><span class="pre">thisown</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(lambda</span> <span class="pre">x:</span> <span class="pre">x.this.own(),</span> <span class="pre">lambda</span> <span class="pre">x,</span> <span class="pre">v:</span> <span class="pre">x.this.own(v),</span> <span class="pre">doc=&quot;The</span> <span class="pre">membership</span> <span class="pre">flag&quot;)</span></em><a class="headerlink" href="#thisown" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="name">
+<span class="target" id="classmecheye_1_1profiler_1_1_scan_line_count_1a826d4ead4b42e5729840d3fa64e9ff35"></span><span class="sig-name descname"><span class="pre">name</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.ScanLineCount_name</span></em><a class="headerlink" href="#name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="description">
+<span class="target" id="classmecheye_1_1profiler_1_1_scan_line_count_1a27ed1ec3ab008d97f3a75773254d603b"></span><span class="sig-name descname"><span class="pre">description</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.ScanLineCount_description</span></em><a class="headerlink" href="#description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="type">
+<span class="target" id="classmecheye_1_1profiler_1_1_scan_line_count_1ade1e0ec84e4cd0a004e8149683a1b506"></span><span class="sig-name descname"><span class="pre">type</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.ScanLineCount_type</span></em><a class="headerlink" href="#type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>doxygenclass: Cannot find class “mecheye::profiler::ScanDistance” in doxygen xml output for project “MechEye Python Interface” from directory: ./_doxygen/python/xml</p>
+</div>
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="target" id="classmecheye_1_1profiler_1_1_data_points_per_profile"></span><span class="sig-name descname"><span class="pre">mecheye.profiler.DataPointsPerProfile</span> <span class="pre">:</span> <span class="pre">public</span> <span class="pre">object</span></span></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Proxy</span> <span class="n">of</span> <span class="n">C</span><span class="o">++</span> <span class="n">mmind</span><span class="p">::</span><span class="n">eye</span><span class="p">::</span><span class="n">scan_settings</span><span class="p">::</span><span class="n">DataPointsPerProfile</span> <span class="n">class</span><span class="o">.</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="id4">
+<span class="target" id="classmecheye_1_1profiler_1_1_data_points_per_profile_1a4c98a918e5ec3e4c6c3db287740249c2"></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id4" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="fm">__init__</span><span class="p">(</span><span class="n">DataPointsPerProfile</span> <span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DataPointsPerProfile</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="id0">
+<span class="target" id="classmecheye_1_1profiler_1_1_data_points_per_profile_1a98a61f08e68e78a492429dd617328b77"></span><span class="sig-name descname"><span class="pre">thisown</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(lambda</span> <span class="pre">x:</span> <span class="pre">x.this.own(),</span> <span class="pre">lambda</span> <span class="pre">x,</span> <span class="pre">v:</span> <span class="pre">x.this.own(v),</span> <span class="pre">doc=&quot;The</span> <span class="pre">membership</span> <span class="pre">flag&quot;)</span></em><a class="headerlink" href="#id0" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id1">
+<span class="target" id="classmecheye_1_1profiler_1_1_data_points_per_profile_1aa2b94ba8ec33a04161a3cb333493dd91"></span><span class="sig-name descname"><span class="pre">name</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.DataPointsPerProfile_name</span></em><a class="headerlink" href="#id1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id2">
+<span class="target" id="classmecheye_1_1profiler_1_1_data_points_per_profile_1ae40d79d26c0b06680100a1c4ae5e479a"></span><span class="sig-name descname"><span class="pre">description</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.DataPointsPerProfile_description</span></em><a class="headerlink" href="#id2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id3">
+<span class="target" id="classmecheye_1_1profiler_1_1_data_points_per_profile_1a1f5be35c8d671fc4b58a437cb7669a5f"></span><span class="sig-name descname"><span class="pre">type</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.DataPointsPerProfile_type</span></em><a class="headerlink" href="#id3" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="unit">
+<span class="target" id="classmecheye_1_1profiler_1_1_data_points_per_profile_1aaf198cd3198b487c288216db1915581b"></span><span class="sig-name descname"><span class="pre">unit</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.DataPointsPerProfile_unit</span></em><a class="headerlink" href="#unit" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="target" id="classmecheye_1_1profiler_1_1_exposure_delay"></span><span class="sig-name descname"><span class="pre">mecheye.profiler.ExposureDelay</span> <span class="pre">:</span> <span class="pre">public</span> <span class="pre">object</span></span></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Proxy</span> <span class="n">of</span> <span class="n">C</span><span class="o">++</span> <span class="n">mmind</span><span class="p">::</span><span class="n">eye</span><span class="p">::</span><span class="n">scan_settings</span><span class="p">::</span><span class="n">ExposureDelay</span> <span class="n">class</span><span class="o">.</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="id10">
+<span class="target" id="classmecheye_1_1profiler_1_1_exposure_delay_1a0e6cf524db6b28c2d161ce8e090fac8c"></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id10" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="fm">__init__</span><span class="p">(</span><span class="n">ExposureDelay</span> <span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ExposureDelay</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="id5">
+<span class="target" id="classmecheye_1_1profiler_1_1_exposure_delay_1a53cabcf0a6f594b0b1e547267647fe0c"></span><span class="sig-name descname"><span class="pre">thisown</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(lambda</span> <span class="pre">x:</span> <span class="pre">x.this.own(),</span> <span class="pre">lambda</span> <span class="pre">x,</span> <span class="pre">v:</span> <span class="pre">x.this.own(v),</span> <span class="pre">doc=&quot;The</span> <span class="pre">membership</span> <span class="pre">flag&quot;)</span></em><a class="headerlink" href="#id5" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id6">
+<span class="target" id="classmecheye_1_1profiler_1_1_exposure_delay_1a254747a61588aac6b1e03e7215fb2d8b"></span><span class="sig-name descname"><span class="pre">name</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.ExposureDelay_name</span></em><a class="headerlink" href="#id6" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id7">
+<span class="target" id="classmecheye_1_1profiler_1_1_exposure_delay_1acebfc07cbd0dab6071290fd5e5f4c36a"></span><span class="sig-name descname"><span class="pre">description</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.ExposureDelay_description</span></em><a class="headerlink" href="#id7" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id8">
+<span class="target" id="classmecheye_1_1profiler_1_1_exposure_delay_1a15646bc72362d02adf62bae070f0ceeb"></span><span class="sig-name descname"><span class="pre">type</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.ExposureDelay_type</span></em><a class="headerlink" href="#id8" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id9">
+<span class="target" id="classmecheye_1_1profiler_1_1_exposure_delay_1aa1a05ccfebc7d8c84051d64114bbb424"></span><span class="sig-name descname"><span class="pre">unit</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.ExposureDelay_unit</span></em><a class="headerlink" href="#id9" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="target" id="classmecheye_1_1profiler_1_1_callback_retrieval_timeout"></span><span class="sig-name descname"><span class="pre">mecheye.profiler.CallbackRetrievalTimeout</span> <span class="pre">:</span> <span class="pre">public</span> <span class="pre">object</span></span></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Proxy</span> <span class="n">of</span> <span class="n">C</span><span class="o">++</span> <span class="n">mmind</span><span class="p">::</span><span class="n">eye</span><span class="p">::</span><span class="n">scan_settings</span><span class="p">::</span><span class="n">CallbackRetrievalTimeout</span> <span class="n">class</span><span class="o">.</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="id16">
+<span class="target" id="classmecheye_1_1profiler_1_1_callback_retrieval_timeout_1a1f7fc269b38bb8d95e7fd93c6a5ac419"></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id16" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="fm">__init__</span><span class="p">(</span><span class="n">CallbackRetrievalTimeout</span> <span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CallbackRetrievalTimeout</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="id11">
+<span class="target" id="classmecheye_1_1profiler_1_1_callback_retrieval_timeout_1a9556f8f84f13d898a9270925f4fced37"></span><span class="sig-name descname"><span class="pre">thisown</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(lambda</span> <span class="pre">x:</span> <span class="pre">x.this.own(),</span> <span class="pre">lambda</span> <span class="pre">x,</span> <span class="pre">v:</span> <span class="pre">x.this.own(v),</span> <span class="pre">doc=&quot;The</span> <span class="pre">membership</span> <span class="pre">flag&quot;)</span></em><a class="headerlink" href="#id11" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id12">
+<span class="target" id="classmecheye_1_1profiler_1_1_callback_retrieval_timeout_1ab98001d50d09fa0d97d00a92088976b0"></span><span class="sig-name descname"><span class="pre">name</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.CallbackRetrievalTimeout_name</span></em><a class="headerlink" href="#id12" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id13">
+<span class="target" id="classmecheye_1_1profiler_1_1_callback_retrieval_timeout_1ab4e5b6b2da4ddf2c26a3f360aa9b038b"></span><span class="sig-name descname"><span class="pre">description</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.CallbackRetrievalTimeout_description</span></em><a class="headerlink" href="#id13" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id14">
+<span class="target" id="classmecheye_1_1profiler_1_1_callback_retrieval_timeout_1a691e1eaf1563356ba379e70a7ac39943"></span><span class="sig-name descname"><span class="pre">type</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.CallbackRetrievalTimeout_type</span></em><a class="headerlink" href="#id14" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id15">
+<span class="target" id="classmecheye_1_1profiler_1_1_callback_retrieval_timeout_1a6675f31ee86a68344c04455a2a1af1d5"></span><span class="sig-name descname"><span class="pre">unit</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.CallbackRetrievalTimeout_unit</span></em><a class="headerlink" href="#id15" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="trigger_settings.html" class="btn btn-neutral float-left" title="Trigger Parameters" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="point_cloud_resolutions.html" class="btn btn-neutral float-right" title="Point Cloud Resolution Parameters" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

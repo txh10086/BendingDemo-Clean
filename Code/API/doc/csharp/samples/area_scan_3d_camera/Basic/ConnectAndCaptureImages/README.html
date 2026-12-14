@@ -1,0 +1,254 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ConnectAndCaptureImages Sample &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../../../../_static/favicon.ico"/>
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" />
+    <link rel="next" title="ConnectToCamera Sample" href="../ConnectToCamera/README.html" />
+    <link rel="prev" title="CapturePointCloudWithNormals Sample" href="../CapturePointCloudWithNormals/README.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../../../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../../../cpp/index.html">C++ Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../../index.html">C# Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../../area_scan_3d_camera/index.html">Industrial 3D Camera</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../profiler/index.html">3D Laser Profiler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../../README.html">Mech-Eye API C# Samples</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../../README.html">C# Samples for Mech-Eye Industrial 3D Camera</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../../Advanced/index.html">Advanced Samples</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="../index.html">Basic Samples</a><ul class="current">
+<li class="toctree-l5"><a class="reference internal" href="../Capture2DImage/README.html">Capture2DImage Sample</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../CaptureDepthMap/README.html">CaptureDepthMap Sample</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../CapturePointCloud/README.html">CapturePointCloud Sample</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../CapturePointCloudHDR/README.html">CapturePointCloudHDR Sample</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../CapturePointCloudWithNormals/README.html">CapturePointCloudWithNormals Sample</a></li>
+<li class="toctree-l5 current"><a class="current reference internal" href="#">ConnectAndCaptureImages Sample</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../ConnectToCamera/README.html">ConnectToCamera Sample</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../SaveVirtualDevice/README.html">SaveVirtualDevice Sample</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="../../Calibration/index.html">Calibration Samples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../Util/index.html">Util Samples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../README.html#sample-list">Sample List</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../README.html#build-the-samples">Build the Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../profiler/README.html">C# Samples for Mech-Eye 3D Laser Profiler</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">C# Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../../../README.html">Mech-Eye API C# Samples</a></li>
+          <li class="breadcrumb-item"><a href="../../README.html">C# Samples for Mech-Eye Industrial 3D Camera</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Basic Samples</a></li>
+      <li class="breadcrumb-item active">ConnectAndCaptureImages Sample</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="connectandcaptureimages-sample">
+<h1>ConnectAndCaptureImages Sample<a class="headerlink" href="#connectandcaptureimages-sample" title="Link to this heading"></a></h1>
+<p>With this sample, you can connect to a camera and obtain the 2D image and point cloud data.</p>
+<p>If you have any questions or have anything to share, feel free to post on the <a class="reference external" href="https://community.mech-mind.com/">Mech-Mind Online Community</a>. The community also contains a <a class="reference external" href="https://community.mech-mind.com/c/mech-eye-sdk-development/19">specific category for development with Mech-Eye SDK</a>.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>/*
+With this sample, you can connect to a camera and obtain the 2D image, depth map, and point cloud data.
+*/
+
+using System;
+using MMind.Eye;
+
+class ConnectAndCaptureImages
+{
+    static int Main()
+    {
+        // List all available cameras and connect to a camera by the displayed index.
+        var camera = new Camera();
+        if (!Utils.FindAndConnect(ref camera))
+            return -1;
+
+        // Obtain the 2D image and depth map resolutions of the camera.
+        var cameraResolutions = new CameraResolutions();
+        Utils.ShowError(camera.GetCameraResolutions(ref cameraResolutions));
+        Utils.PrintCameraResolutions(cameraResolutions);
+
+        // Obtain the 2D image.
+        var frame2D = new Frame2D();
+        uint row = 0;
+        uint col = 0;
+        Utils.ShowError(camera.Capture2D(ref frame2D));
+        Console.WriteLine(&quot;The size of the 2D image is: {0} (width) * {1} (height).&quot;, frame2D.ImageSize().Width, frame2D.ImageSize().Height);
+
+        switch (frame2D.GetColorType())
+        {
+            case Frame2D.ColorTypeOf2DCamera.Color:
+                try
+                {
+                    var colorElem = frame2D.GetColorImage().At(row, col);
+                    Console.WriteLine(&quot;The RGB values of the pixel at ({0},{1}) is R: {2} G: {3} B: {4}.&quot;, row, col, colorElem.R, colorElem.G, colorElem.B);
+                }
+                catch (Exception e)
+                {
+                    Console.WriteLine(&quot;Exception: {0}&quot;, e);
+                    camera.Disconnect();
+                    return 0;
+                }
+                break;
+            case Frame2D.ColorTypeOf2DCamera.Monochrome:
+                try
+                {
+                    var gray = frame2D.GetGrayScaleImage().At(row, col).GrayScale;
+                    Console.WriteLine(&quot;The gray scale value of the pixel at ({0},{1}) is Grayscale: {2}&quot;, row, col, gray);
+                }
+                catch (Exception e)
+                {
+                    Console.WriteLine(&quot;Exception: {0}&quot;, e);
+                    camera.Disconnect();
+                    return 0;
+                }
+                break;
+        }
+
+        if (!Utils.ConfirmCapture3D())
+        {
+            camera.Disconnect();
+            return 0;
+        }
+
+        // Obtain the depth map.
+        var frame3D = new Frame3D();
+        Utils.ShowError(camera.Capture3D(ref frame3D));
+        var depth = frame3D.GetDepthMap();
+
+        Console.WriteLine(&quot;The size of the depth map is: {0} (width) * {1} (height).&quot;, depth.Width(), depth.Height());
+        try
+        {
+            PointZ depthElem = depth.At(row, col);
+            Console.WriteLine(&quot;The depth value of the pixel at ({0},{1}) is: {2} mm.&quot;, row, col, depthElem.Z);
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine(&quot;Exception: {0}&quot;, e);
+            camera.Disconnect();
+            return 0;
+        }
+
+        // Obtain the point cloud.
+        var pointCloud = frame3D.GetUntexturedPointCloud();
+        Console.WriteLine(&quot;The size of the point cloud is: {0} (width) * {1} (height).&quot;, pointCloud.Width(), pointCloud.Height());
+        try
+        {
+            var pointXYZ = pointCloud.At(row, col);
+            Console.WriteLine(&quot;The coordinates of the point corresponding to the pixel at ({0},{1}) is X:  {2} mm Y:  {3} mm Z:  {4} mm.&quot;, row, col, pointXYZ.X, pointXYZ.Y, pointXYZ.Z);
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine(&quot;Exception: {0}&quot;, e);
+            camera.Disconnect();
+            return 0;
+        }
+
+        camera.Disconnect();
+        Console.WriteLine(&quot;Disconnected from the camera successfully.&quot;);
+        Console.WriteLine(&quot;Press any key to exit ...&quot;);
+        Console.ReadKey();
+        return 0;
+    }
+}
+
+</pre></div>
+</div>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../CapturePointCloudWithNormals/README.html" class="btn btn-neutral float-left" title="CapturePointCloudWithNormals Sample" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../ConnectToCamera/README.html" class="btn btn-neutral float-right" title="ConnectToCamera Sample" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

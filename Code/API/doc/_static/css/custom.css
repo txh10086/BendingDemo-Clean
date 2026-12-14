@@ -1,0 +1,289 @@
+{% extends "!layout.html" %}
+  {% block footer %} {{ super() }}
+
+  <style>
+  	a {
+    color: #E0D0A9;
+	}
+	a:visited {/*展开的目录颜色*/
+    color: #8DB6CD;
+	}
+	
+  /* Wrap long lines in the description */
+  dt {
+    overflow-wrap: anywhere;
+  }
+	
+  /* Prevent overflow */
+  a {
+    overflow-wrap: anywhere;
+  }
+	
+  /* Add extra padding to parameters inside cs code */
+  dl.cs a.reference {
+    margin-right: 3px;
+  }
+	
+  /* Add extra padding to parameters inside cs code */
+  dl.cs span.pre {
+    margin-right: 3px;
+  }
+	
+  /* Set max-width to none to hold the index table*/
+  .wy-nav-content {
+    max-width: none;
+  }
+	
+	.wy-side-nav-search>a.icon-home {
+    color: #E0D0A9;
+	}	
+	
+	.wy-side-nav-search>a.icon-home img.logo {
+    width: 70%;
+    height: 60%;
+    padding: 0;
+	}
+
+	.wy-side-nav-search>div.version {/*版本号颜色*/
+    color: #8DB6CD;
+    font-weight: bold;
+	}
+    /* Sidebar header (and topbar for mobile) */
+    .wy-side-nav-search, .wy-nav-top {
+      background: #102031;
+    }
+    /* Sidebar */
+    .wy-nav-side {
+      background: #102031;
+    }
+    .wy-side-nav-search input[type=text] {
+    border-radius: 0;
+    border-color: #FFFFFF;
+	}
+    .wy-menu-vertical header, .wy-menu-vertical p.caption {/*目录标题*/
+    color: #8DB6CD;
+  }
+  
+  .wy-table-responsive table td, .wy-table-responsive table th {/*表格换行*/
+    white-space: pre-wrap;
+  }
+  .wy-table thead, .rst-content table.docutils thead, .rst-content table.field-list thead {/*表格标题居中*/
+    text-align: center;
+  }
+  .wy-menu-vertical a:hover {
+    background-color: transparent;
+    color: #FFFFFF;
+  }
+  .rst-content dl:not(.docutils) dt {
+    display: table;
+    margin: 6px 0;
+    font-size: 90%;
+    line-height: normal;
+    background: #e7f2fa;;
+    color: #2980B9;
+    border-top: none;
+    border-left: solid 3px #6ab0de;
+    padding: 6px;
+    position: relative;
+  } 
+  .rst-content dl:not(.docutils) dl dt{
+    display: table;
+    margin: 6px 0;
+    font-size: 90%;
+    line-height: normal;
+    background: #e7f2fa;;
+    color: #2980B9;
+    border-top: none;
+    border-left: solid 3px #6ab0de;
+    padding: 6px;
+    position: relative;
+  }
+  
+  /* override table width restrictions as found on https://github.com/getpelican/pelican/issues/1311 */
+	/*.wy-table-responsive table td, .wy-table-responsive table th {
+		white-space: normal;
+	}
+
+	.wy-table-responsive {
+		margin-bottom: 24px;
+		max-width: 100%;
+		overflow: visible;
+	}
+
+  .rst-content div.figure p.caption {
+    font-style: italic;
+    text-align: center;
+}*/
+ 
+
+
+/*contents折叠*/	
+  .toggle .header {
+    display: block;
+    clear: both;
+}
+
+.toggle .header:after {
+    content: " ▶";
+}
+
+.toggle .header.open:after {
+    content: " ▼";
+}  
+
+.math {
+  text-align: left;
+}
+
+.eqno {
+  float: right;
+}
+  </style>
+{% endblock %}
+
+
+
+/* 盒子模型效果. */
+@media screen and (min-width: 450px){
+	.tocdescr {
+		display: flex; display: -webkit-flex;
+		flex-flow: row wrap; -webkit-flex-flow: row wrap;  /*换行*/
+		justify-content: space-between; -webkit-justify-content: space-between;
+		align-items: flex-start; -webkit-align-items: flex-start;
+		align-content: flex-start; -webkit-align-content: flex-start;
+		list-style-type: none;
+		margin-bottom: 10px;
+	}
+	/*占位*/
+	.tocdescr:after {
+		content: ""; /*给链接添加名称*/
+		flex: 1 0 33.3%; -webkit-flex: 1 0 33.3%;
+		margin-left: 65px;
+		align-self: stretch; -webkit-align-self: stretch;  /*对齐元素*/
+	}
+}
+
+@media screen and (max-width: 450px) {
+	.tocdescr {
+		display: flex; display: -webkit-flex;
+		flex-flow: column wrap; -webkit-flex-flow: column wrap;
+		justify-content: space-between; -webkit-justify-content: space-between;
+		align-items: flex-start; -webkit-align-items: flex-start;
+		align-content: flex-start; -webkit-align-content: flex-start;
+		list-style-type: none;
+		margin-bottom: 10px;
+	}
+  /*占位*/
+	.tocdescr:after {
+		content: "";
+		flex: none; -webkit-flex: none;
+	}
+}
+
+.descr {
+	flex: 2 0 33.3%; -webkit-flex: 2 0 33.3%;
+	margin: 10px 15px;
+	border-radius: 6px;
+	user-select: none;
+  color: #808080;
+  height: 270px;
+}
+.descr div.figure,
+.descr figure {
+	margin-bottom: 0px;
+	display: block;
+}
+
+/*图片格格式控制*/
+.descr img {
+  border-radius: 6px;
+  padding-bottom: 10px; 
+}
+
+.descr1
+{
+  font-weight: bold;
+  font-size: 24px;
+
+}
+
+/*盒子阴影*/
+.descr {
+	box-shadow: 3px 3px 3px #888888;
+}
+
+
+#getting-started .descr {
+	box-shadow: none;
+}
+
+/* 首页更新说明悬浮窗 */
+.update_list {
+  position: fixed;	        /* 设置fixed固定定位 */
+  top: 50px;		/* 距离浏览器窗口上边框距离 */
+  left: 1150px;		/* 距离浏览器窗口左边框距离 */
+  width: 350px;   /* 悬浮窗宽度 */
+  font-size: 13px; /*文本大小 */
+  color: rgb(114, 108, 108);			/* 文本颜色 */
+  background-color: #f0f0f0;		/* 设置背景颜色 */
+  border: 1px solid #ccc;		/* 设置边框样式 */
+  padding: 10px 20px;			/* 设置内边距 */
+  border-radius: 6px;			/* 设置圆角矩形 */
+  letter-spacing: 1px;		/* 设置文字间距 */
+}
+
+/*悬浮窗标题*/
+.update_title 
+{
+  text-align: center;
+  color:rgb(66, 66, 66);
+  font-size: 15px;
+  padding-top: 15px;
+}
+
+ /* 更新时间*/
+.update_time 
+{
+  text-align: left;
+  font-size: 12px;
+  padding:0;
+	margin:0;
+  -webkit-margin-before: 0;
+  -webkit-margin-after: 0;
+}
+
+/*左侧缩进文本内容*/
+.update_index 
+{
+padding-left: 13px;
+font-size: 13px;
+line-height: 21px; /* 设置行间距*/
+}
+
+ /*优化icon*/
+.update_icon_optimization
+{
+  text-align: center;
+  color: rgb(248, 245, 245);			/* 文本颜色 */
+  background-color: #87dfa8  ;		/* 设置背景颜色 */
+  border-radius: 3px;	
+  width: 32px;
+  height: 17px;
+  float: left;  /*div不换行*/
+  padding: 0px 1px 2px 1px;
+  margin-right: 3px; /*右边增加部分间距*/
+}
+
+/*增加icon*/
+.update_icon_add 
+{
+  text-align: center;
+  color: rgb(248, 245, 245);			/* 文本颜色 */
+  background-color: #95c0a0;		/* 设置背景颜色 */
+  border-radius: 3px;	
+  width: 32px;
+  height: 17px;
+  float: left;  /*div不换行*/
+  padding: 0px 1px 2px 1px;
+  margin-right: 3px; /*右边增加部分间距*/
+}

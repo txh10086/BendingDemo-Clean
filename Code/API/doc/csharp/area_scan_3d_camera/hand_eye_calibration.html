@@ -1,0 +1,423 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hand-Eye Calibration &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Mapping2DToDepth" href="mapping_2d_to_depth.html" />
+    <link rel="prev" title="Frame2DAnd3D" href="frame_2d_and_3d.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../cpp/index.html">C++ Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">C# Documentation</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Industrial 3D Camera</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="camera.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="camera_event.html">Camera Event</a></li>
+<li class="toctree-l3"><a class="reference internal" href="camera_properties.html">Camera Properties</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_2d.html">Frame2D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_3d.html">Frame3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_2d_and_3d.html">Frame2DAnd3D</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Hand-Eye Calibration</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#class-MMind.Eye.HandEyeCalibration"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::HandEyeCalibration</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#enum-MMind.Eye.HandEyeCalibration.CameraMountingMode"><code class="docutils literal notranslate"><span class="pre">CameraMountingMode</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#enum-MMind.Eye.HandEyeCalibration.CalibrationBoardModel"><code class="docutils literal notranslate"><span class="pre">CalibrationBoardModel</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.HandEyeCalibration.HandEyeCalibration"><code class="docutils literal notranslate"><span class="pre">HandEyeCalibration()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.HandEyeCalibration.InitializeCalibration"><code class="docutils literal notranslate"><span class="pre">InitializeCalibration()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.HandEyeCalibration.AddPoseAndDetect"><code class="docutils literal notranslate"><span class="pre">AddPoseAndDetect()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.HandEyeCalibration.CalculateExtrinsics"><code class="docutils literal notranslate"><span class="pre">CalculateExtrinsics()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.HandEyeCalibration.TestRecognition"><code class="docutils literal notranslate"><span class="pre">TestRecognition()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.HandEyeCalibration.ExtractCurrentImageFirstCorner"><code class="docutils literal notranslate"><span class="pre">ExtractCurrentImageFirstCorner()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#class-MMind.Eye.HandEyeCalibration.Transformation"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::HandEyeCalibration::Transformation</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="mapping_2d_to_depth.html">Mapping2DToDepth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="point_cloud_transformation.html">PointCloudTransformation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parameters/index.html">Industrial 3D Camera Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../profiler/index.html">3D Laser Profiler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/README.html">Mech-Eye API C# Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">C# Documentation</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Industrial 3D Camera</a></li>
+      <li class="breadcrumb-item active">Hand-Eye Calibration</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="hand-eye-calibration">
+<h1>Hand-Eye Calibration<a class="headerlink" href="#hand-eye-calibration" title="Link to this heading"></a></h1>
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.HandEyeCalibration">
+<span class="target" id="class_m_mind_1_1_eye_1_1_hand_eye_calibration"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.HandEyeCalibration</span></span><a class="headerlink" href="#class-MMind.Eye.HandEyeCalibration" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cs enum">
+<dt class="sig sig-object cs" id="enum-MMind.Eye.HandEyeCalibration.CameraMountingMode">
+<span class="target" id="class_m_mind_1_1_eye_1_1_hand_eye_calibration_1a91a57094f0bca292f737222f23908023"></span><em class="property"><span class="pre">enum</span> </em><span class="sig-name descname"><span class="pre">CameraMountingMode</span></span><a class="headerlink" href="#enum-MMind.Eye.HandEyeCalibration.CameraMountingMode" title="Link to this definition"></a></dt>
+<dd><p>Only takes effect in process of hand-eye calibration. Option for camera mounting mode. </p>
+<p><em>Values:</em></p>
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.HandEyeCalibration.CameraMountingMode.EyeInHand">
+<span class="target" id="class_m_mind_1_1_eye_1_1_hand_eye_calibration_1a91a57094f0bca292f737222f23908023aa3953be74cf9719610476b9822579e07"></span><span class="sig-name descname"><span class="pre">EyeInHand</span></span><a class="headerlink" href="#enumerator-MMind.Eye.HandEyeCalibration.CameraMountingMode.EyeInHand" title="Link to this definition"></a></dt>
+<dd><p>The camera is mounted in the robot’s hand. </p>
+</dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.HandEyeCalibration.CameraMountingMode.EyeToHand">
+<span class="target" id="class_m_mind_1_1_eye_1_1_hand_eye_calibration_1a91a57094f0bca292f737222f23908023a405e8a1bf7ced1406483745ceed634b4"></span><span class="sig-name descname"><span class="pre">EyeToHand</span></span><a class="headerlink" href="#enumerator-MMind.Eye.HandEyeCalibration.CameraMountingMode.EyeToHand" title="Link to this definition"></a></dt>
+<dd><p>The camera is fixed mounted with respect to the robot’s base. </p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="cs enum">
+<dt class="sig sig-object cs" id="enum-MMind.Eye.HandEyeCalibration.CalibrationBoardModel">
+<span class="target" id="class_m_mind_1_1_eye_1_1_hand_eye_calibration_1ac760dc407b9c41950189ad6de16f1db6"></span><em class="property"><span class="pre">enum</span> </em><span class="sig-name descname"><span class="pre">CalibrationBoardModel</span></span><a class="headerlink" href="#enum-MMind.Eye.HandEyeCalibration.CalibrationBoardModel" title="Link to this definition"></a></dt>
+<dd><p>Only takes effect in process of hand-eye calibration. Option for board model. </p>
+<p><em>Values:</em></p>
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.HandEyeCalibration.CalibrationBoardModel.BDB_5">
+<span class="target" id="class_m_mind_1_1_eye_1_1_hand_eye_calibration_1ac760dc407b9c41950189ad6de16f1db6ae10614df20caaa80133322090acb7ac7"></span><span class="sig-name descname"><span class="pre">BDB_5</span></span><a class="headerlink" href="#enumerator-MMind.Eye.HandEyeCalibration.CalibrationBoardModel.BDB_5" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.HandEyeCalibration.CalibrationBoardModel.BDB_6">
+<span class="target" id="class_m_mind_1_1_eye_1_1_hand_eye_calibration_1ac760dc407b9c41950189ad6de16f1db6a6c4470495342546a493578c191a546d1"></span><span class="sig-name descname"><span class="pre">BDB_6</span></span><a class="headerlink" href="#enumerator-MMind.Eye.HandEyeCalibration.CalibrationBoardModel.BDB_6" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.HandEyeCalibration.CalibrationBoardModel.BDB_7">
+<span class="target" id="class_m_mind_1_1_eye_1_1_hand_eye_calibration_1ac760dc407b9c41950189ad6de16f1db6a8758b44241071b3cdcf7e48bff71bbdc"></span><span class="sig-name descname"><span class="pre">BDB_7</span></span><a class="headerlink" href="#enumerator-MMind.Eye.HandEyeCalibration.CalibrationBoardModel.BDB_7" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.HandEyeCalibration.CalibrationBoardModel.OCB_5">
+<span class="target" id="class_m_mind_1_1_eye_1_1_hand_eye_calibration_1ac760dc407b9c41950189ad6de16f1db6ab228f65ebea76462cb82b64ab0dcbfa1"></span><span class="sig-name descname"><span class="pre">OCB_5</span></span><a class="headerlink" href="#enumerator-MMind.Eye.HandEyeCalibration.CalibrationBoardModel.OCB_5" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.HandEyeCalibration.CalibrationBoardModel.OCB_10">
+<span class="target" id="class_m_mind_1_1_eye_1_1_hand_eye_calibration_1ac760dc407b9c41950189ad6de16f1db6ac427abb185fcdde0c4ca8fdc4b27f9ae"></span><span class="sig-name descname"><span class="pre">OCB_10</span></span><a class="headerlink" href="#enumerator-MMind.Eye.HandEyeCalibration.CalibrationBoardModel.OCB_10" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.HandEyeCalibration.CalibrationBoardModel.OCB_15">
+<span class="target" id="class_m_mind_1_1_eye_1_1_hand_eye_calibration_1ac760dc407b9c41950189ad6de16f1db6ac889afa5caaf0079b4fa0e01cf5f8883"></span><span class="sig-name descname"><span class="pre">OCB_15</span></span><a class="headerlink" href="#enumerator-MMind.Eye.HandEyeCalibration.CalibrationBoardModel.OCB_15" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.HandEyeCalibration.CalibrationBoardModel.OCB_20">
+<span class="target" id="class_m_mind_1_1_eye_1_1_hand_eye_calibration_1ac760dc407b9c41950189ad6de16f1db6a163a36df679669da201271800e1196b6"></span><span class="sig-name descname"><span class="pre">OCB_20</span></span><a class="headerlink" href="#enumerator-MMind.Eye.HandEyeCalibration.CalibrationBoardModel.OCB_20" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.HandEyeCalibration.CalibrationBoardModel.CGB_20">
+<span class="target" id="class_m_mind_1_1_eye_1_1_hand_eye_calibration_1ac760dc407b9c41950189ad6de16f1db6ad53f053a2e55f10a65ef79003447cd93"></span><span class="sig-name descname"><span class="pre">CGB_20</span></span><a class="headerlink" href="#enumerator-MMind.Eye.HandEyeCalibration.CalibrationBoardModel.CGB_20" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.HandEyeCalibration.CalibrationBoardModel.CGB_35">
+<span class="target" id="class_m_mind_1_1_eye_1_1_hand_eye_calibration_1ac760dc407b9c41950189ad6de16f1db6a53cfba0b112256ddef56cf54f7bae757"></span><span class="sig-name descname"><span class="pre">CGB_35</span></span><a class="headerlink" href="#enumerator-MMind.Eye.HandEyeCalibration.CalibrationBoardModel.CGB_35" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.HandEyeCalibration.CalibrationBoardModel.CGB_50">
+<span class="target" id="class_m_mind_1_1_eye_1_1_hand_eye_calibration_1ac760dc407b9c41950189ad6de16f1db6a223175a456b3751eccb175049ccc5b3a"></span><span class="sig-name descname"><span class="pre">CGB_50</span></span><a class="headerlink" href="#enumerator-MMind.Eye.HandEyeCalibration.CalibrationBoardModel.CGB_50" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.HandEyeCalibration.HandEyeCalibration">
+<span class="target" id="class_m_mind_1_1_eye_1_1_hand_eye_calibration_1a888abeff6a67e4ce1d2610289a70b0cc"></span><span class="sig-name descname"><span class="pre">HandEyeCalibration</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.HandEyeCalibration.HandEyeCalibration" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.HandEyeCalibration.InitializeCalibration">
+<span class="target" id="class_m_mind_1_1_eye_1_1_hand_eye_calibration_1ae2748a81dd4f322735e06b816da01b03"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">InitializeCalibration</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="camera.html#class-MMind.Eye.Camera" title="C# class: MMind.Eye.Camera"><span class="pre">Camera</span></a> <em><span class="pre">camera</span></em>, <a class="reference internal" href="#enum-MMind.Eye.HandEyeCalibration.CameraMountingMode" title="C# enum: MMind.Eye.HandEyeCalibration.CameraMountingMode"><span class="pre">CameraMountingMode</span></a> <em><span class="pre">mountingMode</span></em>, <a class="reference internal" href="#enum-MMind.Eye.HandEyeCalibration.CalibrationBoardModel" title="C# enum: MMind.Eye.HandEyeCalibration.CalibrationBoardModel"><span class="pre">CalibrationBoardModel</span></a> <em><span class="pre">boardModel</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.HandEyeCalibration.InitializeCalibration" title="Link to this definition"></a></dt>
+<dd><p>Sets the board model and camera mounting mode for this calibration. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param camera<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The camera handle.</p>
+</dd>
+<dt class="field-even">Param mountingMode<span class="colon">:</span></dt>
+<dd class="field-even"><p>The camera mounting mode. See <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_hand_eye_calibration_1a91a57094f0bca292f737222f23908023"><span class="std std-ref">MMind.Eye.HandEyeCalibration.CameraMountingMode</span></a> for details.</p>
+</dd>
+<dt class="field-odd">Param boardModel<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The calibration board model. See <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_hand_eye_calibration_1ac760dc407b9c41950189ad6de16f1db6"><span class="std std-ref">MMind.Eye.HandEyeCalibration.CalibrationBoardModel</span></a> for details.</p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p>See MMind.Eye.ErrorStatus for details.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.HandEyeCalibration.AddPoseAndDetect">
+<span class="target" id="class_m_mind_1_1_eye_1_1_hand_eye_calibration_1ab0dc5b8450fdb7b621e4781c76a42887"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">AddPoseAndDetect</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="camera.html#class-MMind.Eye.Camera" title="C# class: MMind.Eye.Camera"><span class="pre">Camera</span></a> <em><span class="pre">camera</span></em>, <em class="property"><span class="pre">in</span></em> <a class="reference internal" href="#class-MMind.Eye.HandEyeCalibration.Transformation" title="C# class: MMind.Eye.HandEyeCalibration.Transformation"><span class="pre">Transformation</span></a> <em><span class="pre">poseData</span></em>, <em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="frame_2d.html#class-MMind.Eye.Color2DImage" title="C# class: MMind.Eye.Color2DImage"><span class="pre">Color2DImage</span></a> <em><span class="pre">color2DImage</span></em>, <span class="pre">uint</span> <em><span class="pre">timeoutMs</span></em><em> <span class="pre">=</span> <span class="pre">10000</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.HandEyeCalibration.AddPoseAndDetect" title="Link to this definition"></a></dt>
+<dd><p>Adds current pose of the robot, captures the image, and calculates necessary parameters prepared for calibration. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param camera<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The camera handle.</p>
+</dd>
+<dt class="field-even">Param poseData<span class="colon">:</span></dt>
+<dd class="field-even"><p>The current pose of the robot. See <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_hand_eye_calibration_1_1_transformation"><span class="std std-ref">MMind.Eye.HandEyeCalibration.Transformation</span></a> for details.</p>
+</dd>
+<dt class="field-odd">Param color2DImage<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The current 2D image with feature recognition result. See <a class="reference internal" href="frame_2d.html#class_m_mind_1_1_eye_1_1_color2_d_image"><span class="std std-ref">MMind.Eye.Color2DImage</span></a> for details.</p>
+</dd>
+<dt class="field-even">Param timeoutMs<span class="colon">:</span></dt>
+<dd class="field-even"><p>The timeout for connecting a camera in ms unit. If the execution time of the connecting process is greater than the timeout, the function will immediately return <a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a>.</p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p>See MMind.Eye.ErrorStatus for details.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.HandEyeCalibration.CalculateExtrinsics">
+<span class="target" id="class_m_mind_1_1_eye_1_1_hand_eye_calibration_1a5a13f256a9c598e2ea43afec8452ae7d"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">CalculateExtrinsics</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="camera.html#class-MMind.Eye.Camera" title="C# class: MMind.Eye.Camera"><span class="pre">Camera</span></a> <em><span class="pre">camera</span></em>, <em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="#class-MMind.Eye.HandEyeCalibration.Transformation" title="C# class: MMind.Eye.HandEyeCalibration.Transformation"><span class="pre">Transformation</span></a> <em><span class="pre">cameraToBase</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.HandEyeCalibration.CalculateExtrinsics" title="Link to this definition"></a></dt>
+<dd><p>Starts to calculate the result of hand-eye calibration. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param camera<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The camera handle.</p>
+</dd>
+<dt class="field-even">Param cameraToBase<span class="colon">:</span></dt>
+<dd class="field-even"><p>The result of hand-eye calibration. See <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_hand_eye_calibration_1_1_transformation"><span class="std std-ref">MMind.Eye.HandEyeCalibration.Transformation</span></a> for details.</p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p>See MMind.Eye.ErrorStatus for details.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.HandEyeCalibration.TestRecognition">
+<span class="target" id="class_m_mind_1_1_eye_1_1_hand_eye_calibration_1a2b7880aa611f857d286540b5090d8754"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">TestRecognition</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="camera.html#class-MMind.Eye.Camera" title="C# class: MMind.Eye.Camera"><span class="pre">Camera</span></a> <em><span class="pre">camera</span></em>, <em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="frame_2d.html#class-MMind.Eye.Color2DImage" title="C# class: MMind.Eye.Color2DImage"><span class="pre">Color2DImage</span></a> <em><span class="pre">testResult</span></em>, <span class="pre">uint</span> <em><span class="pre">timeoutMs</span></em><em> <span class="pre">=</span> <span class="pre">20000</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.HandEyeCalibration.TestRecognition" title="Link to this definition"></a></dt>
+<dd><p>Only captures current image with feature recognition result for test. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param camera<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The camera handle.</p>
+</dd>
+<dt class="field-even">Param testResult<span class="colon">:</span></dt>
+<dd class="field-even"><p>The current 2D image with feature recognition result. See <a class="reference internal" href="frame_2d.html#class_m_mind_1_1_eye_1_1_color2_d_image"><span class="std std-ref">MMind.Eye.Color2DImage</span></a> for details.</p>
+</dd>
+<dt class="field-odd">Param timeoutMs<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The timeout for connecting a camera in ms unit. If the execution time of the connecting process is greater than the timeout, the function will immediately return <a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a>.</p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p>See MMind.Eye.ErrorStatus for details.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.HandEyeCalibration.ExtractCurrentImageFirstCorner">
+<span class="target" id="class_m_mind_1_1_eye_1_1_hand_eye_calibration_1a5f68444b57ee7c1d549fd316307db94d"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">ExtractCurrentImageFirstCorner</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="camera.html#class-MMind.Eye.Camera" title="C# class: MMind.Eye.Camera"><span class="pre">Camera</span></a> <em><span class="pre">camera</span></em>, <em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="frame_3d.html#struct-MMind.Eye.PointXYZ" title="C# struct: MMind.Eye.PointXYZ"><span class="pre">PointXYZ</span></a> <em><span class="pre">corner</span></em>, <span class="pre">uint</span> <em><span class="pre">timeoutMs</span></em><em> <span class="pre">=</span> <span class="pre">20000</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.HandEyeCalibration.ExtractCurrentImageFirstCorner" title="Link to this definition"></a></dt>
+<dd><p>Detects features in the current image and retrieves the first detected corner point. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param camera<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The camera handle.</p>
+</dd>
+<dt class="field-even">Param corner<span class="colon">:</span></dt>
+<dd class="field-even"><p>The first detected corner point in the 2D image. See <a class="reference internal" href="frame_3d.html#struct_m_mind_1_1_eye_1_1_point_x_y_z"><span class="std std-ref">MMind.Eye.PointXYZ</span></a> for details.</p>
+</dd>
+<dt class="field-odd">Param timeoutMs<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The timeout for connecting a camera in ms unit. If the execution time of the connecting process is greater than the timeout, the function will immediately return <a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a>.</p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p>See MMind.Eye.ErrorStatus for details.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.HandEyeCalibration.Transformation">
+<span class="target" id="class_m_mind_1_1_eye_1_1_hand_eye_calibration_1_1_transformation"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">Transformation</span></span><a class="headerlink" href="#class-MMind.Eye.HandEyeCalibration.Transformation" title="Link to this definition"></a></dt>
+<dd><p>Defines rigid body transformation, including translation vector and quaternion vector. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.HandEyeCalibration.Transformation.Transformation">
+<span class="target" id="class_m_mind_1_1_eye_1_1_hand_eye_calibration_1_1_transformation_1a96c5406c8ffcaeaaa921c924a864d2e9"></span><span class="sig-name descname"><span class="pre">Transformation</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.HandEyeCalibration.Transformation.Transformation" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs">
+<span class="target" id="class_m_mind_1_1_eye_1_1_hand_eye_calibration_1_1_transformation_1af9ae5cd9716181d832e3c3c0f599e775"></span><span class="sig-name descname"><span class="pre">Transformation</span></span> <span class="sig-paren">(</span><span class="pre">double</span> <em><span class="pre">x</span></em>, <span class="pre">double</span> <em><span class="pre">y</span></em>, <span class="pre">double</span> <em><span class="pre">z</span></em>, <span class="pre">double</span> <em><span class="pre">qW</span></em>, <span class="pre">double</span> <em><span class="pre">qX</span></em>, <span class="pre">double</span> <em><span class="pre">qY</span></em>, <span class="pre">double</span> <em><span class="pre">qZ</span></em><span class="sig-paren">)</span></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.HandEyeCalibration.Transformation.ToString">
+<span class="target" id="class_m_mind_1_1_eye_1_1_hand_eye_calibration_1_1_transformation_1aa53f426aba3851eac82381f0411d1595"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">ToString</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.HandEyeCalibration.Transformation.ToString" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.HandEyeCalibration.Transformation.X">
+<span class="target" id="class_m_mind_1_1_eye_1_1_hand_eye_calibration_1_1_transformation_1a4848a8c9b3928d04ef051695f3ae6061"></span><span class="pre">double</span> <span class="sig-name descname"><span class="pre">X</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.HandEyeCalibration.Transformation.X" title="Link to this definition"></a></dt>
+<dd><p><a class="reference internal" href="camera_properties.html#struct_m_mind_1_1_eye_1_1_translation"><span class="std std-ref">Translation</span></a> X. Robot pose unit: mm; extrinsic unit: m. </p>
+</dd></dl>
+
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.HandEyeCalibration.Transformation.Y">
+<span class="target" id="class_m_mind_1_1_eye_1_1_hand_eye_calibration_1_1_transformation_1af19a6916fa2683d0be7a3c1e7b1eb447"></span><span class="pre">double</span> <span class="sig-name descname"><span class="pre">Y</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.HandEyeCalibration.Transformation.Y" title="Link to this definition"></a></dt>
+<dd><p><a class="reference internal" href="camera_properties.html#struct_m_mind_1_1_eye_1_1_translation"><span class="std std-ref">Translation</span></a> Y. Robot pose unit: mm; extrinsic unit: m. </p>
+</dd></dl>
+
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.HandEyeCalibration.Transformation.Z">
+<span class="target" id="class_m_mind_1_1_eye_1_1_hand_eye_calibration_1_1_transformation_1a279b9d7230b17a7c0c69398d0335c6ed"></span><span class="pre">double</span> <span class="sig-name descname"><span class="pre">Z</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.HandEyeCalibration.Transformation.Z" title="Link to this definition"></a></dt>
+<dd><p><a class="reference internal" href="camera_properties.html#struct_m_mind_1_1_eye_1_1_translation"><span class="std std-ref">Translation</span></a> Z. Robot pose unit: mm; extrinsic unit: m. </p>
+</dd></dl>
+
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.HandEyeCalibration.Transformation.QW">
+<span class="target" id="class_m_mind_1_1_eye_1_1_hand_eye_calibration_1_1_transformation_1a1c93fae97fb96514604d82953fb891e4"></span><span class="pre">double</span> <span class="sig-name descname"><span class="pre">QW</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.HandEyeCalibration.Transformation.QW" title="Link to this definition"></a></dt>
+<dd><p>Quaternion W. </p>
+</dd></dl>
+
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.HandEyeCalibration.Transformation.QX">
+<span class="target" id="class_m_mind_1_1_eye_1_1_hand_eye_calibration_1_1_transformation_1ad17599dbf59f0deec8a731acefca7092"></span><span class="pre">double</span> <span class="sig-name descname"><span class="pre">QX</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.HandEyeCalibration.Transformation.QX" title="Link to this definition"></a></dt>
+<dd><p>Quaternion X. </p>
+</dd></dl>
+
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.HandEyeCalibration.Transformation.QY">
+<span class="target" id="class_m_mind_1_1_eye_1_1_hand_eye_calibration_1_1_transformation_1a34a338d78f3683bfdf84e3a9f2f24c6f"></span><span class="pre">double</span> <span class="sig-name descname"><span class="pre">QY</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.HandEyeCalibration.Transformation.QY" title="Link to this definition"></a></dt>
+<dd><p>Quaternion Y. </p>
+</dd></dl>
+
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.HandEyeCalibration.Transformation.QZ">
+<span class="target" id="class_m_mind_1_1_eye_1_1_hand_eye_calibration_1_1_transformation_1a44e0443a49e8eed5b046802569d12399"></span><span class="pre">double</span> <span class="sig-name descname"><span class="pre">QZ</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.HandEyeCalibration.Transformation.QZ" title="Link to this definition"></a></dt>
+<dd><p>Quaternion Z. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="frame_2d_and_3d.html" class="btn btn-neutral float-left" title="Frame2DAnd3D" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="mapping_2d_to_depth.html" class="btn btn-neutral float-right" title="Mapping2DToDepth" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

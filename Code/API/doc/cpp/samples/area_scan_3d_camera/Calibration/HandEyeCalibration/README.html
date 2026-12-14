@@ -1,0 +1,601 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HandEyeCalibration Sample &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../../../../_static/favicon.ico"/>
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" />
+    <link rel="next" title="Halcon Samples" href="../../Halcon/index.html" />
+    <link rel="prev" title="Calibration Samples" href="../index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../../../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../../../index.html">C++ Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../../area_scan_3d_camera/index.html">Industrial 3D Camera</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../profiler/index.html">3D Laser Profiler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../../README.html">Mech-Eye API C++ Samples</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../../README.html">C++ Samples for Mech-Eye Industrial 3D Camera</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../../Advanced/index.html">Advanced Samples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../Basic/index.html">Basic Samples</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="../index.html">Calibration Samples</a><ul class="current">
+<li class="toctree-l5 current"><a class="current reference internal" href="#">HandEyeCalibration Sample</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="../../Halcon/index.html">Halcon Samples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../Pcl/index.html">PCL-Related Samples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../Util/index.html">Util Samples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../README.html#sample-list">Sample List</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../README.html#build-the-samples">Build the Samples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../README.html#license">License</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../profiler/README.html">C++ Samples for Mech-Eye 3D Laser Profiler</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../csharp/index.html">C# Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">C++ Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../../../README.html">Mech-Eye API C++ Samples</a></li>
+          <li class="breadcrumb-item"><a href="../../README.html">C++ Samples for Mech-Eye Industrial 3D Camera</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Calibration Samples</a></li>
+      <li class="breadcrumb-item active">HandEyeCalibration Sample</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="handeyecalibration-sample">
+<h1>HandEyeCalibration Sample<a class="headerlink" href="#handeyecalibration-sample" title="Link to this heading"></a></h1>
+<p>With this sample, you can perform hand-eye calibration and obtain the extrinsic parameters.</p>
+<p>This document contains instructions for building the sample and using the sample to complete hand-eye calibration.</p>
+<blockquote>
+<div><p>Note:</p>
+<ul class="simple">
+<li><p>Currently, the samples only support hand-eye calibration of 6-axis robots.</p></li>
+<li><p>For UHP series, to perform the hand-eye calibration, the <strong>Capture Mode</strong> parameter must be set to <strong>Camera1</strong>.</p></li>
+</ul>
+</div></blockquote>
+<p>If you have any questions or have anything to share, feel free to post on the <a class="reference external" href="https://community.mech-mind.com/">Mech-Mind Online Community</a>. The community also contains a <a class="reference external" href="https://community.mech-mind.com/c/mech-eye-sdk-development/19">specific category for development with Mech-Eye SDK</a>.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>/*******************************************************************************
+ *BSD 3-Clause License
+ *
+ *Copyright (c) 2016-2025, Mech-Mind Robotics Technologies Co., Ltd.
+ *All rights reserved.
+ *
+ *Redistribution and use in source and binary forms, with or without
+ *modification, are permitted provided that the following conditions are met:
+ *
+ *1. Redistributions of source code must retain the above copyright notice, this
+ *   list of conditions and the following disclaimer.
+ *
+ *2. Redistributions in binary form must reproduce the above copyright notice,
+ *   this list of conditions and the following disclaimer in the documentation
+ *   and/or other materials provided with the distribution.
+ *
+ *3. Neither the name of the copyright holder nor the names of its
+ *   contributors may be used to endorse or promote products derived from
+ *   this software without specific prior written permission.
+ *
+ *THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS &quot;AS IS&quot;
+ *AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ *IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+ *DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+ *FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+ *DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+ *SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+ *CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+ *OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+ *OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ ******************************************************************************/
+
+/*
+With this sample, you can perform hand-eye calibration and obtain the extrinsic parameters.
+This document contains instructions for building the sample program and using the sample program to
+complete hand-eye calibration.
+*/
+
+#include &quot;area_scan_3d_camera/Camera.h&quot;
+#include &quot;area_scan_3d_camera/api_util.h&quot;
+#include &quot;HandEyeCalibrationUtil.h&quot;
+#include &lt;iomanip&gt;
+#include &lt;opencv2/highgui/highgui.hpp&gt;
+
+int main()
+
+{
+    mmind::eye::Camera camera;
+    mmind::eye::HandEyeCalibration calibration;
+    if (!findAndConnect(camera))
+        return -1;
+
+    // Set the camera mounting mode.
+    mmind::eye::HandEyeCalibration::CameraMountingMode mountingMode;
+    bool setCalibrationTypeSuccess = inputCalibType(mountingMode);
+    while (!setCalibrationTypeSuccess) {
+        setCalibrationTypeSuccess = inputCalibType(mountingMode);
+    }
+    // Set the model of the calibration board.
+    mmind::eye::HandEyeCalibration::CalibrationBoardModel boardModel;
+    bool setBoardTypeSuccess = inputBoardType(boardModel);
+    while (!setBoardTypeSuccess) {
+        setBoardTypeSuccess = inputBoardType(boardModel);
+    };
+    showError(calibration.initializeCalibration(camera, mountingMode, boardModel));
+
+    // Set the Euler angle convention.
+    auto eulerType = getEulerType();
+    while (eulerType == 0) // Prompt to enter again if the entered number is invalid.
+    {
+        std::cout &lt;&lt; &quot;Invalid Euler angle convention. Please enter again.&quot; &lt;&lt; std::endl;
+        eulerType = getEulerType();
+    }
+
+    std::cout &lt;&lt; &quot;\n******************************************************************************&quot;
+                 &quot;\nExtrinsic parameter calculation requires at least 15 robot poses.&quot;
+                 &quot;\nDuring the hand-eye calibration, please make sure you enter enough robot poses&quot;
+                 &quot;\nat which the feature detection of the 2D image is successful.&quot;
+                 &quot;\n******************************************************************************&quot;
+              &lt;&lt; std::endl;
+    int poseIndex = 1;
+    mmind::eye::HandEyeCalibration::Transformation cameraToBase;
+    bool calibrate{false};
+    do {
+        switch (enterCommand()) {
+        case CommandType::GetOriginImg: // Obtain the original 2D image.
+        {
+            mmind::eye::Frame2D frame2D;
+            showError(camera.capture2D(frame2D));
+            if (!frame2D.isEmpty()) {
+                std::string colorFile = &quot;Original2DImage_&quot; + std::to_string(poseIndex);
+                colorFile += &quot;.png&quot;;
+                cv::Mat testImg = cv::Mat(frame2D.imageSize().height, frame2D.imageSize().width,
+                                          CV_8UC3, frame2D.getColorImage().data());
+                //                cv::namedWindow(&quot;Original 2D Image&quot;, 0);
+                //                cv::resizeWindow(&quot;Original 2D Image&quot;, frame2D.imageSize().width /
+                //                2,
+                //                                 frame2D.imageSize().height / 2);
+                //                cv::imshow(&quot;Original 2D Image&quot;, testImg);
+                //                std::cout &lt;&lt; &quot;Press any key to close the image.&quot; &lt;&lt; std::endl;
+                //                cv::waitKey(0);
+                //                cv::destroyAllWindows();
+                cv::imwrite(colorFile, testImg);
+                std::cout &lt;&lt; &quot;Save the image to file &quot; &lt;&lt; colorFile &lt;&lt; std::endl;
+            }
+            break;
+        }
+        case CommandType::GetPatternImg: // Obtain the 2D image with feature point recognition
+                                         // results.
+        {
+            // mmind::eye::Frame3D frame3D;
+            // showError(camera.capture3D(frame3D));
+            // mmind::eye::DepthMap depthMap = frame3D.getDepthMap();
+            // cv::Mat depth32F =
+            //     cv::Mat(depthMap.height(), depthMap.width(), CV_32FC1, depthMap.data());
+            // cv::namedWindow(&quot;Depth&quot;, 0);
+            // cv::resizeWindow(&quot;Depth&quot;, depthMap.width() / 2, depthMap.height() / 2);
+            // cv::imshow(&quot;Depth&quot;, depth32F);
+            // std::cout &lt;&lt; &quot;Press any key to close the image.&quot; &lt;&lt; std::endl;
+            // cv::waitKey(0);
+            // cv::destroyAllWindows();
+            mmind::eye::Color2DImage color2DImage;
+            showError(calibration.testRecognition(camera, color2DImage));
+            if (!color2DImage.isEmpty()) {
+                std::string colorFile =
+                    &quot;FeatureRecognitionResultForTest_&quot; + std::to_string(poseIndex);
+                colorFile += &quot;.png&quot;;
+                cv::Mat testImg = cv::Mat(color2DImage.height(), color2DImage.width(), CV_8UC3,
+                                          color2DImage.data());
+                // cv::namedWindow(&quot;Feature Recognition Result&quot;, 0);
+                // cv::resizeWindow(&quot;Feature Recognition Result&quot;,color2DImage.width() /
+                // 2,color2DImage.height() / 2); cv::imshow(&quot;Feature Recognition Result&quot;, testImg);
+                // std::cout &lt;&lt; &quot;Press any key to close the image.&quot; &lt;&lt; std::endl;
+                // cv::waitKey(0);
+                // cv::destroyAllWindows();
+                cv::imwrite(colorFile, testImg);
+                std::cout &lt;&lt; &quot;Save the image to file &quot; &lt;&lt; colorFile &lt;&lt; std::endl;
+            }
+            break;
+        }
+        case CommandType::AddPose: // Input the current robot pose. The unit of the translational
+                                   // components is mm, and the unit of the Euler angles is degrees.
+
+        {
+            auto robotPose = enterRobotPose(eulerType);
+            std::cout &lt;&lt; &quot;\nThe current pose index is &quot; &lt;&lt; poseIndex
+                      &lt;&lt; &quot;\nIf the above pose is correct, enter y; otherwise, press any key to &quot;
+                         &quot;enter the pose again.&quot;
+                      &lt;&lt; std::endl;
+            std::string key;
+            std::cin &gt;&gt; key;
+            while (key != &quot;y&quot;) {
+                std::cin.ignore(std::numeric_limits&lt;std::streamsize&gt;::max(), &#39;\n&#39;);
+                std::cout &lt;&lt; std::endl;
+                std::cout &lt;&lt; &quot;Enter the pose again:&quot; &lt;&lt; std::endl;
+                robotPose = enterRobotPose(eulerType);
+                std::cout &lt;&lt; &quot;\nThe current pose index is &quot; &lt;&lt; poseIndex
+                          &lt;&lt; &quot;\nIf the above pose is correct, enter y; otherwise, press any key to &quot;
+                             &quot;enter the pose again.&quot;
+                          &lt;&lt; std::endl;
+                std::cin &gt;&gt; key;
+            }
+            std::cin.ignore(std::numeric_limits&lt;std::streamsize&gt;::max(), &#39;\n&#39;);
+            mmind::eye::Color2DImage color2DImage;
+            auto errStatus = calibration.addPoseAndDetect(camera, robotPose, color2DImage);
+            showError(errStatus);
+            if (!color2DImage.isEmpty()) {
+                std::string colorFile = &quot;FeatureRecognitionResult_&quot; + std::to_string(poseIndex);
+                colorFile += &quot;.png&quot;;
+                cv::Mat testImg = cv::Mat(color2DImage.height(), color2DImage.width(), CV_8UC3,
+                                          color2DImage.data());
+                //                cv::namedWindow(&quot;Feature Recognition Result&quot;, 0);
+                //                cv::resizeWindow(&quot;Feature Recognition Result&quot;,
+                //                color2DImage.width() / 2,
+                //                                 color2DImage.height() / 2);
+                //                cv::imshow(&quot;Feature Recognition Result&quot;, testImg);
+                //                std::cout &lt;&lt; &quot;Press any key to close the image.&quot; &lt;&lt; std::endl;
+                //                cv::waitKey(0);
+                //                cv::destroyAllWindows();
+                cv::imwrite(colorFile, testImg);
+                std::cout &lt;&lt; &quot;Save the image to file &quot; &lt;&lt; colorFile &lt;&lt; std::endl;
+                std::cout &lt;&lt; &quot;Successfully added the pose.&quot; &lt;&lt; std::endl;
+            }
+            if (errStatus.isOK()) {
+                poseIndex++;
+            }
+            break;
+        }
+        case CommandType::Calibrate: // Calculate extrinsic parameters.
+        {
+            calibrate = true;
+            mmind::eye::ErrorStatus status = calibration.calculateExtrinsics(camera, cameraToBase);
+            showError(status);
+            if (status.isOK()) {
+                std::cout &lt;&lt; &quot;The extrinsic parameters are:&quot; &lt;&lt; std::endl;
+                std::cout &lt;&lt; cameraToBase.toString() &lt;&lt; std::endl;
+                saveExtrinsicParameters(cameraToBase.toString());
+            }
+            break;
+        }
+        case CommandType::GetCurrentImageFirstCorner:
+        {
+            mmind::eye::PointXYZ corner;
+            mmind::eye::ErrorStatus status =
+                calibration.extractCurrentImageFirstCorner(camera, corner);
+            showError(status);
+            if (status.isOK()) {
+                std::cout &lt;&lt; &quot;The first corner is: &quot; &lt;&lt; std::fixed &lt;&lt; std::setprecision(3)
+                          &lt;&lt; corner.x &lt;&lt; &quot;, &quot; &lt;&lt; corner.y &lt;&lt; &quot;, &quot; &lt;&lt; corner.z
+                          &lt;&lt; std::endl;
+            }
+            break;
+        }
+        case CommandType::Unknown:
+        {
+            std::cout &lt;&lt; &quot;Error: Unknown command&quot; &lt;&lt; std::endl;
+            break;
+        }
+        }
+    } while (!calibrate);
+    camera.disconnect();
+    std::cout &lt;&lt; &quot;Disconnected from the camera successfully.&quot; &lt;&lt; std::endl;
+    return 0;
+}
+</pre></div>
+</div>
+<section id="prerequisites-for-performing-hand-eye-calibration">
+<h2>Prerequisites for Performing Hand-Eye Calibration<a class="headerlink" href="#prerequisites-for-performing-hand-eye-calibration" title="Link to this heading"></a></h2>
+<p>Before performing the hand-eye calibration, the following prerequisites must be met.</p>
+<ul class="simple">
+<li><p>The accuracy of the robot is good enough.</p></li>
+<li><p>The calibration board that came with the camera is correctly placed/attached.</p>
+<ul>
+<li><p>For EIH mode: the calibration board should be placed inside the camera FOV.</p></li>
+<li><p>For ETH mode: the calibration board should be attached to the robot flange.</p></li>
+</ul>
+</li>
+<li><p>The 2D image is not overexposed or underexposed (circles on the calibration board are clearly visible).</p></li>
+<li><p>No parts of the calibration board are missing from the depth map.</p></li>
+<li><p>The camera intrinsic parameters are accurate (you can check the camera intrinsic parameters with Mech-Eye Viewer).</p></li>
+</ul>
+</section>
+<section id="build-the-sample-on-windows">
+<h2>Build the Sample on Windows<a class="headerlink" href="#build-the-sample-on-windows" title="Link to this heading"></a></h2>
+<section id="prerequisites-for-building-the-sample">
+<h3>Prerequisites for Building the Sample<a class="headerlink" href="#prerequisites-for-building-the-sample" title="Link to this heading"></a></h3>
+<p>The following software are required to build this sample. Please download and install these software.</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://downloads.mech-mind.com/?tab=tab-sdk">Mech-Eye SDK (latest version)</a></p></li>
+<li><p><a class="reference external" href="https://visualstudio.microsoft.com/vs/community/">Visual Studio (version 2017 or above)</a></p></li>
+<li><p><a class="reference external" href="https://cmake.org/download/">CMake (version 3.2 or above)</a></p></li>
+<li><p><a class="reference external" href="https://opencv.org/releases/">OpenCV (version 3.4.5 or above)</a></p></li>
+</ul>
+</section>
+<section id="build-the-sample">
+<h3>Build the Sample<a class="headerlink" href="#build-the-sample" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p>Make sure that the sample is stored in a location with read and write permissions.</p></li>
+<li><p>Add the following directories to the <strong>Path</strong> environment variable:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">xxx/opencv/build/x64/vc14/bin</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">xxx/opencv/build/x64/vc14/lib</span></code></p></li>
+</ul>
+</li>
+<li><p>Run Cmake and set the source and build paths:</p></li>
+</ol>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Path</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Where is the source code</p></td>
+<td><p>xxx/HandEyeCalibration</p></td>
+</tr>
+<tr class="row-odd"><td><p>Where to build the binaries</p></td>
+<td><p>xxx/HandEyeCalibration/build</p></td>
+</tr>
+</tbody>
+</table>
+<ol class="arabic simple">
+<li><p>Click the <strong>Configure</strong> button. In the pop-up window, set the generator and platform according to the actual situation, and then click the <strong>Finish</strong> button.</p></li>
+<li><p>When the log displays <strong>Configuring done</strong>, click the <strong>Generate</strong> button. When the log displays <strong>Generating done</strong>, click the <strong>Open Project</strong> button.</p></li>
+<li><p>In Visual Studio toolbar, change the solution configuration from <strong>Debug</strong> to <strong>Release</strong>.</p></li>
+<li><p>In the <strong>Solution Explorer</strong> panel, right-click the sample, and select <strong>Set as Startup Project</strong>.</p></li>
+<li><p>Click the <strong>Local Windows Debugger</strong> button in the toolbar to run the sample. The executable file will be opened. Please proceed to the “Perform Hand-Eye Calibration” section below to complete the hand-eye calibration.</p></li>
+</ol>
+</section>
+</section>
+<section id="build-the-sample-on-ubuntu">
+<h2>Build the Sample on Ubuntu<a class="headerlink" href="#build-the-sample-on-ubuntu" title="Link to this heading"></a></h2>
+<p>Ubuntu 18 or above is required.</p>
+<section id="id1">
+<h3>Prerequisites for Building the Sample<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<ul>
+<li><p>Update the software source list.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt-get<span class="w"> </span>update
+</pre></div>
+</div>
+</li>
+<li><p>Install required tools.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>build-essential<span class="w"> </span>pkg-config<span class="w"> </span>cmake
+</pre></div>
+</div>
+</li>
+<li><p>Install <a class="reference external" href="https://downloads.mech-mind.com/?tab=tab-sdk">Mech-Eye SDK (latest version)</a>.</p>
+<blockquote>
+<div><p>Note: If you have installed Mech-Eye SDK before, please uninstall it first with the following command:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>dpkg<span class="w"> </span>-P<span class="w"> </span>MechEyeApi
+</pre></div>
+</div>
+</div></blockquote>
+<ul>
+<li><p>If the system architecture is AMD64, execute the following command:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>dpkg<span class="w"> </span>-i<span class="w"> </span><span class="s1">&#39;Mech-Eye_API_x.x.x_amd64.deb&#39;</span>
+</pre></div>
+</div>
+</li>
+<li><p>If the system architecture is ARM64, execute the following command:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>dpkg<span class="w"> </span>-i<span class="w"> </span><span class="s1">&#39;Mech-Eye_API_x.x.x_arm64.deb&#39;</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p>Install third-party libraries: OpenCV is required.</p>
+<ul>
+<li><p>Install OpenCV (latest version):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>unzip
+wget<span class="w"> </span>-O<span class="w"> </span>opencv.zip<span class="w"> </span>https://github.com/opencv/opencv/archive/4.x.zip
+unzip<span class="w"> </span>opencv.zip
+mkdir<span class="w"> </span>build<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>build
+cmake<span class="w"> </span>../opencv-4.x
+cmake<span class="w"> </span>--build<span class="w"> </span>.
+sudo<span class="w"> </span>make<span class="w"> </span>install
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="id3">
+<h3>Build the Sample<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<ol class="arabic">
+<li><p>Navigate to the directory of the sample.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>xxx/area_scan_3d_camera/Calibration/HandEyeCalibration/
+</pre></div>
+</div>
+</li>
+<li><p>Configure and build the sample.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>mkdir<span class="w"> </span>build<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>build
+sudo<span class="w"> </span>cmake<span class="w"> </span>..
+sudo<span class="w"> </span>make
+</pre></div>
+</div>
+</li>
+<li><p>Run the sample. Once the program is running, please proceed to the next section to complete the hand-eye calibration.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>./HandEyeCalibration
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+</section>
+<section id="perform-hand-eye-calibration">
+<h2>Perform Hand-Eye Calibration<a class="headerlink" href="#perform-hand-eye-calibration" title="Link to this heading"></a></h2>
+<p>During Hand-Eye Calibration, you need to collect the images of the calibration board in <strong>at least 15 different robot poses</strong>.</p>
+<p>The images should satisfy the following requirements:</p>
+<ul class="simple">
+<li><p>The entire calibration board is visible.</p></li>
+<li><p>The pose of the calibration board should vary enough among the images:</p>
+<ul>
+<li><p>The images should capture the calibration board at different heights.</p></li>
+<li><p>The images should capture the calibration board tilted in different directions.</p></li>
+<li><p>The images should capture the calibration board at different tilting angles.</p></li>
+</ul>
+</li>
+</ul>
+<ol class="arabic simple">
+<li><p>Enter the index of the camera to which you want to connect, and press the Enter key.</p></li>
+<li><p>Set the model of the calibration board: enter the number that corresponds to the model labeled on the calibration board.</p></li>
+<li><p>Set camera mounting mode: enter <code class="docutils literal notranslate"><span class="pre">1</span></code> if the camera is mounted in EIH mode; enter <code class="docutils literal notranslate"><span class="pre">2</span></code> if the camera is mounted in ETH mode.</p></li>
+<li><p>Set the Euler angle convention: enter the number that corresponds to the Euler angle convention of your robot.</p></li>
+<li><p>Move the robot to a candidate calibration pose.</p></li>
+<li><p>Capture 2D image: enter <code class="docutils literal notranslate"><span class="pre">P</span></code> to capture the 2D image of the calibration board. Check if the entire calibration board is visible and if the 2D image is overexposed/underexposed.</p>
+<ul class="simple">
+<li><p>If the calibration board is not entirely visible, and/or if the 2D image is overexposed/underexposed, close the image window, move your robot, and capture the 2D image again.</p></li>
+<li><p>If the entire calibration board is visible, and the exposure of the 2D image is good, close the image window and proceed to the next step.</p></li>
+</ul>
+</li>
+<li><p>Recognize feature points: enter <code class="docutils literal notranslate"><span class="pre">T</span></code> to obtain the 2D image with feature point recognition results.</p>
+<ul class="simple">
+<li><p>If the recognition fails, repeat steps 5 to 7 until the returned image contains recognition results.</p></li>
+<li><p>If the returned image contains recognition results, the recognition succeeded. Close the image window and proceed to the next step.</p></li>
+</ul>
+</li>
+<li><p>Enter robot pose: enter <code class="docutils literal notranslate"><span class="pre">A</span></code> to input the current robot pose. Five Euler angle conventions are currently supported. Please refer to the table at the end of this file.</p></li>
+<li><p>The entered pose (XYZ + Euler angle) and converted pose (XYZ + quaternions) will be displayed.</p>
+<ul class="simple">
+<li><p>If the displayed poses are incorrect, press any key to re-enter the current robot pose.</p></li>
+<li><p>If the displayed poses are correct, enter <code class="docutils literal notranslate"><span class="pre">y</span></code> to proceed.</p></li>
+</ul>
+</li>
+<li><p>Repeat steps 5 to 9 until you have collected images at 15 different robot poses or more.</p></li>
+<li><p>Calculate extrinsic parameters: enter <code class="docutils literal notranslate"><span class="pre">C</span></code> to calculate the extrinsic parameters. The result will be displayed in the command prompt window and saved to a TXT file named <code class="docutils literal notranslate"><span class="pre">ExtrinsicParameters</span></code>.</p></li>
+</ol>
+<section id="supported-euler-angle-conventions">
+<h3>Supported Euler Angle Conventions<a class="headerlink" href="#supported-euler-angle-conventions" title="Link to this heading"></a></h3>
+<p>The conversion from the following Euler angle conventions to quaternions is already supported in the sample.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Angle input order</p></th>
+<th class="head"><p>Euler angle convention</p></th>
+<th class="head"><p>Robot brand</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Z-Y’-Z’’</p></td>
+<td><p>rzyz</p></td>
+<td><p>Kawasaki</p></td>
+</tr>
+<tr class="row-odd"><td><p>Z-Y’-X’’</p></td>
+<td><p>rzyx</p></td>
+<td><p>ABB, KUKA</p></td>
+</tr>
+<tr class="row-even"><td><p>X-Y-Z</p></td>
+<td><p>sxyz</p></td>
+<td><p>FANUC, YASKAWA, ROKAE, UR</p></td>
+</tr>
+<tr class="row-odd"><td><p>X-Y’-Z’’</p></td>
+<td><p>rxyz</p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-even"><td><p>Z-X’-Z’’</p></td>
+<td><p>rzxz</p></td>
+<td><p>–</p></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<div><p>Note:</p>
+<ul class="simple">
+<li><p>Even using the same Euler angle convention, different robot brands might display the Euler angles in different orders. Please input the Euler angles in the order specified in the above table.</p></li>
+<li><p>If the Euler angle convention used by your robot is not listed in the above table, you need to add the conversion from this Euler angle convention to quaternions in the header file.</p></li>
+</ul>
+</div></blockquote>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../index.html" class="btn btn-neutral float-left" title="Calibration Samples" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../../Halcon/index.html" class="btn btn-neutral float-right" title="Halcon Samples" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

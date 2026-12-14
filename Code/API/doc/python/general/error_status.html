@@ -1,0 +1,347 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Error Status &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Parameters" href="parameter.html" />
+    <link rel="prev" title="Common Types" href="common_types.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../cpp/index.html">C++ Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../csharp/index.html">C# Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Python Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../area_scan_3d_camera/index.html">Industrial 3D Camera</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../profiler/index.html">3D Laser Profiler</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Shared Contents</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="common_types.html">Common Types</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Error Status</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#init__"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#is_ok"><code class="docutils literal notranslate"><span class="pre">is_ok()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#thisown"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#error_code"><code class="docutils literal notranslate"><span class="pre">error_code</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#error_description"><code class="docutils literal notranslate"><span class="pre">error_description</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#MMIND_STATUS_SUCCESS"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_SUCCESS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#MMIND_STATUS_INVALID_DEVICE"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_INVALID_DEVICE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#MMIND_STATUS_DEVICE_OFFLINE"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_DEVICE_OFFLINE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#MMIND_STATUS_NO_SUPPORT_ERROR"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_NO_SUPPORT_ERROR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#MMIND_STATUS_OUT_OF_RANGE_ERROR"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_OUT_OF_RANGE_ERROR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#MMIND_STATUS_PARAMETER_ERROR"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_PARAMETER_ERROR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#MMIND_STATUS_NO_DATA_ERROR"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_NO_DATA_ERROR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#MMIND_STATUS_INVALID_INPUT_ERROR"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_INVALID_INPUT_ERROR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#MMIND_STATUS_FILE_IO_ERROR"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_FILE_IO_ERROR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#MMIND_STATUS_TIMEOUT_ERROR"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_TIMEOUT_ERROR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#MMIND_HANDEYE_CALIBRATION_EXECUTION_ERROR"><code class="docutils literal notranslate"><span class="pre">MMIND_HANDEYE_CALIBRATION_EXECUTION_ERROR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#MMIND_STATUS_REPLY_WITH_ERROR"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_REPLY_WITH_ERROR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#MMIND_STATUS_ACQUISITION_TRIGGER_WAIT"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_ACQUISITION_TRIGGER_WAIT</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#MMIND_STATUS_DEVICE_BUSY"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_DEVICE_BUSY</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#MMIND_STATUS_INVALID_CALLBACKFUNC"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_INVALID_CALLBACKFUNC</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#MMIND_STATUS_RESPONSE_PARSE_ERROR"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_RESPONSE_PARSE_ERROR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#MMIND_STATUS_PROFILE_POST_PROCESS_ERROR"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_PROFILE_POST_PROCESS_ERROR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#MMIND_STATUS_MESSAGE_CHANNEL_ERROR"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_MESSAGE_CHANNEL_ERROR</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#MMIND_STATUS_DUPLICATE_REGISTRATION"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_DUPLICATE_REGISTRATION</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#MMIND_STATUS_MESSAGE_CHANNEL_OCCUPPIED"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_MESSAGE_CHANNEL_OCCUPPIED</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#MMIND_STATUS_BUFFER_FULL"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_BUFFER_FULL</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="parameter.html">Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_set.html">User Set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="virtual_user_set.html">Virtual User Set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_set_manager.html">User Set Manager</a></li>
+<li class="toctree-l3"><a class="reference internal" href="version.html">Version</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/README.html">Mech-Eye API Python Samples</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Python Documentation</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Shared Contents</a></li>
+      <li class="breadcrumb-item active">Error Status</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="error-status">
+<h1>Error Status<a class="headerlink" href="#error-status" title="Link to this heading"></a></h1>
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="target" id="classmecheye_1_1shared_1_1_error_status"></span><span class="sig-name descname"><span class="pre">mecheye.shared.ErrorStatus</span> <span class="pre">:</span> <span class="pre">public</span> <span class="pre">object</span></span></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Describes</span> <span class="n">the</span> <span class="n">types</span> <span class="n">of</span> <span class="n">errors</span><span class="o">.</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="init__">
+<span class="target" id="classmecheye_1_1shared_1_1_error_status_1a97464dd40f904e062b522765601d0cc4"></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#init__" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="o">*</span><span class="n">Overload</span> <span class="mi">1</span><span class="p">:</span><span class="o">*</span>
+
+    <span class="n">Default</span> <span class="n">constructor</span><span class="o">.</span>
+
+    <span class="o">|</span>
+
+    <span class="o">*</span><span class="n">Overload</span> <span class="mi">2</span><span class="p">:</span><span class="o">*</span>
+
+    <span class="n">Constructor</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="is_ok">
+<span class="target" id="classmecheye_1_1shared_1_1_error_status_1a8ad31e99bb40872d8d53318dae62ff00"></span><span class="sig-name descname"><span class="pre">is_ok</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#is_ok" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Returns</span> <span class="n">true</span> <span class="k">if</span> <span class="n">the</span> <span class="n">operation</span> <span class="n">succeeded</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="thisown">
+<span class="target" id="classmecheye_1_1shared_1_1_error_status_1af2943c194dcab0b542ad8f622d511b09"></span><span class="sig-name descname"><span class="pre">thisown</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(lambda</span> <span class="pre">x:</span> <span class="pre">x.this.own(),</span> <span class="pre">lambda</span> <span class="pre">x,</span> <span class="pre">v:</span> <span class="pre">x.this.own(v),</span> <span class="pre">doc=&quot;The</span> <span class="pre">membership</span> <span class="pre">flag&quot;)</span></em><a class="headerlink" href="#thisown" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="error_code">
+<span class="target" id="classmecheye_1_1shared_1_1_error_status_1adb49c98af5f71f1bee34143b7826b2d8"></span><span class="sig-name descname"><span class="pre">error_code</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(_shared.ErrorStatus_error_code_get,</span> <span class="pre">_shared.ErrorStatus_error_code_set,</span> <span class="pre">doc=)</span></em><a class="headerlink" href="#error_code" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="error_description">
+<span class="target" id="classmecheye_1_1shared_1_1_error_status_1a3e50a940a6f1773770b5df46f44e51af"></span><span class="sig-name descname"><span class="pre">error_description</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(_shared.ErrorStatus_error_description_get,</span> <span class="pre">_shared.ErrorStatus_error_description_set,</span> <span class="pre">doc=)</span></em><a class="headerlink" href="#error_description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="MMIND_STATUS_SUCCESS">
+<span class="target" id="classmecheye_1_1shared_1_1_error_status_1a97e15e0ff037f5531a1f26d54e25e280"></span><span class="sig-name descname"><span class="pre">MMIND_STATUS_SUCCESS</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_shared.ErrorStatus_MMIND_STATUS_SUCCESS</span></em><a class="headerlink" href="#MMIND_STATUS_SUCCESS" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="MMIND_STATUS_INVALID_DEVICE">
+<span class="target" id="classmecheye_1_1shared_1_1_error_status_1a4af4377d874028cffb4be7db7888bc5c"></span><span class="sig-name descname"><span class="pre">MMIND_STATUS_INVALID_DEVICE</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_shared.ErrorStatus_MMIND_STATUS_INVALID_DEVICE</span></em><a class="headerlink" href="#MMIND_STATUS_INVALID_DEVICE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="MMIND_STATUS_DEVICE_OFFLINE">
+<span class="target" id="classmecheye_1_1shared_1_1_error_status_1acff2fb2ee95689672b4449dd179bcbb3"></span><span class="sig-name descname"><span class="pre">MMIND_STATUS_DEVICE_OFFLINE</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_shared.ErrorStatus_MMIND_STATUS_DEVICE_OFFLINE</span></em><a class="headerlink" href="#MMIND_STATUS_DEVICE_OFFLINE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="MMIND_STATUS_NO_SUPPORT_ERROR">
+<span class="target" id="classmecheye_1_1shared_1_1_error_status_1a947299c6e920e87a2081a023de72f60a"></span><span class="sig-name descname"><span class="pre">MMIND_STATUS_NO_SUPPORT_ERROR</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_shared.ErrorStatus_MMIND_STATUS_NO_SUPPORT_ERROR</span></em><a class="headerlink" href="#MMIND_STATUS_NO_SUPPORT_ERROR" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="MMIND_STATUS_OUT_OF_RANGE_ERROR">
+<span class="target" id="classmecheye_1_1shared_1_1_error_status_1af4db044f118b089e7118a52c6f9f182b"></span><span class="sig-name descname"><span class="pre">MMIND_STATUS_OUT_OF_RANGE_ERROR</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_shared.ErrorStatus_MMIND_STATUS_OUT_OF_RANGE_ERROR</span></em><a class="headerlink" href="#MMIND_STATUS_OUT_OF_RANGE_ERROR" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="MMIND_STATUS_PARAMETER_ERROR">
+<span class="target" id="classmecheye_1_1shared_1_1_error_status_1a936a5f0282e21061c7a23b9bfa2681e1"></span><span class="sig-name descname"><span class="pre">MMIND_STATUS_PARAMETER_ERROR</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_shared.ErrorStatus_MMIND_STATUS_PARAMETER_ERROR</span></em><a class="headerlink" href="#MMIND_STATUS_PARAMETER_ERROR" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="MMIND_STATUS_NO_DATA_ERROR">
+<span class="target" id="classmecheye_1_1shared_1_1_error_status_1a04f536145e3a1558de0d022ac0022d8c"></span><span class="sig-name descname"><span class="pre">MMIND_STATUS_NO_DATA_ERROR</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_shared.ErrorStatus_MMIND_STATUS_NO_DATA_ERROR</span></em><a class="headerlink" href="#MMIND_STATUS_NO_DATA_ERROR" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="MMIND_STATUS_INVALID_INPUT_ERROR">
+<span class="target" id="classmecheye_1_1shared_1_1_error_status_1a576534e3684ab1e540bc2a5049c92a47"></span><span class="sig-name descname"><span class="pre">MMIND_STATUS_INVALID_INPUT_ERROR</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_shared.ErrorStatus_MMIND_STATUS_INVALID_INPUT_ERROR</span></em><a class="headerlink" href="#MMIND_STATUS_INVALID_INPUT_ERROR" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="MMIND_STATUS_FILE_IO_ERROR">
+<span class="target" id="classmecheye_1_1shared_1_1_error_status_1a3843e426529fece20ef959abd076b4d5"></span><span class="sig-name descname"><span class="pre">MMIND_STATUS_FILE_IO_ERROR</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_shared.ErrorStatus_MMIND_STATUS_FILE_IO_ERROR</span></em><a class="headerlink" href="#MMIND_STATUS_FILE_IO_ERROR" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="MMIND_STATUS_TIMEOUT_ERROR">
+<span class="target" id="classmecheye_1_1shared_1_1_error_status_1ada7db071cc818805dd8e7371e2c7e34b"></span><span class="sig-name descname"><span class="pre">MMIND_STATUS_TIMEOUT_ERROR</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_shared.ErrorStatus_MMIND_STATUS_TIMEOUT_ERROR</span></em><a class="headerlink" href="#MMIND_STATUS_TIMEOUT_ERROR" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="MMIND_HANDEYE_CALIBRATION_EXECUTION_ERROR">
+<span class="target" id="classmecheye_1_1shared_1_1_error_status_1a2963081ec3978288c16bec0df42cd18a"></span><span class="sig-name descname"><span class="pre">MMIND_HANDEYE_CALIBRATION_EXECUTION_ERROR</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_shared.ErrorStatus_MMIND_HANDEYE_CALIBRATION_EXECUTION_ERROR</span></em><a class="headerlink" href="#MMIND_HANDEYE_CALIBRATION_EXECUTION_ERROR" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="MMIND_STATUS_REPLY_WITH_ERROR">
+<span class="target" id="classmecheye_1_1shared_1_1_error_status_1ad222670ae25a4b81038cac8750e8733e"></span><span class="sig-name descname"><span class="pre">MMIND_STATUS_REPLY_WITH_ERROR</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_shared.ErrorStatus_MMIND_STATUS_REPLY_WITH_ERROR</span></em><a class="headerlink" href="#MMIND_STATUS_REPLY_WITH_ERROR" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="MMIND_STATUS_ACQUISITION_TRIGGER_WAIT">
+<span class="target" id="classmecheye_1_1shared_1_1_error_status_1a6384f943e85bf7164417daa2886d28a8"></span><span class="sig-name descname"><span class="pre">MMIND_STATUS_ACQUISITION_TRIGGER_WAIT</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_shared.ErrorStatus_MMIND_STATUS_ACQUISITION_TRIGGER_WAIT</span></em><a class="headerlink" href="#MMIND_STATUS_ACQUISITION_TRIGGER_WAIT" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="MMIND_STATUS_DEVICE_BUSY">
+<span class="target" id="classmecheye_1_1shared_1_1_error_status_1abaf89fad93f1924a34434880939e5862"></span><span class="sig-name descname"><span class="pre">MMIND_STATUS_DEVICE_BUSY</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_shared.ErrorStatus_MMIND_STATUS_DEVICE_BUSY</span></em><a class="headerlink" href="#MMIND_STATUS_DEVICE_BUSY" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="MMIND_STATUS_INVALID_CALLBACKFUNC">
+<span class="target" id="classmecheye_1_1shared_1_1_error_status_1a43b9052c1d16055f1c5500727cfc5e39"></span><span class="sig-name descname"><span class="pre">MMIND_STATUS_INVALID_CALLBACKFUNC</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_shared.ErrorStatus_MMIND_STATUS_INVALID_CALLBACKFUNC</span></em><a class="headerlink" href="#MMIND_STATUS_INVALID_CALLBACKFUNC" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="MMIND_STATUS_RESPONSE_PARSE_ERROR">
+<span class="target" id="classmecheye_1_1shared_1_1_error_status_1a69c7fe8f24972e698cf1ccd6af9981e1"></span><span class="sig-name descname"><span class="pre">MMIND_STATUS_RESPONSE_PARSE_ERROR</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_shared.ErrorStatus_MMIND_STATUS_RESPONSE_PARSE_ERROR</span></em><a class="headerlink" href="#MMIND_STATUS_RESPONSE_PARSE_ERROR" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="MMIND_STATUS_PROFILE_POST_PROCESS_ERROR">
+<span class="target" id="classmecheye_1_1shared_1_1_error_status_1a9500eebc4de0001d9c055e564f41ed58"></span><span class="sig-name descname"><span class="pre">MMIND_STATUS_PROFILE_POST_PROCESS_ERROR</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_shared.ErrorStatus_MMIND_STATUS_PROFILE_POST_PROCESS_ERROR</span></em><a class="headerlink" href="#MMIND_STATUS_PROFILE_POST_PROCESS_ERROR" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="MMIND_STATUS_MESSAGE_CHANNEL_ERROR">
+<span class="target" id="classmecheye_1_1shared_1_1_error_status_1a473f42cdf06c395a970d6f8c1f5a8880"></span><span class="sig-name descname"><span class="pre">MMIND_STATUS_MESSAGE_CHANNEL_ERROR</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_shared.ErrorStatus_MMIND_STATUS_MESSAGE_CHANNEL_ERROR</span></em><a class="headerlink" href="#MMIND_STATUS_MESSAGE_CHANNEL_ERROR" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="MMIND_STATUS_DUPLICATE_REGISTRATION">
+<span class="target" id="classmecheye_1_1shared_1_1_error_status_1a444d56473a692a903cf816f415132688"></span><span class="sig-name descname"><span class="pre">MMIND_STATUS_DUPLICATE_REGISTRATION</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_shared.ErrorStatus_MMIND_STATUS_DUPLICATE_REGISTRATION</span></em><a class="headerlink" href="#MMIND_STATUS_DUPLICATE_REGISTRATION" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="MMIND_STATUS_MESSAGE_CHANNEL_OCCUPPIED">
+<span class="target" id="classmecheye_1_1shared_1_1_error_status_1a01768e6cb6cb1401af56139af112774f"></span><span class="sig-name descname"><span class="pre">MMIND_STATUS_MESSAGE_CHANNEL_OCCUPPIED</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_shared.ErrorStatus_MMIND_STATUS_MESSAGE_CHANNEL_OCCUPPIED</span></em><a class="headerlink" href="#MMIND_STATUS_MESSAGE_CHANNEL_OCCUPPIED" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="MMIND_STATUS_BUFFER_FULL">
+<span class="target" id="classmecheye_1_1shared_1_1_error_status_1a64688e84862bc795f63b43c49ca562ac"></span><span class="sig-name descname"><span class="pre">MMIND_STATUS_BUFFER_FULL</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_shared.ErrorStatus_MMIND_STATUS_BUFFER_FULL</span></em><a class="headerlink" href="#MMIND_STATUS_BUFFER_FULL" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>doxygenfunction: Unable to resolve function “mecheye::shared::show_error” with arguments “None”.
+Candidate function could not be parsed. Parsing error is
+Error when parsing function declaration.
+If the function has no return type:
+  Error in declarator or parameters-and-qualifiers
+  Invalid C++ declaration: Expected identifier in nested name. [error at 12]
+    show_error (*args)
+    ————^
+If the function has a return type:
+  Error in declarator
+  If declarator-id with parameters-and-qualifiers:
+    Invalid C++ declaration: Expected identifier in nested name. [error at 11]
+      show_error (*args)
+      ———–^
+  If parenthesis in noptr-declarator:
+    Error in declarator or parameters-and-qualifiers
+    If pointer to member declarator:
+      Invalid C++ declaration: Expected ‘::’ in pointer to member (function). [error at 17]
+        show_error (*args)
+        —————–^
+    If declarator-id:
+      Invalid C++ declaration: Expecting “(” in parameters-and-qualifiers. [error at 17]
+        show_error (*args)
+        —————–^
+</p>
+</div>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="common_types.html" class="btn btn-neutral float-left" title="Common Types" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="parameter.html" class="btn btn-neutral float-right" title="Parameters" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,716 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2D Scanning Parameters &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/favicon.ico"/>
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="3D Scanning Parameters" href="scanning3d.html" />
+    <link rel="prev" title="Industrial 3D Camera Parameters" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../cpp/index.html">C++ Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../csharp/index.html">C# Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">Python Documentation</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">Industrial 3D Camera</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../camera.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../camera_event.html">Camera Event</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../camera_properties.html">Camera Properties</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../frame_2d.html">Frame2D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../frame_3d.html">Frame3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../frame_2d_and_3d.html">Frame2DAnd3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hand_eye_calibration.html">Hand-Eye Calibration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../point_cloud_transformation.html">PointCloudTransformation</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="index.html">Industrial 3D Camera Parameters</a><ul class="current">
+<li class="toctree-l4 current"><a class="current reference internal" href="#">2D Scanning Parameters</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#init__"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#thisown"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#name"><code class="docutils literal notranslate"><span class="pre">name</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#description"><code class="docutils literal notranslate"><span class="pre">description</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#type"><code class="docutils literal notranslate"><span class="pre">type</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#Value_Timed"><code class="docutils literal notranslate"><span class="pre">Value_Timed</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#Value_Auto"><code class="docutils literal notranslate"><span class="pre">Value_Auto</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#Value_HDR"><code class="docutils literal notranslate"><span class="pre">Value_HDR</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#Value_Flash"><code class="docutils literal notranslate"><span class="pre">Value_Flash</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id4"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id0"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#range"><code class="docutils literal notranslate"><span class="pre">range()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id1"><code class="docutils literal notranslate"><span class="pre">name</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id2"><code class="docutils literal notranslate"><span class="pre">description</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id3"><code class="docutils literal notranslate"><span class="pre">type</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#unit"><code class="docutils literal notranslate"><span class="pre">unit</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id10"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id5"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id9"><code class="docutils literal notranslate"><span class="pre">range()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id6"><code class="docutils literal notranslate"><span class="pre">name</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id7"><code class="docutils literal notranslate"><span class="pre">description</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id8"><code class="docutils literal notranslate"><span class="pre">type</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id16"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id11"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id15"><code class="docutils literal notranslate"><span class="pre">range()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id12"><code class="docutils literal notranslate"><span class="pre">name</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id13"><code class="docutils literal notranslate"><span class="pre">description</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id14"><code class="docutils literal notranslate"><span class="pre">type</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id21"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id17"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id18"><code class="docutils literal notranslate"><span class="pre">name</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id19"><code class="docutils literal notranslate"><span class="pre">description</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id20"><code class="docutils literal notranslate"><span class="pre">type</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id26"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id22"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id23"><code class="docutils literal notranslate"><span class="pre">name</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id24"><code class="docutils literal notranslate"><span class="pre">description</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id25"><code class="docutils literal notranslate"><span class="pre">type</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id33"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id27"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id32"><code class="docutils literal notranslate"><span class="pre">range()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#max_size"><code class="docutils literal notranslate"><span class="pre">max_size()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id28"><code class="docutils literal notranslate"><span class="pre">name</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id29"><code class="docutils literal notranslate"><span class="pre">description</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id30"><code class="docutils literal notranslate"><span class="pre">type</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id31"><code class="docutils literal notranslate"><span class="pre">unit</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id40"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id34"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id35"><code class="docutils literal notranslate"><span class="pre">name</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id36"><code class="docutils literal notranslate"><span class="pre">description</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id37"><code class="docutils literal notranslate"><span class="pre">type</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id38"><code class="docutils literal notranslate"><span class="pre">Value_Timed</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id39"><code class="docutils literal notranslate"><span class="pre">Value_Flash</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id47"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id41"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id46"><code class="docutils literal notranslate"><span class="pre">range()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id42"><code class="docutils literal notranslate"><span class="pre">name</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id43"><code class="docutils literal notranslate"><span class="pre">description</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id44"><code class="docutils literal notranslate"><span class="pre">type</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id45"><code class="docutils literal notranslate"><span class="pre">unit</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="scanning3d.html">3D Scanning Parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="point_cloud_processing.html">Point Cloud Processing Parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="projector.html">Projector Parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="laser.html">Laser Parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="uhp.html">Parameters for UHP-140 Camera</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../profiler/index.html">3D Laser Profiler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../samples/README.html">Mech-Eye API Python Samples</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Python Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Industrial 3D Camera</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Industrial 3D Camera Parameters</a></li>
+      <li class="breadcrumb-item active">2D Scanning Parameters</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="d-scanning-parameters">
+<h1>2D Scanning Parameters<a class="headerlink" href="#d-scanning-parameters" title="Link to this heading"></a></h1>
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_exposure_mode"></span><span class="sig-name descname"><span class="pre">mecheye.area_scan_3d_camera.Scanning2DExposureMode</span> <span class="pre">:</span> <span class="pre">public</span> <span class="pre">object</span></span></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Proxy</span> <span class="n">of</span> <span class="n">C</span><span class="o">++</span> <span class="n">mmind</span><span class="p">::</span><span class="n">eye</span><span class="p">::</span><span class="n">scanning2d_setting</span><span class="p">::</span><span class="n">ExposureMode</span> <span class="n">class</span><span class="o">.</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="init__">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_exposure_mode_1a2a86b24d7fcc1817da8b5559d229e95b"></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#init__" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="fm">__init__</span><span class="p">(</span><span class="n">Scanning2DExposureMode</span> <span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Scanning2DExposureMode</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="thisown">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_exposure_mode_1a098a2619ad2615a89895fe195d86b9fe"></span><span class="sig-name descname"><span class="pre">thisown</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(lambda</span> <span class="pre">x:</span> <span class="pre">x.this.own(),</span> <span class="pre">lambda</span> <span class="pre">x,</span> <span class="pre">v:</span> <span class="pre">x.this.own(v),</span> <span class="pre">doc=&quot;The</span> <span class="pre">membership</span> <span class="pre">flag&quot;)</span></em><a class="headerlink" href="#thisown" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="name">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_exposure_mode_1ac3be19c30e6930aea2d4045c5416197f"></span><span class="sig-name descname"><span class="pre">name</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_area_scan_3d_camera.Scanning2DExposureMode_name</span></em><a class="headerlink" href="#name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="description">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_exposure_mode_1a54e30fddc8bb241b67b624f6e37b371e"></span><span class="sig-name descname"><span class="pre">description</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_area_scan_3d_camera.Scanning2DExposureMode_description</span></em><a class="headerlink" href="#description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="type">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_exposure_mode_1a6f7b80bf36b1b4a8eae9e3a6f48b02c3"></span><span class="sig-name descname"><span class="pre">type</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_area_scan_3d_camera.Scanning2DExposureMode_type</span></em><a class="headerlink" href="#type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Value_Timed">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_exposure_mode_1a9002233e27838ea49fe592e7ef7c9748"></span><span class="sig-name descname"><span class="pre">Value_Timed</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_area_scan_3d_camera.Scanning2DExposureMode_Value_Timed</span></em><a class="headerlink" href="#Value_Timed" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Value_Auto">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_exposure_mode_1a949a43352bd5e6ae4c91d8214b266405"></span><span class="sig-name descname"><span class="pre">Value_Auto</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_area_scan_3d_camera.Scanning2DExposureMode_Value_Auto</span></em><a class="headerlink" href="#Value_Auto" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Value_HDR">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_exposure_mode_1ac7122befc18000022b6e6c1658b27f26"></span><span class="sig-name descname"><span class="pre">Value_HDR</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_area_scan_3d_camera.Scanning2DExposureMode_Value_HDR</span></em><a class="headerlink" href="#Value_HDR" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Value_Flash">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_exposure_mode_1a9c99ca6b93348a692b78352841197292"></span><span class="sig-name descname"><span class="pre">Value_Flash</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_area_scan_3d_camera.Scanning2DExposureMode_Value_Flash</span></em><a class="headerlink" href="#Value_Flash" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_exposure_time"></span><span class="sig-name descname"><span class="pre">mecheye.area_scan_3d_camera.Scanning2DExposureTime</span> <span class="pre">:</span> <span class="pre">public</span> <span class="pre">object</span></span></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Proxy</span> <span class="n">of</span> <span class="n">C</span><span class="o">++</span> <span class="n">mmind</span><span class="p">::</span><span class="n">eye</span><span class="p">::</span><span class="n">scanning2d_setting</span><span class="p">::</span><span class="n">ExposureTime</span> <span class="n">class</span><span class="o">.</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="id4">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_exposure_time_1a7ac9cc991211a9ec2215648f4e30a21c"></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id4" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="fm">__init__</span><span class="p">(</span><span class="n">Scanning2DExposureTime</span> <span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Scanning2DExposureTime</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="id0">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_exposure_time_1a6a04accedefadfc4da5ab622063b395b"></span><span class="sig-name descname"><span class="pre">thisown</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(lambda</span> <span class="pre">x:</span> <span class="pre">x.this.own(),</span> <span class="pre">lambda</span> <span class="pre">x,</span> <span class="pre">v:</span> <span class="pre">x.this.own(v),</span> <span class="pre">doc=&quot;The</span> <span class="pre">membership</span> <span class="pre">flag&quot;)</span></em><a class="headerlink" href="#id0" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="range">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_exposure_time_1adb91ce0bef8d2a12bc5f6572488cc3f0"></span><span class="sig-name descname"><span class="pre">range</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#range" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="nb">range</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">RangeFloat</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id1">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_exposure_time_1a90767a6ac31f0ffabbb0b083d7af1dc5"></span><span class="sig-name descname"><span class="pre">name</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_area_scan_3d_camera.Scanning2DExposureTime_name</span></em><a class="headerlink" href="#id1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id2">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_exposure_time_1abe6d0a8d575020434adeef384a876003"></span><span class="sig-name descname"><span class="pre">description</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_area_scan_3d_camera.Scanning2DExposureTime_description</span></em><a class="headerlink" href="#id2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id3">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_exposure_time_1a0ef09d173ad6d5c02bda11b3c65f7a30"></span><span class="sig-name descname"><span class="pre">type</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_area_scan_3d_camera.Scanning2DExposureTime_type</span></em><a class="headerlink" href="#id3" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="unit">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_exposure_time_1a458df4df414e550b7eec5972773d7d42"></span><span class="sig-name descname"><span class="pre">unit</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_area_scan_3d_camera.Scanning2DExposureTime_unit</span></em><a class="headerlink" href="#unit" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_sharpen_factor"></span><span class="sig-name descname"><span class="pre">mecheye.area_scan_3d_camera.Scanning2DSharpenFactor</span> <span class="pre">:</span> <span class="pre">public</span> <span class="pre">object</span></span></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Proxy</span> <span class="n">of</span> <span class="n">C</span><span class="o">++</span> <span class="n">mmind</span><span class="p">::</span><span class="n">eye</span><span class="p">::</span><span class="n">scanning2d_setting</span><span class="p">::</span><span class="n">SharpenFactor</span> <span class="n">class</span><span class="o">.</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="id10">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_sharpen_factor_1aeeb38ebba50276f1ee4f3787db58593c"></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id10" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="fm">__init__</span><span class="p">(</span><span class="n">Scanning2DSharpenFactor</span> <span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Scanning2DSharpenFactor</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="id5">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_sharpen_factor_1a8da5a88597c6036ed0b49792161e0b8b"></span><span class="sig-name descname"><span class="pre">thisown</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(lambda</span> <span class="pre">x:</span> <span class="pre">x.this.own(),</span> <span class="pre">lambda</span> <span class="pre">x,</span> <span class="pre">v:</span> <span class="pre">x.this.own(v),</span> <span class="pre">doc=&quot;The</span> <span class="pre">membership</span> <span class="pre">flag&quot;)</span></em><a class="headerlink" href="#id5" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="id9">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_sharpen_factor_1a48412d9a28de5038a462f6134f9db37b"></span><span class="sig-name descname"><span class="pre">range</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#id9" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="nb">range</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">RangeFloat</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id6">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_sharpen_factor_1a271fe600c8d26662967b178f0d75915b"></span><span class="sig-name descname"><span class="pre">name</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_area_scan_3d_camera.Scanning2DSharpenFactor_name</span></em><a class="headerlink" href="#id6" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id7">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_sharpen_factor_1aabb20ee3bca8aa0958ff181e34ea757c"></span><span class="sig-name descname"><span class="pre">description</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_area_scan_3d_camera.Scanning2DSharpenFactor_description</span></em><a class="headerlink" href="#id7" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id8">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_sharpen_factor_1adf10ab416e68ec06a975d2ffc499d465"></span><span class="sig-name descname"><span class="pre">type</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_area_scan_3d_camera.Scanning2DSharpenFactor_type</span></em><a class="headerlink" href="#id8" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_expected_gray_value"></span><span class="sig-name descname"><span class="pre">mecheye.area_scan_3d_camera.Scanning2DExpectedGrayValue</span> <span class="pre">:</span> <span class="pre">public</span> <span class="pre">object</span></span></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Proxy</span> <span class="n">of</span> <span class="n">C</span><span class="o">++</span> <span class="n">mmind</span><span class="p">::</span><span class="n">eye</span><span class="p">::</span><span class="n">scanning2d_setting</span><span class="p">::</span><span class="n">ExpectedGrayValue</span> <span class="n">class</span><span class="o">.</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="id16">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_expected_gray_value_1a8286c4bebfa28029143579c1fbc025f6"></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id16" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="fm">__init__</span><span class="p">(</span><span class="n">Scanning2DExpectedGrayValue</span> <span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Scanning2DExpectedGrayValue</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="id11">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_expected_gray_value_1af32435e3f725896bd313b71cd3d9daf6"></span><span class="sig-name descname"><span class="pre">thisown</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(lambda</span> <span class="pre">x:</span> <span class="pre">x.this.own(),</span> <span class="pre">lambda</span> <span class="pre">x,</span> <span class="pre">v:</span> <span class="pre">x.this.own(v),</span> <span class="pre">doc=&quot;The</span> <span class="pre">membership</span> <span class="pre">flag&quot;)</span></em><a class="headerlink" href="#id11" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="id15">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_expected_gray_value_1acc5310c3456c849b9ce3f942536deed6"></span><span class="sig-name descname"><span class="pre">range</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#id15" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="nb">range</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">RangeInt</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id12">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_expected_gray_value_1ab12ea1dc2a0bd625b5069726a773f3ef"></span><span class="sig-name descname"><span class="pre">name</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_area_scan_3d_camera.Scanning2DExpectedGrayValue_name</span></em><a class="headerlink" href="#id12" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id13">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_expected_gray_value_1a4fd34c4a8e41a347963b1c00eaae7106"></span><span class="sig-name descname"><span class="pre">description</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_area_scan_3d_camera.Scanning2DExpectedGrayValue_description</span></em><a class="headerlink" href="#id13" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id14">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_expected_gray_value_1a2c707fb9fb16dd03d3fffd1f5ecb117f"></span><span class="sig-name descname"><span class="pre">type</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_area_scan_3d_camera.Scanning2DExpectedGrayValue_type</span></em><a class="headerlink" href="#id14" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_tone_mapping_enable"></span><span class="sig-name descname"><span class="pre">mecheye.area_scan_3d_camera.Scanning2DToneMappingEnable</span> <span class="pre">:</span> <span class="pre">public</span> <span class="pre">object</span></span></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Proxy</span> <span class="n">of</span> <span class="n">C</span><span class="o">++</span> <span class="n">mmind</span><span class="p">::</span><span class="n">eye</span><span class="p">::</span><span class="n">scanning2d_setting</span><span class="p">::</span><span class="n">ToneMappingEnable</span> <span class="n">class</span><span class="o">.</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="id21">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_tone_mapping_enable_1ac12e299da7644fd7fb87e19123c7de77"></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id21" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="fm">__init__</span><span class="p">(</span><span class="n">Scanning2DToneMappingEnable</span> <span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Scanning2DToneMappingEnable</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="id17">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_tone_mapping_enable_1aa2e9e02a8a4848c25e842543c3a7663a"></span><span class="sig-name descname"><span class="pre">thisown</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(lambda</span> <span class="pre">x:</span> <span class="pre">x.this.own(),</span> <span class="pre">lambda</span> <span class="pre">x,</span> <span class="pre">v:</span> <span class="pre">x.this.own(v),</span> <span class="pre">doc=&quot;The</span> <span class="pre">membership</span> <span class="pre">flag&quot;)</span></em><a class="headerlink" href="#id17" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id18">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_tone_mapping_enable_1a4a8a6e5328a5a91824e469a9b21c0f8f"></span><span class="sig-name descname"><span class="pre">name</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_area_scan_3d_camera.Scanning2DToneMappingEnable_name</span></em><a class="headerlink" href="#id18" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id19">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_tone_mapping_enable_1a28ad2360136a847f20ef383d0430b4a6"></span><span class="sig-name descname"><span class="pre">description</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_area_scan_3d_camera.Scanning2DToneMappingEnable_description</span></em><a class="headerlink" href="#id19" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id20">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_tone_mapping_enable_1a16a39c7be8e7bf5ce1326edcd6b94225"></span><span class="sig-name descname"><span class="pre">type</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_area_scan_3d_camera.Scanning2DToneMappingEnable_type</span></em><a class="headerlink" href="#id20" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_auto_exposure_r_o_i"></span><span class="sig-name descname"><span class="pre">mecheye.area_scan_3d_camera.Scanning2DAutoExposureROI</span> <span class="pre">:</span> <span class="pre">public</span> <span class="pre">object</span></span></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Proxy</span> <span class="n">of</span> <span class="n">C</span><span class="o">++</span> <span class="n">mmind</span><span class="p">::</span><span class="n">eye</span><span class="p">::</span><span class="n">scanning2d_setting</span><span class="p">::</span><span class="n">AutoExposureROI</span> <span class="n">class</span><span class="o">.</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="id26">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_auto_exposure_r_o_i_1a88e49be264a6a5fd4dae3f276fda9ad4"></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id26" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="fm">__init__</span><span class="p">(</span><span class="n">Scanning2DAutoExposureROI</span> <span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Scanning2DAutoExposureROI</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="id22">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_auto_exposure_r_o_i_1afd51f591d8ed0dceba6dc3b0a01ba388"></span><span class="sig-name descname"><span class="pre">thisown</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(lambda</span> <span class="pre">x:</span> <span class="pre">x.this.own(),</span> <span class="pre">lambda</span> <span class="pre">x,</span> <span class="pre">v:</span> <span class="pre">x.this.own(v),</span> <span class="pre">doc=&quot;The</span> <span class="pre">membership</span> <span class="pre">flag&quot;)</span></em><a class="headerlink" href="#id22" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id23">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_auto_exposure_r_o_i_1aba3769d9dc86ac93e306d449a17cd548"></span><span class="sig-name descname"><span class="pre">name</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_area_scan_3d_camera.Scanning2DAutoExposureROI_name</span></em><a class="headerlink" href="#id23" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id24">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_auto_exposure_r_o_i_1a05d83e8ec7f3c54eada0546d448186a3"></span><span class="sig-name descname"><span class="pre">description</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_area_scan_3d_camera.Scanning2DAutoExposureROI_description</span></em><a class="headerlink" href="#id24" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id25">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_auto_exposure_r_o_i_1a365e1ddfcbd46352f13a6b999ea3eec6"></span><span class="sig-name descname"><span class="pre">type</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_area_scan_3d_camera.Scanning2DAutoExposureROI_type</span></em><a class="headerlink" href="#id25" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_h_d_r_exposure_sequence"></span><span class="sig-name descname"><span class="pre">mecheye.area_scan_3d_camera.Scanning2DHDRExposureSequence</span> <span class="pre">:</span> <span class="pre">public</span> <span class="pre">object</span></span></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Proxy</span> <span class="n">of</span> <span class="n">C</span><span class="o">++</span> <span class="n">mmind</span><span class="p">::</span><span class="n">eye</span><span class="p">::</span><span class="n">scanning2d_setting</span><span class="p">::</span><span class="n">HDRExposureSequence</span> <span class="n">class</span><span class="o">.</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="id33">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_h_d_r_exposure_sequence_1a54fafced55abe22a4844d6541a49ad03"></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id33" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="fm">__init__</span><span class="p">(</span><span class="n">Scanning2DHDRExposureSequence</span> <span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Scanning2DHDRExposureSequence</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="id27">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_h_d_r_exposure_sequence_1a281d033585970b984e3c45cb41af42f8"></span><span class="sig-name descname"><span class="pre">thisown</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(lambda</span> <span class="pre">x:</span> <span class="pre">x.this.own(),</span> <span class="pre">lambda</span> <span class="pre">x,</span> <span class="pre">v:</span> <span class="pre">x.this.own(v),</span> <span class="pre">doc=&quot;The</span> <span class="pre">membership</span> <span class="pre">flag&quot;)</span></em><a class="headerlink" href="#id27" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="id32">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_h_d_r_exposure_sequence_1ab7009444e9f781f0e4ba643ab1aee764"></span><span class="sig-name descname"><span class="pre">range</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#id32" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="nb">range</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">RangeFloat</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="max_size">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_h_d_r_exposure_sequence_1a5918ddd526150fbe61190955797b27de"></span><span class="sig-name descname"><span class="pre">max_size</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#max_size" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">max_size</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">int</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id28">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_h_d_r_exposure_sequence_1a327f083126e59282719fed0c84659572"></span><span class="sig-name descname"><span class="pre">name</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_area_scan_3d_camera.Scanning2DHDRExposureSequence_name</span></em><a class="headerlink" href="#id28" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id29">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_h_d_r_exposure_sequence_1a5ca60d43a3a04ec31d79658904aa4fb7"></span><span class="sig-name descname"><span class="pre">description</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_area_scan_3d_camera.Scanning2DHDRExposureSequence_description</span></em><a class="headerlink" href="#id29" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id30">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_h_d_r_exposure_sequence_1a36eb14160ee4daea424ec551c71d226e"></span><span class="sig-name descname"><span class="pre">type</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_area_scan_3d_camera.Scanning2DHDRExposureSequence_type</span></em><a class="headerlink" href="#id30" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id31">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_h_d_r_exposure_sequence_1ae929a8c4f2ca96b0ee6386986e4e20c2"></span><span class="sig-name descname"><span class="pre">unit</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_area_scan_3d_camera.Scanning2DHDRExposureSequence_unit</span></em><a class="headerlink" href="#id31" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_depth_source_exposure_mode"></span><span class="sig-name descname"><span class="pre">mecheye.area_scan_3d_camera.Scanning2DDepthSourceExposureMode</span> <span class="pre">:</span> <span class="pre">public</span> <span class="pre">object</span></span></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Proxy</span> <span class="n">of</span> <span class="n">C</span><span class="o">++</span> <span class="n">mmind</span><span class="p">::</span><span class="n">eye</span><span class="p">::</span><span class="n">scanning2d_setting</span><span class="p">::</span><span class="n">DepthSourceExposureMode</span> <span class="n">class</span><span class="o">.</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="id40">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_depth_source_exposure_mode_1a46f6601bbfbf0acd2f9f113bfd097a65"></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id40" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="fm">__init__</span><span class="p">(</span><span class="n">Scanning2DDepthSourceExposureMode</span> <span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Scanning2DDepthSourceExposureMode</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="id34">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_depth_source_exposure_mode_1a3ad9df886f7a5a3ab83da6db7d4b9680"></span><span class="sig-name descname"><span class="pre">thisown</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(lambda</span> <span class="pre">x:</span> <span class="pre">x.this.own(),</span> <span class="pre">lambda</span> <span class="pre">x,</span> <span class="pre">v:</span> <span class="pre">x.this.own(v),</span> <span class="pre">doc=&quot;The</span> <span class="pre">membership</span> <span class="pre">flag&quot;)</span></em><a class="headerlink" href="#id34" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id35">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_depth_source_exposure_mode_1ad09333c8611a9bdca1ac612d394f0ac4"></span><span class="sig-name descname"><span class="pre">name</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_area_scan_3d_camera.Scanning2DDepthSourceExposureMode_name</span></em><a class="headerlink" href="#id35" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id36">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_depth_source_exposure_mode_1a64dfb6ab2ea5c0e5109034dc8b265837"></span><span class="sig-name descname"><span class="pre">description</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_area_scan_3d_camera.Scanning2DDepthSourceExposureMode_description</span></em><a class="headerlink" href="#id36" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id37">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_depth_source_exposure_mode_1a058feeabd3a5bc7441fc74d925fa3dd7"></span><span class="sig-name descname"><span class="pre">type</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_area_scan_3d_camera.Scanning2DDepthSourceExposureMode_type</span></em><a class="headerlink" href="#id37" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id38">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_depth_source_exposure_mode_1a20c71661ae20829ff4e41d23e8fc6be5"></span><span class="sig-name descname"><span class="pre">Value_Timed</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_area_scan_3d_camera.Scanning2DDepthSourceExposureMode_Value_Timed</span></em><a class="headerlink" href="#id38" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id39">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_depth_source_exposure_mode_1a10f50264d62c7211e66ea23afe36c92b"></span><span class="sig-name descname"><span class="pre">Value_Flash</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_area_scan_3d_camera.Scanning2DDepthSourceExposureMode_Value_Flash</span></em><a class="headerlink" href="#id39" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_depth_source_exposure_time"></span><span class="sig-name descname"><span class="pre">mecheye.area_scan_3d_camera.Scanning2DDepthSourceExposureTime</span> <span class="pre">:</span> <span class="pre">public</span> <span class="pre">object</span></span></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Proxy</span> <span class="n">of</span> <span class="n">C</span><span class="o">++</span> <span class="n">mmind</span><span class="p">::</span><span class="n">eye</span><span class="p">::</span><span class="n">scanning2d_setting</span><span class="p">::</span><span class="n">DepthSourceExposureTime</span> <span class="n">class</span><span class="o">.</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="id47">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_depth_source_exposure_time_1a69e24b1ccd1f44e5ad69f2caa04d5536"></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id47" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="fm">__init__</span><span class="p">(</span><span class="n">Scanning2DDepthSourceExposureTime</span> <span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Scanning2DDepthSourceExposureTime</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="id41">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_depth_source_exposure_time_1a763e96231488d179d864f0a206a0b8a9"></span><span class="sig-name descname"><span class="pre">thisown</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(lambda</span> <span class="pre">x:</span> <span class="pre">x.this.own(),</span> <span class="pre">lambda</span> <span class="pre">x,</span> <span class="pre">v:</span> <span class="pre">x.this.own(v),</span> <span class="pre">doc=&quot;The</span> <span class="pre">membership</span> <span class="pre">flag&quot;)</span></em><a class="headerlink" href="#id41" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="id46">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_depth_source_exposure_time_1ab8c297a7a164b083f5e2d228a72f9b78"></span><span class="sig-name descname"><span class="pre">range</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#id46" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="nb">range</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">RangeFloat</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id42">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_depth_source_exposure_time_1abd0c0f78fedfc9c14bbfc866ab36c813"></span><span class="sig-name descname"><span class="pre">name</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_area_scan_3d_camera.Scanning2DDepthSourceExposureTime_name</span></em><a class="headerlink" href="#id42" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id43">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_depth_source_exposure_time_1a2e14d934920d1815a12c8e692e6272f2"></span><span class="sig-name descname"><span class="pre">description</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_area_scan_3d_camera.Scanning2DDepthSourceExposureTime_description</span></em><a class="headerlink" href="#id43" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id44">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_depth_source_exposure_time_1a9879a9936f60601395952cdacb33d6ef"></span><span class="sig-name descname"><span class="pre">type</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_area_scan_3d_camera.Scanning2DDepthSourceExposureTime_type</span></em><a class="headerlink" href="#id44" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id45">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_scanning2_d_depth_source_exposure_time_1a28dc78186f714940d17ccbbee08ce403"></span><span class="sig-name descname"><span class="pre">unit</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_area_scan_3d_camera.Scanning2DDepthSourceExposureTime_unit</span></em><a class="headerlink" href="#id45" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Industrial 3D Camera Parameters" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="scanning3d.html" class="btn btn-neutral float-right" title="3D Scanning Parameters" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

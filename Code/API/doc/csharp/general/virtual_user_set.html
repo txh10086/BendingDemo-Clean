@@ -1,0 +1,356 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virtual User Set &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="User Set Manager" href="user_set_manager.html" />
+    <link rel="prev" title="User Set" href="user_set.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../cpp/index.html">C++ Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">C# Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../area_scan_3d_camera/index.html">Industrial 3D Camera</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../profiler/index.html">3D Laser Profiler</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Shared Contents</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="common_types.html">Common Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="error_status.html">Error Status</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parameter.html">Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_set.html">User Set</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Virtual User Set</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#class-MMind.Eye.VirtualUserSet"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::VirtualUserSet</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.VirtualUserSet.GetName"><code class="docutils literal notranslate"><span class="pre">GetName()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.VirtualUserSet.GetAvailableParameterNames"><code class="docutils literal notranslate"><span class="pre">GetAvailableParameterNames()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.VirtualUserSet.GetAvailableParameters"><code class="docutils literal notranslate"><span class="pre">GetAvailableParameters()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.VirtualUserSet.GetAvailableParametersArr"><code class="docutils literal notranslate"><span class="pre">GetAvailableParametersArr()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.VirtualUserSet.GetParameter"><code class="docutils literal notranslate"><span class="pre">GetParameter()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.VirtualUserSet.GetIntValue"><code class="docutils literal notranslate"><span class="pre">GetIntValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.VirtualUserSet.GetFloatValue"><code class="docutils literal notranslate"><span class="pre">GetFloatValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.VirtualUserSet.GetBoolValue"><code class="docutils literal notranslate"><span class="pre">GetBoolValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.VirtualUserSet.GetEnumValue"><code class="docutils literal notranslate"><span class="pre">GetEnumValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.VirtualUserSet.GetRoiValue"><code class="docutils literal notranslate"><span class="pre">GetRoiValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.VirtualUserSet.GetProfileRoiValue"><code class="docutils literal notranslate"><span class="pre">GetProfileRoiValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.VirtualUserSet.GetFloatArrayValue"><code class="docutils literal notranslate"><span class="pre">GetFloatArrayValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.VirtualUserSet.GetRangeValue"><code class="docutils literal notranslate"><span class="pre">GetRangeValue()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="user_set_manager.html">User Set Manager</a></li>
+<li class="toctree-l3"><a class="reference internal" href="version.html">Version</a></li>
+<li class="toctree-l3"><a class="reference internal" href="utils.html">Utils</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/README.html">Mech-Eye API C# Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">C# Documentation</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Shared Contents</a></li>
+      <li class="breadcrumb-item active">Virtual User Set</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="virtual-user-set">
+<h1>Virtual User Set<a class="headerlink" href="#virtual-user-set" title="Link to this heading"></a></h1>
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.VirtualUserSet">
+<span class="target" id="class_m_mind_1_1_eye_1_1_virtual_user_set"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.VirtualUserSet</span></span><a class="headerlink" href="#class-MMind.Eye.VirtualUserSet" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.VirtualUserSet.GetName">
+<span class="target" id="class_m_mind_1_1_eye_1_1_virtual_user_set_1a399c400aa67879a58a444166e0e675d3"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">GetName</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.VirtualUserSet.GetName" title="Link to this definition"></a></dt>
+<dd><p>Gets the name of the parameter group used when the virtual device was saved. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The name of the parameter group.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.VirtualUserSet.GetAvailableParameterNames">
+<span class="target" id="class_m_mind_1_1_eye_1_1_virtual_user_set_1ada0149b5e4bcffbf076fe8c539a1ef88"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetAvailableParameterNames</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <a class="reference external" href="https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.List-1" title="C# type: msdn ~&gt; System.Collections.Generic.List"><span class="pre">List</span></a><span class="pre">&lt;</span><span class="pre">string</span><span class="pre">&gt;</span> <em><span class="pre">parameterArrayNames</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.VirtualUserSet.GetAvailableParameterNames" title="Link to this definition"></a></dt>
+<dd><p>Gets the names of all available parameters of the virtual device. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param parameterArrayNames<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The List of all available parameter names.</p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.VirtualUserSet.GetAvailableParameters">
+<span class="target" id="class_m_mind_1_1_eye_1_1_virtual_user_set_1ab871461ff01c6f5176d858bdc4bd404d"></span><a class="reference external" href="https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.List-1" title="C# type: msdn ~&gt; System.Collections.Generic.List"><span class="pre">List</span></a><span class="pre">&lt;</span><a class="reference internal" href="parameter.html#class-MMind.Eye.Parameter" title="C# class: MMind.Eye.Parameter"><span class="pre">Parameter</span></a><span class="pre">&gt;</span> <span class="sig-name descname"><span class="pre">GetAvailableParameters</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.VirtualUserSet.GetAvailableParameters" title="Link to this definition"></a></dt>
+<dd><p>Gets the List of all device parameters in the current device user set. </p>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.VirtualUserSet.GetAvailableParametersArr">
+<span class="target" id="class_m_mind_1_1_eye_1_1_virtual_user_set_1a011d1889e9d623bc242e925bfb5a7642"></span><a class="reference internal" href="parameter.html#class-MMind.Eye.Parameter" title="C# class: MMind.Eye.Parameter"><span class="pre">Parameter</span></a><span class="pre">[]</span> <span class="sig-name descname"><span class="pre">GetAvailableParametersArr</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.VirtualUserSet.GetAvailableParametersArr" title="Link to this definition"></a></dt>
+<dd><p>Gets the array of all device parameters in the current device user set. </p>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.VirtualUserSet.GetParameter">
+<span class="target" id="class_m_mind_1_1_eye_1_1_virtual_user_set_1a34fc4c619932f36fc46bf67d0cee36de"></span><a class="reference internal" href="parameter.html#class-MMind.Eye.Parameter" title="C# class: MMind.Eye.Parameter"><span class="pre">Parameter</span></a> <span class="sig-name descname"><span class="pre">GetParameter</span></span> <span class="sig-paren">(</span><span class="pre">string</span> <em><span class="pre">parameterName</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.VirtualUserSet.GetParameter" title="Link to this definition"></a></dt>
+<dd><p>Gets the <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_parameter"><span class="std std-ref">MMind.Eye.Parameter</span></a> by its name. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param parameterName<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.VirtualUserSet.GetIntValue">
+<span class="target" id="class_m_mind_1_1_eye_1_1_virtual_user_set_1a0a1fb40da4f9364f2e3421b7c5545d97"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetIntValue</span></span> <span class="sig-paren">(</span><span class="pre">string</span> <em><span class="pre">parameterName</span></em>, <em class="property"><span class="pre">ref</span></em> <span class="pre">int</span> <em><span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.VirtualUserSet.GetIntValue" title="Link to this definition"></a></dt>
+<dd><p>Gets the current value of an _Int-type device parameter. See <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_int_parameter"><span class="std std-ref">MMind.Eye.IntParameter</span></a> for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a5d793ad156fb7baa36bfe1ffe3c528d5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found, please check the input parameter name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.VirtualUserSet.GetFloatValue">
+<span class="target" id="class_m_mind_1_1_eye_1_1_virtual_user_set_1af7ce47c83c0066dcc7616424a6818bea"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetFloatValue</span></span> <span class="sig-paren">(</span><span class="pre">string</span> <em><span class="pre">parameterName</span></em>, <em class="property"><span class="pre">ref</span></em> <span class="pre">double</span> <em><span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.VirtualUserSet.GetFloatValue" title="Link to this definition"></a></dt>
+<dd><p>Gets the current value of a _Float-type device parameter. See <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_float_parameter"><span class="std std-ref">MMind.Eye.FloatParameter</span></a> for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a5d793ad156fb7baa36bfe1ffe3c528d5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found, please check the input parameter name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.VirtualUserSet.GetBoolValue">
+<span class="target" id="class_m_mind_1_1_eye_1_1_virtual_user_set_1aeb29d8f4d754458527daeb31a1614e78"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetBoolValue</span></span> <span class="sig-paren">(</span><span class="pre">string</span> <em><span class="pre">parameterName</span></em>, <em class="property"><span class="pre">ref</span></em> <span class="pre">bool</span> <em><span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.VirtualUserSet.GetBoolValue" title="Link to this definition"></a></dt>
+<dd><p>Gets the current value of a _Bool-type device parameter. See <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_bool_parameter"><span class="std std-ref">MMind.Eye.BoolParameter</span></a> for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a5d793ad156fb7baa36bfe1ffe3c528d5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found, please check the input parameter name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.VirtualUserSet.GetEnumValue">
+<span class="target" id="class_m_mind_1_1_eye_1_1_virtual_user_set_1ae75460b151a6406f31c35ccc3ef6fb1d"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetEnumValue</span></span> <span class="sig-paren">(</span><span class="pre">string</span> <em><span class="pre">parameterName</span></em>, <em class="property"><span class="pre">ref</span></em> <span class="pre">int</span> <em><span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.VirtualUserSet.GetEnumValue" title="Link to this definition"></a></dt>
+<dd><p>Gets the current value of a _Enum-type device parameter in the form of the integer value. See <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_enum_parameter"><span class="std std-ref">MMind.Eye.EnumParameter</span></a> for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a5d793ad156fb7baa36bfe1ffe3c528d5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found, please check the input parameter name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs">
+<span class="target" id="class_m_mind_1_1_eye_1_1_virtual_user_set_1a2c02164bc95346980a017f8741d299bd"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetEnumValue</span></span> <span class="sig-paren">(</span><span class="pre">string</span> <em><span class="pre">parameterName</span></em>, <em class="property"><span class="pre">ref</span></em> <span class="pre">string</span> <em><span class="pre">value</span></em><span class="sig-paren">)</span></dt>
+<dd><p>Gets the current value of a _Enum-type device parameter in the form of the string value. See <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_enum_parameter"><span class="std std-ref">MMind.Eye.EnumParameter</span></a> for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a5d793ad156fb7baa36bfe1ffe3c528d5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found, please check the input parameter name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.VirtualUserSet.GetRoiValue">
+<span class="target" id="class_m_mind_1_1_eye_1_1_virtual_user_set_1af820baae60354c307d16243b1f4992fb"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetRoiValue</span></span> <span class="sig-paren">(</span><span class="pre">string</span> <em><span class="pre">parameterName</span></em>, <em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="common_types.html#class-MMind.Eye.ROI" title="C# class: MMind.Eye.ROI"><span class="pre">ROI</span></a> <em><span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.VirtualUserSet.GetRoiValue" title="Link to this definition"></a></dt>
+<dd><p>Gets the current value of a _Roi-type device parameter. See <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_roi_parameter"><span class="std std-ref">MMind.Eye.RoiParameter</span></a> for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a5d793ad156fb7baa36bfe1ffe3c528d5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found, please check the input parameter name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.VirtualUserSet.GetProfileRoiValue">
+<span class="target" id="class_m_mind_1_1_eye_1_1_virtual_user_set_1a8b6033115297779a810b5795947948b5"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetProfileRoiValue</span></span> <span class="sig-paren">(</span><span class="pre">string</span> <em><span class="pre">parameterName</span></em>, <em class="property"><span class="pre">ref</span></em> <span class="pre">ProfileROI</span> <em><span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.VirtualUserSet.GetProfileRoiValue" title="Link to this definition"></a></dt>
+<dd><p>Gets the current value of a _ProfileRoi-type device parameter. See MMind.Eye.ProfileRoiParameter for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a5d793ad156fb7baa36bfe1ffe3c528d5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found, please check the input parameter name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.VirtualUserSet.GetFloatArrayValue">
+<span class="target" id="class_m_mind_1_1_eye_1_1_virtual_user_set_1ac8223c50ce2ee15726d5b49d0f018c5e"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetFloatArrayValue</span></span> <span class="sig-paren">(</span><span class="pre">string</span> <em><span class="pre">parameterName</span></em>, <em class="property"><span class="pre">ref</span></em> <a class="reference external" href="https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.List-1" title="C# type: msdn ~&gt; System.Collections.Generic.List"><span class="pre">List</span></a><span class="pre">&lt;</span><span class="pre">double</span><span class="pre">&gt;</span> <em><span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.VirtualUserSet.GetFloatArrayValue" title="Link to this definition"></a></dt>
+<dd><p>Gets the current value of a _FloatArray-type device parameter in the form of a List. See <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_float_array_parameter"><span class="std std-ref">MMind.Eye.FloatArrayParameter</span></a> for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a5d793ad156fb7baa36bfe1ffe3c528d5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found, please check the input parameter name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs">
+<span class="target" id="class_m_mind_1_1_eye_1_1_virtual_user_set_1af6cb3cc689e1f18cd836ecec3b30504b"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetFloatArrayValue</span></span> <span class="sig-paren">(</span><span class="pre">string</span> <em><span class="pre">parameterName</span></em>, <em class="property"><span class="pre">ref</span></em> <span class="pre">double</span><span class="pre">[]</span> <em><span class="pre">value</span></em><span class="sig-paren">)</span></dt>
+<dd><p>Gets the current value of a _FloatArray-type device parameter in the form of an array. See <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_float_array_parameter"><span class="std std-ref">MMind.Eye.FloatArrayParameter</span></a> for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a5d793ad156fb7baa36bfe1ffe3c528d5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found, please check the input parameter name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.VirtualUserSet.GetRangeValue">
+<span class="target" id="class_m_mind_1_1_eye_1_1_virtual_user_set_1a005904f406fd82a36584beab58f6ee94"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetRangeValue</span></span> <span class="sig-paren">(</span><span class="pre">string</span> <em><span class="pre">parameterName</span></em>, <em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="common_types.html#class-MMind.Eye.IntRange" title="C# class: MMind.Eye.IntRange"><span class="pre">IntRange</span></a> <em><span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.VirtualUserSet.GetRangeValue" title="Link to this definition"></a></dt>
+<dd><p>Gets the current value of a _Range-type device parameter. See <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_range_parameter"><span class="std std-ref">MMind.Eye.RangeParameter</span></a> for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a5d793ad156fb7baa36bfe1ffe3c528d5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found, please check the input parameter name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="cs property">
+<dt class="sig sig-object cs">
+<span class="target" id="class_m_mind_1_1_eye_1_1_virtual_user_set_1a96e9eb95470240618454066df6668fab"></span><span class="sig-name descname"><span class="pre">Parameter</span> <span class="pre">this[string</span> <span class="pre">parameterName]</span> <span class="pre">{get;set;}</span></span></dt>
+<dd><p>Gets the <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_parameter"><span class="std std-ref">MMind.Eye.Parameter</span></a> by its name. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param parameterName<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="user_set.html" class="btn btn-neutral float-left" title="User Set" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="user_set_manager.html" class="btn btn-neutral float-right" title="User Set Manager" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

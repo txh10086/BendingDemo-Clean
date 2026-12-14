@@ -1,0 +1,163 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PointCloudUtils &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../index.html">C++ Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../csharp/index.html">C# Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">PointCloudUtils</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="pointcloudutils">
+<h1>PointCloudUtils<a class="headerlink" href="#pointcloudutils" title="Link to this heading"></a></h1>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>doxygenfunction: Unable to resolve function “mmind::eye::transformPointCloud” with arguments (const MTransformation&amp;, const PointCloud&amp;) in doxygen xml output for project “MechEye Interface” from directory: ./_doxygen/cpp/xml.
+Potential matches:
+</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">-</span> <span class="n">PointCloud</span> <span class="n">transformPointCloud</span><span class="p">(</span><span class="n">const</span> <span class="n">FrameTransformation</span> <span class="o">&amp;</span><span class="n">coordinateTransformation</span><span class="p">,</span> <span class="n">const</span> <span class="n">PointCloud</span> <span class="o">&amp;</span><span class="n">originalPointCloud</span><span class="p">)</span>
+<span class="o">-</span> <span class="n">ProfileBatch</span><span class="p">::</span><span class="n">UntexturedPointCloud</span> <span class="n">transformPointCloud</span><span class="p">(</span><span class="n">const</span> <span class="n">FrameTransformation</span> <span class="o">&amp;</span><span class="n">coordinateTransformation</span><span class="p">,</span> <span class="n">const</span> <span class="n">ProfileBatch</span><span class="p">::</span><span class="n">UntexturedPointCloud</span> <span class="o">&amp;</span><span class="n">originalPointCloud</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>doxygenfunction: Unable to resolve function “mmind::eye::transformPointCloudWithNormals” with arguments (const MTransformation&amp;, const PointCloud&amp;) in doxygen xml output for project “MechEye Interface” from directory: ./_doxygen/cpp/xml.
+Potential matches:
+</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">-</span> <span class="n">PointCloudWithNormals</span> <span class="n">transformPointCloudWithNormals</span><span class="p">(</span><span class="n">const</span> <span class="n">FrameTransformation</span> <span class="o">&amp;</span><span class="n">coordinateTransformation</span><span class="p">,</span> <span class="n">const</span> <span class="n">PointCloud</span> <span class="o">&amp;</span><span class="n">originalPointCloud</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>doxygenfunction: Unable to resolve function “mmind::eye::transformTexturedPointCloud” with arguments (const MTransformation&amp;, const TexturedPointCloud&amp;) in doxygen xml output for project “MechEye Interface” from directory: ./_doxygen/cpp/xml.
+Potential matches:
+</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">-</span> <span class="n">ProfileBatch</span><span class="p">::</span><span class="n">TexturedPointCloud</span> <span class="n">transformTexturedPointCloud</span><span class="p">(</span><span class="n">const</span> <span class="n">FrameTransformation</span> <span class="o">&amp;</span><span class="n">coordinateTransformation</span><span class="p">,</span> <span class="n">const</span> <span class="n">ProfileBatch</span><span class="p">::</span><span class="n">TexturedPointCloud</span> <span class="o">&amp;</span><span class="n">originalTexturedPointCloud</span><span class="p">)</span>
+<span class="o">-</span> <span class="n">TexturedPointCloud</span> <span class="n">transformTexturedPointCloud</span><span class="p">(</span><span class="n">const</span> <span class="n">FrameTransformation</span> <span class="o">&amp;</span><span class="n">coordinateTransformation</span><span class="p">,</span> <span class="n">const</span> <span class="n">TexturedPointCloud</span> <span class="o">&amp;</span><span class="n">originalTexturedPointCloud</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>doxygenfunction: Unable to resolve function “mmind::eye::transformTexturedPointCloudWithNormals” with arguments (const MTransformation&amp;, const Frame2DAnd3D&amp;, const CameraIntrinsics&amp;) in doxygen xml output for project “MechEye Interface” from directory: ./_doxygen/cpp/xml.
+Potential matches:
+</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">-</span> <span class="n">TexturedPointCloudWithNormals</span> <span class="n">transformTexturedPointCloudWithNormals</span><span class="p">(</span><span class="n">const</span> <span class="n">FrameTransformation</span> <span class="o">&amp;</span><span class="n">coordinateTransformation</span><span class="p">,</span> <span class="n">const</span> <span class="n">TexturedPointCloud</span> <span class="o">&amp;</span><span class="n">originalTexturedPointCloud</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye23getTransformationParamsER6Camera">
+<span id="_CPPv3N5mmind3eye23getTransformationParamsER6Camera"></span><span id="_CPPv2N5mmind3eye23getTransformationParamsER6Camera"></span><span id="mmind::eye::getTransformationParams__CameraR"></span><span class="target" id="namespacemmind_1_1eye_1a8b355cae749657a2533c70a8a6a0fc1f"></span><a class="reference internal" href="common_types.html#_CPPv4N5mmind3eye19FrameTransformationE" title="mmind::eye::FrameTransformation"><span class="n"><span class="pre">FrameTransformation</span></span></a><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">mmind</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">eye</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">getTransformationParams</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../area_scan_3d_camera/camera.html#_CPPv4N5mmind3eye6CameraE" title="mmind::eye::Camera"><span class="n"><span class="pre">Camera</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">camera</span></span><span class="sig-paren">)</span><br /></dt>
+<dd><p>Obtains the rigid body transformations of the custom reference frame of a camera. The custom reference frame can be adjusted using the “Custom Reference Frame” tool in Mech-Eye Viewer. The rigid body transformations are automatically calculated after the settings in this tool have been applied. The “Custom Reference Frame” tool is recommended as the GUI allows you to adjust the reference frame easily and conveniently. Alternatively, you can use the rotation and translation methods in <a class="reference internal" href="common_types.html#structmmind_1_1eye_1_1_frame_transformation"><span class="std std-ref">FrameTransformation</span></a> to define the transformations manually. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>camera</strong> – <strong>[in]</strong> The <a class="reference internal" href="../area_scan_3d_camera/camera.html#classmmind_1_1eye_1_1_camera"><span class="std std-ref">Camera</span></a> handle. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The rigid body transformations from the camera reference frame to the custom reference frame. Refer to <a class="reference internal" href="common_types.html#structmmind_1_1eye_1_1_frame_transformation"><span class="std std-ref">FrameTransformation</span></a> for more details. </p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

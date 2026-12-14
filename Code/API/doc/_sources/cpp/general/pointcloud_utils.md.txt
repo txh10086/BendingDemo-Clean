@@ -1,0 +1,16 @@
+# PointCloudUtils
+
+.. doxygenfunction:: mmind::eye::transformPointCloud(const MTransformation& coordinateTransformation,const PointCloud& originalPointCloud)
+   :project: MechEye Interface
+
+.. doxygenfunction:: mmind::eye::transformPointCloudWithNormals(const MTransformation& coordinateTransformation, const PointCloud& originalPointCloud)
+   :project: MechEye Interface
+
+.. doxygenfunction:: mmind::eye::transformTexturedPointCloud(const MTransformation& coordinateTransformation,const TexturedPointCloud& originalTexturedPointCloud)
+   :project: MechEye Interface
+
+.. doxygenfunction:: mmind::eye::transformTexturedPointCloudWithNormals(const MTransformation& coordinateTransformation, const Frame2DAnd3D& frame2DAnd3D,const CameraIntrinsics& cameraIntrinsics)
+   :project: MechEye Interface
+
+.. doxygenfunction:: mmind::eye::getTransformationParams(Camera& camera)
+   :project: MechEye Interface

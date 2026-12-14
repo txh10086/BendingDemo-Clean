@@ -1,0 +1,196 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mapping2DToDepth &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="PointCloudTransformation" href="point_cloud_transformation.html" />
+    <link rel="prev" title="Hand-Eye Calibration" href="hand_eye_calibration.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">C++ Documentation</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Industrial 3D Camera</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="camera.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="camera_event.html">Camera Event</a></li>
+<li class="toctree-l3"><a class="reference internal" href="camera_properties.html">Camera Properties</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_2d.html">Frame2D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_3d.html">Frame3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_2d_and_3d.html">Frame2DAnd3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hand_eye_calibration.html">Hand-Eye Calibration</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Mapping2DToDepth</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5mmind3eye25getPointCloudAfterMappingERK8DepthMapRK16GrayScale2DImageRK16CameraIntrinsicsR10PointCloud"><code class="docutils literal notranslate"><span class="pre">getPointCloudAfterMapping()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5mmind3eye25getPointCloudAfterMappingERK8DepthMapRK16GrayScale2DImageRK12Color2DImageRK16CameraIntrinsicsR18TexturedPointCloud"><code class="docutils literal notranslate"><span class="pre">getPointCloudAfterMapping()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="point_cloud_transformation.html">PointCloudTransformation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parameters/index.html">Industrial 3D Camera Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../profiler/index.html">3D Laser Profiler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/README.html">Mech-Eye API C++ Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../csharp/index.html">C# Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">C++ Documentation</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Industrial 3D Camera</a></li>
+      <li class="breadcrumb-item active">Mapping2DToDepth</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="mapping2dtodepth">
+<h1>Mapping2DToDepth<a class="headerlink" href="#mapping2dtodepth" title="Link to this heading"></a></h1>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye25getPointCloudAfterMappingERK8DepthMapRK16GrayScale2DImageRK16CameraIntrinsicsR10PointCloud">
+<span id="_CPPv3N5mmind3eye25getPointCloudAfterMappingERK8DepthMapRK16GrayScale2DImageRK16CameraIntrinsicsR10PointCloud"></span><span id="_CPPv2N5mmind3eye25getPointCloudAfterMappingERK8DepthMapRK16GrayScale2DImageRK16CameraIntrinsicsR10PointCloud"></span><span id="mmind::eye::getPointCloudAfterMapping__DepthMapCR.GrayScale2DImageCR.CameraIntrinsicsCR.PointCloudR"></span><span class="target" id="namespacemmind_1_1eye_1af185266dc894058482dbba4e9d060389"></span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">mmind</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">eye</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">getPointCloudAfterMapping</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="frame_3d.html#_CPPv4N5mmind3eye8DepthMapE" title="mmind::eye::DepthMap"><span class="n"><span class="pre">DepthMap</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">depthMap</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="frame_2d.html#_CPPv4N5mmind3eye16GrayScale2DImageE" title="mmind::eye::GrayScale2DImage"><span class="n"><span class="pre">GrayScale2DImage</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">textureValidMask</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="camera_properties.html#_CPPv4N5mmind3eye16CameraIntrinsicsE" title="mmind::eye::CameraIntrinsics"><span class="n"><span class="pre">CameraIntrinsics</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">intrinsics</span></span>, <a class="reference internal" href="frame_3d.html#_CPPv4N5mmind3eye10PointCloudE" title="mmind::eye::PointCloud"><span class="n"><span class="pre">PointCloud</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">pointCloud</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye25getPointCloudAfterMappingERK8DepthMapRK16GrayScale2DImageRK16CameraIntrinsicsR10PointCloud" title="Link to this definition"></a><br /></dt>
+<dd><p>Uses a gray scale image as a mask to transform a depth map into a point cloud, the valid points in the point cloud only contain the mapped depth for each valid pixel in the mask. </p>
+<p><p> </p>
+<p> </p>
+<p> </p>
+</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The unit of the translational component of the <a class="reference internal" href="camera_properties.html#structmmind_1_1eye_1_1_camera_intrinsics"><span class="std std-ref">CameraIntrinsics</span></a> is mm. If the unit of the point cloud is m, the point cloud cannot be correctly masked. Therefore, please set the unit of the point cloud to mm using <a class="reference internal" href="camera.html#classmmind_1_1eye_1_1_camera_1af8f7ccdbf35982a8f60c4997bd524a88"><span class="std std-ref">Camera::setPointCloudUnit</span></a> before calling this method. </p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>depthMap</strong> – <strong>[in]</strong> The input depth map. See <a class="reference internal" href="frame_3d.html#namespacemmind_1_1eye_1a581b8478e50315adaa561729b1a523df"><span class="std std-ref">DepthMap</span></a> for details. </p></li>
+<li><p><strong>textureValidMask</strong> – <strong>[in]</strong> A mask image of the same size as the camera’s 2D image, with valid points set to 255 and invalid points to 0. </p></li>
+<li><p><strong>intrinsics</strong> – <strong>[in]</strong> The camera intrinsics. See <a class="reference internal" href="camera_properties.html#structmmind_1_1eye_1_1_camera_intrinsics"><span class="std std-ref">CameraIntrinsics</span></a> for details. </p></li>
+<li><p><strong>pointCloud</strong> – <strong>[out]</strong> The output point cloud. See <a class="reference internal" href="frame_3d.html#namespacemmind_1_1eye_1ac885813b04aa013343636b57fc7fc7e0"><span class="std std-ref">PointCloud</span></a> for details. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a37540a1e2e8a874984adfadd5acf1c5c"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_INPUT_ERROR</span></a> Input error.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye25getPointCloudAfterMappingERK8DepthMapRK16GrayScale2DImageRK12Color2DImageRK16CameraIntrinsicsR18TexturedPointCloud">
+<span id="_CPPv3N5mmind3eye25getPointCloudAfterMappingERK8DepthMapRK16GrayScale2DImageRK12Color2DImageRK16CameraIntrinsicsR18TexturedPointCloud"></span><span id="_CPPv2N5mmind3eye25getPointCloudAfterMappingERK8DepthMapRK16GrayScale2DImageRK12Color2DImageRK16CameraIntrinsicsR18TexturedPointCloud"></span><span id="mmind::eye::getPointCloudAfterMapping__DepthMapCR.GrayScale2DImageCR.Color2DImageCR.CameraIntrinsicsCR.TexturedPointCloudR"></span><span class="target" id="namespacemmind_1_1eye_1a282584ed0b8f0d13bcd3dfd0b03b0d59"></span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">mmind</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">eye</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">getPointCloudAfterMapping</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="frame_3d.html#_CPPv4N5mmind3eye8DepthMapE" title="mmind::eye::DepthMap"><span class="n"><span class="pre">DepthMap</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">depthMap</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="frame_2d.html#_CPPv4N5mmind3eye16GrayScale2DImageE" title="mmind::eye::GrayScale2DImage"><span class="n"><span class="pre">GrayScale2DImage</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">textureValidMask</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="frame_2d.html#_CPPv4N5mmind3eye12Color2DImageE" title="mmind::eye::Color2DImage"><span class="n"><span class="pre">Color2DImage</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">texture</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="camera_properties.html#_CPPv4N5mmind3eye16CameraIntrinsicsE" title="mmind::eye::CameraIntrinsics"><span class="n"><span class="pre">CameraIntrinsics</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">intrinsics</span></span>, <a class="reference internal" href="frame_2d_and_3d.html#_CPPv4N5mmind3eye18TexturedPointCloudE" title="mmind::eye::TexturedPointCloud"><span class="n"><span class="pre">TexturedPointCloud</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">pointCloud</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye25getPointCloudAfterMappingERK8DepthMapRK16GrayScale2DImageRK12Color2DImageRK16CameraIntrinsicsR18TexturedPointCloud" title="Link to this definition"></a><br /></dt>
+<dd><p>Uses a gray scale image as a mask to transform a depth map and a texture image into a textured point cloud, the valid points in the point cloud only contain the mapped depth for each valid pixel in the mask. </p>
+<p><p> </p>
+<p> </p>
+<p> </p>
+</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The unit of the translational component of the <a class="reference internal" href="camera_properties.html#structmmind_1_1eye_1_1_camera_intrinsics"><span class="std std-ref">CameraIntrinsics</span></a> is mm. If the unit of the point cloud is m, the point cloud cannot be correctly masked and textured. Therefore, please set the unit of the point cloud to mm using <a class="reference internal" href="camera.html#classmmind_1_1eye_1_1_camera_1af8f7ccdbf35982a8f60c4997bd524a88"><span class="std std-ref">Camera::setPointCloudUnit</span></a> before calling this method. </p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>depthMap</strong> – <strong>[in]</strong> The input depth map. See <a class="reference internal" href="frame_3d.html#namespacemmind_1_1eye_1a581b8478e50315adaa561729b1a523df"><span class="std std-ref">DepthMap</span></a> for details. </p></li>
+<li><p><strong>textureValidMask</strong> – <strong>[in]</strong> A mask image of the same size as the camera’s 2D image, with valid points set to 255 and invalid points to 0. </p></li>
+<li><p><strong>texture</strong> – <strong>[in]</strong> The input texture image. See <a class="reference internal" href="frame_2d.html#namespacemmind_1_1eye_1a13c663318af1fd8aaabb8d2c7121a57a"><span class="std std-ref">Color2DImage</span></a> for details. </p></li>
+<li><p><strong>intrinsics</strong> – <strong>[in]</strong> The camera intrinsics. See <a class="reference internal" href="camera_properties.html#structmmind_1_1eye_1_1_camera_intrinsics"><span class="std std-ref">CameraIntrinsics</span></a> for details. </p></li>
+<li><p><strong>pointCloud</strong> – <strong>[out]</strong> The output textured point cloud. See <a class="reference internal" href="frame_2d_and_3d.html#namespacemmind_1_1eye_1a430a2df09955d4d573807f51d366c2c7"><span class="std std-ref">TexturedPointCloud</span></a> for details. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a37540a1e2e8a874984adfadd5acf1c5c"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_INPUT_ERROR</span></a> Input error.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="hand_eye_calibration.html" class="btn btn-neutral float-left" title="Hand-Eye Calibration" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="point_cloud_transformation.html" class="btn btn-neutral float-right" title="PointCloudTransformation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,483 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profiler Event &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Profiler Info" href="profiler_info.html" />
+    <link rel="prev" title="Virtual Profiler" href="virtual_profiler.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../cpp/index.html">C++ Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">C# Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../area_scan_3d_camera/index.html">Industrial 3D Camera</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">3D Laser Profiler</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="profiler.html">Profiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="virtual_profiler.html">Virtual Profiler</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Profiler Event</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#class-MMind.Eye.ProfilerEvent"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::ProfilerEvent</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#enum-MMind.Eye.ProfilerEvent.Event"><code class="docutils literal notranslate"><span class="pre">Event</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#enum-MMind.Eye.ProfilerEvent.PayloadMemberType"><code class="docutils literal notranslate"><span class="pre">PayloadMemberType</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfilerEvent.EventCallback"><code class="docutils literal notranslate"><span class="pre">EventCallback()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfilerEvent.ProfilerEventCallback"><code class="docutils literal notranslate"><span class="pre">ProfilerEventCallback()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfilerEvent.RegisterProfilerEventCallback"><code class="docutils literal notranslate"><span class="pre">RegisterProfilerEventCallback()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfilerEvent.GetSupportedEvents"><code class="docutils literal notranslate"><span class="pre">GetSupportedEvents()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfilerEvent.UnregisterProfilerEventCallback"><code class="docutils literal notranslate"><span class="pre">UnregisterProfilerEventCallback()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#class-MMind.Eye.ProfilerEvent.EventData"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::ProfilerEvent::EventData</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#class-MMind.Eye.ProfilerEvent.EventInfo"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::ProfilerEvent::EventInfo</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#class-MMind.Eye.ProfilerEvent.PayloadMember"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::ProfilerEvent::PayloadMember</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="profiler_info.html">Profiler Info</a></li>
+<li class="toctree-l3"><a class="reference internal" href="profile_data.html">Profile Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="batch_array.html">Batch Array</a></li>
+<li class="toctree-l3"><a class="reference internal" href="point_cloud_transformation.html">PointCloudTransformation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parameters/index.html">3D Laser Profiler Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/README.html">Mech-Eye API C# Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">C# Documentation</a></li>
+          <li class="breadcrumb-item"><a href="index.html">3D Laser Profiler</a></li>
+      <li class="breadcrumb-item active">Profiler Event</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="profiler-event">
+<h1>Profiler Event<a class="headerlink" href="#profiler-event" title="Link to this heading"></a></h1>
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.ProfilerEvent">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_event"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.ProfilerEvent</span></span><a class="headerlink" href="#class-MMind.Eye.ProfilerEvent" title="Link to this definition"></a></dt>
+<dd><p>Describes the event of profiler. </p>
+<p>Use MMind.Eye.ProfilerEvent.GetSupportedEvents(ref Profiler, out ProfilerEvent.EventInfo[]) to get supported events. <p>Use MMind.Eye.ProfilerEvent.RegisterProfilerEventCallback(ref MMind.Eye.Profiler, MMind.Eye.ProfilerEvent.EventCallback, IntPtr, uint) to register an event of interest. </p>
+</p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cs enum">
+<dt class="sig sig-object cs" id="enum-MMind.Eye.ProfilerEvent.Event">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_event_1aec5e6c48f90ef4bcde94ca87e1eab535"></span><em class="property"><span class="pre">enum</span> </em><span class="sig-name descname"><span class="pre">Event</span></span><a class="headerlink" href="#enum-MMind.Eye.ProfilerEvent.Event" title="Link to this definition"></a></dt>
+<dd><p>Describes the types of <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_profiler_event_1aec5e6c48f90ef4bcde94ca87e1eab535"><span class="std std-ref">Event</span></a>. </p>
+<p>This enum is deprecated since version 2.5.0. Please use the following method: MMind.Eye.ProfilerEvent.GetSupportedEvents(ref Profiler, out EventInfo[]) to get supported events. </p>
+<p><em>Values:</em></p>
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ProfilerEvent.Event.PROFILER_EVENT_NONE">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_event_1aec5e6c48f90ef4bcde94ca87e1eab535ac805fdf285c2692139d1c84f75362ba8"></span><span class="sig-name descname"><span class="pre">PROFILER_EVENT_NONE</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ProfilerEvent.Event.PROFILER_EVENT_NONE" title="Link to this definition"></a></dt>
+<dd><p>The default value. </p>
+</dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ProfilerEvent.Event.PROFILER_EVENT_DISCONNECTED">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_event_1aec5e6c48f90ef4bcde94ca87e1eab535a113396bd17858bcb211aa9bb467835aa"></span><span class="sig-name descname"><span class="pre">PROFILER_EVENT_DISCONNECTED</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ProfilerEvent.Event.PROFILER_EVENT_DISCONNECTED" title="Link to this definition"></a></dt>
+<dd><p>The profiler has disconnected. </p>
+</dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ProfilerEvent.Event.PROFILER_EVENT_LINE_TRIGGER_MISSED">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_event_1aec5e6c48f90ef4bcde94ca87e1eab535a23c5813bd158f5c51c82aec030468411"></span><span class="sig-name descname"><span class="pre">PROFILER_EVENT_LINE_TRIGGER_MISSED</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ProfilerEvent.Event.PROFILER_EVENT_LINE_TRIGGER_MISSED" title="Link to this definition"></a></dt>
+<dd><p>The line trigger signal is missed due to fast rigger rate. </p>
+</dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ProfilerEvent.Event.PROFILER_EVENT_ALL">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_event_1aec5e6c48f90ef4bcde94ca87e1eab535adf35a281de5e4ba52c2758ea1a18c55f"></span><span class="sig-name descname"><span class="pre">PROFILER_EVENT_ALL</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ProfilerEvent.Event.PROFILER_EVENT_ALL" title="Link to this definition"></a></dt>
+<dd><p>All profiler events. </p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="cs enum">
+<dt class="sig sig-object cs" id="enum-MMind.Eye.ProfilerEvent.PayloadMemberType">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_event_1accf9f277d49cc857f7ac9d900b8091ec"></span><em class="property"><span class="pre">enum</span> </em><span class="sig-name descname"><span class="pre">PayloadMemberType</span></span><a class="headerlink" href="#enum-MMind.Eye.ProfilerEvent.PayloadMemberType" title="Link to this definition"></a></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ProfilerEvent.PayloadMemberType._UInt32">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_event_1accf9f277d49cc857f7ac9d900b8091ecace833676a721e964422feb4f71b2aca0"></span><span class="sig-name descname"><span class="pre">_UInt32</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ProfilerEvent.PayloadMemberType._UInt32" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ProfilerEvent.PayloadMemberType._Int32">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_event_1accf9f277d49cc857f7ac9d900b8091eca6e67bb54a30317e8417853c3d7dfef53"></span><span class="sig-name descname"><span class="pre">_Int32</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ProfilerEvent.PayloadMemberType._Int32" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ProfilerEvent.PayloadMemberType._Int64">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_event_1accf9f277d49cc857f7ac9d900b8091ecab5e1c287b43b785f44a8a911c9a4e0c4"></span><span class="sig-name descname"><span class="pre">_Int64</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ProfilerEvent.PayloadMemberType._Int64" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ProfilerEvent.PayloadMemberType._Float">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_event_1accf9f277d49cc857f7ac9d900b8091ecaff6c728100d5e05ab06dc67a1121c286"></span><span class="sig-name descname"><span class="pre">_Float</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ProfilerEvent.PayloadMemberType._Float" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ProfilerEvent.PayloadMemberType._Double">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_event_1accf9f277d49cc857f7ac9d900b8091ecae2f2eeaa15a10113a3af19d13c01c116"></span><span class="sig-name descname"><span class="pre">_Double</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ProfilerEvent.PayloadMemberType._Double" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ProfilerEvent.PayloadMemberType._Bool">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_event_1accf9f277d49cc857f7ac9d900b8091ecaf6bef327cf567713c625c6debc682a51"></span><span class="sig-name descname"><span class="pre">_Bool</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ProfilerEvent.PayloadMemberType._Bool" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ProfilerEvent.PayloadMemberType._String">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_event_1accf9f277d49cc857f7ac9d900b8091eca348f8e83733a6d4aa87e2879c54e770e"></span><span class="sig-name descname"><span class="pre">_String</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ProfilerEvent.PayloadMemberType._String" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfilerEvent.EventCallback">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_event_1abe4875b9bf7a9c983bacbb1a931855e1"></span><em class="property"><span class="pre">delegate</span></em> <span class="pre">void</span> <span class="sig-name descname"><span class="pre">EventCallback</span></span> <span class="sig-paren">(</span><a class="reference internal" href="#enum-MMind.Eye.ProfilerEvent.Event" title="C# enum: MMind.Eye.ProfilerEvent.Event"><span class="pre">Event</span></a> <em><span class="pre">profilerEvent</span></em>, <span class="pre">IntPtr</span> <em><span class="pre">pUser</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfilerEvent.EventCallback" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfilerEvent.ProfilerEventCallback">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_event_1aa7e611284621798e5e6a25b23d452c0c"></span><em class="property"><span class="pre">delegate</span></em> <span class="pre">void</span> <span class="sig-name descname"><span class="pre">ProfilerEventCallback</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="#class-MMind.Eye.ProfilerEvent.EventData" title="C# class: MMind.Eye.ProfilerEvent.EventData"><span class="pre">EventData</span></a> <em><span class="pre">eventData</span></em>, <em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="#class-MMind.Eye.ProfilerEvent.PayloadMember" title="C# class: MMind.Eye.ProfilerEvent.PayloadMember"><span class="pre">PayloadMember</span></a><span class="pre">[]</span> <em><span class="pre">payload</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfilerEvent.ProfilerEventCallback" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfilerEvent.RegisterProfilerEventCallback">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_event_1a1ba1c49349b15952f4ea3e4bd2fba78e"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">RegisterProfilerEventCallback</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="profiler.html#class-MMind.Eye.Profiler" title="C# class: MMind.Eye.Profiler"><span class="pre">Profiler</span></a> <em><span class="pre">profiler</span></em>, <span class="pre">EventCallback</span> <em><span class="pre">func</span></em>, <span class="pre">IntPtr</span> <em><span class="pre">pUser</span></em>, <span class="pre">uint</span> <em><span class="pre">profilerEvents</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfilerEvent.RegisterProfilerEventCallback" title="Link to this definition"></a></dt>
+<dd><p>Registers a profiler event of interest. </p>
+<p>This method is deprecated since version 2.5.0. Please use <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_profiler_event_1ab8e615f5bf9f814b15a3152d8386e175"><span class="std std-ref">MMind.Eye.ProfilerEvent.RegisterProfilerEventCallback(ref Profiler, ushort, ProfilerEventCallback)</span></a> instead. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param profiler<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The profiler handle.</p>
+</dd>
+<dt class="field-even">Param func<span class="colon">:</span></dt>
+<dd class="field-even"><p>The callback function for responding to profiler events.</p>
+</dd>
+<dt class="field-odd">Param pUser<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Pointer used by the user.</p>
+</dd>
+<dt class="field-even">Param profilerEvents<span class="colon">:</span></dt>
+<dd class="field-even"><p>The profiler event. See <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_profiler_event_1aec5e6c48f90ef4bcde94ca87e1eab535"><span class="std std-ref">MMind.Eye.ProfilerEvent.Event</span></a> for details.</p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a0761564fe69e3b7ddcb8497d1a4f9ecd"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_INPUT_ERROR</span></a> IP address format error.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a> IP address not corresponding to an available device.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ac23ed915f3307154e20b36347f087216"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_NO_SUPPORT_ERROR</span></a> Laser profiler model or firmware version not supported.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfilerEvent.GetSupportedEvents">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_event_1a90d128c4fb830923f226f5c65bce02ed"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetSupportedEvents</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="profiler.html#class-MMind.Eye.Profiler" title="C# class: MMind.Eye.Profiler"><span class="pre">Profiler</span></a> <em><span class="pre">profiler</span></em>, <em class="property"><span class="pre">out</span></em> <a class="reference internal" href="#class-MMind.Eye.ProfilerEvent.EventInfo" title="C# class: MMind.Eye.ProfilerEvent.EventInfo"><span class="pre">EventInfo</span></a><span class="pre">[]</span> <em><span class="pre">eventInfos</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfilerEvent.GetSupportedEvents" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_event_1ab8e615f5bf9f814b15a3152d8386e175"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">RegisterProfilerEventCallback</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="profiler.html#class-MMind.Eye.Profiler" title="C# class: MMind.Eye.Profiler"><span class="pre">Profiler</span></a> <em><span class="pre">profiler</span></em>, <span class="pre">ushort</span> <em><span class="pre">profilerEvent</span></em>, <span class="pre">ProfilerEventCallback</span> <em><span class="pre">func</span></em><span class="sig-paren">)</span></dt>
+<dd><p>Registers a callback function to be executed when the specified <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_profiler_event_1aec5e6c48f90ef4bcde94ca87e1eab535"><span class="std std-ref">MMind.Eye.ProfilerEvent.Event</span></a> occurs on the specified <a class="reference internal" href="profiler.html#class_m_mind_1_1_eye_1_1_profiler"><span class="std std-ref">MMind.Eye.Profiler</span></a> object. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param profiler<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The profiler for which the callback function is registered.</p>
+</dd>
+<dt class="field-even">Param profilerEvent<span class="colon">:</span></dt>
+<dd class="field-even"><p>The event for which the callback function is registered.. See <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_profiler_event_1aec5e6c48f90ef4bcde94ca87e1eab535"><span class="std std-ref">MMind.Eye.ProfilerEvent.Event</span></a> for details.</p>
+</dd>
+<dt class="field-odd">Param func<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The callback function to be executed when the specified event occurs.</p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a>: Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a>: Invalid profiler handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a>: <a class="reference internal" href="profiler.html#class_m_mind_1_1_eye_1_1_profiler"><span class="std std-ref">Profiler</span></a> disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ac23ed915f3307154e20b36347f087216"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_NO_SUPPORT_ERROR</span></a>Unsupported profiler model or firmware version.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aad5f3daf1e8be5a986d872c875d6ef7a"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_CALLBACKFUNC</span></a>The registered callback function is invalid.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ac99628eae3a6a196f48780ee4f244110"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DUPLICATE_REGISTRATION</span></a> A callback function for this event has already been registered.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ad6360d4510667794134b7acced978daa"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_MESSAGE_CHANNEL_ERROR</span></a>Failed to establish the channel for delivering the event occurrence.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfilerEvent.UnregisterProfilerEventCallback">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_event_1aa40198b501f9ed13fcb38254e810c423"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">UnregisterProfilerEventCallback</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="profiler.html#class-MMind.Eye.Profiler" title="C# class: MMind.Eye.Profiler"><span class="pre">Profiler</span></a> <em><span class="pre">profiler</span></em>, <span class="pre">ushort</span> <em><span class="pre">profilerEvent</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfilerEvent.UnregisterProfilerEventCallback" title="Link to this definition"></a></dt>
+<dd><p>Cancels the registration of a callback function for the specified event and <a class="reference internal" href="profiler.html#class_m_mind_1_1_eye_1_1_profiler"><span class="std std-ref">MMind.Eye.Profiler</span></a> object. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param profiler<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The profiler for which to cancel the registration of the callback function.</p>
+</dd>
+<dt class="field-even">Param profilerEvent<span class="colon">:</span></dt>
+<dd class="field-even"><p>The event for which to cancel the registration of the callback function.</p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a>: Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a>: Invalid profiler handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a>: <a class="reference internal" href="profiler.html#class_m_mind_1_1_eye_1_1_profiler"><span class="std std-ref">Profiler</span></a> disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ac23ed915f3307154e20b36347f087216"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_NO_SUPPORT_ERROR</span></a>Unsupported profiler model or firmware version.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aad5f3daf1e8be5a986d872c875d6ef7a"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_CALLBACKFUNC</span></a>The registered callback function is invalid.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ad6360d4510667794134b7acced978daa"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_MESSAGE_CHANNEL_ERROR</span></a>Failed to close the channel for delivering the event occurrence.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.ProfilerEvent.EventData">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_event_1_1_event_data"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">EventData</span></span><a class="headerlink" href="#class-MMind.Eye.ProfilerEvent.EventData" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfilerEvent.EventData.EventData">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_event_1_1_event_data_1aaf628badcd9cf626def97d735793a75f"></span><span class="sig-name descname"><span class="pre">EventData</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfilerEvent.EventData.EventData" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_event_1_1_event_data_1a1acde58815c7c6a00fbcf3175da24338"></span><span class="sig-name descname"><span class="pre">EventData</span></span> <span class="sig-paren">(</span><span class="pre">int</span> <em><span class="pre">eId</span></em>, <span class="pre">string</span> <em><span class="pre">eName</span></em>, <span class="pre">long</span> <em><span class="pre">ts</span></em><span class="sig-paren">)</span></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.ProfilerEvent.EventData.eventId">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_event_1_1_event_data_1abfdd58cae9da85b02e2a38895b2e5252"></span><span class="pre">int</span> <span class="sig-name descname"><span class="pre">eventId</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.ProfilerEvent.EventData.eventId" title="Link to this definition"></a></dt>
+<dd><p><a class="reference internal" href="#class_m_mind_1_1_eye_1_1_profiler_event_1aec5e6c48f90ef4bcde94ca87e1eab535"><span class="std std-ref">Event</span></a> ID defined in <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_profiler_event_1aec5e6c48f90ef4bcde94ca87e1eab535"><span class="std std-ref">MMind.Eye.ProfilerEvent.Event</span></a></p>
+</dd></dl>
+
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.ProfilerEvent.EventData.eventName">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_event_1_1_event_data_1a7e9c7de1b3d971ffe8f9252126857af6"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">eventName</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.ProfilerEvent.EventData.eventName" title="Link to this definition"></a></dt>
+<dd><p><a class="reference internal" href="#class_m_mind_1_1_eye_1_1_profiler_event_1aec5e6c48f90ef4bcde94ca87e1eab535"><span class="std std-ref">Event</span></a> name. Supported by Profilers with firmware version &gt;= 2.5.0. </p>
+</dd></dl>
+
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.ProfilerEvent.EventData.timestamp">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_event_1_1_event_data_1a3da9218ef3f5686771a7c66826d6141b"></span><span class="pre">long</span> <span class="sig-name descname"><span class="pre">timestamp</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.ProfilerEvent.EventData.timestamp" title="Link to this definition"></a></dt>
+<dd><p>The timestamp of the event occurrence. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.ProfilerEvent.EventInfo">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_event_1_1_event_info"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">EventInfo</span></span><a class="headerlink" href="#class-MMind.Eye.ProfilerEvent.EventInfo" title="Link to this definition"></a></dt>
+<dd><p>Describes the event information. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfilerEvent.EventInfo.EventInfo">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_event_1_1_event_info_1aead1caf0c9e2f6b46e603c04539bb79f"></span><span class="sig-name descname"><span class="pre">EventInfo</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfilerEvent.EventInfo.EventInfo" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.ProfilerEvent.EventInfo.EventName">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_event_1_1_event_info_1a72068c333f8040c127c113ff4f3871c2"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">EventName</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.ProfilerEvent.EventInfo.EventName" title="Link to this definition"></a></dt>
+<dd><p>The name of the event. </p>
+</dd></dl>
+
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.ProfilerEvent.EventInfo.EventId">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_event_1_1_event_info_1a53638256317d5ed520c6046435743653"></span><span class="pre">ushort</span> <span class="sig-name descname"><span class="pre">EventId</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.ProfilerEvent.EventInfo.EventId" title="Link to this definition"></a></dt>
+<dd><p>The ID of the event. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.ProfilerEvent.PayloadMember">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_event_1_1_payload_member"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">PayloadMember</span></span><a class="headerlink" href="#class-MMind.Eye.ProfilerEvent.PayloadMember" title="Link to this definition"></a></dt>
+<dd><p>Describes the data member of the event’s payload. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfilerEvent.PayloadMember.PayloadMember">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_event_1_1_payload_member_1a6d699a303fe36ddbb680bf1224727df9"></span><span class="sig-name descname"><span class="pre">PayloadMember</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfilerEvent.PayloadMember.PayloadMember" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.ProfilerEvent.PayloadMember.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_event_1_1_payload_member_1a0223e081d90b0c211a358a6a8f267774"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.ProfilerEvent.PayloadMember.Name" title="Link to this definition"></a></dt>
+<dd><p>Member name. </p>
+</dd></dl>
+
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.ProfilerEvent.PayloadMember.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_event_1_1_payload_member_1ac482dee818e7cdc26e6af97769adc801"></span><a class="reference internal" href="#enum-MMind.Eye.ProfilerEvent.PayloadMemberType" title="C# enum: MMind.Eye.ProfilerEvent.PayloadMemberType"><span class="pre">PayloadMemberType</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.ProfilerEvent.PayloadMember.Type" title="Link to this definition"></a></dt>
+<dd><p>Member type. </p>
+</dd></dl>
+
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.ProfilerEvent.PayloadMember.Value">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_event_1_1_payload_member_1a473a6d2c0fb58174db5a37c4c3519861"></span><a class="reference internal" href="#class-MMind.Eye.ProfilerEvent.PayloadMember.MemberValue" title="C# class: MMind.Eye.ProfilerEvent.PayloadMember.MemberValue"><span class="pre">MemberValue</span></a> <span class="sig-name descname"><span class="pre">Value</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.ProfilerEvent.PayloadMember.Value" title="Link to this definition"></a></dt>
+<dd><p>Member value. </p>
+</dd></dl>
+
+</div>
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.ProfilerEvent.PayloadMember.MemberValue">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_event_1_1_payload_member_1_1_member_value"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">MemberValue</span></span><a class="headerlink" href="#class-MMind.Eye.ProfilerEvent.PayloadMember.MemberValue" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.ProfilerEvent.PayloadMember.MemberValue.UInt32Value">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_event_1_1_payload_member_1_1_member_value_1a879e7dbfe91b93b838389c78dd1925d0"></span><span class="pre">uint</span> <span class="sig-name descname"><span class="pre">UInt32Value</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.ProfilerEvent.PayloadMember.MemberValue.UInt32Value" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.ProfilerEvent.PayloadMember.MemberValue.Int32Value">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_event_1_1_payload_member_1_1_member_value_1ad3e4c37ed361fa2563672446bb37513f"></span><span class="pre">int</span> <span class="sig-name descname"><span class="pre">Int32Value</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.ProfilerEvent.PayloadMember.MemberValue.Int32Value" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.ProfilerEvent.PayloadMember.MemberValue.Int64Value">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_event_1_1_payload_member_1_1_member_value_1a2d87ff21ac537ae56ee10bd12a1a1373"></span><span class="pre">long</span> <span class="sig-name descname"><span class="pre">Int64Value</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.ProfilerEvent.PayloadMember.MemberValue.Int64Value" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.ProfilerEvent.PayloadMember.MemberValue.FloatValue">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_event_1_1_payload_member_1_1_member_value_1ab295941909bab4c3a20237903f31c742"></span><span class="pre">float</span> <span class="sig-name descname"><span class="pre">FloatValue</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.ProfilerEvent.PayloadMember.MemberValue.FloatValue" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.ProfilerEvent.PayloadMember.MemberValue.DoubleValue">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_event_1_1_payload_member_1_1_member_value_1ae5970e49b37249a0b0413645863ad775"></span><span class="pre">double</span> <span class="sig-name descname"><span class="pre">DoubleValue</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.ProfilerEvent.PayloadMember.MemberValue.DoubleValue" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.ProfilerEvent.PayloadMember.MemberValue.BoolValue">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_event_1_1_payload_member_1_1_member_value_1a034e1ca5b3c8c74585bce1f3e121a7bb"></span><span class="pre">bool</span> <span class="sig-name descname"><span class="pre">BoolValue</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.ProfilerEvent.PayloadMember.MemberValue.BoolValue" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.ProfilerEvent.PayloadMember.MemberValue.StringValue">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_event_1_1_payload_member_1_1_member_value_1afa3a5076713e7b71c58878ca2daf9868"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">StringValue</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.ProfilerEvent.PayloadMember.MemberValue.StringValue" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="virtual_profiler.html" class="btn btn-neutral float-left" title="Virtual Profiler" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="profiler_info.html" class="btn btn-neutral float-right" title="Profiler Info" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

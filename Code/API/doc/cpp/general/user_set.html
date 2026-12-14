@@ -1,0 +1,667 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Set &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Virtual User Set" href="virtual_user_set.html" />
+    <link rel="prev" title="Parameters" href="parameter.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">C++ Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../area_scan_3d_camera/index.html">Industrial 3D Camera</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../profiler/index.html">3D Laser Profiler</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Shared Contents</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="array2d.html">Array 2D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="common_types.html">Common Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="error_status.html">Error Status</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parameter.html">Parameters</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">User Set</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5mmind3eye7UserSetE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::UserSet</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye7UserSetD0Ev"><code class="docutils literal notranslate"><span class="pre">~UserSet()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye7UserSet7getNameERNSt6stringE"><code class="docutils literal notranslate"><span class="pre">getName()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye7UserSet6renameERKNSt6stringE"><code class="docutils literal notranslate"><span class="pre">rename()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye7UserSet26getAvailableParameterNamesERNSt6vectorINSt6stringEEE"><code class="docutils literal notranslate"><span class="pre">getAvailableParameterNames()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye7UserSet33resetAllParametersToDefaultValuesEv"><code class="docutils literal notranslate"><span class="pre">resetAllParametersToDefaultValues()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye7UserSet25saveAllParametersToDeviceEv"><code class="docutils literal notranslate"><span class="pre">saveAllParametersToDevice()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye7UserSet22getAvailableParametersEv"><code class="docutils literal notranslate"><span class="pre">getAvailableParameters()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye7UserSet12getParameterERKNSt6stringE"><code class="docutils literal notranslate"><span class="pre">getParameter()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye7UserSetixERKNSt6stringE"><code class="docutils literal notranslate"><span class="pre">operator[]()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye7UserSet11getIntValueERKNSt6stringERi"><code class="docutils literal notranslate"><span class="pre">getIntValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye7UserSet11setIntValueERKNSt6stringEi"><code class="docutils literal notranslate"><span class="pre">setIntValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye7UserSet13getFloatValueERKNSt6stringERd"><code class="docutils literal notranslate"><span class="pre">getFloatValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye7UserSet13setFloatValueERKNSt6stringEd"><code class="docutils literal notranslate"><span class="pre">setFloatValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye7UserSet12getBoolValueERKNSt6stringERb"><code class="docutils literal notranslate"><span class="pre">getBoolValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye7UserSet12setBoolValueERKNSt6stringEb"><code class="docutils literal notranslate"><span class="pre">setBoolValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye7UserSet12getEnumValueERKNSt6stringERi"><code class="docutils literal notranslate"><span class="pre">getEnumValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye7UserSet12setEnumValueERKNSt6stringEi"><code class="docutils literal notranslate"><span class="pre">setEnumValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye7UserSet12getEnumValueERKNSt6stringERNSt6stringE"><code class="docutils literal notranslate"><span class="pre">getEnumValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye7UserSet12setEnumValueERKNSt6stringERKNSt6stringE"><code class="docutils literal notranslate"><span class="pre">setEnumValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye7UserSet11getRoiValueERKNSt6stringER3ROI"><code class="docutils literal notranslate"><span class="pre">getRoiValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye7UserSet11setRoiValueERKNSt6stringERK3ROI"><code class="docutils literal notranslate"><span class="pre">setRoiValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye7UserSet18getProfileRoiValueERKNSt6stringER10ProfileROI"><code class="docutils literal notranslate"><span class="pre">getProfileRoiValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye7UserSet18setProfileRoiValueERKNSt6stringERK10ProfileROI"><code class="docutils literal notranslate"><span class="pre">setProfileRoiValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye7UserSet16getRoiArrayValueERKNSt6stringERNSt6vectorI3ROIEE"><code class="docutils literal notranslate"><span class="pre">getRoiArrayValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye7UserSet18getFloatArrayValueERKNSt6stringERNSt6vectorIdEE"><code class="docutils literal notranslate"><span class="pre">getFloatArrayValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye7UserSet18setFloatArrayValueERKNSt6stringERKNSt6vectorIdEE"><code class="docutils literal notranslate"><span class="pre">setFloatArrayValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye7UserSet13getRangeValueERKNSt6stringER5RangeIiE"><code class="docutils literal notranslate"><span class="pre">getRangeValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye7UserSet13setRangeValueERKNSt6stringERK5RangeIiE"><code class="docutils literal notranslate"><span class="pre">setRangeValue()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="virtual_user_set.html">Virtual User Set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_set_manager.html">User Set Manager</a></li>
+<li class="toctree-l3"><a class="reference internal" href="version.html">Version</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/README.html">Mech-Eye API C++ Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../csharp/index.html">C# Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">C++ Documentation</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Shared Contents</a></li>
+      <li class="breadcrumb-item active">User Set</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="user-set">
+<h1>User Set<a class="headerlink" href="#user-set" title="Link to this heading"></a></h1>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye7UserSetE">
+<span id="_CPPv3N5mmind3eye7UserSetE"></span><span id="_CPPv2N5mmind3eye7UserSetE"></span><span id="mmind::eye::UserSet"></span><span class="target" id="classmmind_1_1eye_1_1_user_set"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">UserSet</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye7UserSetE" title="Link to this definition"></a><br /></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye7UserSetD0Ev">
+<span id="_CPPv3N5mmind3eye7UserSetD0Ev"></span><span id="_CPPv2N5mmind3eye7UserSetD0Ev"></span><span id="mmind::eye::UserSet::~UserSet"></span><span class="target" id="classmmind_1_1eye_1_1_user_set_1a8f87d7ddf45c82b3b68e66cfbea99a85"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">~UserSet</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye7UserSetD0Ev" title="Link to this definition"></a><br /></dt>
+<dd><p>Destructor. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye7UserSet7getNameERNSt6stringE">
+<span id="_CPPv3NK5mmind3eye7UserSet7getNameERNSt6stringE"></span><span id="_CPPv2NK5mmind3eye7UserSet7getNameERNSt6stringE"></span><span id="mmind::eye::UserSet::getName__ssRC"></span><span class="target" id="classmmind_1_1eye_1_1_user_set_1a52c44c2f21ca34a3f9dfdf8c067ed2b0"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getName</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">userSetName</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye7UserSet7getNameERNSt6stringE" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the name of the current device user set. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>userSetName</strong> – <strong>[out]</strong> The current user set name. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid device handle.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> Device disconnected.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410afe6a8c6bb3cc8b08aaceebcc969a5c94"><span class="std std-ref">ErrorStatus::MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Response parsing error.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a820986312f0cdefb5bc0c27d9c2ddc86"><span class="std std-ref">ErrorStatus::MMIND_STATUS_REPLY_WITH_ERROR</span></a> The reply from the device contains errors.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye7UserSet6renameERKNSt6stringE">
+<span id="_CPPv3N5mmind3eye7UserSet6renameERKNSt6stringE"></span><span id="_CPPv2N5mmind3eye7UserSet6renameERKNSt6stringE"></span><span id="mmind::eye::UserSet::rename__ssCR"></span><span class="target" id="classmmind_1_1eye_1_1_user_set_1a3580bb2646a63f85bfdf25059b1442b4"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">rename</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">newName</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye7UserSet6renameERKNSt6stringE" title="Link to this definition"></a><br /></dt>
+<dd><p>Renames the current device user set. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>newName</strong> – <strong>[in]</strong> The new user set name. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid device handle.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> Device disconnected.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a37540a1e2e8a874984adfadd5acf1c5c"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_INPUT_ERROR</span></a> The user set name entered is empty or too long.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410afe6a8c6bb3cc8b08aaceebcc969a5c94"><span class="std std-ref">ErrorStatus::MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Response parsing error.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a820986312f0cdefb5bc0c27d9c2ddc86"><span class="std std-ref">ErrorStatus::MMIND_STATUS_REPLY_WITH_ERROR</span></a> The reply from the device contains errors.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye7UserSet26getAvailableParameterNamesERNSt6vectorINSt6stringEEE">
+<span id="_CPPv3NK5mmind3eye7UserSet26getAvailableParameterNamesERNSt6vectorINSt6stringEEE"></span><span id="_CPPv2NK5mmind3eye7UserSet26getAvailableParameterNamesERNSt6vectorINSt6stringEEE"></span><span id="mmind::eye::UserSet::getAvailableParameterNames__std::vector:ss:RC"></span><span class="target" id="classmmind_1_1eye_1_1_user_set_1a0b37f7cfe5ab4f80ca1fbdc891fb84e8"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getAvailableParameterNames</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">parameterArrayNames</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye7UserSet26getAvailableParameterNamesERNSt6vectorINSt6stringEEE" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the names of all available device parameters in the current device user set. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>parameterArrayNames</strong> – <strong>[out]</strong> An array storing the parameter names. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid device handle.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye7UserSet33resetAllParametersToDefaultValuesEv">
+<span id="_CPPv3N5mmind3eye7UserSet33resetAllParametersToDefaultValuesEv"></span><span id="_CPPv2N5mmind3eye7UserSet33resetAllParametersToDefaultValuesEv"></span><span id="mmind::eye::UserSet::resetAllParametersToDefaultValues"></span><span class="target" id="classmmind_1_1eye_1_1_user_set_1a474bf8b8ca95630683d406bcd09e2e89"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">resetAllParametersToDefaultValues</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye7UserSet33resetAllParametersToDefaultValuesEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Resets all device parameters in the current device user set to default values. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid device handle.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> Device disconnected.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410afe6a8c6bb3cc8b08aaceebcc969a5c94"><span class="std std-ref">ErrorStatus::MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Response parsing error.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a820986312f0cdefb5bc0c27d9c2ddc86"><span class="std std-ref">ErrorStatus::MMIND_STATUS_REPLY_WITH_ERROR</span></a> The reply from the device contains errors.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye7UserSet25saveAllParametersToDeviceEv">
+<span id="_CPPv3NK5mmind3eye7UserSet25saveAllParametersToDeviceEv"></span><span id="_CPPv2NK5mmind3eye7UserSet25saveAllParametersToDeviceEv"></span><span id="mmind::eye::UserSet::saveAllParametersToDeviceC"></span><span class="target" id="classmmind_1_1eye_1_1_user_set_1a9223bb704475cfa51622c0ce90b3842e"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">saveAllParametersToDevice</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye7UserSet25saveAllParametersToDeviceEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Saves the values of all device parameters in the current device user set to the device. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid device handle.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> Device disconnected.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410afe6a8c6bb3cc8b08aaceebcc969a5c94"><span class="std std-ref">ErrorStatus::MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Response parsing error.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a820986312f0cdefb5bc0c27d9c2ddc86"><span class="std std-ref">ErrorStatus::MMIND_STATUS_REPLY_WITH_ERROR</span></a> The reply from the device contains errors.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye7UserSet22getAvailableParametersEv">
+<span id="_CPPv3NK5mmind3eye7UserSet22getAvailableParametersEv"></span><span id="_CPPv2NK5mmind3eye7UserSet22getAvailableParametersEv"></span><span id="mmind::eye::UserSet::getAvailableParametersC"></span><span class="target" id="classmmind_1_1eye_1_1_user_set_1a5dcad277f6dbc3b07600dd996ce0785f"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getAvailableParameters</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye7UserSet22getAvailableParametersEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the pointers to the elements in the vector storing all available parameters. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye7UserSet12getParameterERKNSt6stringE">
+<span id="_CPPv3NK5mmind3eye7UserSet12getParameterERKNSt6stringE"></span><span id="_CPPv2NK5mmind3eye7UserSet12getParameterERKNSt6stringE"></span><span id="mmind::eye::UserSet::getParameter__ssCRC"></span><span class="target" id="classmmind_1_1eye_1_1_user_set_1a8d434b3153bec4dd68c126437533b875"></span><a class="reference internal" href="parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">getParameter</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">parameterName</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye7UserSet12getParameterERKNSt6stringE" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the pointer to the specified device parameter. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye7UserSetixERKNSt6stringE">
+<span id="_CPPv3NK5mmind3eye7UserSetixERKNSt6stringE"></span><span id="_CPPv2NK5mmind3eye7UserSetixERKNSt6stringE"></span><span id="mmind::eye::UserSet::subscript-operator__ssCRC"></span><span class="target" id="classmmind_1_1eye_1_1_user_set_1ad447ad38fc3ee7a118462d3c8231cca2"></span><a class="reference internal" href="parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">[]</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">parameterName</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye7UserSetixERKNSt6stringE" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the pointer to the specified device parameter. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye7UserSet11getIntValueERKNSt6stringERi">
+<span id="_CPPv3NK5mmind3eye7UserSet11getIntValueERKNSt6stringERi"></span><span id="_CPPv2NK5mmind3eye7UserSet11getIntValueERKNSt6stringERi"></span><span id="mmind::eye::UserSet::getIntValue__ssCR.iRC"></span><span class="target" id="classmmind_1_1eye_1_1_user_set_1a165b55e712877408311c6188161107ca"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getIntValue</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">parameterName</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye7UserSet11getIntValueERKNSt6stringERi" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the current value of an _Int-type device parameter. See <a class="reference internal" href="parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid device handle.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> Device disconnected.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410afe6a8c6bb3cc8b08aaceebcc969a5c94"><span class="std std-ref">ErrorStatus::MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Response parsing error.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a820986312f0cdefb5bc0c27d9c2ddc86"><span class="std std-ref">ErrorStatus::MMIND_STATUS_REPLY_WITH_ERROR</span></a> The reply from the device contains errors.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410ae9c9f0f737f607bb53b82c89345363f3"><span class="std std-ref">ErrorStatus::MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found, please check the input parameter name.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye7UserSet11setIntValueERKNSt6stringEi">
+<span id="_CPPv3N5mmind3eye7UserSet11setIntValueERKNSt6stringEi"></span><span id="_CPPv2N5mmind3eye7UserSet11setIntValueERKNSt6stringEi"></span><span id="mmind::eye::UserSet::setIntValue__ssCR.i"></span><span class="target" id="classmmind_1_1eye_1_1_user_set_1afe53e9081479d86c2241f7a0eaa69860"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setIntValue</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">parameterName</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye7UserSet11setIntValueERKNSt6stringEi" title="Link to this definition"></a><br /></dt>
+<dd><p>Sets the value of an _Int-type device parameter. See <a class="reference internal" href="parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid device handle.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> Device disconnected.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410afe6a8c6bb3cc8b08aaceebcc969a5c94"><span class="std std-ref">ErrorStatus::MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Response parsing error.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a820986312f0cdefb5bc0c27d9c2ddc86"><span class="std std-ref">ErrorStatus::MMIND_STATUS_REPLY_WITH_ERROR</span></a> The reply from the device contains errors.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410ae9c9f0f737f607bb53b82c89345363f3"><span class="std std-ref">ErrorStatus::MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found or read only, please check the input parameter name.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a878bf6bc1d3a7e0ba2ef8bb9b02153f8"><span class="std std-ref">ErrorStatus::MMIND_STATUS_OUT_OF_RANGE_ERROR</span></a> Invalid parameter input.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye7UserSet13getFloatValueERKNSt6stringERd">
+<span id="_CPPv3NK5mmind3eye7UserSet13getFloatValueERKNSt6stringERd"></span><span id="_CPPv2NK5mmind3eye7UserSet13getFloatValueERKNSt6stringERd"></span><span id="mmind::eye::UserSet::getFloatValue__ssCR.doubleRC"></span><span class="target" id="classmmind_1_1eye_1_1_user_set_1a3a487b6cde03ff1dfa117edad45c3177"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getFloatValue</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">parameterName</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye7UserSet13getFloatValueERKNSt6stringERd" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the current value of a _Float-type device parameter. See <a class="reference internal" href="parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid device handle.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> Device disconnected.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410afe6a8c6bb3cc8b08aaceebcc969a5c94"><span class="std std-ref">ErrorStatus::MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Response parsing error.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a820986312f0cdefb5bc0c27d9c2ddc86"><span class="std std-ref">ErrorStatus::MMIND_STATUS_REPLY_WITH_ERROR</span></a> The reply from the device contains errors.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410ae9c9f0f737f607bb53b82c89345363f3"><span class="std std-ref">ErrorStatus::MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found, please check the input parameter name.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye7UserSet13setFloatValueERKNSt6stringEd">
+<span id="_CPPv3N5mmind3eye7UserSet13setFloatValueERKNSt6stringEd"></span><span id="_CPPv2N5mmind3eye7UserSet13setFloatValueERKNSt6stringEd"></span><span id="mmind::eye::UserSet::setFloatValue__ssCR.double"></span><span class="target" id="classmmind_1_1eye_1_1_user_set_1ad442723fe655f185fdacd1d20781745f"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setFloatValue</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">parameterName</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye7UserSet13setFloatValueERKNSt6stringEd" title="Link to this definition"></a><br /></dt>
+<dd><p>Sets the value of a _Float-type device parameter. See <a class="reference internal" href="parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid device handle.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> Device disconnected.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410afe6a8c6bb3cc8b08aaceebcc969a5c94"><span class="std std-ref">ErrorStatus::MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Response parsing error.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a820986312f0cdefb5bc0c27d9c2ddc86"><span class="std std-ref">ErrorStatus::MMIND_STATUS_REPLY_WITH_ERROR</span></a> The reply from the device contains errors.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410ae9c9f0f737f607bb53b82c89345363f3"><span class="std std-ref">ErrorStatus::MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found or read only, please check the input parameter name.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a878bf6bc1d3a7e0ba2ef8bb9b02153f8"><span class="std std-ref">ErrorStatus::MMIND_STATUS_OUT_OF_RANGE_ERROR</span></a> Invalid parameter input.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye7UserSet12getBoolValueERKNSt6stringERb">
+<span id="_CPPv3NK5mmind3eye7UserSet12getBoolValueERKNSt6stringERb"></span><span id="_CPPv2NK5mmind3eye7UserSet12getBoolValueERKNSt6stringERb"></span><span id="mmind::eye::UserSet::getBoolValue__ssCR.bRC"></span><span class="target" id="classmmind_1_1eye_1_1_user_set_1ad2f77c409e211285d8cc3c1ca9164c02"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getBoolValue</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">parameterName</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye7UserSet12getBoolValueERKNSt6stringERb" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the current value of a _Bool-type device parameter. See <a class="reference internal" href="parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid device handle.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> Device disconnected.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410afe6a8c6bb3cc8b08aaceebcc969a5c94"><span class="std std-ref">ErrorStatus::MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Response parsing error.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a820986312f0cdefb5bc0c27d9c2ddc86"><span class="std std-ref">ErrorStatus::MMIND_STATUS_REPLY_WITH_ERROR</span></a> The reply from the device contains errors.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410ae9c9f0f737f607bb53b82c89345363f3"><span class="std std-ref">ErrorStatus::MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found, please check the input parameter name.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye7UserSet12setBoolValueERKNSt6stringEb">
+<span id="_CPPv3N5mmind3eye7UserSet12setBoolValueERKNSt6stringEb"></span><span id="_CPPv2N5mmind3eye7UserSet12setBoolValueERKNSt6stringEb"></span><span id="mmind::eye::UserSet::setBoolValue__ssCR.b"></span><span class="target" id="classmmind_1_1eye_1_1_user_set_1a3d4556c8ea985d07fea564b5339f8a68"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setBoolValue</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">parameterName</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye7UserSet12setBoolValueERKNSt6stringEb" title="Link to this definition"></a><br /></dt>
+<dd><p>Sets the value of a _Bool-type device parameter. See <a class="reference internal" href="parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid device handle.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> Device disconnected.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410afe6a8c6bb3cc8b08aaceebcc969a5c94"><span class="std std-ref">ErrorStatus::MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Response parsing error.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a820986312f0cdefb5bc0c27d9c2ddc86"><span class="std std-ref">ErrorStatus::MMIND_STATUS_REPLY_WITH_ERROR</span></a> The reply from the device contains errors.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410ae9c9f0f737f607bb53b82c89345363f3"><span class="std std-ref">ErrorStatus::MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found or read only, please check the input parameter name.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye7UserSet12getEnumValueERKNSt6stringERi">
+<span id="_CPPv3NK5mmind3eye7UserSet12getEnumValueERKNSt6stringERi"></span><span id="_CPPv2NK5mmind3eye7UserSet12getEnumValueERKNSt6stringERi"></span><span id="mmind::eye::UserSet::getEnumValue__ssCR.iRC"></span><span class="target" id="classmmind_1_1eye_1_1_user_set_1aabe3fff319c8c5f908bd2ca223fc3c80"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getEnumValue</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">parameterName</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye7UserSet12getEnumValueERKNSt6stringERi" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the current value of an _Enum-type device parameter in the form of the integer value. See <a class="reference internal" href="parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid device handle.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> Device disconnected.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410afe6a8c6bb3cc8b08aaceebcc969a5c94"><span class="std std-ref">ErrorStatus::MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Response parsing error.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a820986312f0cdefb5bc0c27d9c2ddc86"><span class="std std-ref">ErrorStatus::MMIND_STATUS_REPLY_WITH_ERROR</span></a> The reply from the device contains errors.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410ae9c9f0f737f607bb53b82c89345363f3"><span class="std std-ref">ErrorStatus::MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found, please check the input parameter name.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye7UserSet12setEnumValueERKNSt6stringEi">
+<span id="_CPPv3N5mmind3eye7UserSet12setEnumValueERKNSt6stringEi"></span><span id="_CPPv2N5mmind3eye7UserSet12setEnumValueERKNSt6stringEi"></span><span id="mmind::eye::UserSet::setEnumValue__ssCR.i"></span><span class="target" id="classmmind_1_1eye_1_1_user_set_1af5250b14d2ae00251726568a59f1b257"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setEnumValue</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">parameterName</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye7UserSet12setEnumValueERKNSt6stringEi" title="Link to this definition"></a><br /></dt>
+<dd><p>Sets the value of an _Enum-type device parameter by inputting the integer value. See <a class="reference internal" href="parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid device handle.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> Device disconnected.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410afe6a8c6bb3cc8b08aaceebcc969a5c94"><span class="std std-ref">ErrorStatus::MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Response parsing error.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a820986312f0cdefb5bc0c27d9c2ddc86"><span class="std std-ref">ErrorStatus::MMIND_STATUS_REPLY_WITH_ERROR</span></a> The reply from the device contains errors.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410ae9c9f0f737f607bb53b82c89345363f3"><span class="std std-ref">ErrorStatus::MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found or read only, please check the input parameter name.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a878bf6bc1d3a7e0ba2ef8bb9b02153f8"><span class="std std-ref">ErrorStatus::MMIND_STATUS_OUT_OF_RANGE_ERROR</span></a> Invalid enum input.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye7UserSet12getEnumValueERKNSt6stringERNSt6stringE">
+<span id="_CPPv3NK5mmind3eye7UserSet12getEnumValueERKNSt6stringERNSt6stringE"></span><span id="_CPPv2NK5mmind3eye7UserSet12getEnumValueERKNSt6stringERNSt6stringE"></span><span id="mmind::eye::UserSet::getEnumValue__ssCR.ssRC"></span><span class="target" id="classmmind_1_1eye_1_1_user_set_1a10f624ae1dce22a4de7c198a09adfa96"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getEnumValue</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">parameterName</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">valueStr</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye7UserSet12getEnumValueERKNSt6stringERNSt6stringE" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the current value of an _Enum-type device parameter in the form of a string. See <a class="reference internal" href="parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid device handle.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> Device disconnected.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410afe6a8c6bb3cc8b08aaceebcc969a5c94"><span class="std std-ref">ErrorStatus::MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Response parsing error.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a820986312f0cdefb5bc0c27d9c2ddc86"><span class="std std-ref">ErrorStatus::MMIND_STATUS_REPLY_WITH_ERROR</span></a> The reply from the device contains errors.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410ae9c9f0f737f607bb53b82c89345363f3"><span class="std std-ref">ErrorStatus::MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found, please check the input parameter name.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye7UserSet12setEnumValueERKNSt6stringERKNSt6stringE">
+<span id="_CPPv3N5mmind3eye7UserSet12setEnumValueERKNSt6stringERKNSt6stringE"></span><span id="_CPPv2N5mmind3eye7UserSet12setEnumValueERKNSt6stringERKNSt6stringE"></span><span id="mmind::eye::UserSet::setEnumValue__ssCR.ssCR"></span><span class="target" id="classmmind_1_1eye_1_1_user_set_1a37d43b169da5193da73ff5d9f1c1e71e"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setEnumValue</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">parameterName</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye7UserSet12setEnumValueERKNSt6stringERKNSt6stringE" title="Link to this definition"></a><br /></dt>
+<dd><p>Sets the value of an _Enum-type device parameter by inputting a string. See <a class="reference internal" href="parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid device handle.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> Device disconnected.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410afe6a8c6bb3cc8b08aaceebcc969a5c94"><span class="std std-ref">ErrorStatus::MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Response parsing error.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a820986312f0cdefb5bc0c27d9c2ddc86"><span class="std std-ref">ErrorStatus::MMIND_STATUS_REPLY_WITH_ERROR</span></a> The reply from the device contains errors.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410ae9c9f0f737f607bb53b82c89345363f3"><span class="std std-ref">ErrorStatus::MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found or read only, please check the input parameter name.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a878bf6bc1d3a7e0ba2ef8bb9b02153f8"><span class="std std-ref">ErrorStatus::MMIND_STATUS_OUT_OF_RANGE_ERROR</span></a> Invalid enum input.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye7UserSet11getRoiValueERKNSt6stringER3ROI">
+<span id="_CPPv3NK5mmind3eye7UserSet11getRoiValueERKNSt6stringER3ROI"></span><span id="_CPPv2NK5mmind3eye7UserSet11getRoiValueERKNSt6stringER3ROI"></span><span id="mmind::eye::UserSet::getRoiValue__ssCR.ROIRC"></span><span class="target" id="classmmind_1_1eye_1_1_user_set_1a182871b19a0137ae2a680d12a4834a2f"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getRoiValue</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">parameterName</span></span>, <a class="reference internal" href="common_types.html#_CPPv4N5mmind3eye3ROIE" title="mmind::eye::ROI"><span class="n"><span class="pre">ROI</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye7UserSet11getRoiValueERKNSt6stringER3ROI" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the current value of an _Roi-type device parameter. See <a class="reference internal" href="parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid device handle.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> Device disconnected.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410afe6a8c6bb3cc8b08aaceebcc969a5c94"><span class="std std-ref">ErrorStatus::MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Response parsing error.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a820986312f0cdefb5bc0c27d9c2ddc86"><span class="std std-ref">ErrorStatus::MMIND_STATUS_REPLY_WITH_ERROR</span></a> The reply from the device contains errors.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410ae9c9f0f737f607bb53b82c89345363f3"><span class="std std-ref">ErrorStatus::MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found, please check the input parameter name.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye7UserSet11setRoiValueERKNSt6stringERK3ROI">
+<span id="_CPPv3N5mmind3eye7UserSet11setRoiValueERKNSt6stringERK3ROI"></span><span id="_CPPv2N5mmind3eye7UserSet11setRoiValueERKNSt6stringERK3ROI"></span><span id="mmind::eye::UserSet::setRoiValue__ssCR.ROICR"></span><span class="target" id="classmmind_1_1eye_1_1_user_set_1a9386ac22230e2bbcbeba9e394cbd05a9"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setRoiValue</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">parameterName</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="common_types.html#_CPPv4N5mmind3eye3ROIE" title="mmind::eye::ROI"><span class="n"><span class="pre">ROI</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye7UserSet11setRoiValueERKNSt6stringERK3ROI" title="Link to this definition"></a><br /></dt>
+<dd><p>Sets the value of an _Roi-type device parameter. See <a class="reference internal" href="parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid device handle.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> Device disconnected.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410afe6a8c6bb3cc8b08aaceebcc969a5c94"><span class="std std-ref">ErrorStatus::MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Response parsing error.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a820986312f0cdefb5bc0c27d9c2ddc86"><span class="std std-ref">ErrorStatus::MMIND_STATUS_REPLY_WITH_ERROR</span></a> The reply from the device contains errors.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410ae9c9f0f737f607bb53b82c89345363f3"><span class="std std-ref">ErrorStatus::MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found or read only, please check the input parameter name.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a878bf6bc1d3a7e0ba2ef8bb9b02153f8"><span class="std std-ref">ErrorStatus::MMIND_STATUS_OUT_OF_RANGE_ERROR</span></a> Invalid parameter input.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye7UserSet18getProfileRoiValueERKNSt6stringER10ProfileROI">
+<span id="_CPPv3NK5mmind3eye7UserSet18getProfileRoiValueERKNSt6stringER10ProfileROI"></span><span id="_CPPv2NK5mmind3eye7UserSet18getProfileRoiValueERKNSt6stringER10ProfileROI"></span><span id="mmind::eye::UserSet::getProfileRoiValue__ssCR.ProfileROIRC"></span><span class="target" id="classmmind_1_1eye_1_1_user_set_1acfbe9635f1c7c46a7120285e8a0c19b7"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getProfileRoiValue</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">parameterName</span></span>, <span class="n"><span class="pre">ProfileROI</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye7UserSet18getProfileRoiValueERKNSt6stringER10ProfileROI" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the current value of an _ProfileRoi-type device parameter. See <a class="reference internal" href="parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid device handle.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> Device disconnected.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410afe6a8c6bb3cc8b08aaceebcc969a5c94"><span class="std std-ref">ErrorStatus::MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Response parsing error.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a820986312f0cdefb5bc0c27d9c2ddc86"><span class="std std-ref">ErrorStatus::MMIND_STATUS_REPLY_WITH_ERROR</span></a> The reply from the device contains errors.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410ae9c9f0f737f607bb53b82c89345363f3"><span class="std std-ref">ErrorStatus::MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found, please check the input parameter name.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye7UserSet18setProfileRoiValueERKNSt6stringERK10ProfileROI">
+<span id="_CPPv3N5mmind3eye7UserSet18setProfileRoiValueERKNSt6stringERK10ProfileROI"></span><span id="_CPPv2N5mmind3eye7UserSet18setProfileRoiValueERKNSt6stringERK10ProfileROI"></span><span id="mmind::eye::UserSet::setProfileRoiValue__ssCR.ProfileROICR"></span><span class="target" id="classmmind_1_1eye_1_1_user_set_1a0784ae0fefefe25dfa828d30a36fc7ae"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setProfileRoiValue</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">parameterName</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">ProfileROI</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye7UserSet18setProfileRoiValueERKNSt6stringERK10ProfileROI" title="Link to this definition"></a><br /></dt>
+<dd><p>Sets the value of an _ProfileRoi-type device parameter. See <a class="reference internal" href="parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid device handle.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> Device disconnected.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410afe6a8c6bb3cc8b08aaceebcc969a5c94"><span class="std std-ref">ErrorStatus::MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Response parsing error.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a820986312f0cdefb5bc0c27d9c2ddc86"><span class="std std-ref">ErrorStatus::MMIND_STATUS_REPLY_WITH_ERROR</span></a> The reply from the device contains errors.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410ae9c9f0f737f607bb53b82c89345363f3"><span class="std std-ref">ErrorStatus::MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found or read only, please check the input parameter name.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a878bf6bc1d3a7e0ba2ef8bb9b02153f8"><span class="std std-ref">ErrorStatus::MMIND_STATUS_OUT_OF_RANGE_ERROR</span></a> Invalid parameter input.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye7UserSet16getRoiArrayValueERKNSt6stringERNSt6vectorI3ROIEE">
+<span id="_CPPv3NK5mmind3eye7UserSet16getRoiArrayValueERKNSt6stringERNSt6vectorI3ROIEE"></span><span id="_CPPv2NK5mmind3eye7UserSet16getRoiArrayValueERKNSt6stringERNSt6vectorI3ROIEE"></span><span id="mmind::eye::UserSet::getRoiArrayValue__ssCR.std::vector:ROI:RC"></span><span class="target" id="classmmind_1_1eye_1_1_user_set_1a71cc8e5b16bf042a0fd579677e440f6a"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getRoiArrayValue</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">parameterName</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="common_types.html#_CPPv4N5mmind3eye3ROIE" title="mmind::eye::ROI"><span class="n"><span class="pre">ROI</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye7UserSet16getRoiArrayValueERKNSt6stringERNSt6vectorI3ROIEE" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the current value of a _RoiArray-type device parameter. See <a class="reference internal" href="parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid device handle.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> Device disconnected.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410afe6a8c6bb3cc8b08aaceebcc969a5c94"><span class="std std-ref">ErrorStatus::MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Parse response error.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a820986312f0cdefb5bc0c27d9c2ddc86"><span class="std std-ref">ErrorStatus::MMIND_STATUS_REPLY_WITH_ERROR</span></a> There are errors in reply.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410ae9c9f0f737f607bb53b82c89345363f3"><span class="std std-ref">ErrorStatus::MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found, please check the input parameter name.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye7UserSet18getFloatArrayValueERKNSt6stringERNSt6vectorIdEE">
+<span id="_CPPv3NK5mmind3eye7UserSet18getFloatArrayValueERKNSt6stringERNSt6vectorIdEE"></span><span id="_CPPv2NK5mmind3eye7UserSet18getFloatArrayValueERKNSt6stringERNSt6vectorIdEE"></span><span id="mmind::eye::UserSet::getFloatArrayValue__ssCR.std::vector:double:RC"></span><span class="target" id="classmmind_1_1eye_1_1_user_set_1a4874a0787fdb88ddecfb0277ac802994"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getFloatArrayValue</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">parameterName</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye7UserSet18getFloatArrayValueERKNSt6stringERNSt6vectorIdEE" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the current value of a _FloatArray-type device parameter. See <a class="reference internal" href="parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid device handle.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> Device disconnected.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410afe6a8c6bb3cc8b08aaceebcc969a5c94"><span class="std std-ref">ErrorStatus::MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Response parsing error.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a820986312f0cdefb5bc0c27d9c2ddc86"><span class="std std-ref">ErrorStatus::MMIND_STATUS_REPLY_WITH_ERROR</span></a> The reply from the device contains errors.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410ae9c9f0f737f607bb53b82c89345363f3"><span class="std std-ref">ErrorStatus::MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found, please check the input parameter name.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye7UserSet18setFloatArrayValueERKNSt6stringERKNSt6vectorIdEE">
+<span id="_CPPv3N5mmind3eye7UserSet18setFloatArrayValueERKNSt6stringERKNSt6vectorIdEE"></span><span id="_CPPv2N5mmind3eye7UserSet18setFloatArrayValueERKNSt6stringERKNSt6vectorIdEE"></span><span id="mmind::eye::UserSet::setFloatArrayValue__ssCR.std::vector:double:CR"></span><span class="target" id="classmmind_1_1eye_1_1_user_set_1aa60ddfb06b896d5355c7426359d9cf1b"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setFloatArrayValue</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">parameterName</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye7UserSet18setFloatArrayValueERKNSt6stringERKNSt6vectorIdEE" title="Link to this definition"></a><br /></dt>
+<dd><p>Sets the value of a _FloatArray-type device parameter. See <a class="reference internal" href="parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid device handle.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> Device disconnected.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410afe6a8c6bb3cc8b08aaceebcc969a5c94"><span class="std std-ref">ErrorStatus::MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Response parsing error.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a820986312f0cdefb5bc0c27d9c2ddc86"><span class="std std-ref">ErrorStatus::MMIND_STATUS_REPLY_WITH_ERROR</span></a> The reply from the device contains errors.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410ae9c9f0f737f607bb53b82c89345363f3"><span class="std std-ref">ErrorStatus::MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found or read only, please check the input parameter name.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a878bf6bc1d3a7e0ba2ef8bb9b02153f8"><span class="std std-ref">ErrorStatus::MMIND_STATUS_OUT_OF_RANGE_ERROR</span></a> Invalid parameter input.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye7UserSet13getRangeValueERKNSt6stringER5RangeIiE">
+<span id="_CPPv3NK5mmind3eye7UserSet13getRangeValueERKNSt6stringER5RangeIiE"></span><span id="_CPPv2NK5mmind3eye7UserSet13getRangeValueERKNSt6stringER5RangeIiE"></span><span id="mmind::eye::UserSet::getRangeValue__ssCR.Range:i:RC"></span><span class="target" id="classmmind_1_1eye_1_1_user_set_1a21e267d8db17998d6b9881376bae592c"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getRangeValue</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">parameterName</span></span>, <a class="reference internal" href="common_types.html#_CPPv4I0EN5mmind3eye5RangeE" title="mmind::eye::Range"><span class="n"><span class="pre">Range</span></span></a><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye7UserSet13getRangeValueERKNSt6stringER5RangeIiE" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the current value of a _Range-type device parameter. See <a class="reference internal" href="parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid device handle.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> Device disconnected.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410afe6a8c6bb3cc8b08aaceebcc969a5c94"><span class="std std-ref">ErrorStatus::MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Response parsing error.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a820986312f0cdefb5bc0c27d9c2ddc86"><span class="std std-ref">ErrorStatus::MMIND_STATUS_REPLY_WITH_ERROR</span></a> The reply from the device contains errors.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410ae9c9f0f737f607bb53b82c89345363f3"><span class="std std-ref">ErrorStatus::MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found, please check the input parameter name.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye7UserSet13setRangeValueERKNSt6stringERK5RangeIiE">
+<span id="_CPPv3N5mmind3eye7UserSet13setRangeValueERKNSt6stringERK5RangeIiE"></span><span id="_CPPv2N5mmind3eye7UserSet13setRangeValueERKNSt6stringERK5RangeIiE"></span><span id="mmind::eye::UserSet::setRangeValue__ssCR.Range:i:CR"></span><span class="target" id="classmmind_1_1eye_1_1_user_set_1a08f910d2e5470585903cde5d7367db36"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setRangeValue</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">parameterName</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="common_types.html#_CPPv4I0EN5mmind3eye5RangeE" title="mmind::eye::Range"><span class="n"><span class="pre">Range</span></span></a><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye7UserSet13setRangeValueERKNSt6stringERK5RangeIiE" title="Link to this definition"></a><br /></dt>
+<dd><p>Sets the value of a _Range-type device parameter. See <a class="reference internal" href="parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid device handle.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> Device disconnected.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410afe6a8c6bb3cc8b08aaceebcc969a5c94"><span class="std std-ref">ErrorStatus::MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Response parsing error.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a820986312f0cdefb5bc0c27d9c2ddc86"><span class="std std-ref">ErrorStatus::MMIND_STATUS_REPLY_WITH_ERROR</span></a> The reply from the device contains errors.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410ae9c9f0f737f607bb53b82c89345363f3"><span class="std std-ref">ErrorStatus::MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found or read only, please check the input parameter name.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a878bf6bc1d3a7e0ba2ef8bb9b02153f8"><span class="std std-ref">ErrorStatus::MMIND_STATUS_OUT_OF_RANGE_ERROR</span></a> Invalid parameter input.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="parameter.html" class="btn btn-neutral float-left" title="Parameters" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="virtual_user_set.html" class="btn btn-neutral float-right" title="Virtual User Set" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

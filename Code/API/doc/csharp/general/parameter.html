@@ -1,0 +1,658 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parameters &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="User Set" href="user_set.html" />
+    <link rel="prev" title="Error Status" href="error_status.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../cpp/index.html">C++ Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">C# Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../area_scan_3d_camera/index.html">Industrial 3D Camera</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../profiler/index.html">3D Laser Profiler</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Shared Contents</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="common_types.html">Common Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="error_status.html">Error Status</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Parameters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#class-MMind.Eye.Parameter"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::Parameter</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#enum-MMind.Eye.Parameter.Type"><code class="docutils literal notranslate"><span class="pre">Type</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Parameter.Name"><code class="docutils literal notranslate"><span class="pre">Name()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Parameter.GetParameterType"><code class="docutils literal notranslate"><span class="pre">GetParameterType()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Parameter.Description"><code class="docutils literal notranslate"><span class="pre">Description()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Parameter.IsWritable"><code class="docutils literal notranslate"><span class="pre">IsWritable()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Parameter.IsReadable"><code class="docutils literal notranslate"><span class="pre">IsReadable()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#class-MMind.Eye.IntParameter"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::IntParameter</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.IntParameter.GetValue"><code class="docutils literal notranslate"><span class="pre">GetValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.IntParameter.SetValue"><code class="docutils literal notranslate"><span class="pre">SetValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.IntParameter.GetMin"><code class="docutils literal notranslate"><span class="pre">GetMin()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.IntParameter.GetMax"><code class="docutils literal notranslate"><span class="pre">GetMax()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.IntParameter.GetStep"><code class="docutils literal notranslate"><span class="pre">GetStep()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.IntParameter.GetUnit"><code class="docutils literal notranslate"><span class="pre">GetUnit()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.IntParameter.ConvertFromParameter"><code class="docutils literal notranslate"><span class="pre">ConvertFromParameter()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#class-MMind.Eye.FloatParameter"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::FloatParameter</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.FloatParameter.GetValue"><code class="docutils literal notranslate"><span class="pre">GetValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.FloatParameter.SetValue"><code class="docutils literal notranslate"><span class="pre">SetValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.FloatParameter.GetMin"><code class="docutils literal notranslate"><span class="pre">GetMin()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.FloatParameter.GetMax"><code class="docutils literal notranslate"><span class="pre">GetMax()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.FloatParameter.GetStep"><code class="docutils literal notranslate"><span class="pre">GetStep()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.FloatParameter.GetUnit"><code class="docutils literal notranslate"><span class="pre">GetUnit()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.FloatParameter.ConvertFromParameter"><code class="docutils literal notranslate"><span class="pre">ConvertFromParameter()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#class-MMind.Eye.EnumParameter"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::EnumParameter</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.EnumParameter.GetValue"><code class="docutils literal notranslate"><span class="pre">GetValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.EnumParameter.SetValue"><code class="docutils literal notranslate"><span class="pre">SetValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.EnumParameter.GetValues"><code class="docutils literal notranslate"><span class="pre">GetValues()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.EnumParameter.ConvertFromParameter"><code class="docutils literal notranslate"><span class="pre">ConvertFromParameter()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#class-MMind.Eye.BoolParameter"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::BoolParameter</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.BoolParameter.GetValue"><code class="docutils literal notranslate"><span class="pre">GetValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.BoolParameter.SetValue"><code class="docutils literal notranslate"><span class="pre">SetValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.BoolParameter.ConvertFromParameter"><code class="docutils literal notranslate"><span class="pre">ConvertFromParameter()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#class-MMind.Eye.RoiParameter"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::RoiParameter</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.RoiParameter.GetValue"><code class="docutils literal notranslate"><span class="pre">GetValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.RoiParameter.SetValue"><code class="docutils literal notranslate"><span class="pre">SetValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.RoiParameter.GetMaxRoiSize"><code class="docutils literal notranslate"><span class="pre">GetMaxRoiSize()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.RoiParameter.ConvertFromParameter"><code class="docutils literal notranslate"><span class="pre">ConvertFromParameter()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#class-MMind.Eye.RangeParameter"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::RangeParameter</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.RangeParameter.GetValue"><code class="docutils literal notranslate"><span class="pre">GetValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.RangeParameter.SetValue"><code class="docutils literal notranslate"><span class="pre">SetValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.RangeParameter.GetMin"><code class="docutils literal notranslate"><span class="pre">GetMin()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.RangeParameter.GetMax"><code class="docutils literal notranslate"><span class="pre">GetMax()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.RangeParameter.GetStep"><code class="docutils literal notranslate"><span class="pre">GetStep()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.RangeParameter.GetUnit"><code class="docutils literal notranslate"><span class="pre">GetUnit()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.RangeParameter.ConvertFromParameter"><code class="docutils literal notranslate"><span class="pre">ConvertFromParameter()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#class-MMind.Eye.FloatArrayParameter"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::FloatArrayParameter</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.FloatArrayParameter.GetValue"><code class="docutils literal notranslate"><span class="pre">GetValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.FloatArrayParameter.SetValue"><code class="docutils literal notranslate"><span class="pre">SetValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.FloatArrayParameter.GetMin"><code class="docutils literal notranslate"><span class="pre">GetMin()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.FloatArrayParameter.GetMax"><code class="docutils literal notranslate"><span class="pre">GetMax()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.FloatArrayParameter.GetMaxArraySize"><code class="docutils literal notranslate"><span class="pre">GetMaxArraySize()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.FloatArrayParameter.GetStep"><code class="docutils literal notranslate"><span class="pre">GetStep()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.FloatArrayParameter.GetUnit"><code class="docutils literal notranslate"><span class="pre">GetUnit()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.FloatArrayParameter.ConvertFromParameter"><code class="docutils literal notranslate"><span class="pre">ConvertFromParameter()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="user_set.html">User Set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="virtual_user_set.html">Virtual User Set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_set_manager.html">User Set Manager</a></li>
+<li class="toctree-l3"><a class="reference internal" href="version.html">Version</a></li>
+<li class="toctree-l3"><a class="reference internal" href="utils.html">Utils</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/README.html">Mech-Eye API C# Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">C# Documentation</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Shared Contents</a></li>
+      <li class="breadcrumb-item active">Parameters</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="parameters">
+<h1>Parameters<a class="headerlink" href="#parameters" title="Link to this heading"></a></h1>
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.Parameter">
+<span class="target" id="class_m_mind_1_1_eye_1_1_parameter"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.Parameter</span></span><a class="headerlink" href="#class-MMind.Eye.Parameter" title="Link to this definition"></a></dt>
+<dd><p>Represents a parameter of the device. </p>
+<p>Subclassed by <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_bool_parameter"><span class="std std-ref">MMind.Eye.BoolParameter</span></a>, <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_enum_parameter"><span class="std std-ref">MMind.Eye.EnumParameter</span></a>, <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_float_array_parameter"><span class="std std-ref">MMind.Eye.FloatArrayParameter</span></a>, <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_float_parameter"><span class="std std-ref">MMind.Eye.FloatParameter</span></a>, <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_int_parameter"><span class="std std-ref">MMind.Eye.IntParameter</span></a>, MMind.Eye.ProfileRoiParameter, <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_range_parameter"><span class="std std-ref">MMind.Eye.RangeParameter</span></a>, MMind.Eye.RoiArrayParameter, <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_roi_parameter"><span class="std std-ref">MMind.Eye.RoiParameter</span></a></p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cs enum">
+<dt class="sig sig-object cs" id="enum-MMind.Eye.Parameter.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_parameter_1ab75478714418a71ff3fdd481d39fb916"></span><em class="property"><span class="pre">enum</span> </em><span class="sig-name descname"><span class="pre">Type</span></span><a class="headerlink" href="#enum-MMind.Eye.Parameter.Type" title="Link to this definition"></a></dt>
+<dd><p>Describes the device parameter data types. </p>
+<p><em>Values:</em></p>
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.Parameter.Type._Int">
+<span class="target" id="class_m_mind_1_1_eye_1_1_parameter_1ab75478714418a71ff3fdd481d39fb916a49e51214fa62e05e40652805c7b2c6b6"></span><span class="sig-name descname"><span class="pre">_Int</span></span><a class="headerlink" href="#enumerator-MMind.Eye.Parameter.Type._Int" title="Link to this definition"></a></dt>
+<dd><p>Integer type. </p>
+</dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.Parameter.Type._Float">
+<span class="target" id="class_m_mind_1_1_eye_1_1_parameter_1ab75478714418a71ff3fdd481d39fb916aff6c728100d5e05ab06dc67a1121c286"></span><span class="sig-name descname"><span class="pre">_Float</span></span><a class="headerlink" href="#enumerator-MMind.Eye.Parameter.Type._Float" title="Link to this definition"></a></dt>
+<dd><p>Double type. </p>
+</dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.Parameter.Type._Bool">
+<span class="target" id="class_m_mind_1_1_eye_1_1_parameter_1ab75478714418a71ff3fdd481d39fb916af6bef327cf567713c625c6debc682a51"></span><span class="sig-name descname"><span class="pre">_Bool</span></span><a class="headerlink" href="#enumerator-MMind.Eye.Parameter.Type._Bool" title="Link to this definition"></a></dt>
+<dd><p>Boolean type. </p>
+</dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.Parameter.Type._Enum">
+<span class="target" id="class_m_mind_1_1_eye_1_1_parameter_1ab75478714418a71ff3fdd481d39fb916a8cc6eb10377417c7fa5cdb11e976f365"></span><span class="sig-name descname"><span class="pre">_Enum</span></span><a class="headerlink" href="#enumerator-MMind.Eye.Parameter.Type._Enum" title="Link to this definition"></a></dt>
+<dd><p>Enumeration type. </p>
+</dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.Parameter.Type._Roi">
+<span class="target" id="class_m_mind_1_1_eye_1_1_parameter_1ab75478714418a71ff3fdd481d39fb916aa0f9b66b178d00e7adec2b962beec1c4"></span><span class="sig-name descname"><span class="pre">_Roi</span></span><a class="headerlink" href="#enumerator-MMind.Eye.Parameter.Type._Roi" title="Link to this definition"></a></dt>
+<dd><p><a class="reference internal" href="common_types.html#class_m_mind_1_1_eye_1_1_r_o_i"><span class="std std-ref">ROI</span></a> type. See <a class="reference internal" href="common_types.html#class_m_mind_1_1_eye_1_1_r_o_i"><span class="std std-ref">MMind.Eye.ROI</span></a> for details. </p>
+</dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.Parameter.Type._Range">
+<span class="target" id="class_m_mind_1_1_eye_1_1_parameter_1ab75478714418a71ff3fdd481d39fb916a8d03a46df660ce5b68067e494ec24e17"></span><span class="sig-name descname"><span class="pre">_Range</span></span><a class="headerlink" href="#enumerator-MMind.Eye.Parameter.Type._Range" title="Link to this definition"></a></dt>
+<dd><p>Range type. See <a class="reference internal" href="common_types.html#class_m_mind_1_1_eye_1_1_int_range"><span class="std std-ref">MMind.Eye.IntRange</span></a> for details. </p>
+</dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.Parameter.Type._FloatArray">
+<span class="target" id="class_m_mind_1_1_eye_1_1_parameter_1ab75478714418a71ff3fdd481d39fb916a86c8e1802ed334c02ae33ce49a9ffe33"></span><span class="sig-name descname"><span class="pre">_FloatArray</span></span><a class="headerlink" href="#enumerator-MMind.Eye.Parameter.Type._FloatArray" title="Link to this definition"></a></dt>
+<dd><p>Array of double types. </p>
+</dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.Parameter.Type._RoiArray">
+<span class="target" id="class_m_mind_1_1_eye_1_1_parameter_1ab75478714418a71ff3fdd481d39fb916a9403c53d855bb88d6bfaa7549ff10131"></span><span class="sig-name descname"><span class="pre">_RoiArray</span></span><a class="headerlink" href="#enumerator-MMind.Eye.Parameter.Type._RoiArray" title="Link to this definition"></a></dt>
+<dd><p>Array of <a class="reference internal" href="common_types.html#class_m_mind_1_1_eye_1_1_r_o_i"><span class="std std-ref">ROI</span></a> types. </p>
+</dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.Parameter.Type._ProfileRoi">
+<span class="target" id="class_m_mind_1_1_eye_1_1_parameter_1ab75478714418a71ff3fdd481d39fb916a4407e4b2d93437bdd7655070eec522cf"></span><span class="sig-name descname"><span class="pre">_ProfileRoi</span></span><a class="headerlink" href="#enumerator-MMind.Eye.Parameter.Type._ProfileRoi" title="Link to this definition"></a></dt>
+<dd><p><a class="reference internal" href="../profiler/profile_data.html#struct_m_mind_1_1_eye_1_1_profile"><span class="std std-ref">Profile</span></a> <a class="reference internal" href="common_types.html#class_m_mind_1_1_eye_1_1_r_o_i"><span class="std std-ref">ROI</span></a> type. See MMind.Eye.ProfileROI for details. </p>
+</dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Parameter.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_parameter_1aad03ee1c39ecf6b402dd077a6c5710df"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Parameter.Name" title="Link to this definition"></a></dt>
+<dd><p>Returns the name of the device parameter. </p>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Parameter.GetParameterType">
+<span class="target" id="class_m_mind_1_1_eye_1_1_parameter_1a4f69fe5d6f5833778cc7b09927498c8e"></span><a class="reference internal" href="#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Type</span></a> <span class="sig-name descname"><span class="pre">GetParameterType</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Parameter.GetParameterType" title="Link to this definition"></a></dt>
+<dd><p>Returns the data type of the device parameter. See <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_parameter_1ab75478714418a71ff3fdd481d39fb916"><span class="std std-ref">MMind.Eye.Parameter.Type</span></a> for details. </p>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Parameter.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_parameter_1ae56aa7f1e29036bcffd9aa758b77f6b6"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Parameter.Description" title="Link to this definition"></a></dt>
+<dd><p>Returns the description of the device parameter. </p>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Parameter.IsWritable">
+<span class="target" id="class_m_mind_1_1_eye_1_1_parameter_1a156970c5d470322ddc8fa3c48ea1d7e8"></span><span class="pre">bool</span> <span class="sig-name descname"><span class="pre">IsWritable</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Parameter.IsWritable" title="Link to this definition"></a></dt>
+<dd><p>Returns a Boolean value that indicates the write permission of the device parameter. </p>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Parameter.IsReadable">
+<span class="target" id="class_m_mind_1_1_eye_1_1_parameter_1a9e039a86eab2b95a4fccc6f2ecddc65c"></span><span class="pre">bool</span> <span class="sig-name descname"><span class="pre">IsReadable</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Parameter.IsReadable" title="Link to this definition"></a></dt>
+<dd><p>Returns a Boolean value that indicates the read permission of the device parameter. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.IntParameter">
+<span class="target" id="class_m_mind_1_1_eye_1_1_int_parameter"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.IntParameter</span></span> <span class="pre">:</span> <a class="reference internal" href="#class-MMind.Eye.Parameter" title="C# class: MMind.Eye.Parameter"><span class="pre">MMind.Eye.Parameter</span></a><a class="headerlink" href="#class-MMind.Eye.IntParameter" title="Link to this definition"></a></dt>
+<dd><p>Represents an _Int-type device parameter. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.IntParameter.GetValue">
+<span class="target" id="class_m_mind_1_1_eye_1_1_int_parameter_1a61eb70c7a93bdf051c002100ae0280d7"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetValue</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <span class="pre">int</span> <em><span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.IntParameter.GetValue" title="Link to this definition"></a></dt>
+<dd><p>Gets the current value of the device parameter. </p>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.IntParameter.SetValue">
+<span class="target" id="class_m_mind_1_1_eye_1_1_int_parameter_1aea90b734ead16688e689c1170c7a15d3"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">SetValue</span></span> <span class="sig-paren">(</span><span class="pre">int</span> <em><span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.IntParameter.SetValue" title="Link to this definition"></a></dt>
+<dd><p>Sets the value of the device parameter. </p>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.IntParameter.GetMin">
+<span class="target" id="class_m_mind_1_1_eye_1_1_int_parameter_1ad53be55f99ad7e6fe4d37385a39d01f9"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetMin</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <span class="pre">int</span> <em><span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.IntParameter.GetMin" title="Link to this definition"></a></dt>
+<dd><p>Gets the minimum settable value of the device parameter. </p>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.IntParameter.GetMax">
+<span class="target" id="class_m_mind_1_1_eye_1_1_int_parameter_1a671bf4adbff225e114222bc7a0cebbaa"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetMax</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <span class="pre">int</span> <em><span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.IntParameter.GetMax" title="Link to this definition"></a></dt>
+<dd><p>Gets the maximum settable value of the device parameter. </p>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.IntParameter.GetStep">
+<span class="target" id="class_m_mind_1_1_eye_1_1_int_parameter_1a3abcdf07547dbb8660c3a94c6967f016"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetStep</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <span class="pre">int</span> <em><span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.IntParameter.GetStep" title="Link to this definition"></a></dt>
+<dd><p>Gets the adjustment step size of the device parameter. </p>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.IntParameter.GetUnit">
+<span class="target" id="class_m_mind_1_1_eye_1_1_int_parameter_1aacf463173ca443871a0bf533ecebe480"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetUnit</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <span class="pre">string</span> <em><span class="pre">unit</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.IntParameter.GetUnit" title="Link to this definition"></a></dt>
+<dd><p>Gets the unit of the device parameter. </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.IntParameter.ConvertFromParameter">
+<span class="target" id="class_m_mind_1_1_eye_1_1_int_parameter_1a28521888bd2fad8bb4544f6c9d4bc13a"></span><a class="reference internal" href="#class-MMind.Eye.IntParameter" title="C# class: MMind.Eye.IntParameter"><span class="pre">IntParameter</span></a> <span class="sig-name descname"><span class="pre">ConvertFromParameter</span></span> <span class="sig-paren">(</span><a class="reference internal" href="#class-MMind.Eye.Parameter" title="C# class: MMind.Eye.Parameter"><span class="pre">Parameter</span></a> <em><span class="pre">param</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.IntParameter.ConvertFromParameter" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.FloatParameter">
+<span class="target" id="class_m_mind_1_1_eye_1_1_float_parameter"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.FloatParameter</span></span> <span class="pre">:</span> <a class="reference internal" href="#class-MMind.Eye.Parameter" title="C# class: MMind.Eye.Parameter"><span class="pre">MMind.Eye.Parameter</span></a><a class="headerlink" href="#class-MMind.Eye.FloatParameter" title="Link to this definition"></a></dt>
+<dd><p>Represents a _Float-type device parameter. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.FloatParameter.GetValue">
+<span class="target" id="class_m_mind_1_1_eye_1_1_float_parameter_1a18e11b7d01334f2106b56e5ceb8ee0c4"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetValue</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <span class="pre">double</span> <em><span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.FloatParameter.GetValue" title="Link to this definition"></a></dt>
+<dd><p>Gets the current value of the device parameter. </p>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.FloatParameter.SetValue">
+<span class="target" id="class_m_mind_1_1_eye_1_1_float_parameter_1ab1629af040debe109bdfb3496080608e"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">SetValue</span></span> <span class="sig-paren">(</span><span class="pre">double</span> <em><span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.FloatParameter.SetValue" title="Link to this definition"></a></dt>
+<dd><p>Sets the value of the device parameter. </p>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.FloatParameter.GetMin">
+<span class="target" id="class_m_mind_1_1_eye_1_1_float_parameter_1a020387404de1e309b87e4af84575af28"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetMin</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <span class="pre">double</span> <em><span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.FloatParameter.GetMin" title="Link to this definition"></a></dt>
+<dd><p>Gets the minimum settable value of the device parameter. </p>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.FloatParameter.GetMax">
+<span class="target" id="class_m_mind_1_1_eye_1_1_float_parameter_1a0b17b89a68efcb810fc1f7948ee9180b"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetMax</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <span class="pre">double</span> <em><span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.FloatParameter.GetMax" title="Link to this definition"></a></dt>
+<dd><p>Gets the maximum settable value of the device parameter. </p>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.FloatParameter.GetStep">
+<span class="target" id="class_m_mind_1_1_eye_1_1_float_parameter_1ad27cd8f0d3afabca789e463c8a2da25e"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetStep</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <span class="pre">double</span> <em><span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.FloatParameter.GetStep" title="Link to this definition"></a></dt>
+<dd><p>Gets the adjustment step size of the device parameter. </p>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.FloatParameter.GetUnit">
+<span class="target" id="class_m_mind_1_1_eye_1_1_float_parameter_1add623485873db258f28f19792405a92c"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetUnit</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <span class="pre">string</span> <em><span class="pre">unit</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.FloatParameter.GetUnit" title="Link to this definition"></a></dt>
+<dd><p>Gets the unit of the device parameter. </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.FloatParameter.ConvertFromParameter">
+<span class="target" id="class_m_mind_1_1_eye_1_1_float_parameter_1a9439333b1f2cdd0982da6d03ee0f4357"></span><a class="reference internal" href="#class-MMind.Eye.FloatParameter" title="C# class: MMind.Eye.FloatParameter"><span class="pre">FloatParameter</span></a> <span class="sig-name descname"><span class="pre">ConvertFromParameter</span></span> <span class="sig-paren">(</span><a class="reference internal" href="#class-MMind.Eye.Parameter" title="C# class: MMind.Eye.Parameter"><span class="pre">Parameter</span></a> <em><span class="pre">param</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.FloatParameter.ConvertFromParameter" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.EnumParameter">
+<span class="target" id="class_m_mind_1_1_eye_1_1_enum_parameter"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.EnumParameter</span></span> <span class="pre">:</span> <a class="reference internal" href="#class-MMind.Eye.Parameter" title="C# class: MMind.Eye.Parameter"><span class="pre">MMind.Eye.Parameter</span></a><a class="headerlink" href="#class-MMind.Eye.EnumParameter" title="Link to this definition"></a></dt>
+<dd><p>Represents an _Enum-type device parameter. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.EnumParameter.GetValue">
+<span class="target" id="class_m_mind_1_1_eye_1_1_enum_parameter_1a8fc5f736800d13b4d9bbd50873813a92"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetValue</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <span class="pre">int</span> <em><span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.EnumParameter.GetValue" title="Link to this definition"></a></dt>
+<dd><p>Gets the current value of the device parameter in the form of the integer value. </p>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.EnumParameter.SetValue">
+<span class="target" id="class_m_mind_1_1_eye_1_1_enum_parameter_1ae213e40a6bc3e7d739fc197aeb452665"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">SetValue</span></span> <span class="sig-paren">(</span><span class="pre">int</span> <em><span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.EnumParameter.SetValue" title="Link to this definition"></a></dt>
+<dd><p>Sets the value of the device parameter by inputting the integer value of an enumerator. </p>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs">
+<span class="target" id="class_m_mind_1_1_eye_1_1_enum_parameter_1ae0c7cc18c67989441c37c8e1ee204b18"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetValue</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <span class="pre">string</span> <em><span class="pre">value</span></em><span class="sig-paren">)</span></dt>
+<dd><p>Gets the current value of the device parameter in the form of a string. </p>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs">
+<span class="target" id="class_m_mind_1_1_eye_1_1_enum_parameter_1afab5d5275c10e7b0e30eadf827c94aa1"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">SetValue</span></span> <span class="sig-paren">(</span><span class="pre">string</span> <em><span class="pre">value</span></em><span class="sig-paren">)</span></dt>
+<dd><p>Sets the value of the device parameter by inputting a string. </p>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.EnumParameter.GetValues">
+<span class="target" id="class_m_mind_1_1_eye_1_1_enum_parameter_1a05dd6594bb7ee4581bad7426fe6d0cfe"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetValues</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <span class="pre">SortedDictionary</span><span class="pre">&lt;</span><span class="pre">string</span><span class="pre">,</span> <span class="pre">int</span><span class="pre">&gt;</span> <em><span class="pre">valueList</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.EnumParameter.GetValues" title="Link to this definition"></a></dt>
+<dd><p>Gets the list of available values of the device parameter in the form of a SortedDictionary.. </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.EnumParameter.ConvertFromParameter">
+<span class="target" id="class_m_mind_1_1_eye_1_1_enum_parameter_1a7eb324887221079e50b1f38a123ac05d"></span><a class="reference internal" href="#class-MMind.Eye.EnumParameter" title="C# class: MMind.Eye.EnumParameter"><span class="pre">EnumParameter</span></a> <span class="sig-name descname"><span class="pre">ConvertFromParameter</span></span> <span class="sig-paren">(</span><a class="reference internal" href="#class-MMind.Eye.Parameter" title="C# class: MMind.Eye.Parameter"><span class="pre">Parameter</span></a> <em><span class="pre">param</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.EnumParameter.ConvertFromParameter" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.BoolParameter">
+<span class="target" id="class_m_mind_1_1_eye_1_1_bool_parameter"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.BoolParameter</span></span> <span class="pre">:</span> <a class="reference internal" href="#class-MMind.Eye.Parameter" title="C# class: MMind.Eye.Parameter"><span class="pre">MMind.Eye.Parameter</span></a><a class="headerlink" href="#class-MMind.Eye.BoolParameter" title="Link to this definition"></a></dt>
+<dd><p>Represents a _Bool-type device parameter. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.BoolParameter.GetValue">
+<span class="target" id="class_m_mind_1_1_eye_1_1_bool_parameter_1a8d6272a432705b8cb7c47ed6cdf2a142"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetValue</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <span class="pre">bool</span> <em><span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.BoolParameter.GetValue" title="Link to this definition"></a></dt>
+<dd><p>Gets the current value of the device parameter. </p>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.BoolParameter.SetValue">
+<span class="target" id="class_m_mind_1_1_eye_1_1_bool_parameter_1a149ca2b991bb448aecd5486dbf1fae91"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">SetValue</span></span> <span class="sig-paren">(</span><span class="pre">bool</span> <em><span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.BoolParameter.SetValue" title="Link to this definition"></a></dt>
+<dd><p>Sets the value of the device parameter. </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.BoolParameter.ConvertFromParameter">
+<span class="target" id="class_m_mind_1_1_eye_1_1_bool_parameter_1ac2767f0d749680307412dedfa2bfd4e6"></span><a class="reference internal" href="#class-MMind.Eye.BoolParameter" title="C# class: MMind.Eye.BoolParameter"><span class="pre">BoolParameter</span></a> <span class="sig-name descname"><span class="pre">ConvertFromParameter</span></span> <span class="sig-paren">(</span><a class="reference internal" href="#class-MMind.Eye.Parameter" title="C# class: MMind.Eye.Parameter"><span class="pre">Parameter</span></a> <em><span class="pre">param</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.BoolParameter.ConvertFromParameter" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.RoiParameter">
+<span class="target" id="class_m_mind_1_1_eye_1_1_roi_parameter"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.RoiParameter</span></span> <span class="pre">:</span> <a class="reference internal" href="#class-MMind.Eye.Parameter" title="C# class: MMind.Eye.Parameter"><span class="pre">MMind.Eye.Parameter</span></a><a class="headerlink" href="#class-MMind.Eye.RoiParameter" title="Link to this definition"></a></dt>
+<dd><p>Represents an _Roi-type device parameter. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.RoiParameter.GetValue">
+<span class="target" id="class_m_mind_1_1_eye_1_1_roi_parameter_1a119916a31bda1aaecb3645ae53f3b55c"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetValue</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="common_types.html#class-MMind.Eye.ROI" title="C# class: MMind.Eye.ROI"><span class="pre">ROI</span></a> <em><span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.RoiParameter.GetValue" title="Link to this definition"></a></dt>
+<dd><p>Gets the current value of the device parameter. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param value<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.RoiParameter.SetValue">
+<span class="target" id="class_m_mind_1_1_eye_1_1_roi_parameter_1a331a58b32fe1cabf449fbae89c97be52"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">SetValue</span></span> <span class="sig-paren">(</span><a class="reference internal" href="common_types.html#class-MMind.Eye.ROI" title="C# class: MMind.Eye.ROI"><span class="pre">ROI</span></a> <em><span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.RoiParameter.SetValue" title="Link to this definition"></a></dt>
+<dd><p>Sets the value of the device parameter. </p>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.RoiParameter.GetMaxRoiSize">
+<span class="target" id="class_m_mind_1_1_eye_1_1_roi_parameter_1ab3cd1b2231214eeaac916b86d9b46e91"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetMaxRoiSize</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="common_types.html#class-MMind.Eye.Size" title="C# class: MMind.Eye.Size"><span class="pre">Size</span></a> <em><span class="pre">maxSize</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.RoiParameter.GetMaxRoiSize" title="Link to this definition"></a></dt>
+<dd><p>Gets the maximum settable value of the device parameter. </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.RoiParameter.ConvertFromParameter">
+<span class="target" id="class_m_mind_1_1_eye_1_1_roi_parameter_1a4cd77b3de0b6bc9908954cd831435f51"></span><a class="reference internal" href="#class-MMind.Eye.RoiParameter" title="C# class: MMind.Eye.RoiParameter"><span class="pre">RoiParameter</span></a> <span class="sig-name descname"><span class="pre">ConvertFromParameter</span></span> <span class="sig-paren">(</span><a class="reference internal" href="#class-MMind.Eye.Parameter" title="C# class: MMind.Eye.Parameter"><span class="pre">Parameter</span></a> <em><span class="pre">param</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.RoiParameter.ConvertFromParameter" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.RangeParameter">
+<span class="target" id="class_m_mind_1_1_eye_1_1_range_parameter"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.RangeParameter</span></span> <span class="pre">:</span> <a class="reference internal" href="#class-MMind.Eye.Parameter" title="C# class: MMind.Eye.Parameter"><span class="pre">MMind.Eye.Parameter</span></a><a class="headerlink" href="#class-MMind.Eye.RangeParameter" title="Link to this definition"></a></dt>
+<dd><p>Represents a _Range-type device parameter. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.RangeParameter.GetValue">
+<span class="target" id="class_m_mind_1_1_eye_1_1_range_parameter_1a48141989a6bf9901e541911f9a0ffb77"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetValue</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="common_types.html#class-MMind.Eye.IntRange" title="C# class: MMind.Eye.IntRange"><span class="pre">IntRange</span></a> <em><span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.RangeParameter.GetValue" title="Link to this definition"></a></dt>
+<dd><p>Gets the current value of the device parameter. </p>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.RangeParameter.SetValue">
+<span class="target" id="class_m_mind_1_1_eye_1_1_range_parameter_1a322190f0720acc0dcdbb6b34a7ab0de3"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">SetValue</span></span> <span class="sig-paren">(</span><a class="reference internal" href="common_types.html#class-MMind.Eye.IntRange" title="C# class: MMind.Eye.IntRange"><span class="pre">IntRange</span></a> <em><span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.RangeParameter.SetValue" title="Link to this definition"></a></dt>
+<dd><p>Sets the value of the device parameter. </p>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.RangeParameter.GetMin">
+<span class="target" id="class_m_mind_1_1_eye_1_1_range_parameter_1acedec5f7d27a38ad1a173395e7cb74a4"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetMin</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <span class="pre">int</span> <em><span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.RangeParameter.GetMin" title="Link to this definition"></a></dt>
+<dd><p>Gets the minimum settable value of the device parameter. </p>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.RangeParameter.GetMax">
+<span class="target" id="class_m_mind_1_1_eye_1_1_range_parameter_1adc95e4495ded7d4309f5019a14e88203"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetMax</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <span class="pre">int</span> <em><span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.RangeParameter.GetMax" title="Link to this definition"></a></dt>
+<dd><p>Gets the maximum settable value of the device parameter. </p>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.RangeParameter.GetStep">
+<span class="target" id="class_m_mind_1_1_eye_1_1_range_parameter_1adbf6587bd0a4f26be38b2dc6b535b7fb"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetStep</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <span class="pre">int</span> <em><span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.RangeParameter.GetStep" title="Link to this definition"></a></dt>
+<dd><p>Gets the adjustment step size of the device parameter. </p>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.RangeParameter.GetUnit">
+<span class="target" id="class_m_mind_1_1_eye_1_1_range_parameter_1a0cb0c8a4a795f3fb81dbd6379ff561ac"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetUnit</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <span class="pre">string</span> <em><span class="pre">unit</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.RangeParameter.GetUnit" title="Link to this definition"></a></dt>
+<dd><p>Gets the unit of the device parameter. </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.RangeParameter.ConvertFromParameter">
+<span class="target" id="class_m_mind_1_1_eye_1_1_range_parameter_1a446184f4c5603f3013d439e89f0a65f5"></span><a class="reference internal" href="#class-MMind.Eye.RangeParameter" title="C# class: MMind.Eye.RangeParameter"><span class="pre">RangeParameter</span></a> <span class="sig-name descname"><span class="pre">ConvertFromParameter</span></span> <span class="sig-paren">(</span><a class="reference internal" href="#class-MMind.Eye.Parameter" title="C# class: MMind.Eye.Parameter"><span class="pre">Parameter</span></a> <em><span class="pre">param</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.RangeParameter.ConvertFromParameter" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.FloatArrayParameter">
+<span class="target" id="class_m_mind_1_1_eye_1_1_float_array_parameter"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.FloatArrayParameter</span></span> <span class="pre">:</span> <a class="reference internal" href="#class-MMind.Eye.Parameter" title="C# class: MMind.Eye.Parameter"><span class="pre">MMind.Eye.Parameter</span></a><a class="headerlink" href="#class-MMind.Eye.FloatArrayParameter" title="Link to this definition"></a></dt>
+<dd><p>Represents a _FloatArray-type device parameter. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.FloatArrayParameter.GetValue">
+<span class="target" id="class_m_mind_1_1_eye_1_1_float_array_parameter_1a05757b3867ac63731f7daaeea2d99ebe"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetValue</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <a class="reference external" href="https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.List-1" title="C# type: msdn ~&gt; System.Collections.Generic.List"><span class="pre">List</span></a><span class="pre">&lt;</span><span class="pre">double</span><span class="pre">&gt;</span> <em><span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.FloatArrayParameter.GetValue" title="Link to this definition"></a></dt>
+<dd><p>Gets the current value of the device parameter in the form of List. </p>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs">
+<span class="target" id="class_m_mind_1_1_eye_1_1_float_array_parameter_1aecdd3234ca28683f2ea553bc2301a154"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetValue</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <span class="pre">double</span><span class="pre">[]</span> <em><span class="pre">value</span></em><span class="sig-paren">)</span></dt>
+<dd><p>Gets the current value of the device parameter in the form of array. </p>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.FloatArrayParameter.SetValue">
+<span class="target" id="class_m_mind_1_1_eye_1_1_float_array_parameter_1a02dc4d7d538ab7c9e5fde41ada3ee6fa"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">SetValue</span></span> <span class="sig-paren">(</span><a class="reference external" href="https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.List-1" title="C# type: msdn ~&gt; System.Collections.Generic.List"><span class="pre">List</span></a><span class="pre">&lt;</span><span class="pre">double</span><span class="pre">&gt;</span> <em><span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.FloatArrayParameter.SetValue" title="Link to this definition"></a></dt>
+<dd><p>Sets the value of the device parameter from a List. </p>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs">
+<span class="target" id="class_m_mind_1_1_eye_1_1_float_array_parameter_1a30d466682ce6063d6dd8a482812292a3"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">SetValue</span></span> <span class="sig-paren">(</span><span class="pre">double</span><span class="pre">[]</span> <em><span class="pre">value</span></em><span class="sig-paren">)</span></dt>
+<dd><p>Sets the value of the device parameter from an array. </p>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.FloatArrayParameter.GetMin">
+<span class="target" id="class_m_mind_1_1_eye_1_1_float_array_parameter_1abd9b68afdfe810d50399c42c5485e4f8"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetMin</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <span class="pre">double</span> <em><span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.FloatArrayParameter.GetMin" title="Link to this definition"></a></dt>
+<dd><p>Gets the minimum settable value of the device parameter. </p>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.FloatArrayParameter.GetMax">
+<span class="target" id="class_m_mind_1_1_eye_1_1_float_array_parameter_1adff2b8e480bc656c4df698806446a218"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetMax</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <span class="pre">double</span> <em><span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.FloatArrayParameter.GetMax" title="Link to this definition"></a></dt>
+<dd><p>Gets the maximum settable value of the device parameter. </p>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.FloatArrayParameter.GetMaxArraySize">
+<span class="target" id="class_m_mind_1_1_eye_1_1_float_array_parameter_1a9add58f7d520a0045b0fba4c226beab2"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetMaxArraySize</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <span class="pre">int</span> <em><span class="pre">maxSize</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.FloatArrayParameter.GetMaxArraySize" title="Link to this definition"></a></dt>
+<dd><p>Gets the maximum settable size of the array. </p>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.FloatArrayParameter.GetStep">
+<span class="target" id="class_m_mind_1_1_eye_1_1_float_array_parameter_1a15e5fc1d98ea1503b869de328e4bc176"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetStep</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <span class="pre">double</span> <em><span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.FloatArrayParameter.GetStep" title="Link to this definition"></a></dt>
+<dd><p>Gets the adjustment step size of the device parameter. </p>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.FloatArrayParameter.GetUnit">
+<span class="target" id="class_m_mind_1_1_eye_1_1_float_array_parameter_1afdf263b3bad79c11416121d60397c1b0"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetUnit</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <span class="pre">string</span> <em><span class="pre">unit</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.FloatArrayParameter.GetUnit" title="Link to this definition"></a></dt>
+<dd><p>Gets the unit of the device parameter. </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.FloatArrayParameter.ConvertFromParameter">
+<span class="target" id="class_m_mind_1_1_eye_1_1_float_array_parameter_1a752a616f79c9b12cffe867860f59385a"></span><a class="reference internal" href="#class-MMind.Eye.FloatArrayParameter" title="C# class: MMind.Eye.FloatArrayParameter"><span class="pre">FloatArrayParameter</span></a> <span class="sig-name descname"><span class="pre">ConvertFromParameter</span></span> <span class="sig-paren">(</span><a class="reference internal" href="#class-MMind.Eye.Parameter" title="C# class: MMind.Eye.Parameter"><span class="pre">Parameter</span></a> <em><span class="pre">param</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.FloatArrayParameter.ConvertFromParameter" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="error_status.html" class="btn btn-neutral float-left" title="Error Status" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="user_set.html" class="btn btn-neutral float-right" title="User Set" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

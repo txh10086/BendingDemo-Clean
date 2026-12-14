@@ -1,0 +1,719 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Util Samples &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../../../_static/favicon.ico"/>
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="Python Samples for Mech-Eye 3D Laser Profiler" href="../../profiler/README.html" />
+    <link rel="prev" title="Calibration Samples" href="../calibration/index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../../cpp/index.html">C++ Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../csharp/index.html">C# Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../index.html">Python Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../area_scan_3d_camera/index.html">Industrial 3D Camera</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../profiler/index.html">3D Laser Profiler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../README.html">Mech-Eye API Python Samples</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../README.html">Python Samples for Mech-Eye Industrial 3D Camera</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../advanced/index.html">Advanced Samples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../basic/index.html">Basic Samples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../calibration/index.html">Calibration Samples</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Util Samples</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#get-camera-intrinsics-py">get_camera_intrinsics.py</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#manage-user-sets-py">manage_user_sets.py</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#print-camera-info-py">print_camera_info.py</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#save-and-load-user-set-py">save_and_load_user_set.py</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#set-depth-range-py">set_depth_range.py</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#set-point-cloud-processing-parameters-py">set_point_cloud_processing_parameters.py</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#set-scanning-parameters-py">set_scanning_parameters.py</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="../README.html#sample-list">Sample List</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../README.html#run-the-samples">Run the Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../profiler/README.html">Python Samples for Mech-Eye 3D Laser Profiler</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Python Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../../README.html">Mech-Eye API Python Samples</a></li>
+          <li class="breadcrumb-item"><a href="../README.html">Python Samples for Mech-Eye Industrial 3D Camera</a></li>
+      <li class="breadcrumb-item active">Util Samples</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="util-samples">
+<h1>Util Samples<a class="headerlink" href="#util-samples" title="Link to this heading"></a></h1>
+<section id="get-camera-intrinsics-py">
+<h2>get_camera_intrinsics.py<a class="headerlink" href="#get-camera-intrinsics-py" title="Link to this heading"></a></h2>
+<blockquote>
+<div><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># With this sample, you can obtain and print the camera intrinsic parameters.</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.shared</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.area_scan_3d_camera</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.area_scan_3d_camera_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">find_and_connect</span><span class="p">,</span> <span class="n">print_camera_intrinsics</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">GetCameraIntrinsics</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">camera</span> <span class="o">=</span> <span class="n">Camera</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">intrinsics</span> <span class="o">=</span> <span class="n">CameraIntrinsics</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_device_intrinsic</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">get_camera_intrinsics</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">intrinsics</span><span class="p">))</span>
+        <span class="n">print_camera_intrinsics</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">intrinsics</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">find_and_connect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">get_device_intrinsic</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">disconnect</span><span class="p">()</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Disconnected from the camera successfully.&quot;</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">GetCameraIntrinsics</span><span class="p">()</span>
+    <span class="n">a</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="manage-user-sets-py">
+<h2>manage_user_sets.py<a class="headerlink" href="#manage-user-sets-py" title="Link to this heading"></a></h2>
+<blockquote>
+<div><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># With this sample, you can manage user sets, such as obtaining the names of all user sets, adding a user set, switching the user set, and saving parameter settings to the user set.</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.shared</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.area_scan_3d_camera</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.area_scan_3d_camera_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">find_and_connect</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">ManageUserSets</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">camera</span> <span class="o">=</span> <span class="n">Camera</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">manage_user_set</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">user_set_manager</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">user_set_manager</span><span class="p">()</span>
+
+        <span class="c1"># Obtain the names of all user sets.</span>
+        <span class="n">user_set_manager</span><span class="o">.</span><span class="n">delete_user_set</span><span class="p">(</span><span class="s2">&quot;NewUserSet&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;All user sets: &quot;</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">)</span>
+        <span class="n">sys</span><span class="o">.</span><span class="n">stdout</span><span class="o">.</span><span class="n">flush</span><span class="p">()</span>
+        <span class="n">error</span><span class="p">,</span> <span class="n">user_sets</span> <span class="o">=</span> <span class="n">user_set_manager</span><span class="o">.</span><span class="n">get_all_user_set_names</span><span class="p">()</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">user_set</span> <span class="ow">in</span> <span class="n">user_sets</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">user_set</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">&#39; &#39;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">()</span>
+
+        <span class="c1"># Obtain the name of the currently selected user set.</span>
+        <span class="n">error</span><span class="p">,</span> <span class="n">name</span> <span class="o">=</span> <span class="n">user_set_manager</span><span class="o">.</span><span class="n">current_user_set</span><span class="p">()</span><span class="o">.</span><span class="n">get_name</span><span class="p">()</span>
+        <span class="n">success_message</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Current user set: &quot;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">,</span><span class="n">success_message</span><span class="p">)</span>
+
+        <span class="c1"># Add a user set.</span>
+        <span class="n">new_set</span> <span class="o">=</span> <span class="s2">&quot;NewUserSet&quot;</span>
+        <span class="n">success_message</span> <span class="o">=</span> <span class="s2">&quot;Add a new user set : </span><span class="se">\&quot;</span><span class="si">{}</span><span class="se">\&quot;</span><span class="s2">.&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">new_set</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">user_set_manager</span><span class="o">.</span><span class="n">add_user_set</span><span class="p">(</span><span class="n">new_set</span><span class="p">),</span> <span class="n">success_message</span><span class="p">)</span>
+
+        <span class="c1"># Select a user set by its name.</span>
+        <span class="n">success_message</span> <span class="o">=</span> <span class="s2">&quot;select </span><span class="se">\&quot;</span><span class="si">{}</span><span class="se">\&quot;</span><span class="s2"> as the current user set.&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">new_set</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">user_set_manager</span><span class="o">.</span><span class="n">select_user_set</span><span class="p">(</span><span class="n">new_set</span><span class="p">),</span> <span class="n">success_message</span><span class="p">)</span>
+
+        <span class="n">success_message</span> <span class="o">=</span> <span class="s2">&quot;Save all parameters to current user set.&quot;</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">user_set_manager</span><span class="o">.</span><span class="n">current_user_set</span><span class="p">()</span><span class="o">.</span><span class="n">save_all_parameters_to_device</span><span class="p">(),</span> <span class="n">success_message</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">find_and_connect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">manage_user_set</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">disconnect</span><span class="p">()</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Disconnected from the camera successfully.&quot;</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">ManageUserSets</span><span class="p">()</span>
+    <span class="n">a</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="print-camera-info-py">
+<h2>print_camera_info.py<a class="headerlink" href="#print-camera-info-py" title="Link to this heading"></a></h2>
+<blockquote>
+<div><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># With this sample, you can obtain and print the camera information, such as model, serial number, firmware version, and temperatures.</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.shared</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.area_scan_3d_camera</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.area_scan_3d_camera_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">find_and_connect</span><span class="p">,</span> <span class="n">print_camera_info</span><span class="p">,</span> <span class="n">print_camera_status</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">PrintCameraInfo</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">camera</span> <span class="o">=</span> <span class="n">Camera</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">camera_info</span> <span class="o">=</span> <span class="n">CameraInfo</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">camera_status</span> <span class="o">=</span> <span class="n">CameraStatus</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">print_device_info</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">get_camera_info</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">camera_info</span><span class="p">))</span>
+        <span class="n">print_camera_info</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">camera_info</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">get_camera_status</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">camera_status</span><span class="p">))</span>
+        <span class="n">print_camera_status</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">camera_status</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">find_and_connect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">print_device_info</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">disconnect</span><span class="p">()</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Disconnected from the camera successfully.&quot;</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">PrintCameraInfo</span><span class="p">()</span>
+    <span class="n">a</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="save-and-load-user-set-py">
+<h2>save_and_load_user_set.py<a class="headerlink" href="#save-and-load-user-set-py" title="Link to this heading"></a></h2>
+<blockquote>
+<div><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># With this sample, you can import and replace all user sets from a JSON file, and save all user sets to a JSON file.</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.shared</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.area_scan_3d_camera</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.area_scan_3d_camera_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">find_and_connect</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">SaveAndLoadUserSet</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">camera</span> <span class="o">=</span> <span class="n">Camera</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">user_set_manager</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">user_set_manager</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">save_and_load_user_set</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+
+        <span class="c1"># Obtain the names of all user sets.</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;All user sets: &quot;</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">)</span>
+        <span class="n">error</span><span class="p">,</span> <span class="n">user_sets</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">user_set_manager</span><span class="o">.</span><span class="n">get_all_user_set_names</span><span class="p">()</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">user_set</span> <span class="ow">in</span> <span class="n">user_sets</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">user_set</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">&#39; &#39;</span><span class="p">)</span>
+
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Save all user sets to a JSON file.&quot;</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">user_set_manager</span><span class="o">.</span><span class="n">save_to_file</span><span class="p">(</span><span class="s2">&quot;camera_config.json&quot;</span><span class="p">))</span>
+
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Import and replace all user sets from a JSON file.&quot;</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">user_set_manager</span><span class="o">.</span><span class="n">load_from_file</span><span class="p">(</span><span class="s2">&quot;camera_config.json&quot;</span><span class="p">))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">find_and_connect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">save_and_load_user_set</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">disconnect</span><span class="p">()</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Disconnected from the camera successfully.&quot;</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">SaveAndLoadUserSet</span><span class="p">()</span>
+    <span class="n">a</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="set-depth-range-py">
+<h2>set_depth_range.py<a class="headerlink" href="#set-depth-range-py" title="Link to this heading"></a></h2>
+<blockquote>
+<div><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># With this sample program, you can set the range of depth values to be retained by a camera.</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.shared</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.area_scan_3d_camera</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.area_scan_3d_camera_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">find_and_connect</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">SetDepthRange</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">camera</span> <span class="o">=</span> <span class="n">Camera</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_depth_range</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">user_set</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">current_user_set</span><span class="p">()</span>
+        <span class="c1"># Set the range of depth values to 100–1000 mm.</span>
+        <span class="n">depth_range</span> <span class="o">=</span> <span class="n">RangeInt</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">1000</span><span class="p">)</span>
+        <span class="n">success_message</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">3D scanning depth lower limit : </span><span class="si">{}</span><span class="s2"> mm,&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">depth_range</span><span class="o">.</span><span class="n">min</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&quot; depth upper limit : </span><span class="si">{}</span><span class="s2"> mm</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">depth_range</span><span class="o">.</span><span class="n">max</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">user_set</span><span class="o">.</span><span class="n">set_range_value</span><span class="p">(</span>
+            <span class="n">Scanning3DDepthRange</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">depth_range</span><span class="p">),</span> <span class="n">success_message</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">find_and_connect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">set_depth_range</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">disconnect</span><span class="p">()</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Disconnected from the camera successfully.&quot;</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">SetDepthRange</span><span class="p">()</span>
+    <span class="n">a</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="set-point-cloud-processing-parameters-py">
+<h2>set_point_cloud_processing_parameters.py<a class="headerlink" href="#set-point-cloud-processing-parameters-py" title="Link to this heading"></a></h2>
+<blockquote>
+<div><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># With this sample, you can set the &quot;Point Cloud Processing&quot; parameters.</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.shared</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.area_scan_3d_camera</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.area_scan_3d_camera_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">find_and_connect</span><span class="p">,</span> <span class="n">print_camera_info</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">SetPointCloudProcessingParameters</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">camera</span> <span class="o">=</span> <span class="n">Camera</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_point_cloud_processing_parameters</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+
+        <span class="c1"># Obtain the basic information of the connected camera.</span>
+        <span class="n">cameraInfo</span> <span class="o">=</span> <span class="n">CameraInfo</span><span class="p">()</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">get_camera_info</span><span class="p">(</span><span class="n">cameraInfo</span><span class="p">))</span>
+        <span class="n">print_camera_info</span><span class="p">(</span><span class="n">cameraInfo</span><span class="p">)</span>
+
+        <span class="n">current_user_set</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">current_user_set</span><span class="p">()</span>
+
+        <span class="c1"># Set the &quot;Point Cloud Processing&quot; parameters, and then obtain the parameter values to check if the setting was successful.</span>
+        <span class="n">error</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">set_enum_value</span><span class="p">(</span><span class="n">PointCloudSurfaceSmoothing</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                                                <span class="n">PointCloudSurfaceSmoothing</span><span class="o">.</span><span class="n">Value_Normal</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+        <span class="n">error</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">set_enum_value</span><span class="p">(</span><span class="n">PointCloudNoiseRemoval</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                                                <span class="n">PointCloudNoiseRemoval</span><span class="o">.</span><span class="n">Value_Normal</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+        <span class="n">error</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">set_enum_value</span><span class="p">(</span><span class="n">PointCloudDepthSmooth</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                                                <span class="n">PointCloudDepthSmooth</span><span class="o">.</span><span class="n">Value_Normal</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+        <span class="n">error</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">set_enum_value</span><span class="p">(</span><span class="n">PointCloudDepthHoleFilling</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                                                <span class="n">PointCloudDepthHoleFilling</span><span class="o">.</span><span class="n">Value_Normal</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+        <span class="n">error</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">set_enum_value</span><span class="p">(</span><span class="n">PointCloudDepthSurfaceNoiseRemoval</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                                                <span class="n">PointCloudDepthSurfaceNoiseRemoval</span><span class="o">.</span><span class="n">Value_Normal</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+        <span class="n">error</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">set_enum_value</span><span class="p">(</span><span class="n">PointCloudPhaseClusterOutlierRemoval</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                                                <span class="n">PointCloudPhaseClusterOutlierRemoval</span><span class="o">.</span><span class="n">Value_L5</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+        <span class="n">error</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">set_enum_value</span><span class="p">(</span><span class="n">PointCloudSpuriousPhaseRemoval</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                                                <span class="n">PointCloudSpuriousPhaseRemoval</span><span class="o">.</span><span class="n">Value_Normal</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+        <span class="n">error</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">set_enum_value</span><span class="p">(</span><span class="n">PointCloudLargeGradNoiseRemoval</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                                                <span class="n">PointCloudLargeGradNoiseRemoval</span><span class="o">.</span><span class="n">Value_Normal</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+        <span class="n">error</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">set_enum_value</span><span class="p">(</span><span class="n">PointCloudOutlierRemoval</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                                                <span class="n">PointCloudOutlierRemoval</span><span class="o">.</span><span class="n">Value_Normal</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+        <span class="n">error</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">set_enum_value</span><span class="p">(</span><span class="n">PointCloudEdgePreservation</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                                                <span class="n">PointCloudEdgePreservation</span><span class="o">.</span><span class="n">Value_Normal</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+
+        <span class="n">error</span><span class="p">,</span> <span class="n">surface_smoothing</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">get_enum_value_string</span><span class="p">(</span>
+            <span class="n">PointCloudSurfaceSmoothing</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+        <span class="n">error</span><span class="p">,</span> <span class="n">noise_removal</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">get_enum_value_string</span><span class="p">(</span>
+            <span class="n">PointCloudNoiseRemoval</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+        <span class="n">error</span><span class="p">,</span> <span class="n">depth_smooth</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">get_enum_value_string</span><span class="p">(</span>
+            <span class="n">PointCloudDepthSmooth</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+        <span class="n">error</span><span class="p">,</span> <span class="n">depth_hole_filling</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">get_enum_value_string</span><span class="p">(</span>
+            <span class="n">PointCloudDepthHoleFilling</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+        <span class="n">error</span><span class="p">,</span> <span class="n">depth_surface_noise_removal</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">get_enum_value_string</span><span class="p">(</span>
+            <span class="n">PointCloudDepthSurfaceNoiseRemoval</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+        <span class="n">error</span><span class="p">,</span> <span class="n">phase_cluster_outlier_removal</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">get_enum_value_string</span><span class="p">(</span>
+            <span class="n">PointCloudPhaseClusterOutlierRemoval</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+        <span class="n">error</span><span class="p">,</span> <span class="n">spurious_phase_removal</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">get_enum_value_string</span><span class="p">(</span>
+            <span class="n">PointCloudSpuriousPhaseRemoval</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+        <span class="n">error</span><span class="p">,</span> <span class="n">large_grad_noise_removal</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">get_enum_value_string</span><span class="p">(</span>
+            <span class="n">PointCloudLargeGradNoiseRemoval</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+        <span class="n">error</span><span class="p">,</span> <span class="n">outlier_removal</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">get_enum_value_string</span><span class="p">(</span>
+            <span class="n">PointCloudOutlierRemoval</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+        <span class="n">error</span><span class="p">,</span> <span class="n">edge_preservation</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">get_enum_value_string</span><span class="p">(</span>
+            <span class="n">PointCloudEdgePreservation</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Point Cloud Surface Smoothing:&quot;</span><span class="p">,</span> <span class="n">surface_smoothing</span><span class="p">,</span>
+              <span class="s2">&quot;(0: Off, 1: Weak, 2: Normal, 3: Strong)&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Point Cloud Noise Removal:&quot;</span><span class="p">,</span> <span class="n">noise_removal</span><span class="p">,</span>
+              <span class="s2">&quot;(0: Off, 1: Weak, 2: Normal, 3: Strong)&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Depth Smooth:&quot;</span><span class="p">,</span> <span class="n">depth_smooth</span><span class="p">,</span>
+              <span class="s2">&quot;(0: Off, 1: Weak, 2: Normal, 3: Strong)&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Depth Hole Filling:&quot;</span><span class="p">,</span> <span class="n">depth_hole_filling</span><span class="p">,</span>
+              <span class="s2">&quot;(0: Off, 1: Weak, 2: Normal, 3: Strong)&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Depth Surface Noise Removal:&quot;</span><span class="p">,</span> <span class="n">depth_surface_noise_removal</span><span class="p">,</span>
+              <span class="s2">&quot;(0: Off, 1: Weak, 2: Normal, 3: Strong)&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Phase Cluster Outlier Removal:&quot;</span><span class="p">,</span> <span class="n">phase_cluster_outlier_removal</span><span class="p">,</span>
+              <span class="s2">&quot;(0: Off, 1: L1, 2: L2, 3: L3, 4: L4, 5: L5, 6: L6, 7: L7, 8: L8, 9: L9, 10: L10)&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Spurious Phase Removal:&quot;</span><span class="p">,</span> <span class="n">spurious_phase_removal</span><span class="p">,</span>
+              <span class="s2">&quot;(0: Off, 1: Weak, 2: Normal, 3: Strong)&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Large Gradient Noise Removal:&quot;</span><span class="p">,</span> <span class="n">large_grad_noise_removal</span><span class="p">,</span>
+              <span class="s2">&quot;(0: Off, 1: Weak, 2: Normal, 3: Strong)&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Point Cloud Outlier Removal:&quot;</span><span class="p">,</span> <span class="n">outlier_removal</span><span class="p">,</span>
+              <span class="s2">&quot;(0: Off, 1: Weak, 2: Normal, 3: Strong)&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Point Cloud Edge Preservation:&quot;</span><span class="p">,</span> <span class="n">edge_preservation</span><span class="p">,</span>
+              <span class="s2">&quot;(0: Sharp, 1: Normal, 2: Smooth)&quot;</span><span class="p">)</span>
+
+        <span class="c1"># Save all the parameter settings to the currently selected user set.</span>
+
+        <span class="n">success_message</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Save the current parameter settings to the selected user set.&quot;</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">current_user_set</span><span class="o">.</span><span class="n">save_all_parameters_to_device</span><span class="p">(),</span> <span class="n">success_message</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">find_and_connect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">set_point_cloud_processing_parameters</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">disconnect</span><span class="p">()</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Disconnected from the camera successfully.&quot;</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">SetPointCloudProcessingParameters</span><span class="p">()</span>
+    <span class="n">a</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="set-scanning-parameters-py">
+<h2>set_scanning_parameters.py<a class="headerlink" href="#set-scanning-parameters-py" title="Link to this heading"></a></h2>
+<blockquote>
+<div><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># With this sample, you can set the parameters in the &quot;3D Parameters&quot;, &quot;2D Parameters&quot;, and &quot;ROI&quot; categories.</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.shared</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.area_scan_3d_camera</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.area_scan_3d_camera_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">find_and_connect</span><span class="p">,</span> <span class="n">print_camera_info</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">SetScanningParameters</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">camera</span> <span class="o">=</span> <span class="n">Camera</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_scanning_parameters</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+
+        <span class="c1"># Obtain the basic information of the connected camera.</span>
+        <span class="n">cameraInfo</span> <span class="o">=</span> <span class="n">CameraInfo</span><span class="p">()</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">get_camera_info</span><span class="p">(</span><span class="n">cameraInfo</span><span class="p">))</span>
+        <span class="n">print_camera_info</span><span class="p">(</span><span class="n">cameraInfo</span><span class="p">)</span>
+
+        <span class="c1"># Obtain the name of the currently selected user set.</span>
+        <span class="n">current_user_set</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">current_user_set</span><span class="p">()</span>
+        <span class="n">error</span><span class="p">,</span> <span class="n">user_set_name</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">get_name</span><span class="p">()</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">current_user_set: &quot;</span> <span class="o">+</span> <span class="n">user_set_name</span><span class="p">)</span>
+        <span class="n">error</span><span class="p">,</span> <span class="n">available_params</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">get_available_parameter_names</span><span class="p">()</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+
+        <span class="c1"># Set the exposure times for acquiring depth information.</span>
+        <span class="k">if</span> <span class="n">Scanning3DExposureCount</span><span class="o">.</span><span class="n">name</span> <span class="ow">in</span> <span class="n">available_params</span><span class="p">:</span>
+            <span class="n">error</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">set_int_value</span><span class="p">(</span><span class="n">Scanning3DExposureCount</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+            <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+            <span class="n">error</span><span class="p">,</span> <span class="n">exposure_count</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">get_int_value</span><span class="p">(</span>
+                <span class="n">Scanning3DExposureCount</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+            <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">3D scanning exposure count: </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">exposure_count</span><span class="p">))</span>
+        <span class="n">error</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">set_float_array_value</span><span class="p">(</span>
+            <span class="n">Scanning3DExposureSequence</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="p">[</span><span class="mi">5</span><span class="p">])</span>
+        <span class="c1"># error = current_user_set.set_float_array_value(</span>
+        <span class="c1">#     Scanning3DExposureSequence.name, [5, 10])</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+        <span class="n">error</span><span class="p">,</span> <span class="n">exposure_sequence</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">get_float_array_value</span><span class="p">(</span>
+            <span class="n">Scanning3DExposureSequence</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">The 3D scanning exposure multiplier: </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+            <span class="nb">len</span><span class="p">(</span><span class="n">exposure_sequence</span><span class="p">)))</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">exposure_sequence</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;3D scanning exposure time: </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">i</span><span class="p">))</span>
+
+        <span class="c1"># Some models provide exposure group parameters. Use &quot;GroupExposureSelector&quot; to select the</span>
+        <span class="c1"># target group, and then set the group exposure time, gain, and power level.</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">Scanning3DGroupExposureSelector</span><span class="o">.</span><span class="n">name</span> <span class="ow">in</span> <span class="n">available_params</span> <span class="ow">and</span>
+                <span class="n">Scanning3DGroupExposureTime</span><span class="o">.</span><span class="n">name</span> <span class="ow">in</span> <span class="n">available_params</span> <span class="ow">and</span>
+                <span class="n">Scanning3DGroupGain</span><span class="o">.</span><span class="n">name</span> <span class="ow">in</span> <span class="n">available_params</span> <span class="ow">and</span>
+                <span class="n">Scanning3DGroupDlpPowerLevel</span><span class="o">.</span><span class="n">name</span> <span class="ow">in</span> <span class="n">available_params</span><span class="p">):</span>
+            <span class="n">error</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">set_enum_value</span><span class="p">(</span>
+                <span class="n">Scanning3DGroupExposureSelector</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                <span class="n">Scanning3DGroupExposureSelector</span><span class="o">.</span><span class="n">Value_Exposure1</span><span class="p">)</span>
+            <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+            <span class="n">error</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">set_float_value</span><span class="p">(</span>
+                <span class="n">Scanning3DGroupExposureTime</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+            <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+            <span class="n">error</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">set_float_value</span><span class="p">(</span>
+                <span class="n">Scanning3DGroupGain</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">)</span>
+            <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+            <span class="n">error</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">set_int_value</span><span class="p">(</span>
+                <span class="n">Scanning3DGroupDlpPowerLevel</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="mi">80</span><span class="p">)</span>
+            <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+
+            <span class="n">error</span><span class="p">,</span> <span class="n">group_exposure_time</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">get_float_value</span><span class="p">(</span>
+                <span class="n">Scanning3DGroupExposureTime</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+            <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+            <span class="n">error</span><span class="p">,</span> <span class="n">group_gain</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">get_float_value</span><span class="p">(</span>
+                <span class="n">Scanning3DGroupGain</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+            <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+            <span class="n">error</span><span class="p">,</span> <span class="n">group_dlp_power_level</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">get_int_value</span><span class="p">(</span>
+                <span class="n">Scanning3DGroupDlpPowerLevel</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+            <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Group Exposure1: exposure time </span><span class="si">{}</span><span class="s2">, gain </span><span class="si">{}</span><span class="s2">, DLP power level </span><span class="si">{}</span><span class="s2">.&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+                <span class="n">group_exposure_time</span><span class="p">,</span> <span class="n">group_gain</span><span class="p">,</span> <span class="n">group_dlp_power_level</span><span class="p">))</span>
+
+            <span class="n">error</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">set_enum_value</span><span class="p">(</span>
+                <span class="n">Scanning3DGroupExposureSelector</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                <span class="n">Scanning3DGroupExposureSelector</span><span class="o">.</span><span class="n">Value_Exposure2</span><span class="p">)</span>
+            <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+            <span class="n">error</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">set_float_value</span><span class="p">(</span>
+                <span class="n">Scanning3DGroupExposureTime</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+            <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+            <span class="n">error</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">set_float_value</span><span class="p">(</span>
+                <span class="n">Scanning3DGroupGain</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+            <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+            <span class="n">error</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">set_int_value</span><span class="p">(</span>
+                <span class="n">Scanning3DGroupDlpPowerLevel</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
+            <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+
+            <span class="n">error</span><span class="p">,</span> <span class="n">group_exposure_time</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">get_float_value</span><span class="p">(</span>
+                <span class="n">Scanning3DGroupExposureTime</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+            <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+            <span class="n">error</span><span class="p">,</span> <span class="n">group_gain</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">get_float_value</span><span class="p">(</span>
+                <span class="n">Scanning3DGroupGain</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+            <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+            <span class="n">error</span><span class="p">,</span> <span class="n">group_dlp_power_level</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">get_int_value</span><span class="p">(</span>
+                <span class="n">Scanning3DGroupDlpPowerLevel</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+            <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Group Exposure2: exposure time </span><span class="si">{}</span><span class="s2">, gain </span><span class="si">{}</span><span class="s2">, DLP power level </span><span class="si">{}</span><span class="s2">.&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+                <span class="n">group_exposure_time</span><span class="p">,</span> <span class="n">group_gain</span><span class="p">,</span> <span class="n">group_dlp_power_level</span><span class="p">))</span>
+
+        <span class="c1"># Set the ROI for the depth map and point cloud, and then obtain the parameter values for checking.</span>
+        <span class="n">roi</span> <span class="o">=</span> <span class="n">ROI</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">500</span><span class="p">,</span> <span class="mi">500</span><span class="p">)</span>
+        <span class="n">error</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">set_roi_value</span><span class="p">(</span><span class="n">Scanning3DROI</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">roi</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+        <span class="n">error</span><span class="p">,</span> <span class="n">roi</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">get_roi_value</span><span class="p">(</span><span class="n">Scanning3DROI</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">3D scanning ROI topLeftX: </span><span class="si">{}</span><span class="s2">, topLeftY: </span><span class="si">{}</span><span class="s2">, width: </span><span class="si">{}</span><span class="s2">, height: </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span>
+              <span class="nb">format</span><span class="p">(</span><span class="n">roi</span><span class="o">.</span><span class="n">upper_left_x</span><span class="p">,</span> <span class="n">roi</span><span class="o">.</span><span class="n">upper_left_y</span><span class="p">,</span> <span class="n">roi</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">roi</span><span class="o">.</span><span class="n">height</span><span class="p">))</span>
+
+        <span class="c1"># Set the exposure mode and exposure time for capturing the 2D image, and then obtain the</span>
+        <span class="c1"># parameter values to check if the setting was successful.</span>
+        <span class="n">exposure_mode_2d</span> <span class="o">=</span> <span class="n">Scanning2DExposureMode</span><span class="o">.</span><span class="n">Value_Timed</span>
+        <span class="n">error</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">set_enum_value</span><span class="p">(</span>
+            <span class="n">Scanning2DExposureMode</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">exposure_mode_2d</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+        <span class="n">exposure_time_2d</span> <span class="o">=</span> <span class="mi">100</span>
+        <span class="n">error</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">set_float_value</span><span class="p">(</span>
+            <span class="n">Scanning2DExposureTime</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">exposure_time_2d</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+
+        <span class="c1"># The DEEP and LSR series also provide a &quot;Scan2DPatternRoleExposureMode&quot; parameter for</span>
+        <span class="c1"># adjusting the exposure mode for acquiring the 2D images (depth source). Uncomment the</span>
+        <span class="c1"># following lines to set this parameter to &quot;Timed&quot;.</span>
+        <span class="n">depth_source_exposure_mode_2d</span> <span class="o">=</span> <span class="n">Scanning2DDepthSourceExposureMode</span><span class="o">.</span><span class="n">Value_Timed</span>
+        <span class="n">error</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">set_enum_value</span><span class="p">(</span>
+            <span class="n">Scanning2DDepthSourceExposureMode</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">depth_source_exposure_mode_2d</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+
+        <span class="c1"># You can also use the projector for supplemental light when acquiring the 2D image / 2D images</span>
+        <span class="c1"># (depth source).</span>
+        <span class="c1"># Models other than the DEEP and LSR series: Uncomment the following lines to set the exposure</span>
+        <span class="c1"># mode to &quot;Flash&quot; for supplemental light.</span>
+        <span class="c1"># exposure_mode_2d = Scanning2DExposureMode.Value_Flash</span>
+        <span class="c1"># error = current_user_set.set_enum_value(</span>
+        <span class="c1">#     Scanning2DExposureMode.name, exposure_mode_2d)</span>
+        <span class="c1"># show_error(error)</span>
+
+        <span class="c1"># DEEP and LSR series: Uncomment the following lines to set the exposure mode to &quot;Flash&quot; for</span>
+        <span class="c1"># supplemental light.</span>
+        <span class="c1"># depth_source_exposure_mode_2d = Scanning2DDepthSourceExposureMode.Value_Flash</span>
+        <span class="c1"># error = current_user_set.set_enum_value(</span>
+        <span class="c1">#     Scanning2DDepthSourceExposureMode.name, depth_source_exposure_mode_2d)</span>
+        <span class="c1"># show_error(error)</span>
+
+        <span class="c1"># The following models also provide a &quot;FlashAcquisitionMode&quot; when using the flash exposure</span>
+        <span class="c1"># mode: DEEP, DEEP-GL, LSR S/L/XL, LSR S-GL/L-GL/XL-GL, PRO XS/S/M, PRO XS-GL/S-GL/M-GL, NANO, NANO-GL, NANO ULTRA, NANO ULTRA-GL. Uncomment the following lines to set</span>
+        <span class="c1"># the &quot;FlashAcquisitionMode&quot; parameter to &quot;Responsive&quot;.</span>
+        <span class="c1"># flash_acquisition_mode_2d=Scanning2DFlashAcquisitionMode.Value_Responsive</span>
+        <span class="c1"># error = current_user_set.set_enum_value(</span>
+        <span class="c1">#     Scanning2DFlashAcquisitionMode.name, flash_acquisition_mode_2d)</span>
+        <span class="c1"># show_error(error)</span>
+
+        <span class="c1"># When using the responsive acquisition mode, you can adjust the exposure time for the flash</span>
+        <span class="c1"># exposure mode. Uncomment the following lines to set the exposure time to 20 ms.</span>
+        <span class="c1"># flash_exposure_time_2d = 20</span>
+        <span class="c1"># error = current_user_set.set_float_value(</span>
+        <span class="c1">#     Scanning2DFlashExposureTime.name, flash_exposure_time_2d)</span>
+        <span class="c1"># show_error(error)</span>
+
+        <span class="c1"># Uncomment the following lines to check the values of the &quot;FlashAcquisitionMode&quot; and &quot;FlashExposureTime&quot; parameters.</span>
+        <span class="c1"># error, flash_acquisition_mode_2d = current_user_set.get_enum_value_string(</span>
+        <span class="c1">#     Scanning2DFlashAcquisitionMode.name)</span>
+        <span class="c1"># show_error(error)</span>
+        <span class="c1"># error, flash_exposure_time_2d = current_user_set.get_float_value(</span>
+        <span class="c1">#     Scanning2DFlashExposureTime.name)</span>
+        <span class="c1"># show_error(error)</span>
+        <span class="c1"># print(&quot;\n2D scanning flash acquisition mode: {}, flash exposure time: {}&quot;.</span>
+        <span class="c1">#       format(flash_acquisition_mode_2d, flash_exposure_time_2d))</span>
+
+        <span class="c1"># Uncomment the following line to set the camera gain when capturing 2D images.</span>
+        <span class="c1"># For DEEP and LSR series cameras, the camera gain for capturing 2D images (texture) can be</span>
+        <span class="c1"># adjusted by setting the &quot;Scan2DGain&quot; parameter.</span>
+        <span class="c1"># For other camera series, the camera gain for capturing 2D images can be adjusted by</span>
+        <span class="c1"># setting the &quot;Scan2DGain&quot; parameter when the exposure mode is set to fixed exposure, auto</span>
+        <span class="c1"># exposure, HDR, or flash mode, and the flash acquisition mode is set to</span>
+        <span class="c1"># responsive.</span>
+        <span class="c1"># error = current_user_set.set_float_value(Scanning2DGain.name, 2.0)</span>
+        <span class="c1"># show_error(error)</span>
+        <span class="c1"># error, scan2DGain = current_user_set.get_float_value(Scanning2DGain.name)</span>
+        <span class="c1"># show_error(error)</span>
+        <span class="c1"># print(&quot;\n2D image gain: &quot;, scan2DGain)</span>
+
+
+        <span class="c1"># The following parameters are only available on some models. Uncomment to set and read values.</span>
+        <span class="c1"># error = current_user_set.set_float_value(</span>
+        <span class="c1">#     Scanning2DPatternRoleGain.name, 2.0)</span>
+        <span class="c1"># show_error(error)</span>
+        <span class="c1"># error, pattern_role_gain = current_user_set.get_float_value(</span>
+        <span class="c1">#     Scanning2DPatternRoleGain.name)</span>
+        <span class="c1"># show_error(error)</span>
+        <span class="c1"># print(&quot;\n2D pattern role gain: {}&quot;.format(pattern_role_gain))</span>
+        <span class="c1">#</span>
+        <span class="c1"># error = current_user_set.set_float_value(</span>
+        <span class="c1">#     Scanning2DFlashGain.name, 2.0)</span>
+        <span class="c1"># show_error(error)</span>
+        <span class="c1"># error, flash_gain = current_user_set.get_float_value(</span>
+        <span class="c1">#     Scanning2DFlashGain.name)</span>
+        <span class="c1"># show_error(error)</span>
+        <span class="c1"># print(&quot;\n2D flash gain: {}&quot;.format(flash_gain))</span>
+        <span class="c1">#</span>
+        <span class="c1"># error = current_user_set.set_int_value(</span>
+        <span class="c1">#     Scanning2DFlashPowerLevel.name, 80)</span>
+        <span class="c1"># show_error(error)</span>
+        <span class="c1"># error, flash_power_level = current_user_set.get_int_value(</span>
+        <span class="c1">#     Scanning2DFlashPowerLevel.name)</span>
+        <span class="c1"># show_error(error)</span>
+        <span class="c1"># print(&quot;\n2D flash power level: {} %&quot;.format(flash_power_level))</span>
+        
+        <span class="n">error</span><span class="p">,</span> <span class="n">exposure_mode_2d</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">get_enum_value_string</span><span class="p">(</span>
+            <span class="n">Scanning2DExposureMode</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+        <span class="n">error</span><span class="p">,</span> <span class="n">exposure_time_2d</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">get_float_value</span><span class="p">(</span>
+            <span class="n">Scanning2DExposureTime</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">2D scanning exposure mode enum: </span><span class="si">{}</span><span class="s2">, exposure time: </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span>
+              <span class="nb">format</span><span class="p">(</span><span class="n">exposure_mode_2d</span><span class="p">,</span> <span class="n">exposure_time_2d</span><span class="p">))</span>
+
+        <span class="c1"># Save all the parameter settings to the currently selected user set.</span>
+        <span class="n">success_message</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Save the current parameter settings to the selected user set.&quot;</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">current_user_set</span><span class="o">.</span><span class="n">save_all_parameters_to_device</span><span class="p">(),</span> <span class="n">success_message</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">find_and_connect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">set_scanning_parameters</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">disconnect</span><span class="p">()</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Disconnected from the camera successfully.&quot;</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">SetScanningParameters</span><span class="p">()</span>
+    <span class="n">a</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../calibration/index.html" class="btn btn-neutral float-left" title="Calibration Samples" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../../profiler/README.html" class="btn btn-neutral float-right" title="Python Samples for Mech-Eye 3D Laser Profiler" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

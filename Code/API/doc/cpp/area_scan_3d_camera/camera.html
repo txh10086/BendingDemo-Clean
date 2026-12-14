@@ -1,0 +1,703 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Camera &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Camera Event" href="camera_event.html" />
+    <link rel="prev" title="Industrial 3D Camera" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">C++ Documentation</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Industrial 3D Camera</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Camera</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5mmind3eye6CameraE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::Camera</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye6Camera6CameraEv"><code class="docutils literal notranslate"><span class="pre">Camera()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye6CameraD0Ev"><code class="docutils literal notranslate"><span class="pre">~Camera()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye6Camera6CameraERK6Camera"><code class="docutils literal notranslate"><span class="pre">Camera()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye6CameraaSERK6Camera"><code class="docutils literal notranslate"><span class="pre">operator=()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye6Camera7connectERK10CameraInfoj"><code class="docutils literal notranslate"><span class="pre">connect()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye6Camera7connectERKNSt6stringEj"><code class="docutils literal notranslate"><span class="pre">connect()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye6Camera10disconnectEv"><code class="docutils literal notranslate"><span class="pre">disconnect()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye6Camera20setHeartbeatIntervalEj"><code class="docutils literal notranslate"><span class="pre">setHeartbeatInterval()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye6Camera13getCameraInfoER10CameraInfo"><code class="docutils literal notranslate"><span class="pre">getCameraInfo()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye6Camera15getCameraStatusER12CameraStatus"><code class="docutils literal notranslate"><span class="pre">getCameraStatus()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye6Camera19getCameraIntrinsicsER16CameraIntrinsics"><code class="docutils literal notranslate"><span class="pre">getCameraIntrinsics()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye6Camera20getCameraResolutionsER17CameraResolutions"><code class="docutils literal notranslate"><span class="pre">getCameraResolutions()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye6Camera14currentUserSetEv"><code class="docutils literal notranslate"><span class="pre">currentUserSet()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye6Camera14userSetManagerEv"><code class="docutils literal notranslate"><span class="pre">userSetManager()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye6Camera9capture3DER7Frame3Dj"><code class="docutils literal notranslate"><span class="pre">capture3D()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye6Camera19capture3DWithNormalER7Frame3Dj"><code class="docutils literal notranslate"><span class="pre">capture3DWithNormal()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye6Camera9capture2DER7Frame2Dj"><code class="docutils literal notranslate"><span class="pre">capture2D()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye6Camera20captureDepthSource2DER7Frame2Dj"><code class="docutils literal notranslate"><span class="pre">captureDepthSource2D()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye6Camera14capture2DAnd3DER12Frame2DAnd3Dj"><code class="docutils literal notranslate"><span class="pre">capture2DAnd3D()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye6Camera25captureDepthSource2DAnd3DER12Frame2DAnd3Dj"><code class="docutils literal notranslate"><span class="pre">captureDepthSource2DAnd3D()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye6Camera24capture2DAnd3DWithNormalER12Frame2DAnd3Dj"><code class="docutils literal notranslate"><span class="pre">capture2DAnd3DWithNormal()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye6Camera15captureStereo2DER7Frame2DR7Frame2Dbj"><code class="docutils literal notranslate"><span class="pre">captureStereo2D()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye6Camera17setPointCloudUnitE14CoordinateUnit"><code class="docutils literal notranslate"><span class="pre">setPointCloudUnit()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye6Camera17getPointCloudUnitER14CoordinateUnit"><code class="docutils literal notranslate"><span class="pre">getPointCloudUnit()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye6Camera21saveVirtualDeviceFileERKNSt6stringE"><code class="docutils literal notranslate"><span class="pre">saveVirtualDeviceFile()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye6Camera15discoverCamerasEj"><code class="docutils literal notranslate"><span class="pre">discoverCameras()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="camera_event.html">Camera Event</a></li>
+<li class="toctree-l3"><a class="reference internal" href="camera_properties.html">Camera Properties</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_2d.html">Frame2D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_3d.html">Frame3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_2d_and_3d.html">Frame2DAnd3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hand_eye_calibration.html">Hand-Eye Calibration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mapping_2d_to_depth.html">Mapping2DToDepth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="point_cloud_transformation.html">PointCloudTransformation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parameters/index.html">Industrial 3D Camera Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../profiler/index.html">3D Laser Profiler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/README.html">Mech-Eye API C++ Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../csharp/index.html">C# Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">C++ Documentation</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Industrial 3D Camera</a></li>
+      <li class="breadcrumb-item active">Camera</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="camera">
+<h1>Camera<a class="headerlink" href="#camera" title="Link to this heading"></a></h1>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye6CameraE">
+<span id="_CPPv3N5mmind3eye6CameraE"></span><span id="_CPPv2N5mmind3eye6CameraE"></span><span id="mmind::eye::Camera"></span><span class="target" id="classmmind_1_1eye_1_1_camera"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Camera</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye6CameraE" title="Link to this definition"></a><br /></dt>
+<dd><p>Operates the camera. Use <a class="reference internal" href="#classmmind_1_1eye_1_1_camera_1aa7fbcd8f05e5a51ae90def160bfc9a2f"><span class="std std-ref">Camera::connect</span></a> to connect an available camera, and then call the corresponding methods to perform data acquisition, configure parameters, and so on. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye6Camera6CameraEv">
+<span id="_CPPv3N5mmind3eye6Camera6CameraEv"></span><span id="_CPPv2N5mmind3eye6Camera6CameraEv"></span><span id="mmind::eye::Camera::Camera"></span><span class="target" id="classmmind_1_1eye_1_1_camera_1a14f555839faef2b5e536d745542f7555"></span><span class="sig-name descname"><span class="n"><span class="pre">Camera</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye6Camera6CameraEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Constructor. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye6CameraD0Ev">
+<span id="_CPPv3N5mmind3eye6CameraD0Ev"></span><span id="_CPPv2N5mmind3eye6CameraD0Ev"></span><span id="mmind::eye::Camera::~Camera"></span><span class="target" id="classmmind_1_1eye_1_1_camera_1a88123dbde4310ee465b1323cd583bf41"></span><span class="sig-name descname"><span class="n"><span class="pre">~Camera</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye6CameraD0Ev" title="Link to this definition"></a><br /></dt>
+<dd><p>Destructor. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye6Camera6CameraERK6Camera">
+<span id="_CPPv3N5mmind3eye6Camera6CameraERK6Camera"></span><span id="_CPPv2N5mmind3eye6Camera6CameraERK6Camera"></span><span id="mmind::eye::Camera::Camera__CameraCR"></span><span class="target" id="classmmind_1_1eye_1_1_camera_1aa7fcbd661781e1feb578d26d1e74d340"></span><span class="sig-name descname"><span class="n"><span class="pre">Camera</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N5mmind3eye6Camera6CameraERK6Camera" title="mmind::eye::Camera::Camera"><span class="n"><span class="pre">Camera</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">other</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye6Camera6CameraERK6Camera" title="Link to this definition"></a><br /></dt>
+<dd><p>Copy constructor. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye6CameraaSERK6Camera">
+<span id="_CPPv3N5mmind3eye6CameraaSERK6Camera"></span><span id="_CPPv2N5mmind3eye6CameraaSERK6Camera"></span><span id="mmind::eye::Camera::assign-operator__CameraCR"></span><span class="target" id="classmmind_1_1eye_1_1_camera_1afa1578947c9b8f7941e2dfb5af6690b0"></span><a class="reference internal" href="#_CPPv4N5mmind3eye6CameraE" title="mmind::eye::Camera"><span class="n"><span class="pre">Camera</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">=</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N5mmind3eye6CameraE" title="mmind::eye::Camera"><span class="n"><span class="pre">Camera</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">other</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye6CameraaSERK6Camera" title="Link to this definition"></a><br /></dt>
+<dd><p>Copy assignment. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye6Camera7connectERK10CameraInfoj">
+<span id="_CPPv3N5mmind3eye6Camera7connectERK10CameraInfoj"></span><span id="_CPPv2N5mmind3eye6Camera7connectERK10CameraInfoj"></span><span id="mmind::eye::Camera::connect__CameraInfoCR.unsigned-i"></span><span class="target" id="classmmind_1_1eye_1_1_camera_1aa7fbcd8f05e5a51ae90def160bfc9a2f"></span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">connect</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="camera_properties.html#_CPPv4N5mmind3eye10CameraInfoE" title="mmind::eye::CameraInfo"><span class="n"><span class="pre">CameraInfo</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">info</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">timeoutMs</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">5000</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye6Camera7connectERK10CameraInfoj" title="Link to this definition"></a><br /></dt>
+<dd><p>Connects to a camera using <a class="reference internal" href="camera_properties.html#structmmind_1_1eye_1_1_camera_info"><span class="std std-ref">CameraInfo</span></a>. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>info</strong> – <strong>[in]</strong> The information of the camera to be connected. You can use <a class="reference internal" href="#classmmind_1_1eye_1_1_camera_1aa5996b389b735de666c905e2da62948e"><span class="std std-ref">Camera::discoverCameras</span></a> to discover all available cameras. </p></li>
+<li><p><strong>timeoutMs</strong> – <strong>[in]</strong> The timeout period (in ms) for connecting to a camera. If the camera connection does not succeed after the timeout period has passed, this method returns <a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a>. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a37540a1e2e8a874984adfadd5acf1c5c"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_INPUT_ERROR</span></a> IP address format error.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> IP address not corresponding to an available device.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a4680c8e9749cfebf1aaf70e0dac066da"><span class="std std-ref">ErrorStatus::MMIND_STATUS_NO_SUPPORT_ERROR</span></a> Unsupported camera model or firmware version.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye6Camera7connectERKNSt6stringEj">
+<span id="_CPPv3N5mmind3eye6Camera7connectERKNSt6stringEj"></span><span id="_CPPv2N5mmind3eye6Camera7connectERKNSt6stringEj"></span><span id="mmind::eye::Camera::connect__ssCR.unsigned-i"></span><span class="target" id="classmmind_1_1eye_1_1_camera_1a44d5b28fe09ed9b5d2968dca36000dbc"></span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">connect</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">ipAddress</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">timeoutMs</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">5000</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye6Camera7connectERKNSt6stringEj" title="Link to this definition"></a><br /></dt>
+<dd><p>Connects to a camera using the IP address. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ipAddress</strong> – <strong>[in]</strong> The IP address of the camera to be connected. The format of a valid IP address: 100.100.1.1. </p></li>
+<li><p><strong>timeoutMs</strong> – <strong>[in]</strong> The timeout period (in ms) for connecting to a camera. If the camera connection does not succeed after the timeout period has passed, this method returns <a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a>. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a37540a1e2e8a874984adfadd5acf1c5c"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_INPUT_ERROR</span></a> IP address format error.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> IP address not corresponding to an available device.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a4680c8e9749cfebf1aaf70e0dac066da"><span class="std std-ref">ErrorStatus::MMIND_STATUS_NO_SUPPORT_ERROR</span></a> Unsupported camera model or firmware version.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye6Camera10disconnectEv">
+<span id="_CPPv3N5mmind3eye6Camera10disconnectEv"></span><span id="_CPPv2N5mmind3eye6Camera10disconnectEv"></span><span id="mmind::eye::Camera::disconnect"></span><span class="target" id="classmmind_1_1eye_1_1_camera_1ac9a10d69a7553dc9b35e4b0d8dcfb53f"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">disconnect</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye6Camera10disconnectEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Disconnects from the camera and releases the associated resources. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye6Camera20setHeartbeatIntervalEj">
+<span id="_CPPv3N5mmind3eye6Camera20setHeartbeatIntervalEj"></span><span id="_CPPv2N5mmind3eye6Camera20setHeartbeatIntervalEj"></span><span id="mmind::eye::Camera::setHeartbeatInterval__unsigned-i"></span><span class="target" id="classmmind_1_1eye_1_1_camera_1ab96f621557c23702b6fc4b1dbe13420f"></span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setHeartbeatInterval</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">timeIntervalMs</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye6Camera20setHeartbeatIntervalEj" title="Link to this definition"></a><br /></dt>
+<dd><p>Sets the time interval at which the client sends periodic heartbeat messages to the camera side. The default time interval is 10s. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>timeIntervalMs</strong> – <strong>[in]</strong> The time interval for periodic sending heartbeat messages in milliseconds. The valid setting range is from 1s to 3600s. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid camera handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> <a class="reference internal" href="#classmmind_1_1eye_1_1_camera"><span class="std std-ref">Camera</span></a> disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a878bf6bc1d3a7e0ba2ef8bb9b02153f8"><span class="std std-ref">ErrorStatus::MMIND_STATUS_OUT_OF_RANGE_ERROR</span></a> Invalid parameter input.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye6Camera13getCameraInfoER10CameraInfo">
+<span id="_CPPv3NK5mmind3eye6Camera13getCameraInfoER10CameraInfo"></span><span id="_CPPv2NK5mmind3eye6Camera13getCameraInfoER10CameraInfo"></span><span id="mmind::eye::Camera::getCameraInfo__CameraInfoRC"></span><span class="target" id="classmmind_1_1eye_1_1_camera_1a6b2c810193859e506eba830f8ccc0efa"></span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getCameraInfo</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="camera_properties.html#_CPPv4N5mmind3eye10CameraInfoE" title="mmind::eye::CameraInfo"><span class="n"><span class="pre">CameraInfo</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">info</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye6Camera13getCameraInfoER10CameraInfo" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the basic information of the camera, such as the model, serial number, firmware version, and IP configuration. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>See</strong> – <strong>[out]</strong> <a class="reference internal" href="camera_properties.html#structmmind_1_1eye_1_1_camera_info"><span class="std std-ref">CameraInfo</span></a> for details. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid camera handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> <a class="reference internal" href="#classmmind_1_1eye_1_1_camera"><span class="std std-ref">Camera</span></a> disconnected.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye6Camera15getCameraStatusER12CameraStatus">
+<span id="_CPPv3NK5mmind3eye6Camera15getCameraStatusER12CameraStatus"></span><span id="_CPPv2NK5mmind3eye6Camera15getCameraStatusER12CameraStatus"></span><span id="mmind::eye::Camera::getCameraStatus__CameraStatusRC"></span><span class="target" id="classmmind_1_1eye_1_1_camera_1aa7e9462bae8b5a7cf3dd330e66dbffbf"></span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getCameraStatus</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="camera_properties.html#_CPPv4N5mmind3eye12CameraStatusE" title="mmind::eye::CameraStatus"><span class="n"><span class="pre">CameraStatus</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">status</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye6Camera15getCameraStatusER12CameraStatus" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets various statuses of the camera. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>See</strong> – <strong>[out]</strong> <a class="reference internal" href="camera_properties.html#structmmind_1_1eye_1_1_camera_status"><span class="std std-ref">CameraStatus</span></a> for details. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid camera handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> <a class="reference internal" href="#classmmind_1_1eye_1_1_camera"><span class="std std-ref">Camera</span></a> disconnected.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye6Camera19getCameraIntrinsicsER16CameraIntrinsics">
+<span id="_CPPv3NK5mmind3eye6Camera19getCameraIntrinsicsER16CameraIntrinsics"></span><span id="_CPPv2NK5mmind3eye6Camera19getCameraIntrinsicsER16CameraIntrinsics"></span><span id="mmind::eye::Camera::getCameraIntrinsics__CameraIntrinsicsRC"></span><span class="target" id="classmmind_1_1eye_1_1_camera_1a12ca01c9ac059f518fdd9154f22e69b7"></span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getCameraIntrinsics</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="camera_properties.html#_CPPv4N5mmind3eye16CameraIntrinsicsE" title="mmind::eye::CameraIntrinsics"><span class="n"><span class="pre">CameraIntrinsics</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">intrinsics</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye6Camera19getCameraIntrinsicsER16CameraIntrinsics" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the camera intrinsic parameters. The camera intrinsic parameters include the intrinsic parameters of the texture 2D camera and the intrinsic parameters of the depth 2D camera(s) based on the pinhole camera model, which correspond to the 2D and 3D capture results <a class="reference internal" href="frame_2d.html#classmmind_1_1eye_1_1_frame2_d"><span class="std std-ref">Frame2D</span></a> and <a class="reference internal" href="frame_3d.html#classmmind_1_1eye_1_1_frame3_d"><span class="std std-ref">Frame3D</span></a>. The camera intrinsic parameters also include the transformation relationship between the texture 2D camera and depth 2D camera(s). </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>See</strong> – <strong>[out]</strong> <a class="reference internal" href="camera_properties.html#structmmind_1_1eye_1_1_camera_intrinsics"><span class="std std-ref">CameraIntrinsics</span></a> for details. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid camera handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> <a class="reference internal" href="#classmmind_1_1eye_1_1_camera"><span class="std std-ref">Camera</span></a> disconnected.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye6Camera20getCameraResolutionsER17CameraResolutions">
+<span id="_CPPv3NK5mmind3eye6Camera20getCameraResolutionsER17CameraResolutions"></span><span id="_CPPv2NK5mmind3eye6Camera20getCameraResolutionsER17CameraResolutions"></span><span id="mmind::eye::Camera::getCameraResolutions__CameraResolutionsRC"></span><span class="target" id="classmmind_1_1eye_1_1_camera_1a8df712c45ba8c515c4779a1e2aeae881"></span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getCameraResolutions</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="camera_properties.html#_CPPv4N5mmind3eye17CameraResolutionsE" title="mmind::eye::CameraResolutions"><span class="n"><span class="pre">CameraResolutions</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">resolutions</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye6Camera20getCameraResolutionsER17CameraResolutions" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the image resolutions of the camera. Two image resolutions are provided, 2D image (texture) and depth map, which correspond to the 2D and 3D capture results <a class="reference internal" href="frame_2d.html#classmmind_1_1eye_1_1_frame2_d"><span class="std std-ref">Frame2D</span></a> and <a class="reference internal" href="frame_3d.html#classmmind_1_1eye_1_1_frame3_d"><span class="std std-ref">Frame3D</span></a>. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>See</strong> – <strong>[out]</strong> <a class="reference internal" href="camera_properties.html#structmmind_1_1eye_1_1_camera_resolutions"><span class="std std-ref">CameraResolutions</span></a> for details. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid camera handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> <a class="reference internal" href="#classmmind_1_1eye_1_1_camera"><span class="std std-ref">Camera</span></a> disconnected.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye6Camera14currentUserSetEv">
+<span id="_CPPv3N5mmind3eye6Camera14currentUserSetEv"></span><span id="_CPPv2N5mmind3eye6Camera14currentUserSetEv"></span><span id="mmind::eye::Camera::currentUserSet"></span><span class="target" id="classmmind_1_1eye_1_1_camera_1a0c4a403a43431154268f3d1e8a743dc2"></span><a class="reference internal" href="../general/user_set.html#_CPPv4N5mmind3eye7UserSetE" title="mmind::eye::UserSet"><span class="n"><span class="pre">UserSet</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">currentUserSet</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye6Camera14currentUserSetEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the <a class="reference internal" href="../general/user_set.html#classmmind_1_1eye_1_1_user_set"><span class="std std-ref">UserSet</span></a> currently in use.Through <a class="reference internal" href="../general/user_set.html#classmmind_1_1eye_1_1_user_set"><span class="std std-ref">UserSet</span></a>, you can access all available parameters of the camera related to 2D and 3D data acquisition. You can also use <a class="reference internal" href="../general/user_set.html#classmmind_1_1eye_1_1_user_set"><span class="std std-ref">UserSet</span></a> to directly set and get the parameter values instead of using <a class="reference internal" href="../general/parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> interface. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>See <a class="reference internal" href="../general/user_set.html#classmmind_1_1eye_1_1_user_set"><span class="std std-ref">UserSet</span></a> for details. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye6Camera14userSetManagerEv">
+<span id="_CPPv3N5mmind3eye6Camera14userSetManagerEv"></span><span id="_CPPv2N5mmind3eye6Camera14userSetManagerEv"></span><span id="mmind::eye::Camera::userSetManager"></span><span class="target" id="classmmind_1_1eye_1_1_camera_1ae4f2ad5bce952df0a3de1bb6a7adbdea"></span><a class="reference internal" href="../general/user_set_manager.html#_CPPv4N5mmind3eye14UserSetManagerE" title="mmind::eye::UserSetManager"><span class="n"><span class="pre">UserSetManager</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">userSetManager</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye6Camera14userSetManagerEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the <a class="reference internal" href="../general/user_set_manager.html#classmmind_1_1eye_1_1_user_set_manager"><span class="std std-ref">UserSetManager</span></a> of the camera. <a class="reference internal" href="../general/user_set_manager.html#classmmind_1_1eye_1_1_user_set_manager"><span class="std std-ref">UserSetManager</span></a> provides various operations for managing all user sets saved in the camera, including adding and deleting user sets and selecting the user set to be used. It also provides the methods for saving all user sets to a JSON file and load all user sets from a JSON file. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>See <a class="reference internal" href="../general/user_set_manager.html#classmmind_1_1eye_1_1_user_set_manager"><span class="std std-ref">UserSetManager</span></a> for details. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye6Camera9capture3DER7Frame3Dj">
+<span id="_CPPv3NK5mmind3eye6Camera9capture3DER7Frame3Dj"></span><span id="_CPPv2NK5mmind3eye6Camera9capture3DER7Frame3Dj"></span><span id="mmind::eye::Camera::capture3D__Frame3DR.unsigned-iC"></span><span class="target" id="classmmind_1_1eye_1_1_camera_1a731c2233025b771bad265d97360c0859"></span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">capture3D</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="frame_3d.html#_CPPv4N5mmind3eye7Frame3DE" title="mmind::eye::Frame3D"><span class="n"><span class="pre">Frame3D</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">frame3D</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">timeoutMs</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">5000</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye6Camera9capture3DER7Frame3Dj" title="Link to this definition"></a><br /></dt>
+<dd><p>Projects structured light and captures a single 3D frame. 3D information is computed on the camera. The result is retrieved after the computation is completed. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>frame3D</strong> – <strong>[out]</strong> The capture result. See <a class="reference internal" href="frame_3d.html#classmmind_1_1eye_1_1_frame3_d"><span class="std std-ref">Frame3D</span></a> for details. </p></li>
+<li><p><strong>timeoutMs</strong> – <strong>[in]</strong> The timeout period (in ms) for the capturing process. If no data is received within the timeout period, this method returns <a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a>. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid camera handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> <a class="reference internal" href="#classmmind_1_1eye_1_1_camera"><span class="std std-ref">Camera</span></a> disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a14548954a2a181ab4eda63eb2a391b5e"><span class="std std-ref">ErrorStatus::MMIND_STATUS_NO_DATA_ERROR</span></a> No frame data obtained. Some error may have occurred on the device.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a4680c8e9749cfebf1aaf70e0dac066da"><span class="std std-ref">ErrorStatus::MMIND_STATUS_NO_SUPPORT_ERROR</span></a> Unsupported camera model.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye6Camera19capture3DWithNormalER7Frame3Dj">
+<span id="_CPPv3NK5mmind3eye6Camera19capture3DWithNormalER7Frame3Dj"></span><span id="_CPPv2NK5mmind3eye6Camera19capture3DWithNormalER7Frame3Dj"></span><span id="mmind::eye::Camera::capture3DWithNormal__Frame3DR.unsigned-iC"></span><span class="target" id="classmmind_1_1eye_1_1_camera_1a09d0b5c5c170f5befbff9d3e55b6c978"></span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">capture3DWithNormal</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="frame_3d.html#_CPPv4N5mmind3eye7Frame3DE" title="mmind::eye::Frame3D"><span class="n"><span class="pre">Frame3D</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">frame3D</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">timeoutMs</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">10000</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye6Camera19capture3DWithNormalER7Frame3Dj" title="Link to this definition"></a><br /></dt>
+<dd><p>Projects structured light and captures a single 3D frame. 3D information and normal vector are computed on the camera. The result is retrieved after the computation is completed. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>frame3D</strong> – <strong>[out]</strong> The capture result. See <a class="reference internal" href="frame_3d.html#classmmind_1_1eye_1_1_frame3_d"><span class="std std-ref">Frame3D</span></a> for details. </p></li>
+<li><p><strong>timeoutMs</strong> – <strong>[in]</strong> The timeout period (in ms) for the capturing process. If no data is received within the timeout period, this method returns <a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a>. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid camera handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> <a class="reference internal" href="#classmmind_1_1eye_1_1_camera"><span class="std std-ref">Camera</span></a> disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a14548954a2a181ab4eda63eb2a391b5e"><span class="std std-ref">ErrorStatus::MMIND_STATUS_NO_DATA_ERROR</span></a> No frame data obtained. Some error may have occurred on the device.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a4680c8e9749cfebf1aaf70e0dac066da"><span class="std std-ref">ErrorStatus::MMIND_STATUS_NO_SUPPORT_ERROR</span></a> Unsupported camera model.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye6Camera9capture2DER7Frame2Dj">
+<span id="_CPPv3NK5mmind3eye6Camera9capture2DER7Frame2Dj"></span><span id="_CPPv2NK5mmind3eye6Camera9capture2DER7Frame2Dj"></span><span id="mmind::eye::Camera::capture2D__Frame2DR.unsigned-iC"></span><span class="target" id="classmmind_1_1eye_1_1_camera_1aee0f6869b79522f6e634ea888bbc3be2"></span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">capture2D</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="frame_2d.html#_CPPv4N5mmind3eye7Frame2DE" title="mmind::eye::Frame2D"><span class="n"><span class="pre">Frame2D</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">frame2D</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">timeoutMs</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">5000</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye6Camera9capture2DER7Frame2Dj" title="Link to this definition"></a><br /></dt>
+<dd><p>Captures a single 2D frame using the 2D camera in the 3D camera. The result is retrieved after the capture is completed. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>frame2D</strong> – <strong>[out]</strong> The capture result. See <a class="reference internal" href="frame_2d.html#classmmind_1_1eye_1_1_frame2_d"><span class="std std-ref">Frame2D</span></a> for details. </p></li>
+<li><p><strong>timeoutMs</strong> – <strong>[in]</strong> The timeout period (in ms) for the capturing process. If no data is received within the timeout period, this method returns <a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a>. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid camera handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> <a class="reference internal" href="#classmmind_1_1eye_1_1_camera"><span class="std std-ref">Camera</span></a> disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a14548954a2a181ab4eda63eb2a391b5e"><span class="std std-ref">ErrorStatus::MMIND_STATUS_NO_DATA_ERROR</span></a> No frame data obtained. Some error may have occurred on the device.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a4680c8e9749cfebf1aaf70e0dac066da"><span class="std std-ref">ErrorStatus::MMIND_STATUS_NO_SUPPORT_ERROR</span></a> Unsupported camera model.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye6Camera20captureDepthSource2DER7Frame2Dj">
+<span id="_CPPv3NK5mmind3eye6Camera20captureDepthSource2DER7Frame2Dj"></span><span id="_CPPv2NK5mmind3eye6Camera20captureDepthSource2DER7Frame2Dj"></span><span id="mmind::eye::Camera::captureDepthSource2D__Frame2DR.unsigned-iC"></span><span class="target" id="classmmind_1_1eye_1_1_camera_1a6e21fea213decaf3bfa5dd8c54e15e24"></span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">captureDepthSource2D</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="frame_2d.html#_CPPv4N5mmind3eye7Frame2DE" title="mmind::eye::Frame2D"><span class="n"><span class="pre">Frame2D</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">frame2D</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">timeoutMs</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">5000</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye6Camera20captureDepthSource2DER7Frame2Dj" title="Link to this definition"></a><br /></dt>
+<dd><p>Captures a single 2D frame using the 2D camera that acquires the depth data. The result is retrieved after the capture is completed. </p>
+<p><p> </p>
+<p> </p>
+<p> </p>
+</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This method is only available for camera models with an external 2D camera. Adjust DepthSourceExposureMode and DepthSourceExposureTime to configure the exposure of the depth source 2D image. </p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>frame2D</strong> – <strong>[out]</strong> The capture result. See <a class="reference internal" href="frame_2d.html#classmmind_1_1eye_1_1_frame2_d"><span class="std std-ref">Frame2D</span></a> for details. </p></li>
+<li><p><strong>timeoutMs</strong> – <strong>[in]</strong> The timeout period (in ms) for the capturing process. If no data is received within the timeout period, this method returns <a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a>. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid camera handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> <a class="reference internal" href="#classmmind_1_1eye_1_1_camera"><span class="std std-ref">Camera</span></a> disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a14548954a2a181ab4eda63eb2a391b5e"><span class="std std-ref">ErrorStatus::MMIND_STATUS_NO_DATA_ERROR</span></a> No frame data obtained. Some error may have occurred on the device.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a4680c8e9749cfebf1aaf70e0dac066da"><span class="std std-ref">ErrorStatus::MMIND_STATUS_NO_SUPPORT_ERROR</span></a> Unsupported camera model.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye6Camera14capture2DAnd3DER12Frame2DAnd3Dj">
+<span id="_CPPv3NK5mmind3eye6Camera14capture2DAnd3DER12Frame2DAnd3Dj"></span><span id="_CPPv2NK5mmind3eye6Camera14capture2DAnd3DER12Frame2DAnd3Dj"></span><span id="mmind::eye::Camera::capture2DAnd3D__Frame2DAnd3DR.unsigned-iC"></span><span class="target" id="classmmind_1_1eye_1_1_camera_1a51a890f3b80d739192f97a39bf122cf3"></span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">capture2DAnd3D</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="frame_2d_and_3d.html#_CPPv4N5mmind3eye12Frame2DAnd3DE" title="mmind::eye::Frame2DAnd3D"><span class="n"><span class="pre">Frame2DAnd3D</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">frame2DAnd3D</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">timeoutMs</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">10000</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye6Camera14capture2DAnd3DER12Frame2DAnd3Dj" title="Link to this definition"></a><br /></dt>
+<dd><p>Simultaneously captures a single 2D frame and 3D frame. 3D information is computed on the camera. Both 2D and 3D capture results are retrieved after the capturing and computation processes are completed. Using this method, you can easily generate the textured point cloud from both 2D and 3D data. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>frame2DAnd3D</strong> – <strong>[out]</strong> The capture result containing <a class="reference internal" href="frame_2d.html#classmmind_1_1eye_1_1_frame2_d"><span class="std std-ref">Frame2D</span></a> and <a class="reference internal" href="frame_3d.html#classmmind_1_1eye_1_1_frame3_d"><span class="std std-ref">Frame3D</span></a>. See <a class="reference internal" href="frame_2d_and_3d.html#classmmind_1_1eye_1_1_frame2_d_and3_d"><span class="std std-ref">Frame2DAnd3D</span></a> for details. </p></li>
+<li><p><strong>timeoutMs</strong> – <strong>[in]</strong> The timeout period (in ms) for the capturing process. If no data is received within the timeout period, this method returns <a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a>. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid camera handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> <a class="reference internal" href="#classmmind_1_1eye_1_1_camera"><span class="std std-ref">Camera</span></a> disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a14548954a2a181ab4eda63eb2a391b5e"><span class="std std-ref">ErrorStatus::MMIND_STATUS_NO_DATA_ERROR</span></a> No frame data obtained. Some error may have occurred on the device.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a4680c8e9749cfebf1aaf70e0dac066da"><span class="std std-ref">ErrorStatus::MMIND_STATUS_NO_SUPPORT_ERROR</span></a> Unsupported camera model. <p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye6Camera25captureDepthSource2DAnd3DER12Frame2DAnd3Dj">
+<span id="_CPPv3NK5mmind3eye6Camera25captureDepthSource2DAnd3DER12Frame2DAnd3Dj"></span><span id="_CPPv2NK5mmind3eye6Camera25captureDepthSource2DAnd3DER12Frame2DAnd3Dj"></span><span id="mmind::eye::Camera::captureDepthSource2DAnd3D__Frame2DAnd3DR.unsigned-iC"></span><span class="target" id="classmmind_1_1eye_1_1_camera_1a83cd68d67459af363aad1fd84d9671f8"></span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">captureDepthSource2DAnd3D</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="frame_2d_and_3d.html#_CPPv4N5mmind3eye12Frame2DAnd3DE" title="mmind::eye::Frame2DAnd3D"><span class="n"><span class="pre">Frame2DAnd3D</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">frame2DAnd3D</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">timeoutMs</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">10000</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye6Camera25captureDepthSource2DAnd3DER12Frame2DAnd3Dj" title="Link to this definition"></a><br /></dt>
+<dd><p>Simultaneously captures a single 2D frame from the 2D camera that acquires the depth data and a single 3D frame. 3D information is computed on the camera. Both capture results are retrieved after the capturing and computation processes are completed. </p>
+<p><p> </p>
+<p> </p>
+<p> </p>
+</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This method is only available for camera models with an external 2D camera. Adjust DepthSourceExposureMode and DepthSourceExposureTime to configure the exposure of the depth source 2D image. </p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>frame2DAnd3D</strong> – <strong>[out]</strong> The capture result containing <a class="reference internal" href="frame_2d.html#classmmind_1_1eye_1_1_frame2_d"><span class="std std-ref">Frame2D</span></a> and <a class="reference internal" href="frame_3d.html#classmmind_1_1eye_1_1_frame3_d"><span class="std std-ref">Frame3D</span></a>. See <a class="reference internal" href="frame_2d_and_3d.html#classmmind_1_1eye_1_1_frame2_d_and3_d"><span class="std std-ref">Frame2DAnd3D</span></a> for details. </p></li>
+<li><p><strong>timeoutMs</strong> – <strong>[in]</strong> The timeout period (in ms) for the capturing process. If no data is received within the timeout period, this method returns <a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a>. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid camera handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> <a class="reference internal" href="#classmmind_1_1eye_1_1_camera"><span class="std std-ref">Camera</span></a> disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a14548954a2a181ab4eda63eb2a391b5e"><span class="std std-ref">ErrorStatus::MMIND_STATUS_NO_DATA_ERROR</span></a> No frame data obtained. Some error may have occurred on the device.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a4680c8e9749cfebf1aaf70e0dac066da"><span class="std std-ref">ErrorStatus::MMIND_STATUS_NO_SUPPORT_ERROR</span></a> Unsupported camera model.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye6Camera24capture2DAnd3DWithNormalER12Frame2DAnd3Dj">
+<span id="_CPPv3NK5mmind3eye6Camera24capture2DAnd3DWithNormalER12Frame2DAnd3Dj"></span><span id="_CPPv2NK5mmind3eye6Camera24capture2DAnd3DWithNormalER12Frame2DAnd3Dj"></span><span id="mmind::eye::Camera::capture2DAnd3DWithNormal__Frame2DAnd3DR.unsigned-iC"></span><span class="target" id="classmmind_1_1eye_1_1_camera_1a426f3a31fb2a374de3b7ceaf1851d3d2"></span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">capture2DAnd3DWithNormal</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="frame_2d_and_3d.html#_CPPv4N5mmind3eye12Frame2DAnd3DE" title="mmind::eye::Frame2DAnd3D"><span class="n"><span class="pre">Frame2DAnd3D</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">frame2DAnd3D</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">timeoutMs</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">15000</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye6Camera24capture2DAnd3DWithNormalER12Frame2DAnd3Dj" title="Link to this definition"></a><br /></dt>
+<dd><p>Simultaneously captures a single 2D frame and 3D frame. 3D information and normal vector are computed on the camera. Both 2D and 3D capture results are retrieved after the capturing and computation processes are completed. Using this method, you can easily generate the texture point cloud from both 2D and 3D data. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>frame2DAnd3D</strong> – <strong>[out]</strong> The capture result containing <a class="reference internal" href="frame_2d.html#classmmind_1_1eye_1_1_frame2_d"><span class="std std-ref">Frame2D</span></a> and <a class="reference internal" href="frame_3d.html#classmmind_1_1eye_1_1_frame3_d"><span class="std std-ref">Frame3D</span></a>. See <a class="reference internal" href="frame_2d_and_3d.html#classmmind_1_1eye_1_1_frame2_d_and3_d"><span class="std std-ref">Frame2DAnd3D</span></a> for details. </p></li>
+<li><p><strong>timeoutMs</strong> – <strong>[in]</strong> The timeout period (in ms) for the capturing process. If no data is received within the timeout period, this method returns <a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a>. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid camera handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> <a class="reference internal" href="#classmmind_1_1eye_1_1_camera"><span class="std std-ref">Camera</span></a> disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a14548954a2a181ab4eda63eb2a391b5e"><span class="std std-ref">ErrorStatus::MMIND_STATUS_NO_DATA_ERROR</span></a> No frame data obtained. Some error may have occurred on the device.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a4680c8e9749cfebf1aaf70e0dac066da"><span class="std std-ref">ErrorStatus::MMIND_STATUS_NO_SUPPORT_ERROR</span></a> Unsupported camera model. <p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye6Camera15captureStereo2DER7Frame2DR7Frame2Dbj">
+<span id="_CPPv3NK5mmind3eye6Camera15captureStereo2DER7Frame2DR7Frame2Dbj"></span><span id="_CPPv2NK5mmind3eye6Camera15captureStereo2DER7Frame2DR7Frame2Dbj"></span><span id="mmind::eye::Camera::captureStereo2D__Frame2DR.Frame2DR.b.unsigned-iC"></span><span class="target" id="classmmind_1_1eye_1_1_camera_1ad9f64f861ddd296bd5fa1b2bbdecc10d"></span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">captureStereo2D</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="frame_2d.html#_CPPv4N5mmind3eye7Frame2DE" title="mmind::eye::Frame2D"><span class="n"><span class="pre">Frame2D</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">left</span></span>, <a class="reference internal" href="frame_2d.html#_CPPv4N5mmind3eye7Frame2DE" title="mmind::eye::Frame2D"><span class="n"><span class="pre">Frame2D</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">right</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">isRectified</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">false</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">timeoutMs</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">5000</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye6Camera15captureStereo2DER7Frame2DR7Frame2Dbj" title="Link to this definition"></a><br /></dt>
+<dd><p>Captures the 2D images from both 2D cameras in the 3D camera. This method is only available for DEEP, DEEP-GL, LSR S, LSR S-GL, LSR L, LSR L-GL, PRO XS, and PRO XS-GL. </p>
+<p><p> </p>
+<p> </p>
+<p> </p>
+<p> </p>
+<dl class="simple">
+<dt><strong>Since</strong></dt><dd><p>V2.2.1 </p>
+</dd>
+</dl>
+</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Different camera models have different parameters for adjusting the exposure of these 2D images. For DEEP, DEEP-GL, LSR S, LSR S-GL, LSR L, and LSR L-GL,adjust DepthSourceExposureMode and DepthSourceExposureTime. For the other models, adjust ExposureMode and ExposureTime. </p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>left</strong> – <strong>[out]</strong> The 2D image of the left 2D camera. See <a class="reference internal" href="frame_2d.html#classmmind_1_1eye_1_1_frame2_d"><span class="std std-ref">Frame2D</span></a> for details. </p></li>
+<li><p><strong>right</strong> – <strong>[out]</strong> The 2D image of the right 2D camera. See <a class="reference internal" href="frame_2d.html#classmmind_1_1eye_1_1_frame2_d"><span class="std std-ref">Frame2D</span></a> for details. </p></li>
+<li><p><strong>isRectified</strong> – <strong>[in]</strong> Whether to perform stereo rectification. After the rectification, The left image and the depth map are aligned pixel-to-pixel. If true, the rectified 2D images are returned. If false, the original images are returned. </p></li>
+<li><p><strong>timeoutMs</strong> – <strong>[in]</strong> The timeout period (in ms) for the capturing process. If no data is received within the timeout period, this method returns <a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a>. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid camera handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> <a class="reference internal" href="#classmmind_1_1eye_1_1_camera"><span class="std std-ref">Camera</span></a> disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a14548954a2a181ab4eda63eb2a391b5e"><span class="std std-ref">ErrorStatus::MMIND_STATUS_NO_DATA_ERROR</span></a> No frame data obtained. Some error may have occurred on the device.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a4680c8e9749cfebf1aaf70e0dac066da"><span class="std std-ref">ErrorStatus::MMIND_STATUS_NO_SUPPORT_ERROR</span></a> Unsupported camera model or firmware version.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye6Camera17setPointCloudUnitE14CoordinateUnit">
+<span id="_CPPv3N5mmind3eye6Camera17setPointCloudUnitE14CoordinateUnit"></span><span id="_CPPv2N5mmind3eye6Camera17setPointCloudUnitE14CoordinateUnit"></span><span id="mmind::eye::Camera::setPointCloudUnit__CoordinateUnit"></span><span class="target" id="classmmind_1_1eye_1_1_camera_1af8f7ccdbf35982a8f60c4997bd524a88"></span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setPointCloudUnit</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">CoordinateUnit</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">unit</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye6Camera17setPointCloudUnitE14CoordinateUnit" title="Link to this definition"></a><br /></dt>
+<dd><p>Sets the unit of the point cloud. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>unit</strong> – <strong>[in]</strong> The new CoordinateUnit of the point cloud. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid camera handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> <a class="reference internal" href="#classmmind_1_1eye_1_1_camera"><span class="std std-ref">Camera</span></a> disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a14548954a2a181ab4eda63eb2a391b5e"><span class="std std-ref">ErrorStatus::MMIND_STATUS_NO_DATA_ERROR</span></a> No frame data obtained. Some error may have occurred on the device.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a4680c8e9749cfebf1aaf70e0dac066da"><span class="std std-ref">ErrorStatus::MMIND_STATUS_NO_SUPPORT_ERROR</span></a> Unsupported camera model.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye6Camera17getPointCloudUnitER14CoordinateUnit">
+<span id="_CPPv3NK5mmind3eye6Camera17getPointCloudUnitER14CoordinateUnit"></span><span id="_CPPv2NK5mmind3eye6Camera17getPointCloudUnitER14CoordinateUnit"></span><span id="mmind::eye::Camera::getPointCloudUnit__CoordinateUnitRC"></span><span class="target" id="classmmind_1_1eye_1_1_camera_1a6899d427e2d2790539d08574406add0b"></span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getPointCloudUnit</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">CoordinateUnit</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">unit</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye6Camera17getPointCloudUnitER14CoordinateUnit" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the current unit of the point cloud. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>unit</strong> – <strong>[out]</strong> The current CoordinateUnit of the point cloud. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid camera handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> <a class="reference internal" href="#classmmind_1_1eye_1_1_camera"><span class="std std-ref">Camera</span></a> disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a14548954a2a181ab4eda63eb2a391b5e"><span class="std std-ref">ErrorStatus::MMIND_STATUS_NO_DATA_ERROR</span></a> No frame data obtained. Some error may have occurred on the device.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a4680c8e9749cfebf1aaf70e0dac066da"><span class="std std-ref">ErrorStatus::MMIND_STATUS_NO_SUPPORT_ERROR</span></a> Unsupported camera model.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye6Camera21saveVirtualDeviceFileERKNSt6stringE">
+<span id="_CPPv3N5mmind3eye6Camera21saveVirtualDeviceFileERKNSt6stringE"></span><span id="_CPPv2N5mmind3eye6Camera21saveVirtualDeviceFileERKNSt6stringE"></span><span id="mmind::eye::Camera::saveVirtualDeviceFile__ssCR"></span><span class="target" id="classmmind_1_1eye_1_1_camera_1ac3ea4cd55a6b2580646580bffa5cc070"></span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">saveVirtualDeviceFile</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">fileName</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye6Camera21saveVirtualDeviceFileERKNSt6stringE" title="Link to this definition"></a><br /></dt>
+<dd><p>Saves the acquired data, <a class="reference internal" href="../general/parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> s, and <a class="reference internal" href="camera_properties.html#structmmind_1_1eye_1_1_camera_info"><span class="std std-ref">CameraInfo</span></a> in an MRAW format file that can be loaded as a virtual device in Mech-Eye Viewer. </p>
+<p><p> </p>
+<p> </p>
+<p> </p>
+</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Depending on the parameter settings and amount of data to be saved, it may take up to a few minutes to save the virtual device file. Please ensure that the file name is encoded in UTF-8 format. </p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>fileName</strong> – The name of the MRAW file to be saved. You can add a path before the name to specify the path for saving the file. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid camera handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> <a class="reference internal" href="#classmmind_1_1eye_1_1_camera"><span class="std std-ref">Camera</span></a> disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410afe6a8c6bb3cc8b08aaceebcc969a5c94"><span class="std std-ref">ErrorStatus::MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Parse response error.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a820986312f0cdefb5bc0c27d9c2ddc86"><span class="std std-ref">ErrorStatus::MMIND_STATUS_REPLY_WITH_ERROR</span></a> There are errors in reply.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aee40cd0aac054dd2f9d22b58f00091ee"><span class="std std-ref">ErrorStatus::MMIND_STATUS_FILE_IO_ERROR</span></a> Failed to create the virtual device file.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a14548954a2a181ab4eda63eb2a391b5e"><span class="std std-ref">ErrorStatus::MMIND_STATUS_NO_DATA_ERROR</span></a> No data available for saving. </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye6Camera15discoverCamerasEj">
+<span id="_CPPv3N5mmind3eye6Camera15discoverCamerasEj"></span><span id="_CPPv2N5mmind3eye6Camera15discoverCamerasEj"></span><span id="mmind::eye::Camera::discoverCameras__unsigned-i"></span><span class="target" id="classmmind_1_1eye_1_1_camera_1aa5996b389b735de666c905e2da62948e"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="camera_properties.html#_CPPv4N5mmind3eye10CameraInfoE" title="mmind::eye::CameraInfo"><span class="n"><span class="pre">CameraInfo</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">discoverCameras</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">timeoutMs</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">5000</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye6Camera15discoverCamerasEj" title="Link to this definition"></a><br /></dt>
+<dd><p>Discovers all available cameras and returns the list of information of all available cameras. If a camera is not successfully discovered, please check the network connection and indicator lights on the camera. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>timeoutMs</strong> – <strong>[in]</strong> The timeout period (in ms) for discovering cameras. If no cameras are discovered after the timeout period has passed, this method returns an empty list. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The list of information of all available cameras. </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Industrial 3D Camera" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="camera_event.html" class="btn btn-neutral float-right" title="Camera Event" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

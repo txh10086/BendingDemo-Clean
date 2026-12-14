@@ -1,0 +1,341 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SetScanningParameters Sample &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../../../../_static/favicon.ico"/>
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" />
+    <link rel="next" title="C# Samples for Mech-Eye 3D Laser Profiler" href="../../../profiler/README.html" />
+    <link rel="prev" title="SetPointCloudProcessingParameters Sample" href="../SetPointCloudProcessingParameters/README.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../../../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../../../cpp/index.html">C++ Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../../index.html">C# Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../../area_scan_3d_camera/index.html">Industrial 3D Camera</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../profiler/index.html">3D Laser Profiler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../../README.html">Mech-Eye API C# Samples</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../../README.html">C# Samples for Mech-Eye Industrial 3D Camera</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../../Advanced/index.html">Advanced Samples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../Basic/index.html">Basic Samples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../Calibration/index.html">Calibration Samples</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="../index.html">Util Samples</a><ul class="current">
+<li class="toctree-l5"><a class="reference internal" href="../GetCameraIntrinsics/README.html">GetCameraIntrinsics Sample</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../ManageUserSets/README.html">ManageUserSets Sample</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../PrintCameraInfo/README.html">PrintCameraInfo Sample</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../SaveAndLoadUserSet/README.html">SaveAndLoadUserSet Sample</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../SetDepthRange/README.html">SetDepthRange Sample</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../SetPointCloudProcessingParameters/README.html">SetPointCloudProcessingParameters Sample</a></li>
+<li class="toctree-l5 current"><a class="current reference internal" href="#">SetScanningParameters Sample</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="../../README.html#sample-list">Sample List</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../README.html#build-the-samples">Build the Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../profiler/README.html">C# Samples for Mech-Eye 3D Laser Profiler</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">C# Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../../../README.html">Mech-Eye API C# Samples</a></li>
+          <li class="breadcrumb-item"><a href="../../README.html">C# Samples for Mech-Eye Industrial 3D Camera</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Util Samples</a></li>
+      <li class="breadcrumb-item active">SetScanningParameters Sample</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="setscanningparameters-sample">
+<h1>SetScanningParameters Sample<a class="headerlink" href="#setscanningparameters-sample" title="Link to this heading"></a></h1>
+<p>With this sample, you can set the parameters in the “3D Parameters”, “2D Parameters”, and “ROI” categories.</p>
+<p>If you have any questions or have anything to share, feel free to post on the <a class="reference external" href="https://community.mech-mind.com/">Mech-Mind Online Community</a>. The community also contains a <a class="reference external" href="https://community.mech-mind.com/c/mech-eye-sdk-development/19">specific category for development with Mech-Eye SDK</a>.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>/*
+With this sample, you can set the parameters in the &quot;3D Parameters&quot;, &quot;2D Parameters&quot;, and &quot;ROI&quot; categories.
+*/
+
+using System;
+using System.Collections.Generic;
+using MMind.Eye;
+
+class SetScanningParameters
+{
+    static int Main()
+    {
+        // List all available cameras and connect to a camera by the displayed index.
+        var camera = new Camera();
+        if (!Utils.FindAndConnect(ref camera))
+            return -1;
+
+        // Obtain the basic information of the connected camera.
+        CameraInfo cameraInfo = new CameraInfo();
+        Utils.ShowError(camera.GetCameraInfo(ref cameraInfo));
+        Utils.PrintCameraInfo(cameraInfo);
+
+        var userSetManager = camera.UserSetManager();
+
+        // Obtain the name of the currently selected user set.
+        var currentUserSet = userSetManager.CurrentUserSet();
+        Console.WriteLine(&quot;Current user set: {0}&quot;, currentUserSet.GetName());
+        var availableParams = new List&lt;string&gt;();
+        Utils.ShowError(currentUserSet.GetAvailableParameterNames(ref availableParams));
+
+        // Set the exposure times for acquiring depth information.
+        if (availableParams.Contains(MMind.Eye.Scanning3DSetting.ExposureCount.Name))
+        {
+            Utils.ShowError(currentUserSet.SetIntValue(MMind.Eye.Scanning3DSetting.ExposureCount.Name, 1));
+            var exposureCount = new int();
+            Utils.ShowError(currentUserSet.GetIntValue(MMind.Eye.Scanning3DSetting.ExposureCount.Name, ref exposureCount));
+            Console.WriteLine(&quot;3D scanning exposure count : {0}.&quot;, exposureCount);
+        }
+        var exposure3DName = MMind.Eye.Scanning3DSetting.ExposureSequence.Name;
+        Utils.ShowError(currentUserSet.SetFloatArrayValue(exposure3DName, new List&lt;double&gt; { 5 }));
+        //Utils.ShowError(currentUserSet.SetFloatArrayValue(exposure3DName, new List&lt;double&gt; { 5, 10 }));
+
+        // Obtain the current exposure times for acquiring depth information for checking.
+        var exposureSequence = new List&lt;double&gt;();
+        Utils.ShowError(currentUserSet.GetFloatArrayValue(exposure3DName, ref exposureSequence));
+        Console.WriteLine(&quot;The 3D scanning exposure multiplier : {0}.&quot;, exposureSequence.Count);
+        for (int i = 0; i &lt; exposureSequence.Count; ++i)
+            Console.WriteLine(&quot;3D scanning exposure time {0} : {1} ms.&quot;, i + 1, exposureSequence[i]);
+
+        // Some models provide exposure group parameters. Use &quot;GroupExposureSelector&quot; to select the
+        // target group, and then set the group exposure time, gain, and power level.
+        if (availableParams.Contains(MMind.Eye.Scanning3DSetting.GroupExposureSelector.Name) &amp;&amp;
+            availableParams.Contains(MMind.Eye.Scanning3DSetting.GroupExposureTime.Name) &amp;&amp;
+            availableParams.Contains(MMind.Eye.Scanning3DSetting.GroupGain.Name) &amp;&amp;
+            availableParams.Contains(MMind.Eye.Scanning3DSetting.GroupDlpPowerLevel.Name))
+        {
+            var groupExposureSelectorName = MMind.Eye.Scanning3DSetting.GroupExposureSelector.Name;
+            var groupExposureTimeName = MMind.Eye.Scanning3DSetting.GroupExposureTime.Name;
+            var groupGainName = MMind.Eye.Scanning3DSetting.GroupGain.Name;
+            var groupDlpPowerLevelName = MMind.Eye.Scanning3DSetting.GroupDlpPowerLevel.Name;
+
+            Utils.ShowError(currentUserSet.SetEnumValue(
+                groupExposureSelectorName,
+                (int)MMind.Eye.Scanning3DSetting.GroupExposureSelector.Value.Exposure1));
+            Utils.ShowError(currentUserSet.SetFloatValue(groupExposureTimeName, 10));
+            Utils.ShowError(currentUserSet.SetFloatValue(groupGainName, 2.0));
+            Utils.ShowError(currentUserSet.SetIntValue(groupDlpPowerLevelName, 80));
+
+            var groupExposureTime = new double();
+            var groupGain = new double();
+            var groupDlpPowerLevel = new int();
+            Utils.ShowError(currentUserSet.GetFloatValue(groupExposureTimeName, ref groupExposureTime));
+            Utils.ShowError(currentUserSet.GetFloatValue(groupGainName, ref groupGain));
+            Utils.ShowError(currentUserSet.GetIntValue(groupDlpPowerLevelName, ref groupDlpPowerLevel));
+            Console.WriteLine(&quot;Group Exposure1: exposure time {0} ms, gain {1} dB, DLP power level {2}.&quot;,
+                groupExposureTime, groupGain, groupDlpPowerLevel);
+
+            Utils.ShowError(currentUserSet.SetEnumValue(
+                groupExposureSelectorName,
+                (int)MMind.Eye.Scanning3DSetting.GroupExposureSelector.Value.Exposure2));
+            Utils.ShowError(currentUserSet.SetFloatValue(groupExposureTimeName, 5));
+            Utils.ShowError(currentUserSet.SetFloatValue(groupGainName, 0.0));
+            Utils.ShowError(currentUserSet.SetIntValue(groupDlpPowerLevelName, 60));
+
+            Utils.ShowError(currentUserSet.GetFloatValue(groupExposureTimeName, ref groupExposureTime));
+            Utils.ShowError(currentUserSet.GetFloatValue(groupGainName, ref groupGain));
+            Utils.ShowError(currentUserSet.GetIntValue(groupDlpPowerLevelName, ref groupDlpPowerLevel));
+            Console.WriteLine(&quot;Group Exposure2: exposure time {0} ms, gain {1} dB, DLP power level {2}.&quot;,
+                groupExposureTime, groupGain, groupDlpPowerLevel);
+        }
+
+        // Set the ROI for the depth map and point cloud, and then obtain the parameter values for
+        // checking.
+        var roi3DName = MMind.Eye.Scanning3DSetting.ROI.Name;
+        var roi = new ROI(0, 0, 500, 500);
+        Utils.ShowError(currentUserSet.SetRoiValue(roi3DName, roi));
+        Utils.ShowError(currentUserSet.GetRoiValue(roi3DName, ref roi));
+        Console.WriteLine(&quot;3D Scanning ROI topLeftX : {0}, topLeftY : {1}, width : {2}, height : {3}&quot;, roi.UpperLeftX, roi.UpperLeftY, roi.Width, roi.Height);
+
+        // Set the exposure mode and exposure time for capturing the 2D image, and then obtain the
+        // parameter values for checking.
+        var exposureModeName = MMind.Eye.Scanning2DSetting.ExposureMode.Name;
+        var exposureTime2DName = MMind.Eye.Scanning2DSetting.ExposureTime.Name;
+        Utils.ShowError(currentUserSet.SetEnumValue(exposureModeName, (int)MMind.Eye.Scanning2DSetting.ExposureMode.Value.Timed));
+        Utils.ShowError(currentUserSet.SetFloatValue(exposureTime2DName, 100));
+
+        // The DEEP and LSR series also provide a &quot;Scan2DPatternRoleExposureMode&quot; parameter for
+        // adjusting the exposure mode for acquiring the 2D images (depth source). Uncomment the
+        // following lines to set this parameter to &quot;Timed&quot;.
+        //var depthSourceExposureModeName = MMind.Eye.Scanning2DSetting.DepthSourceExposureMode.Name;
+        //Utils.ShowError(currentUserSet.SetEnumValue(depthSourceExposureModeName, (int)MMind.Eye.Scanning2DSetting.DepthSourceExposureMode.Value.Timed));
+
+        // You can also use the projector for supplemental light when acquiring the 2D image / 2D images
+        // (depth source).
+        // Models other than the DEEP and LSR series: Uncomment the following lines to set the exposure
+        // mode to &quot;Flash&quot; for supplemental light.
+        //Utils.ShowError(currentUserSet.SetEnumValue(exposureModeName, (int)MMind.Eye.Scanning2DSetting.ExposureMode.Value.Flash));
+
+        // DEEP and LSR series: Uncomment the following lines to set the exposure mode to &quot;Flash&quot; for
+        // supplemental light.
+        //Utils.ShowError(currentUserSet.SetEnumValue(depthSourceExposureModeName, (int)MMind.Eye.Scanning2DSetting.DepthSourceExposureMode.Value.Flash));
+
+        // The following models also provide a &quot;FlashAcquisitionMode&quot; when using the flash exposure
+        // mode: DEEP, DEEP-GL, LSR S/L/XL, LSR S-GL/L-GL/XL-GL, PRO XS/S/M, PRO XS-GL/S-GL/M-GL, NANO, NANO-GL, NANO ULTRA, NANO ULTRA-GL. Uncomment the following lines to set
+        // the &quot;FlashAcquisitionMode&quot; parameter to &quot;Responsive&quot;.
+        //var flashAcquisitionModeName = MMind.Eye.Scanning2DSetting.FlashAcquisitionMode.Name;
+        //Utils.ShowError(currentUserSet.SetEnumValue(flashAcquisitionModeName, (int)MMind.Eye.Scanning2DSetting.FlashAcquisitionMode.Value.Responsive));
+
+        // When using the responsive acquisition mode, you can adjust the exposure time for the flash
+        // exposure mode. Uncomment the following lines to set the exposure time to 20 ms.
+        //var flashExposureTimeName = MMind.Eye.Scanning2DSetting.FlashExposureTime.Name;
+        //Utils.ShowError(currentUserSet.SetFloatValue(flashExposureTimeName, 20));
+
+        //Uncomment the following lines to check the values of the &quot;FlashAcquisitionMode&quot; and &quot;FlashExposureTime&quot; parameters.
+        //var flashAcquisitionMode = new int();
+        //double flashExposureTime = new double();
+        //Utils.ShowError(currentUserSet.GetEnumValue(flashAcquisitionModeName, ref flashAcquisitionMode));
+        //Utils.ShowError(currentUserSet.GetFloatValue(flashExposureTimeName, ref flashExposureTime));
+        //Console.WriteLine(&quot;2D scanning flash acquisition mode : {0}, flash exposure time : {1} ms.&quot;, flashAcquisitionMode, flashExposureTime);
+
+        //Uncomment the following line to set the camera gain when capturing 2D images.
+
+        //For DEEP and LSR series cameras, the camera gain for capturing 2D images(texture) can be
+        //adjusted by setting the &quot;Scan2DGain&quot; parameter.
+
+        //For other camera series, the camera gain for capturing 2D images can be adjusted by
+        //setting the &quot;Scan2DGain&quot; parameter when the exposure mode is set to fixed exposure, auto
+        //exposure, HDR, or flash mode, and the flash acquisition mode is set to
+        //responsive.
+
+        //var scan2dGainName = MMind.Eye.Scanning2DSetting.Gain.Name;
+        //Utils.ShowError(currentUserSet.SetFloatValue(scan2dGainName, 2.0));
+        //double scan2dGain = new double();
+        //Utils.ShowError(currentUserSet.GetFloatValue(scan2dGainName,ref scan2dGain));
+        //Console.WriteLine(&quot;2D image gain: {0} dB.&quot;, scan2dGain);
+
+
+        // The following parameters are only available on some models. Uncomment to set and read values.
+        //var patternRoleGainName = MMind.Eye.Scanning2DSetting.PatternRoleGain.Name;
+        //Utils.ShowError(currentUserSet.SetFloatValue(patternRoleGainName, 2.0));
+        //double patternRoleGain = new double();
+        //Utils.ShowError(currentUserSet.GetFloatValue(patternRoleGainName, ref patternRoleGain));
+        //Console.WriteLine(&quot;2D pattern role gain: {0} dB.&quot;, patternRoleGain);
+        //
+        //var flashGainName = MMind.Eye.Scanning2DSetting.FlashGain.Name;
+        //Utils.ShowError(currentUserSet.SetFloatValue(flashGainName, 2.0));
+        //double flashGain = new double();
+        //Utils.ShowError(currentUserSet.GetFloatValue(flashGainName, ref flashGain));
+        //Console.WriteLine(&quot;2D flash gain: {0} dB.&quot;, flashGain);
+        //
+        //var flashPowerLevelName = MMind.Eye.Scanning2DSetting.FlashPowerLevel.Name;
+        //Utils.ShowError(currentUserSet.SetIntValue(flashPowerLevelName, 80));
+        //int flashPowerLevel = new int();
+        //Utils.ShowError(currentUserSet.GetIntValue(flashPowerLevelName, ref flashPowerLevel));
+        //Console.WriteLine(&quot;2D flash power level: {0} %.&quot;, flashPowerLevel);
+        
+        var exposureMode2D = new int();
+        double scan2DExposureTime = new double();
+        Utils.ShowError(currentUserSet.GetEnumValue(exposureModeName, ref exposureMode2D));
+        Utils.ShowError(currentUserSet.GetFloatValue(exposureTime2DName, ref scan2DExposureTime));
+        Console.WriteLine(&quot;2D scanning exposure mode enum : {0}, exposure time : {1} ms.&quot;, exposureMode2D, scan2DExposureTime);
+
+        // Save all the parameter settings to the currently selected user set.
+        var successMessage = &quot;save the current parameter settings to the selected user set.&quot;;
+        Utils.ShowError(currentUserSet.SaveAllParametersToDevice(), successMessage);
+
+        camera.Disconnect();
+        Console.WriteLine(&quot;Disconnected from the camera successfully.&quot;);
+        Console.WriteLine(&quot;Press any key to exit ...&quot;);
+        Console.ReadKey();
+        return 0;
+    }
+}
+</pre></div>
+</div>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../SetPointCloudProcessingParameters/README.html" class="btn btn-neutral float-left" title="SetPointCloudProcessingParameters Sample" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../../../profiler/README.html" class="btn btn-neutral float-right" title="C# Samples for Mech-Eye 3D Laser Profiler" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

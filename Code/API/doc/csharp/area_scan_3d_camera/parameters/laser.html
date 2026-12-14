@@ -1,0 +1,343 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laser Parameters &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/favicon.ico"/>
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Parameters for UHP-140 Camera" href="uhp.html" />
+    <link rel="prev" title="Projector Parameters" href="projector.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../cpp/index.html">C++ Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">C# Documentation</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">Industrial 3D Camera</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../camera.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../camera_event.html">Camera Event</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../camera_properties.html">Camera Properties</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../frame_2d.html">Frame2D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../frame_3d.html">Frame3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../frame_2d_and_3d.html">Frame2DAnd3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hand_eye_calibration.html">Hand-Eye Calibration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../mapping_2d_to_depth.html">Mapping2DToDepth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../point_cloud_transformation.html">PointCloudTransformation</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="index.html">Industrial 3D Camera Parameters</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="scanning2d.html">2D Scanning Parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scanning3d.html">3D Scanning Parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="point_cloud_processing.html">Point Cloud Processing Parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="projector.html">Projector Parameters</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Laser Parameters</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#namespace-MMind.Eye.LaserSetting"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::LaserSetting</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="uhp.html">Parameters for UHP-140 Camera</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../profiler/index.html">3D Laser Profiler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../samples/README.html">Mech-Eye API C# Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">C# Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Industrial 3D Camera</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Industrial 3D Camera Parameters</a></li>
+      <li class="breadcrumb-item active">Laser Parameters</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="laser-parameters">
+<h1>Laser Parameters<a class="headerlink" href="#laser-parameters" title="Link to this heading"></a></h1>
+<dl class="cs namespace">
+<dt class="sig sig-object cs" id="namespace-MMind.Eye.LaserSetting">
+<span class="target" id="namespace_m_mind_1_1_eye_1_1_laser_setting"></span><em class="property"><span class="pre">namespace</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.LaserSetting</span></span><a class="headerlink" href="#namespace-MMind.Eye.LaserSetting" title="Link to this definition"></a></dt>
+<dd><dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.LaserSetting.FramePartitionCount">
+<span class="target" id="class_m_mind_1_1_eye_1_1_laser_setting_1_1_frame_partition_count"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">FramePartitionCount</span></span><a class="headerlink" href="#class-MMind.Eye.LaserSetting.FramePartitionCount" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.LaserSetting.FramePartitionCount.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_laser_setting_1_1_frame_partition_count_1a8085c32bfd98ff93813f01fc4cb5ca0a"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“LaserFramePartitionCount”</span><a class="headerlink" href="#var-MMind.Eye.LaserSetting.FramePartitionCount.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.LaserSetting.FramePartitionCount.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_laser_setting_1_1_frame_partition_count_1a2e273658891d9152706c272703521af4"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Set</span> <span class="pre">Laser’s</span> <span class="pre">scan</span> <span class="pre">partition</span> <span class="pre">count.</span> <span class="pre">If</span> <span class="pre">the</span> <span class="pre">value</span> <span class="pre">is</span> <span class="pre">more</span> <span class="pre">than</span> <span class="pre">1,</span> <span class="pre">the</span> <span class="pre">scan</span> <span class="pre">from</span> <span class="pre">start</span> <span class="pre">to</span> <span class="pre">end</span> <span class="pre">will</span> <span class="pre">be</span> <span class="pre">partitioned</span> <span class="pre">to</span> <span class="pre">multiple</span> <span class="pre">parts.</span> <span class="pre">It</span> <span class="pre">is</span> <span class="pre">recommended</span> <span class="pre">to</span> <span class="pre">use</span> <span class="pre">multiple</span> <span class="pre">partitions</span> <span class="pre">for</span> <span class="pre">extremely</span> <span class="pre">dark</span> <span class="pre">objects.\n\nNote:</span> <span class="pre">&quot;FramePartitionCount&quot;</span> <span class="pre">is</span> <span class="pre">unavailable</span> <span class="pre">when</span> <span class="pre">&quot;FringeCodingMode&quot;</span> <span class="pre">is</span> <span class="pre">set</span> <span class="pre">to</span> <span class="pre">&quot;Reflective&quot;.”</span><a class="headerlink" href="#var-MMind.Eye.LaserSetting.FramePartitionCount.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.LaserSetting.FramePartitionCount.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_laser_setting_1_1_frame_partition_count_1a1439ff470087b7e2e5aa52aca78ff3b5"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Int</span><a class="headerlink" href="#var-MMind.Eye.LaserSetting.FramePartitionCount.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.LaserSetting.FramePartitionCount.Range">
+<span class="target" id="class_m_mind_1_1_eye_1_1_laser_setting_1_1_frame_partition_count_1ae29c47f87e553dceacbdee7da72de6e1"></span><a class="reference internal" href="../../general/common_types.html#class-MMind.Eye.IntRange" title="C# class: MMind.Eye.IntRange"><span class="pre">IntRange</span></a> <span class="sig-name descname"><span class="pre">Range</span></span> <span class="pre">=</span> <span class="pre">new</span> <span class="pre">IntRange(1,</span> <span class="pre">4)</span><a class="headerlink" href="#var-MMind.Eye.LaserSetting.FramePartitionCount.Range" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.LaserSetting.FramePartitionCount.Unit">
+<span class="target" id="class_m_mind_1_1_eye_1_1_laser_setting_1_1_frame_partition_count_1a1f604dc83efda066dc89190caa2c5dea"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Unit</span></span> <span class="pre">=</span> <span class="pre">“”</span><a class="headerlink" href="#var-MMind.Eye.LaserSetting.FramePartitionCount.Unit" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.LaserSetting.FrameRange">
+<span class="target" id="class_m_mind_1_1_eye_1_1_laser_setting_1_1_frame_range"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">FrameRange</span></span><a class="headerlink" href="#class-MMind.Eye.LaserSetting.FrameRange" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.LaserSetting.FrameRange.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_laser_setting_1_1_frame_range_1adccb39fced95344360d03b67a6b9a630"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“LaserFrameRange”</span><a class="headerlink" href="#var-MMind.Eye.LaserSetting.FrameRange.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.LaserSetting.FrameRange.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_laser_setting_1_1_frame_range_1aeab6ab4f97b47afda0a57029f49a8978"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Modify</span> <span class="pre">the</span> <span class="pre">Laser’s</span> <span class="pre">scan</span> <span class="pre">range.”</span><a class="headerlink" href="#var-MMind.Eye.LaserSetting.FrameRange.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.LaserSetting.FrameRange.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_laser_setting_1_1_frame_range_1abaa22d80d5e77340e1b060990f35ca60"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Range</span><a class="headerlink" href="#var-MMind.Eye.LaserSetting.FrameRange.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.LaserSetting.FrameRange.Range">
+<span class="target" id="class_m_mind_1_1_eye_1_1_laser_setting_1_1_frame_range_1abb961b1ff93feaa993f7e348637b50ff"></span><a class="reference internal" href="../../general/common_types.html#class-MMind.Eye.IntRange" title="C# class: MMind.Eye.IntRange"><span class="pre">IntRange</span></a> <span class="sig-name descname"><span class="pre">Range</span></span> <span class="pre">=</span> <span class="pre">new</span> <span class="pre">IntRange(0,</span> <span class="pre">100)</span><a class="headerlink" href="#var-MMind.Eye.LaserSetting.FrameRange.Range" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.LaserSetting.FringeCodingMode">
+<span class="target" id="class_m_mind_1_1_eye_1_1_laser_setting_1_1_fringe_coding_mode"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">FringeCodingMode</span></span><a class="headerlink" href="#class-MMind.Eye.LaserSetting.FringeCodingMode" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cs enum">
+<dt class="sig sig-object cs" id="enum-MMind.Eye.LaserSetting.FringeCodingMode.Value">
+<span class="target" id="class_m_mind_1_1_eye_1_1_laser_setting_1_1_fringe_coding_mode_1a6305933fc6e08072f12f5e017c640b51"></span><em class="property"><span class="pre">enum</span> </em><span class="sig-name descname"><span class="pre">Value</span></span><a class="headerlink" href="#enum-MMind.Eye.LaserSetting.FringeCodingMode.Value" title="Link to this definition"></a></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.LaserSetting.FringeCodingMode.Value.Fast">
+<span class="target" id="class_m_mind_1_1_eye_1_1_laser_setting_1_1_fringe_coding_mode_1a6305933fc6e08072f12f5e017c640b51ae16b5b7f26f54214445cbe38d72c2828"></span><span class="sig-name descname"><span class="pre">Fast</span></span><a class="headerlink" href="#enumerator-MMind.Eye.LaserSetting.FringeCodingMode.Value.Fast" title="Link to this definition"></a></dt>
+<dd><p>Suitable for non-reflective objects, provides fast acquisition speed, but the depth data quality is lower. </p>
+</dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.LaserSetting.FringeCodingMode.Value.Accurate">
+<span class="target" id="class_m_mind_1_1_eye_1_1_laser_setting_1_1_fringe_coding_mode_1a6305933fc6e08072f12f5e017c640b51a2b1a4a18d200231b2e6c79dbb486f6a5"></span><span class="sig-name descname"><span class="pre">Accurate</span></span><a class="headerlink" href="#enumerator-MMind.Eye.LaserSetting.FringeCodingMode.Value.Accurate" title="Link to this definition"></a></dt>
+<dd><p>Suitable for non-reflective objects, provides high-quality depth data, but the acquisition speed is slower. </p>
+</dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.LaserSetting.FringeCodingMode.Value.Reflective">
+<span class="target" id="class_m_mind_1_1_eye_1_1_laser_setting_1_1_fringe_coding_mode_1a6305933fc6e08072f12f5e017c640b51a3889e081f93c67991c06d95705cee7e6"></span><span class="sig-name descname"><span class="pre">Reflective</span></span><a class="headerlink" href="#enumerator-MMind.Eye.LaserSetting.FringeCodingMode.Value.Reflective" title="Link to this definition"></a></dt>
+<dd><p>Suitable for reflective objects, provides high-quality depth data, but the acquisition speed is slower. </p>
+</dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.LaserSetting.FringeCodingMode.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_laser_setting_1_1_fringe_coding_mode_1a748363b831d28c2414eff11255ae69b2"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“LaserFringeCodingMode”</span><a class="headerlink" href="#var-MMind.Eye.LaserSetting.FringeCodingMode.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.LaserSetting.FringeCodingMode.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_laser_setting_1_1_fringe_coding_mode_1aa4aeae1a02504975a4df36f94d3f89b1"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Select</span> <span class="pre">the</span> <span class="pre">pattern</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">structured</span> <span class="pre">light</span> <span class="pre">to</span> <span class="pre">be</span> <span class="pre">projected.\n\nNote:\n*</span> <span class="pre">When</span> <span class="pre">&quot;Reflective&quot;</span> <span class="pre">is</span> <span class="pre">selected,</span> <span class="pre">the</span> <span class="pre">following</span> <span class="pre">tool</span> <span class="pre">and</span> <span class="pre">parameters</span> <span class="pre">are</span> <span class="pre">unavailable:\n&quot;FramePartitionCount&quot;</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">&quot;MMind.Eye.LaserSetting&quot;</span> <span class="pre">namespace\n**</span> <span class="pre">&quot;FringeMinThreshold&quot;</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">&quot;MMind.Eye.PointCloudProcessingSetting&quot;</span> <span class="pre">namespace.”</span><a class="headerlink" href="#var-MMind.Eye.LaserSetting.FringeCodingMode.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.LaserSetting.FringeCodingMode.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_laser_setting_1_1_fringe_coding_mode_1a1e3e93b2491a5c9906fce991ae3ab968"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Enum</span><a class="headerlink" href="#var-MMind.Eye.LaserSetting.FringeCodingMode.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.LaserSetting.PowerLevel">
+<span class="target" id="class_m_mind_1_1_eye_1_1_laser_setting_1_1_power_level"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">PowerLevel</span></span><a class="headerlink" href="#class-MMind.Eye.LaserSetting.PowerLevel" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.LaserSetting.PowerLevel.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_laser_setting_1_1_power_level_1a2c87dd98da7c06942043cae4e25b2691"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“LaserPowerLevel”</span><a class="headerlink" href="#var-MMind.Eye.LaserSetting.PowerLevel.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.LaserSetting.PowerLevel.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_laser_setting_1_1_power_level_1a6ff4053f496b142641d3e29949bbe11d"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Set</span> <span class="pre">Laser’s</span> <span class="pre">power</span> <span class="pre">level.</span> <span class="pre">High</span> <span class="pre">power</span> <span class="pre">is</span> <span class="pre">often</span> <span class="pre">used</span> <span class="pre">for</span> <span class="pre">scanning</span> <span class="pre">dark</span> <span class="pre">objects.</span> <span class="pre">Low</span> <span class="pre">power</span> <span class="pre">is</span> <span class="pre">often</span> <span class="pre">used</span> <span class="pre">for</span> <span class="pre">scanning</span> <span class="pre">reflective</span> <span class="pre">objects.”</span><a class="headerlink" href="#var-MMind.Eye.LaserSetting.PowerLevel.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.LaserSetting.PowerLevel.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_laser_setting_1_1_power_level_1a94265e5937df340b5125c26aa3e23723"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Int</span><a class="headerlink" href="#var-MMind.Eye.LaserSetting.PowerLevel.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.LaserSetting.PowerLevel.Step">
+<span class="target" id="class_m_mind_1_1_eye_1_1_laser_setting_1_1_power_level_1a24e0b8dbe9fa5d14f0b9ea0ac9563fbc"></span><span class="pre">int</span> <span class="sig-name descname"><span class="pre">Step</span></span> <span class="pre">=</span> <span class="pre">10</span><a class="headerlink" href="#var-MMind.Eye.LaserSetting.PowerLevel.Step" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.LaserSetting.PowerLevel.Range">
+<span class="target" id="class_m_mind_1_1_eye_1_1_laser_setting_1_1_power_level_1ae508ea0abf958c8e1d9e8c727df1a144"></span><a class="reference internal" href="../../general/common_types.html#class-MMind.Eye.IntRange" title="C# class: MMind.Eye.IntRange"><span class="pre">IntRange</span></a> <span class="sig-name descname"><span class="pre">Range</span></span> <span class="pre">=</span> <span class="pre">new</span> <span class="pre">IntRange(50,</span> <span class="pre">100)</span><a class="headerlink" href="#var-MMind.Eye.LaserSetting.PowerLevel.Range" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.LaserSetting.PowerLevel.Unit">
+<span class="target" id="class_m_mind_1_1_eye_1_1_laser_setting_1_1_power_level_1ac578b68c426ee957f2f5c09acf470bba"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Unit</span></span> <span class="pre">=</span> <span class="pre">“%”</span><a class="headerlink" href="#var-MMind.Eye.LaserSetting.PowerLevel.Unit" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.LaserSetting.ProcessingMode">
+<span class="target" id="class_m_mind_1_1_eye_1_1_laser_setting_1_1_processing_mode"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">ProcessingMode</span></span><a class="headerlink" href="#class-MMind.Eye.LaserSetting.ProcessingMode" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cs enum">
+<dt class="sig sig-object cs" id="enum-MMind.Eye.LaserSetting.ProcessingMode.Value">
+<span class="target" id="class_m_mind_1_1_eye_1_1_laser_setting_1_1_processing_mode_1a4b9858614ea3288fe5e9cb0bbb505044"></span><em class="property"><span class="pre">enum</span> </em><span class="sig-name descname"><span class="pre">Value</span></span><a class="headerlink" href="#enum-MMind.Eye.LaserSetting.ProcessingMode.Value" title="Link to this definition"></a></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.LaserSetting.ProcessingMode.Value.Faster">
+<span class="target" id="class_m_mind_1_1_eye_1_1_laser_setting_1_1_processing_mode_1a4b9858614ea3288fe5e9cb0bbb505044a7d53af1a02a4db5533a4a6e07a7b438d"></span><span class="sig-name descname"><span class="pre">Faster</span></span><a class="headerlink" href="#enumerator-MMind.Eye.LaserSetting.ProcessingMode.Value.Faster" title="Link to this definition"></a></dt>
+<dd><p>Provides faster processing speed, but the depth data might have missing points. Suitable for scenarios with relatively simple reflective conditions. </p>
+</dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.LaserSetting.ProcessingMode.Value.MoreComplete">
+<span class="target" id="class_m_mind_1_1_eye_1_1_laser_setting_1_1_processing_mode_1a4b9858614ea3288fe5e9cb0bbb505044a9f57253c5a4d355cb6f69afd451efb95"></span><span class="sig-name descname"><span class="pre">MoreComplete</span></span><a class="headerlink" href="#enumerator-MMind.Eye.LaserSetting.ProcessingMode.Value.MoreComplete" title="Link to this definition"></a></dt>
+<dd><p>Provides more complete depth data, but the processing speed is slower. Suitable for scenarios with complex reflective conditions, such as a bin whose walls often cause interreflection. </p>
+</dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.LaserSetting.ProcessingMode.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_laser_setting_1_1_processing_mode_1a2317607500c00749fbefacb51c7587c9"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“LaserProcessingMode”</span><a class="headerlink" href="#var-MMind.Eye.LaserSetting.ProcessingMode.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.LaserSetting.ProcessingMode.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_laser_setting_1_1_processing_mode_1af7447d64315e1fc403019159c3f29641"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Select</span> <span class="pre">the</span> <span class="pre">data</span> <span class="pre">processing</span> <span class="pre">mode</span> <span class="pre">for</span> <span class="pre">the</span> <span class="pre">&quot;Reflective&quot;</span> <span class="pre">fringe</span> <span class="pre">coding</span> <span class="pre">mode.\n\n*</span> <span class="pre">Faster:</span> <span class="pre">provides</span> <span class="pre">faster</span> <span class="pre">processing</span> <span class="pre">speed,</span> <span class="pre">but</span> <span class="pre">the</span> <span class="pre">depth</span> <span class="pre">data</span> <span class="pre">might</span> <span class="pre">have</span> <span class="pre">missing</span> <span class="pre">points.</span> <span class="pre">Suitable</span> <span class="pre">for</span> <span class="pre">scenarios</span> <span class="pre">with</span> <span class="pre">relatively</span> <span class="pre">simple</span> <span class="pre">reflective</span> <span class="pre">conditions.\n*</span> <span class="pre">More</span> <span class="pre">Complete:</span> <span class="pre">provides</span> <span class="pre">more</span> <span class="pre">complete</span> <span class="pre">depth</span> <span class="pre">data,</span> <span class="pre">but</span> <span class="pre">the</span> <span class="pre">processing</span> <span class="pre">speed</span> <span class="pre">is</span> <span class="pre">slower.</span> <span class="pre">Suitable</span> <span class="pre">for</span> <span class="pre">scenarios</span> <span class="pre">with</span> <span class="pre">complex</span> <span class="pre">reflective</span> <span class="pre">conditions,</span> <span class="pre">such</span> <span class="pre">as</span> <span class="pre">a</span> <span class="pre">bin</span> <span class="pre">whose</span> <span class="pre">walls</span> <span class="pre">often</span> <span class="pre">cause</span> <span class="pre">interreflection.”</span><a class="headerlink" href="#var-MMind.Eye.LaserSetting.ProcessingMode.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.LaserSetting.ProcessingMode.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_laser_setting_1_1_processing_mode_1a703f65fc12ba06b0372a85ffb7f728ed"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Enum</span><a class="headerlink" href="#var-MMind.Eye.LaserSetting.ProcessingMode.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="projector.html" class="btn btn-neutral float-left" title="Projector Parameters" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="uhp.html" class="btn btn-neutral float-right" title="Parameters for UHP-140 Camera" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

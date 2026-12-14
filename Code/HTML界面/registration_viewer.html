@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HALCON 配准 · 3D 位姿查看器</title>
+<link rel="stylesheet" href="css/registration_viewer.css">
+</head>
+<body><div class="app" id="appShell">
+<header><div><h1>3D 位姿查看器</h1></div></header>
+<nav aria-label="点云目标检测工作流程">
+<button class="workflow-tab" data-stage="capture">1 · 数据采集</button>
+<button class="workflow-tab" data-stage="stitch">2 · 数据拼接</button>
+<button class="workflow-tab" data-stage="dataset" style="display: none;">3 · 数据集</button><button class="workflow-tab" data-stage="training">3 · 模型训练</button><button class="workflow-tab active" data-stage="detection">4 · 2D 检测</button><button class="workflow-tab" data-stage="crop">5 · 点云裁剪</button><button class="workflow-tab" data-stage="registration">6 · 3D 配准</button>
+</nav>
+<aside id="registrationSidebar" aria-label="3D 配准控制面板">
+<div class="sidebar-header"><button id="toggleRegistrationSidebar" type="button" aria-controls="registrationSidebarContent" aria-expanded="true" title="收起配准侧栏" aria-label="收起配准侧栏"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button><strong>配准控制面板</strong></div>
+<div id="registrationSidebarRail" hidden aria-label="展开并定位配准功能"></div>
+<div id="registrationSidebarContent">
+<section id="sidebarMatching" class="section flow-card" data-registration-only>
+<h3>自动 HALCON 3D 匹配</h3>
+<label class="filebutton">选择 / 更换模板目录<input id="registrationTemplates" type="file" webkitdirectory directory multiple hidden></label>
+<div class="hint">目录结构：类别/类别.ply + 类别/geo_center.json。按类别匹配可同时加载多个模板；也可指定一个模板用于所有裁剪点云。</div>
+<div id="registrationTemplateStatus" class="hint">尚未选择模板目录</div>
+<div id="templateCacheStatus" class="hint">模板只需选择一次，将在此浏览器本地缓存。</div>
+<label class="row" for="registrationTemplateMode">模板使用方式<select id="registrationTemplateMode"><option value="category">按裁剪类别自动匹配模板</option><option value="shared">选一个模板用于全部工件</option></select></label>
+<label id="sharedTemplateRow" class="row" for="registrationSharedTemplate" hidden>共用模板<select id="registrationSharedTemplate"></select></label>
+<label class="row"><input id="registrationAutomatic" type="checkbox" checked>模板和裁剪结果就绪后自动匹配</label>
+<div class="buttons"><button id="registrationConnect">连接本机服务</button><button id="runRegistration" disabled>运行 3D 匹配</button></div>
+<div id="registrationStatus" class="status" role="status" style="margin-top:8px">先完成点云裁剪，再选择模板目录。</div>
+<div id="registrationSummary" class="hint"></div>
+<button id="downloadRegistration" disabled style="margin-top:8px">下载原始 HALCON 结果包</button>
+</section>
+<section id="sidebarProject" class="section flow-card" data-registration-only><h3>当前配准工程</h3><div class="buttons"><button id="exportRegistrationProject">一键导出当前工程</button><label class="filebutton">导入配准工程<input id="importRegistrationProject" type="file" accept=".zip,application/zip" hidden></label></div><div class="hint">保存全部最新位姿（含手动调整）、完整裁剪点云、配准模板、原始点云及当前视图。导入导出均在本机浏览器完成。</div><div id="registrationProjectStatus" class="hint" role="status"></div></section>
+<div id="sidebarParts" class="section" data-registration-only><h2>工件筛选</h2><select id="part"></select><div class="hint">工件列表从配准结果动态生成。</div></div>
+<div id="sidebarCamera" class="section"><h2>视角</h2><div class="buttons"><button data-view="iso">等轴测</button><button data-view="top">俯视</button><button data-view="front">正视</button><button id="fit">适配当前</button></div><div class="hint">左键轨迹球旋转 · 滚轮以鼠标位置平滑缩放 · 右键 / Shift 拖动平移 · 双击复位</div></div>
+<div id="sidebarAxes" class="section" data-registration-only><h2>位姿显示</h2>
+<label class="row"><input id="showAxes" type="checkbox" checked>几何中心 3D 位姿箭头</label>
+<label class="row"><input id="showRings" type="checkbox">红 / 绿 / 蓝旋转环</label>
+<label class="row"><input id="axesOnTop" type="checkbox" checked>坐标轴置顶，避免点云遮挡</label>
+<div class="hint">坐标轴长度 <span class="value" id="axisValue">45 mm</span></div><input id="axisLength" class="slider" type="range" min="10" max="80" value="25" aria-label="坐标轴长度">
+<div class="hint">选中工件卡片后，Ctrl + 左键拖坐标轴平移，拖旋转环旋转；当前轴或环变黄色。旋转前请勾选旋转环。</div></div>
+<div id="sidebarLayers" class="section" data-registration-only><h2>点云图层</h2>
+<label class="row"><input id="showScene" type="checkbox" checked>裁剪场景点云（各工件不同颜色）</label>
+<label class="row"><input id="showModel" type="checkbox" checked>配准模板（浅橙色）</label>
+<label class="row"><input id="showGlobal" type="checkbox">场景原点坐标轴</label>
+<label class="row"><input id="showLabels" type="checkbox">工件名称标注</label>
+<div class="hint">点大小 <span class="value" id="pointValue">1 px</span></div><input id="pointSize" class="slider" type="range" min="1" max="6" value="1" step="0.5" aria-label="点大小">
+</div>
+<div id="sidebarRaw" class="section" data-registration-only><h2>未裁剪原始点云</h2>
+<input id="rawFiles" type="file" accept=".ply,application/octet-stream" multiple hidden>
+<button id="loadRaw">加载原始 PLY…</button>
+<div class="hint">自动复用“点云裁剪”页选中的原始 PLY，切换流程无需重复加载；此按钮用于手动替换显示点云。</div>
+<label class="row"><input id="showRaw" type="checkbox" checked>显示原始点云</label>
+<label class="row" for="rawUnits">PLY 坐标单位<select id="rawUnits" style="width:auto;margin-left:auto"><option value="m" selected>米（m）</option><option value="mm">毫米（mm）</option></select></label>
+<div id="rawStatus" class="hint">支持二进制 / ASCII PLY 的 XYZ 顶点；文件仅在本地浏览器读取。</div>
+<div id="rawList"></div>
+</div>
+<div id="sidebarPose" class="section" data-registration-only><h2>当前位姿</h2><div id="details" class="card"></div><button id="copyPose">复制选中位姿 JSON</button><div id="copyStatus" class="hint" role="status"></div>
+<div class="buttons" style="margin-top:8px"><button id="undoPoseEdit" disabled>撤销位姿调整</button><button id="resetPoseEdit" disabled>恢复原始配准位姿</button></div><div id="poseEditStatus" class="hint" role="status">Ctrl + 左键拖黄色轴/环调整选中工件；Esc 取消本次拖拽。</div>
+<div class="buttons" style="margin-top:8px"><button id="exportAllPoses" disabled>导出全部位姿 CSV</button><button id="exportSelectedPose" disabled>导出选中位姿 CSV</button></div>
+<div class="hint">导出几何中心 → 场景位姿：位置 mm，四元数 qw,qx,qy,qz，固定轴 XYZ 欧拉角（度），附配准质量指标。</div>
+<div id="exportPoseStatus" class="hint" role="status"></div></div>
+<details id="sidebarQuality" class="section" data-registration-only open><summary>配准质量 · 点击工件卡片查看</summary><div id="cards"></div></details>
+<div class="hint" data-registration-only>平移数值单位 mm，四元数顺序 qw,qx,qy,qz。场景是拼接首相机坐标系，不是机器人坐标系。</div>
+</div></aside>
+<main id="registrationView" hidden><canvas id="gl" aria-label="配准点云和三维位姿视图"></canvas><div id="labels"></div><div class="legend"><b style="color:#ff3434">X</b><b style="color:#35ff65">Y</b><b style="color:#5088ff">Z</b>几何中心坐标系</div><div class="title" id="viewTitle"></div><div id="error"></div></main>
+<main id="flowView" class="flow"><div id="flowContent" class="flow-wrap"></div></main>
+<footer id="footer">离线 3D 查看器 · 位姿为 HALCON 配准候选，质量状态以报告为准。</footer>
+</div>
+<script id="viewer-data" type="application/json">{"halcon":"—","frame":"未加载配准结果","parts":[],"center":[0,0,0],"extent":[1,1,1],"axis_length":0.025}</script>
+<script src="js/pose_editing.js"></script>
+<script src="js/registration_viewer.js"></script>
+<script src="js/sidebar_layout.js"></script>
+<script src="js/camera_capture.js"></script>
+<script src="js/stitch_workflow.js"></script>
+<script src="js/workflow.js"></script>
+<script src="js/project_archive.js"></script>
+<script src="js/registration_project.js"></script>
+<script src="js/training_workflow.js"></script>
+</body></html>

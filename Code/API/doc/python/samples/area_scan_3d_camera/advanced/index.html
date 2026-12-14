@@ -1,0 +1,1343 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Advanced Samples &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../../../_static/favicon.ico"/>
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="Basic Samples" href="../basic/index.html" />
+    <link rel="prev" title="Python Samples for Mech-Eye Industrial 3D Camera" href="../README.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../../cpp/index.html">C++ Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../csharp/index.html">C# Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../index.html">Python Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../area_scan_3d_camera/index.html">Industrial 3D Camera</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../profiler/index.html">3D Laser Profiler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../README.html">Mech-Eye API Python Samples</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../README.html">Python Samples for Mech-Eye Industrial 3D Camera</a><ul class="current">
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Advanced Samples</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#capture-depth-source-2d-image-py">capture_depth_source_2d_image.py</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#capture-periodically-py">capture_periodically.py</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#capture-stereo-2d-images-py">capture_stereo_2d_images.py</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#convert-depth-map-to-point-cloud-py">convert_depth_map_to_point_cloud.py</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#mapping-2d-image-to-depth-map-py">mapping_2d_image_to_depth_map.py</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#multiple-cameras-capture-sequentially-py">multiple_cameras_capture_sequentially.py</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#multiple-cameras-capture-simultaneously-py">multiple_cameras_capture_simultaneously.py</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#register-camera-event-py">register_camera_event.py</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#render-depth-map-py">render_depth_map.py</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#set-parameters-of-laser-cameras-py">set_parameters_of_laser_cameras.py</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#set-parameters-of-uhp-cameras-py">set_parameters_of_uhp_cameras.py</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#transform-point-cloud-py">transform_point_cloud.py</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#warm-up-py">warm_up.py</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="../basic/index.html">Basic Samples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../calibration/index.html">Calibration Samples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../util/index.html">Util Samples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../README.html#sample-list">Sample List</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../README.html#run-the-samples">Run the Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../profiler/README.html">Python Samples for Mech-Eye 3D Laser Profiler</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Python Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../../README.html">Mech-Eye API Python Samples</a></li>
+          <li class="breadcrumb-item"><a href="../README.html">Python Samples for Mech-Eye Industrial 3D Camera</a></li>
+      <li class="breadcrumb-item active">Advanced Samples</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="advanced-samples">
+<h1>Advanced Samples<a class="headerlink" href="#advanced-samples" title="Link to this heading"></a></h1>
+<section id="capture-depth-source-2d-image-py">
+<h2>capture_depth_source_2d_image.py<a class="headerlink" href="#capture-depth-source-2d-image-py" title="Link to this heading"></a></h2>
+<blockquote>
+<div><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># With this sample, you can obtain and save the depth-source 2D image.</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">cv2</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.shared</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.area_scan_3d_camera</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.area_scan_3d_camera_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">find_and_connect</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">CaptureDepthSource2DImage</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">camera</span> <span class="o">=</span> <span class="n">Camera</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">capture_depth_source_2d_image</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">frame_2d</span> <span class="o">=</span> <span class="n">Frame2D</span><span class="p">()</span>
+        <span class="n">error</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">capture_depth_source_2d</span><span class="p">(</span><span class="n">frame_2d</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">error</span><span class="o">.</span><span class="n">is_ok</span><span class="p">():</span>
+            <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+            <span class="k">return</span>
+
+        <span class="k">if</span> <span class="n">frame_2d</span><span class="o">.</span><span class="n">color_type</span><span class="p">()</span> <span class="o">==</span> <span class="n">ColorTypeOf2DCamera_Monochrome</span><span class="p">:</span>
+            <span class="n">image_2d</span> <span class="o">=</span> <span class="n">frame_2d</span><span class="o">.</span><span class="n">get_gray_scale_image</span><span class="p">()</span>
+            <span class="n">file_name</span> <span class="o">=</span> <span class="s2">&quot;DepthSourceGrayScale2DImage.png&quot;</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Capture and save the depth-source gray scale 2D image: </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">file_name</span><span class="p">))</span>
+        <span class="k">elif</span> <span class="n">frame_2d</span><span class="o">.</span><span class="n">color_type</span><span class="p">()</span> <span class="o">==</span> <span class="n">ColorTypeOf2DCamera_Color</span><span class="p">:</span>
+            <span class="n">image_2d</span> <span class="o">=</span> <span class="n">frame_2d</span><span class="o">.</span><span class="n">get_color_image</span><span class="p">()</span>
+            <span class="n">file_name</span> <span class="o">=</span> <span class="s2">&quot;DepthSourceColor2DImage.png&quot;</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Capture and save the depth-source color 2D image: </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">file_name</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;The acquired depth-source 2D image has an unsupported color type.&quot;</span><span class="p">)</span>
+            <span class="k">return</span>
+
+        <span class="n">cv2</span><span class="o">.</span><span class="n">imwrite</span><span class="p">(</span><span class="n">file_name</span><span class="p">,</span> <span class="n">image_2d</span><span class="o">.</span><span class="n">data</span><span class="p">())</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">find_and_connect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">capture_depth_source_2d_image</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">disconnect</span><span class="p">()</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Disconnected from the camera successfully.&quot;</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">CaptureDepthSource2DImage</span><span class="p">()</span>
+    <span class="n">a</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="capture-periodically-py">
+<h2>capture_periodically.py<a class="headerlink" href="#capture-periodically-py" title="Link to this heading"></a></h2>
+<blockquote>
+<div><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># With this sample, you can obtain and save 2D images, depth maps and point clouds</span>
+<span class="c1"># periodically for the specified duration from a camera.</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">cv2</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.shared</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.area_scan_3d_camera</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.area_scan_3d_camera_utils</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+
+<span class="c1"># Set the camera capture interval to 10 seconds and the total duration of image capturing to 5 minutes.</span>
+<span class="n">capture_time</span> <span class="o">=</span> <span class="mi">5</span>  <span class="c1"># minutes</span>
+<span class="n">capture_period</span> <span class="o">=</span> <span class="mi">10</span>  <span class="c1"># seconds</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">CapturePeriodically</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">camera</span> <span class="o">=</span> <span class="n">Camera</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">capture_timed_and_periodically</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">frame_all_2d_3d</span> <span class="o">=</span> <span class="n">Frame2DAnd3D</span><span class="p">()</span>
+        <span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+        <span class="n">capture_count</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="c1"># Perform image capturing periodically according to the set interval for the set total duration.</span>
+        <span class="k">while</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span> <span class="o">&lt;</span> <span class="n">capture_time</span> <span class="o">*</span> <span class="mi">60</span><span class="p">:</span>
+            <span class="n">before</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Start capturing.&quot;</span><span class="p">)</span>
+
+            <span class="n">status</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">capture_2d_and_3d</span><span class="p">(</span><span class="n">frame_all_2d_3d</span><span class="p">)</span>
+            <span class="n">show_error</span><span class="p">(</span><span class="n">status</span><span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">status</span><span class="o">.</span><span class="n">is_ok</span><span class="p">():</span>
+                <span class="k">return</span>
+            <span class="n">capture_count</span> <span class="o">=</span> <span class="n">capture_count</span> <span class="o">+</span> <span class="mi">1</span>
+
+            <span class="c1"># Save the obtained data with the set filenames.</span>
+            <span class="n">color_map</span> <span class="o">=</span> <span class="n">frame_all_2d_3d</span><span class="o">.</span><span class="n">frame_2d</span><span class="p">()</span><span class="o">.</span><span class="n">get_color_image</span><span class="p">()</span>
+            <span class="n">color_file</span> <span class="o">=</span> <span class="s2">&quot;2DImage_&quot;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">capture_count</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&quot;.png&quot;</span>
+            <span class="n">cv2</span><span class="o">.</span><span class="n">imwrite</span><span class="p">(</span><span class="n">color_file</span><span class="p">,</span> <span class="n">color_map</span><span class="o">.</span><span class="n">data</span><span class="p">())</span>
+
+            <span class="n">depth_map</span> <span class="o">=</span> <span class="n">frame_all_2d_3d</span><span class="o">.</span><span class="n">frame_3d</span><span class="p">()</span><span class="o">.</span><span class="n">get_depth_map</span><span class="p">()</span>
+            <span class="n">depth_file</span> <span class="o">=</span> <span class="s2">&quot;DepthMap_&quot;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">capture_count</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&quot;.tiff&quot;</span>
+            <span class="n">cv2</span><span class="o">.</span><span class="n">imwrite</span><span class="p">(</span><span class="n">depth_file</span><span class="p">,</span> <span class="n">depth_map</span><span class="o">.</span><span class="n">data</span><span class="p">())</span>
+
+            <span class="n">point_cloud_file</span> <span class="o">=</span> <span class="s2">&quot;TexturedPointCloud_&quot;</span> <span class="o">+</span> \
+                <span class="nb">str</span><span class="p">(</span><span class="n">capture_count</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&quot;.ply&quot;</span>
+            <span class="n">show_error</span><span class="p">(</span><span class="n">frame_all_2d_3d</span><span class="o">.</span><span class="n">save_textured_point_cloud</span><span class="p">(</span>
+                <span class="n">FileFormat_PLY</span><span class="p">,</span> <span class="n">point_cloud_file</span><span class="p">))</span>
+
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Paused capturing.&quot;</span><span class="p">)</span>
+
+            <span class="n">after</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+            <span class="n">time_used</span> <span class="o">=</span> <span class="n">after</span> <span class="o">-</span> <span class="n">before</span>
+            <span class="k">if</span> <span class="n">time_used</span> <span class="o">&lt;</span> <span class="n">capture_period</span><span class="p">:</span>
+                <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="n">capture_period</span> <span class="o">-</span> <span class="n">time_used</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span>
+                    <span class="s2">&quot;The actual capture time is longer than the set capture interval. Please increase the capture interval.&quot;</span><span class="p">)</span>
+
+            <span class="n">time_remaining</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">capture_time</span> <span class="o">*</span> <span class="mi">60</span> <span class="o">-</span> <span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span><span class="p">))</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Remaining time: </span><span class="si">{0}</span><span class="s2"> minutes </span><span class="si">{1}</span><span class="s2"> seconds&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+                <span class="nb">int</span><span class="p">(</span><span class="n">time_remaining</span> <span class="o">/</span> <span class="mi">60</span><span class="p">),</span> <span class="n">time_remaining</span> <span class="o">%</span> <span class="mi">60</span><span class="p">))</span>
+
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Capturing for </span><span class="si">{}</span><span class="s2"> minutes is completed.&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">capture_time</span><span class="p">))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">find_and_connect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="p">):</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">confirm_capture_3d</span><span class="p">():</span>
+                <span class="k">return</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">capture_timed_and_periodically</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">disconnect</span><span class="p">()</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Disconnected from the camera successfully.&quot;</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">CapturePeriodically</span><span class="p">()</span>
+    <span class="n">a</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="capture-stereo-2d-images-py">
+<h2>capture_stereo_2d_images.py<a class="headerlink" href="#capture-stereo-2d-images-py" title="Link to this heading"></a></h2>
+<blockquote>
+<div><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># With this sample, you can obtain and save the stereo 2D images.</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">cv2</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.shared</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.area_scan_3d_camera</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.area_scan_3d_camera_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">find_and_connect</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">CaptureStereo2DImages</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">camera</span> <span class="o">=</span> <span class="n">Camera</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">capture_stereo_2d_images</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">stereo_left</span> <span class="o">=</span> <span class="n">Frame2D</span><span class="p">()</span>
+        <span class="n">stereo_right</span> <span class="o">=</span> <span class="n">Frame2D</span><span class="p">()</span>
+        <span class="n">error</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">capture_stereo_2d</span><span class="p">(</span><span class="n">stereo_left</span><span class="p">,</span> <span class="n">stereo_right</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">error</span><span class="o">.</span><span class="n">is_ok</span><span class="p">():</span>
+            <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+            <span class="k">return</span>
+        <span class="k">if</span> <span class="n">stereo_left</span><span class="o">.</span><span class="n">color_type</span><span class="p">()</span> <span class="o">==</span> <span class="n">ColorTypeOf2DCamera_Monochrome</span><span class="p">:</span>
+            <span class="n">image_left</span> <span class="o">=</span> <span class="n">stereo_left</span><span class="o">.</span><span class="n">get_gray_scale_image</span><span class="p">()</span>
+            <span class="n">image_right</span> <span class="o">=</span> <span class="n">stereo_right</span><span class="o">.</span><span class="n">get_gray_scale_image</span><span class="p">()</span>
+        <span class="k">elif</span> <span class="n">stereo_right</span><span class="o">.</span><span class="n">color_type</span><span class="p">()</span> <span class="o">==</span> <span class="n">ColorTypeOf2DCamera_Color</span><span class="p">:</span>
+            <span class="n">image_left</span> <span class="o">=</span> <span class="n">stereo_left</span><span class="o">.</span><span class="n">get_color_image</span><span class="p">()</span>
+            <span class="n">image_right</span> <span class="o">=</span> <span class="n">stereo_right</span><span class="o">.</span><span class="n">get_color_image</span><span class="p">()</span>
+
+        <span class="n">image_file_left</span> <span class="o">=</span> <span class="s2">&quot;stereo2D_left.png&quot;</span>
+        <span class="n">image_file_right</span> <span class="o">=</span> <span class="s2">&quot;stereo2D_right.png&quot;</span>
+        <span class="c1"># cv2.imshow(image_file_left, image_left.data())</span>
+        <span class="c1"># cv2.imshow(image_file_right, image_right.data())</span>
+        <span class="n">cv2</span><span class="o">.</span><span class="n">waitKey</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+
+        <span class="n">cv2</span><span class="o">.</span><span class="n">imwrite</span><span class="p">(</span><span class="n">image_file_left</span><span class="p">,</span> <span class="n">image_left</span><span class="o">.</span><span class="n">data</span><span class="p">())</span>
+        <span class="n">cv2</span><span class="o">.</span><span class="n">imwrite</span><span class="p">(</span><span class="n">image_file_right</span><span class="p">,</span> <span class="n">image_right</span><span class="o">.</span><span class="n">data</span><span class="p">())</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Capture and save the stereo 2D images: </span><span class="si">{}</span><span class="s2"> and </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+            <span class="n">image_file_left</span><span class="p">,</span> <span class="n">image_file_right</span><span class="p">))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">find_and_connect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">capture_stereo_2d_images</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">disconnect</span><span class="p">()</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Disconnected from the camera successfully.&quot;</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">CaptureStereo2DImages</span><span class="p">()</span>
+    <span class="n">a</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="convert-depth-map-to-point-cloud-py">
+<h2>convert_depth_map_to_point_cloud.py<a class="headerlink" href="#convert-depth-map-to-point-cloud-py" title="Link to this heading"></a></h2>
+<blockquote>
+<div><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># With this sample, you can generate a point cloud from the depth map and save the point cloud.</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.shared</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.area_scan_3d_camera</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.area_scan_3d_camera_utils</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">ConvertDepthMapToPointCloud</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">camera</span> <span class="o">=</span> <span class="n">Camera</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">convert_depth_map_to_point_cloud</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">depth</span><span class="p">:</span> <span class="n">DepthMap</span><span class="p">,</span> <span class="n">intrinsics</span><span class="p">:</span> <span class="n">CameraIntrinsics</span><span class="p">,</span> <span class="n">xyz</span><span class="p">:</span> <span class="n">UntexturedPointCloud</span><span class="p">):</span>
+        <span class="n">xyz</span><span class="o">.</span><span class="n">resize</span><span class="p">(</span><span class="n">depth</span><span class="o">.</span><span class="n">width</span><span class="p">(),</span> <span class="n">depth</span><span class="o">.</span><span class="n">height</span><span class="p">())</span>
+
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">depth</span><span class="o">.</span><span class="n">width</span><span class="p">()</span> <span class="o">*</span> <span class="n">depth</span><span class="o">.</span><span class="n">height</span><span class="p">()):</span>
+            <span class="n">row</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">i</span> <span class="o">/</span> <span class="n">depth</span><span class="o">.</span><span class="n">width</span><span class="p">())</span>
+            <span class="n">col</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">i</span> <span class="o">-</span> <span class="n">row</span> <span class="o">*</span> <span class="n">depth</span><span class="o">.</span><span class="n">width</span><span class="p">())</span>
+            <span class="n">xyz</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">z</span> <span class="o">=</span> <span class="n">depth</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">z</span>
+            <span class="n">xyz</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="nb">float</span><span class="p">((</span><span class="n">col</span> <span class="o">-</span> <span class="n">intrinsics</span><span class="o">.</span><span class="n">depth</span><span class="o">.</span><span class="n">camera_matrix</span><span class="o">.</span><span class="n">cx</span><span class="p">)</span>
+                             <span class="o">*</span> <span class="n">depth</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">z</span> <span class="o">/</span> <span class="n">intrinsics</span><span class="o">.</span><span class="n">depth</span><span class="o">.</span><span class="n">camera_matrix</span><span class="o">.</span><span class="n">fx</span><span class="p">)</span>
+            <span class="n">xyz</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">y</span> <span class="o">=</span> <span class="nb">float</span><span class="p">((</span><span class="n">row</span> <span class="o">-</span> <span class="n">intrinsics</span><span class="o">.</span><span class="n">depth</span><span class="o">.</span><span class="n">camera_matrix</span><span class="o">.</span><span class="n">cy</span><span class="p">)</span>
+                             <span class="o">*</span> <span class="n">depth</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">z</span> <span class="o">/</span> <span class="n">intrinsics</span><span class="o">.</span><span class="n">depth</span><span class="o">.</span><span class="n">camera_matrix</span><span class="o">.</span><span class="n">fy</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">capture_cloud_from_depth</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+
+        <span class="n">camera_info</span> <span class="o">=</span> <span class="n">CameraInfo</span><span class="p">()</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">get_camera_info</span><span class="p">(</span><span class="n">camera_info</span><span class="p">))</span>
+        <span class="n">print_camera_info</span><span class="p">(</span><span class="n">camera_info</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">confirm_capture_3d</span><span class="p">():</span>
+            <span class="k">return</span>
+
+        <span class="n">frame3d</span> <span class="o">=</span> <span class="n">Frame3D</span><span class="p">()</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">capture_3d</span><span class="p">(</span><span class="n">frame3d</span><span class="p">))</span>
+        <span class="n">depth</span> <span class="o">=</span> <span class="n">frame3d</span><span class="o">.</span><span class="n">get_depth_map</span><span class="p">()</span>
+        <span class="n">intrinsics</span> <span class="o">=</span> <span class="n">CameraIntrinsics</span><span class="p">()</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">get_camera_intrinsics</span><span class="p">(</span><span class="n">intrinsics</span><span class="p">))</span>
+
+        <span class="n">point_cloud</span> <span class="o">=</span> <span class="n">UntexturedPointCloud</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">convert_depth_map_to_point_cloud</span><span class="p">(</span><span class="n">depth</span><span class="p">,</span> <span class="n">intrinsics</span><span class="p">,</span> <span class="n">point_cloud</span><span class="p">)</span>
+        <span class="n">point_cloud_file</span> <span class="o">=</span> <span class="s2">&quot;UntexturedPointCloud.ply&quot;</span>
+        <span class="n">Frame3D</span><span class="o">.</span><span class="n">save_point_cloud</span><span class="p">(</span><span class="n">point_cloud</span><span class="p">,</span> <span class="n">FileFormat_PLY</span><span class="p">,</span> <span class="n">point_cloud_file</span><span class="p">)</span>
+
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;The point cloud contains:&quot;</span><span class="p">,</span> <span class="n">point_cloud</span><span class="o">.</span><span class="n">width</span><span class="p">()</span>
+              <span class="o">*</span> <span class="n">point_cloud</span><span class="o">.</span><span class="n">height</span><span class="p">(),</span> <span class="s2">&quot;data points.&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Save the point cloud to file:&quot;</span><span class="p">,</span> <span class="n">point_cloud_file</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">find_and_connect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">capture_cloud_from_depth</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">disconnect</span><span class="p">()</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Disconnected from the camera successfully.&quot;</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">ConvertDepthMapToPointCloud</span><span class="p">()</span>
+    <span class="n">a</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="mapping-2d-image-to-depth-map-py">
+<h2>mapping_2d_image_to_depth_map.py<a class="headerlink" href="#mapping-2d-image-to-depth-map-py" title="Link to this heading"></a></h2>
+<blockquote>
+<div><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># With this sample, you can generate untextured and textured point clouds from a masked 2D image and a depth map.</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.shared</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.area_scan_3d_camera</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.area_scan_3d_camera_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">find_and_connect</span><span class="p">,</span> <span class="n">confirm_capture_3d</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Mapping2DImageToDepthMap</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">camera</span> <span class="o">=</span> <span class="n">Camera</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">contains</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">row</span><span class="p">,</span> <span class="n">col</span><span class="p">,</span> <span class="n">roi</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">roi</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">row</span> <span class="o">&lt;=</span> <span class="n">roi</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">roi</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="ow">and</span> <span class="n">roi</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">col</span> <span class="o">&lt;=</span> <span class="n">roi</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">roi</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">generate_texture_mask</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">Color2DImage</span><span class="p">,</span> <span class="n">roi1</span><span class="p">:</span> <span class="n">ROI</span><span class="p">,</span> <span class="n">roi2</span><span class="p">:</span> <span class="n">ROI</span><span class="p">):</span>
+        <span class="n">mask</span> <span class="o">=</span> <span class="n">GrayScale2DImage</span><span class="p">()</span>
+        <span class="n">height</span> <span class="o">=</span> <span class="n">color</span><span class="o">.</span><span class="n">height</span><span class="p">()</span>
+        <span class="n">width</span> <span class="o">=</span> <span class="n">color</span><span class="o">.</span><span class="n">width</span><span class="p">()</span>
+        <span class="n">mask</span><span class="o">.</span><span class="n">resize</span><span class="p">(</span><span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">)</span>
+
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">height</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">width</span><span class="p">):</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">roi1</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">roi2</span><span class="p">):</span>
+                    <span class="n">mask</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">)</span><span class="o">.</span><span class="n">gray</span> <span class="o">=</span> <span class="mi">255</span>
+        <span class="k">return</span> <span class="n">mask</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">mapping_2d_image_to_depth_map</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># capture frame</span>
+        <span class="n">frame_all_2d_3d</span> <span class="o">=</span> <span class="n">Frame2DAnd3D</span><span class="p">()</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">capture_2d_and_3d</span><span class="p">(</span><span class="n">frame_all_2d_3d</span><span class="p">))</span>
+        <span class="n">color</span> <span class="o">=</span> <span class="n">frame_all_2d_3d</span><span class="o">.</span><span class="n">frame_2d</span><span class="p">()</span><span class="o">.</span><span class="n">get_color_image</span><span class="p">()</span>
+        <span class="n">depth</span> <span class="o">=</span> <span class="n">frame_all_2d_3d</span><span class="o">.</span><span class="n">frame_3d</span><span class="p">()</span><span class="o">.</span><span class="n">get_depth_map</span><span class="p">()</span>
+        <span class="n">intrinsics</span> <span class="o">=</span> <span class="n">CameraIntrinsics</span><span class="p">()</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">get_camera_intrinsics</span><span class="p">(</span><span class="n">intrinsics</span><span class="p">))</span>
+
+        <span class="n">roi1</span> <span class="o">=</span> <span class="p">(</span><span class="n">color</span><span class="o">.</span><span class="n">width</span><span class="p">()</span> <span class="o">/</span> <span class="mi">5</span><span class="p">,</span> <span class="n">color</span><span class="o">.</span><span class="n">height</span><span class="p">()</span> <span class="o">/</span> <span class="mi">5</span><span class="p">,</span>
+                <span class="n">color</span><span class="o">.</span><span class="n">width</span><span class="p">()</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">color</span><span class="o">.</span><span class="n">height</span><span class="p">()</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
+        <span class="n">roi2</span> <span class="o">=</span> <span class="p">(</span><span class="n">color</span><span class="o">.</span><span class="n">width</span><span class="p">()</span> <span class="o">*</span> <span class="mi">2</span> <span class="o">/</span> <span class="mi">5</span><span class="p">,</span> <span class="n">color</span><span class="o">.</span><span class="n">height</span><span class="p">()</span> <span class="o">*</span> <span class="mi">2</span> <span class="o">/</span>
+                <span class="mi">5</span><span class="p">,</span> <span class="n">color</span><span class="o">.</span><span class="n">width</span><span class="p">()</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">color</span><span class="o">.</span><span class="n">height</span><span class="p">()</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
+        <span class="c1">#</span>
+        <span class="c1">#  Generate a mask of the following shape:</span>
+        <span class="c1">#   ______________________________</span>
+        <span class="c1">#  |                              |</span>
+        <span class="c1">#  |                              |</span>
+        <span class="c1">#  |   *****************          |</span>
+        <span class="c1">#  |   *****************          |</span>
+        <span class="c1">#  |   ************************   |</span>
+        <span class="c1">#  |   ************************   |</span>
+        <span class="c1">#  |          *****************   |</span>
+        <span class="c1">#  |          *****************   |</span>
+        <span class="c1">#  |                              |</span>
+        <span class="c1">#  |______________________________|</span>
+        <span class="c1">#</span>
+        <span class="n">mask</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">generate_texture_mask</span><span class="p">(</span><span class="n">color</span><span class="p">,</span> <span class="n">roi1</span><span class="p">,</span> <span class="n">roi2</span><span class="p">)</span>
+
+        <span class="n">points_xyz</span> <span class="o">=</span> <span class="n">UntexturedPointCloud</span><span class="p">()</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">get_point_cloud_after_mapping</span><span class="p">(</span>
+            <span class="n">depth</span><span class="p">,</span> <span class="n">mask</span><span class="p">,</span> <span class="n">intrinsics</span><span class="p">,</span> <span class="n">points_xyz</span><span class="p">))</span>
+        <span class="n">point_cloud_file</span> <span class="o">=</span> <span class="s2">&quot;UntexturedPointCloud.ply&quot;</span>
+        <span class="n">success_message</span> <span class="o">=</span> <span class="s2">&quot;Save the untextured point cloud to file:&quot;</span> <span class="o">+</span> <span class="n">point_cloud_file</span>
+        <span class="n">show_error</span><span class="p">(</span>
+            <span class="n">Frame3D</span><span class="o">.</span><span class="n">save_point_cloud</span><span class="p">(</span><span class="n">points_xyz</span><span class="p">,</span> <span class="n">FileFormat_PLY</span><span class="p">,</span> <span class="n">point_cloud_file</span><span class="p">),</span> <span class="n">success_message</span><span class="p">)</span>
+
+        <span class="c1"># generate colored point cloud</span>
+        <span class="n">points_xyz_bgr</span> <span class="o">=</span> <span class="n">TexturedPointCloud</span><span class="p">()</span>
+        <span class="n">show_error</span><span class="p">(</span>
+            <span class="n">get_point_cloud_after_mapping</span><span class="p">(</span><span class="n">depth</span><span class="p">,</span> <span class="n">mask</span><span class="p">,</span> <span class="n">color</span><span class="p">,</span> <span class="n">intrinsics</span><span class="p">,</span> <span class="n">points_xyz_bgr</span><span class="p">))</span>
+        <span class="n">point_cloud_file</span> <span class="o">=</span> <span class="s2">&quot;TexturedPointCloud.ply&quot;</span>
+        <span class="n">success_message</span> <span class="o">=</span> <span class="s2">&quot;Save the textured point cloud to file:&quot;</span> <span class="o">+</span> <span class="n">point_cloud_file</span>
+        <span class="n">show_error</span><span class="p">(</span>
+            <span class="n">Frame2DAnd3D</span><span class="o">.</span><span class="n">save_point_cloud</span><span class="p">(</span><span class="n">points_xyz_bgr</span><span class="p">,</span> <span class="n">FileFormat_PLY</span><span class="p">,</span>
+                                          <span class="n">point_cloud_file</span><span class="p">),</span> <span class="n">success_message</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">find_and_connect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="p">):</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">confirm_capture_3d</span><span class="p">():</span>
+                <span class="k">return</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">mapping_2d_image_to_depth_map</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">disconnect</span><span class="p">()</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Disconnected from the camera successfully.&quot;</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">Mapping2DImageToDepthMap</span><span class="p">()</span>
+    <span class="n">a</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="multiple-cameras-capture-sequentially-py">
+<h2>multiple_cameras_capture_sequentially.py<a class="headerlink" href="#multiple-cameras-capture-sequentially-py" title="Link to this heading"></a></h2>
+<blockquote>
+<div><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># With this sample, you can obtain and save 2D images, depth maps and point clouds</span>
+<span class="c1"># sequentially from multiple cameras.</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">cv2</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.shared</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.area_scan_3d_camera</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.area_scan_3d_camera_utils</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">MultipleCamerasCaptureSequentially</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cameras</span> <span class="o">=</span> <span class="n">find_and_connect_multi_camera</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">connect_device_and_capture</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># Start capturing images.</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cameras</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">):</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;No cameras connected.&quot;</span><span class="p">)</span>
+            <span class="k">return</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">confirm_capture_3d</span><span class="p">():</span>
+            <span class="k">return</span>
+
+        <span class="k">for</span> <span class="n">camera</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">cameras</span><span class="p">:</span>
+            <span class="n">camera_info</span> <span class="o">=</span> <span class="n">CameraInfo</span><span class="p">()</span>
+            <span class="n">show_error</span><span class="p">(</span><span class="n">camera</span><span class="o">.</span><span class="n">get_camera_info</span><span class="p">(</span><span class="n">camera_info</span><span class="p">))</span>
+            <span class="n">print_camera_info</span><span class="p">(</span><span class="n">camera_info</span><span class="p">)</span>
+
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Camera </span><span class="si">{}</span><span class="s2"> start capturing.&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">camera_info</span><span class="o">.</span><span class="n">ip_address</span><span class="p">))</span>
+            <span class="n">frame_all_2d_3d</span> <span class="o">=</span> <span class="n">Frame2DAnd3D</span><span class="p">()</span>
+            <span class="n">show_error</span><span class="p">(</span><span class="n">camera</span><span class="o">.</span><span class="n">capture_2d_and_3d</span><span class="p">(</span><span class="n">frame_all_2d_3d</span><span class="p">))</span>
+
+            <span class="c1"># Save the obtained data with the set filenames.</span>
+            <span class="n">color_file</span> <span class="o">=</span> <span class="s2">&quot;2DImage_&quot;</span> <span class="o">+</span> <span class="n">camera_info</span><span class="o">.</span><span class="n">serial_number</span> <span class="o">+</span> <span class="s2">&quot;.png&quot;</span>
+            <span class="n">depth_file</span> <span class="o">=</span> <span class="s2">&quot;DepthMap_&quot;</span> <span class="o">+</span> <span class="n">camera_info</span><span class="o">.</span><span class="n">serial_number</span> <span class="o">+</span> <span class="s2">&quot;.png&quot;</span>
+            <span class="n">point_cloud_file</span> <span class="o">=</span> <span class="s2">&quot;TexturedPointCloud_&quot;</span> <span class="o">+</span> <span class="n">camera_info</span><span class="o">.</span><span class="n">serial_number</span> <span class="o">+</span> <span class="s2">&quot;ply&quot;</span>
+
+            <span class="n">color_image</span> <span class="o">=</span> <span class="n">frame_all_2d_3d</span><span class="o">.</span><span class="n">frame_2d</span><span class="p">()</span><span class="o">.</span><span class="n">get_color_image</span><span class="p">()</span>
+            <span class="n">cv2</span><span class="o">.</span><span class="n">imwrite</span><span class="p">(</span><span class="n">color_file</span><span class="p">,</span> <span class="n">color_image</span><span class="o">.</span><span class="n">data</span><span class="p">())</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Capture and save the 2D image:&quot;</span><span class="p">,</span> <span class="n">color_file</span><span class="p">)</span>
+
+            <span class="n">depth_image</span> <span class="o">=</span> <span class="n">frame_all_2d_3d</span><span class="o">.</span><span class="n">frame_3d</span><span class="p">()</span><span class="o">.</span><span class="n">get_depth_map</span><span class="p">()</span>
+            <span class="n">cv2</span><span class="o">.</span><span class="n">imwrite</span><span class="p">(</span><span class="n">depth_file</span><span class="p">,</span> <span class="n">depth_image</span><span class="o">.</span><span class="n">data</span><span class="p">())</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Capture and save the depth map:&quot;</span><span class="p">,</span> <span class="n">depth_file</span><span class="p">)</span>
+
+            <span class="n">success_message</span> <span class="o">=</span> <span class="s2">&quot;Capture and save the textured point cloud:&quot;</span> <span class="o">+</span> <span class="n">point_cloud_file</span>
+            <span class="n">show_error</span><span class="p">(</span>
+                <span class="n">frame_all_2d_3d</span><span class="o">.</span><span class="n">save_textured_point_cloud</span><span class="p">(</span><span class="n">FileFormat_PLY</span><span class="p">,</span> <span class="n">point_cloud_file</span><span class="p">),</span> <span class="n">success_message</span><span class="p">)</span>
+
+            <span class="n">camera</span><span class="o">.</span><span class="n">disconnect</span><span class="p">()</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Disconnected from the camera successfully.&quot;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">connect_device_and_capture</span><span class="p">()</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">MultipleCamerasCaptureSequentially</span><span class="p">()</span>
+    <span class="n">a</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="multiple-cameras-capture-simultaneously-py">
+<h2>multiple_cameras_capture_simultaneously.py<a class="headerlink" href="#multiple-cameras-capture-simultaneously-py" title="Link to this heading"></a></h2>
+<blockquote>
+<div><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># With this sample, you can obtain and save 2D images, depth maps and point clouds</span>
+<span class="c1"># simultaneously from multiple cameras.</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">cv2</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">multiprocessing</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.shared</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.area_scan_3d_camera</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.area_scan_3d_camera_utils</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">capture_task</span><span class="p">(</span><span class="n">ip_address</span><span class="p">,</span> <span class="n">serial_number</span><span class="p">):</span>
+    <span class="n">camera</span> <span class="o">=</span> <span class="n">Camera</span><span class="p">()</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">camera</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="n">ip_address</span><span class="p">)</span><span class="o">.</span><span class="n">is_ok</span><span class="p">():</span>
+        <span class="k">return</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Camera </span><span class="si">{</span><span class="n">ip_address</span><span class="si">}</span><span class="s2"> start capturing.&quot;</span><span class="p">)</span>
+
+    <span class="n">frame_all_2d_3d</span> <span class="o">=</span> <span class="n">Frame2DAnd3D</span><span class="p">()</span>
+    <span class="n">show_error</span><span class="p">(</span><span class="n">camera</span><span class="o">.</span><span class="n">capture_2d_and_3d</span><span class="p">(</span><span class="n">frame_all_2d_3d</span><span class="p">))</span>
+
+    <span class="c1"># Save the obtained data with the set filenames.</span>
+    <span class="n">color_file</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;2DImage_</span><span class="si">{</span><span class="n">serial_number</span><span class="si">}</span><span class="s2">.png&quot;</span>
+    <span class="n">depth_file</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;DepthMap_</span><span class="si">{</span><span class="n">serial_number</span><span class="si">}</span><span class="s2">.tiff&quot;</span>
+    <span class="n">point_cloud_file</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;TexturedPointCloud_</span><span class="si">{</span><span class="n">serial_number</span><span class="si">}</span><span class="s2">.ply&quot;</span>
+
+    <span class="n">color_image</span> <span class="o">=</span> <span class="n">frame_all_2d_3d</span><span class="o">.</span><span class="n">frame_2d</span><span class="p">()</span><span class="o">.</span><span class="n">get_color_image</span><span class="p">()</span>
+    <span class="n">cv2</span><span class="o">.</span><span class="n">imwrite</span><span class="p">(</span><span class="n">color_file</span><span class="p">,</span> <span class="n">color_image</span><span class="o">.</span><span class="n">data</span><span class="p">())</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Capture and save the 2D image: </span><span class="si">{</span><span class="n">color_file</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="n">depth_image</span> <span class="o">=</span> <span class="n">frame_all_2d_3d</span><span class="o">.</span><span class="n">frame_3d</span><span class="p">()</span><span class="o">.</span><span class="n">get_depth_map</span><span class="p">()</span>
+    <span class="n">cv2</span><span class="o">.</span><span class="n">imwrite</span><span class="p">(</span><span class="n">depth_file</span><span class="p">,</span> <span class="n">depth_image</span><span class="o">.</span><span class="n">data</span><span class="p">())</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Capture and save the depth map: </span><span class="si">{</span><span class="n">depth_file</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="n">success_message</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;Capture and save the textured point cloud: </span><span class="si">{</span><span class="n">point_cloud_file</span><span class="si">}</span><span class="s2">&quot;</span>
+    <span class="n">show_error</span><span class="p">(</span>
+        <span class="n">frame_all_2d_3d</span><span class="o">.</span><span class="n">save_textured_point_cloud</span><span class="p">(</span>
+            <span class="n">FileFormat_PLY</span><span class="p">,</span> <span class="n">point_cloud_file</span><span class="p">),</span> <span class="n">success_message</span>
+    <span class="p">)</span>
+
+    <span class="n">camera</span><span class="o">.</span><span class="n">disconnect</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Disconnected from the camera successfully.&quot;</span><span class="p">)</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">MultipleCamerasCaptureSimultaneously</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cameras</span> <span class="o">=</span> <span class="n">find_and_connect_multi_camera</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">connect_device_and_capture</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">cameras</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;No cameras connected.&quot;</span><span class="p">)</span>
+            <span class="k">return</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">confirm_capture_3d</span><span class="p">():</span>
+            <span class="k">return</span>
+
+        <span class="c1"># Create a process for each camera</span>
+        <span class="n">processes</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">camera</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">cameras</span><span class="p">:</span>
+            <span class="n">camera_info</span> <span class="o">=</span> <span class="n">CameraInfo</span><span class="p">()</span>
+            <span class="n">show_error</span><span class="p">(</span><span class="n">camera</span><span class="o">.</span><span class="n">get_camera_info</span><span class="p">(</span><span class="n">camera_info</span><span class="p">))</span>
+            <span class="n">ip_address</span> <span class="o">=</span> <span class="n">camera_info</span><span class="o">.</span><span class="n">ip_address</span>
+            <span class="n">serial_number</span> <span class="o">=</span> <span class="n">camera_info</span><span class="o">.</span><span class="n">serial_number</span>
+            <span class="n">process</span> <span class="o">=</span> <span class="n">multiprocessing</span><span class="o">.</span><span class="n">Process</span><span class="p">(</span>
+                <span class="n">target</span><span class="o">=</span><span class="n">capture_task</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="p">(</span><span class="n">ip_address</span><span class="p">,</span> <span class="n">serial_number</span><span class="p">))</span>
+            <span class="n">processes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">process</span><span class="p">)</span>
+            <span class="n">process</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+
+        <span class="k">for</span> <span class="n">process</span> <span class="ow">in</span> <span class="n">processes</span><span class="p">:</span>
+            <span class="n">process</span><span class="o">.</span><span class="n">join</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">connect_device_and_capture</span><span class="p">()</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+    <span class="n">multiprocessing</span><span class="o">.</span><span class="n">set_start_method</span><span class="p">(</span><span class="s1">&#39;spawn&#39;</span><span class="p">)</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">MultipleCamerasCaptureSimultaneously</span><span class="p">()</span>
+    <span class="n">a</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="register-camera-event-py">
+<h2>register_camera_event.py<a class="headerlink" href="#register-camera-event-py" title="Link to this heading"></a></h2>
+<blockquote>
+<div><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># With this sample, you can define and register the callback function for monitoring the camera connection status.</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">cv2</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.shared</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.area_scan_3d_camera</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.area_scan_3d_camera_utils</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">CustomCallback</span><span class="p">(</span><span class="n">EventCallbackBase</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">process_event_with_payload</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">event_data</span><span class="p">:</span> <span class="n">EventData</span><span class="p">,</span> <span class="n">extra_payload</span><span class="p">:</span> <span class="n">Payload</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span>
+            <span class="s2">&quot;A camera event has occurred.&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\t</span><span class="s2">Event ID: </span><span class="si">{0}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">event_data</span><span class="o">.</span><span class="n">event_id</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">event_data</span><span class="o">.</span><span class="n">event_name</span> <span class="o">!=</span> <span class="s2">&quot;&quot;</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\t</span><span class="s2">Event Name: </span><span class="si">{0}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">event_data</span><span class="o">.</span><span class="n">event_name</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\t</span><span class="s2">Frame ID: </span><span class="si">{0}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">event_data</span><span class="o">.</span><span class="n">frame_id</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\t</span><span class="s2">Timestamp: </span><span class="si">{0}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+            <span class="n">datetime</span><span class="o">.</span><span class="n">fromtimestamp</span><span class="p">(</span><span class="n">event_data</span><span class="o">.</span><span class="n">timestamp</span> <span class="o">/</span> <span class="mi">1000</span><span class="p">)))</span>
+        <span class="k">for</span> <span class="n">member</span> <span class="ow">in</span> <span class="n">extra_payload</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">member</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="n">PayloadMember</span><span class="o">.</span><span class="n">Type__UInt32</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\t</span><span class="si">{0}</span><span class="s2"> : </span><span class="si">{1}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+                    <span class="n">member</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">member</span><span class="o">.</span><span class="n">value</span><span class="o">.</span><span class="n">uint_32value</span><span class="p">))</span>
+            <span class="k">elif</span> <span class="n">member</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="n">PayloadMember</span><span class="o">.</span><span class="n">Type__Int32</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\t</span><span class="si">{0}</span><span class="s2"> : </span><span class="si">{1}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+                    <span class="n">member</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">member</span><span class="o">.</span><span class="n">value</span><span class="o">.</span><span class="n">int_32value</span><span class="p">))</span>
+            <span class="k">elif</span> <span class="n">member</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="n">PayloadMember</span><span class="o">.</span><span class="n">Type__Int64</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\t</span><span class="si">{0}</span><span class="s2"> : </span><span class="si">{1}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+                    <span class="n">member</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">member</span><span class="o">.</span><span class="n">value</span><span class="o">.</span><span class="n">int_64value</span><span class="p">))</span>
+            <span class="k">elif</span> <span class="n">member</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="n">PayloadMember</span><span class="o">.</span><span class="n">Type__Float</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\t</span><span class="si">{0}</span><span class="s2"> : </span><span class="si">{1}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+                    <span class="n">member</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">member</span><span class="o">.</span><span class="n">value</span><span class="o">.</span><span class="n">float_value</span><span class="p">))</span>
+            <span class="k">elif</span> <span class="n">member</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="n">PayloadMember</span><span class="o">.</span><span class="n">Type__Double</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\t</span><span class="si">{0}</span><span class="s2"> : </span><span class="si">{1}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+                    <span class="n">member</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">member</span><span class="o">.</span><span class="n">value</span><span class="o">.</span><span class="n">double_value</span><span class="p">))</span>
+            <span class="k">elif</span> <span class="n">member</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="n">PayloadMember</span><span class="o">.</span><span class="n">Type__Bool</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\t</span><span class="si">{0}</span><span class="s2"> : </span><span class="si">{1}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+                    <span class="n">member</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">member</span><span class="o">.</span><span class="n">value</span><span class="o">.</span><span class="n">bool_value</span><span class="p">))</span>
+            <span class="k">elif</span> <span class="n">member</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="n">PayloadMember</span><span class="o">.</span><span class="n">Type__String</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\t</span><span class="si">{0}</span><span class="s2"> : </span><span class="si">{1}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+                    <span class="n">member</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">member</span><span class="o">.</span><span class="n">value</span><span class="o">.</span><span class="n">string_value</span><span class="p">))</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">RegisterCameraEvent</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">camera</span> <span class="o">=</span> <span class="n">Camera</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">register_events</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">supported_events</span> <span class="o">=</span> <span class="n">EventInfos</span><span class="p">()</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">CameraEvent</span><span class="o">.</span><span class="n">get_supported_events</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="p">,</span> <span class="n">supported_events</span><span class="p">))</span>
+        <span class="n">camera_event</span> <span class="o">=</span> <span class="n">CameraEvent</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">callback</span> <span class="o">=</span> <span class="n">CustomCallback</span><span class="p">()</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Events supported on this camera&quot;</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">event_info</span> <span class="ow">in</span> <span class="n">supported_events</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">()</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">event_info</span><span class="o">.</span><span class="n">event_name</span><span class="p">,</span> <span class="n">event_info</span><span class="o">.</span><span class="n">event_id</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Register the callback function for the event &quot;</span><span class="p">,</span>
+                  <span class="n">event_info</span><span class="o">.</span><span class="n">event_name</span><span class="p">)</span>
+            <span class="n">show_error</span><span class="p">(</span><span class="n">camera_event</span><span class="o">.</span><span class="n">register_camera_event_callback</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="p">,</span> <span class="n">event_info</span><span class="o">.</span><span class="n">event_id</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">callback</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">capture_depth_map</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        If the 3D data has been acquired successfully, the callback function will detect the CAMERA_EVENT_EXPOSURE_END event.</span>
+<span class="sd">        Note: The CAMERA_EVENT_EXPOSURE_END event is only sent after the acquisition of the 3D data (Frame3D) has completed.</span>
+<span class="sd">        To ensure both 2D and 3D data have been acquired before the event is sent, check the following recommendations:</span>
+<span class="sd">        If the flash exposure mode is used for acquiring the 2D data, and the :py:class:FlashAcquisitionMode parameter is set to &quot;Fast&quot;,</span>
+<span class="sd">        call capture_3d() before calling capture_2d(). Otherwise, call capture_2d() before calling capture_3d().</span>
+<span class="sd">        Alternatively, you can call capture_2d_and_3d() instead to avoid the timing issue.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">frame3d</span> <span class="o">=</span> <span class="n">Frame3D</span><span class="p">()</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">capture_3d</span><span class="p">(</span><span class="n">frame3d</span><span class="p">))</span>
+
+        <span class="n">depth_map</span> <span class="o">=</span> <span class="n">frame3d</span><span class="o">.</span><span class="n">get_depth_map</span><span class="p">()</span>
+        <span class="n">depth_file</span> <span class="o">=</span> <span class="s2">&quot;DepthMap.tiff&quot;</span>
+        <span class="n">cv2</span><span class="o">.</span><span class="n">imwrite</span><span class="p">(</span><span class="n">depth_file</span><span class="p">,</span> <span class="n">depth_map</span><span class="o">.</span><span class="n">data</span><span class="p">())</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Capture and save the depth map: </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">depth_file</span><span class="p">))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">find_and_connect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="p">):</span>
+            <span class="k">return</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">register_events</span><span class="p">()</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">capture_depth_map</span><span class="p">()</span>
+
+        <span class="c1"># Set the heartbeat interval to 2 seconds</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">set_heartbeat_interval</span><span class="p">(</span><span class="mi">2000</span><span class="p">))</span>
+
+        <span class="c1"># Let the program sleep for 20 seconds. During this period, if the camera disconnects, the</span>
+        <span class="c1"># callback function will detect and report the disconnection. To test the event mechanism, you</span>
+        <span class="c1"># can disconnect the camera Ethernet cable during this period.</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Wait for 20 seconds for disconnect event.&quot;</span><span class="p">)</span>
+        <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">disconnect</span><span class="p">()</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Disconnected from the camera successfully.&quot;</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">RegisterCameraEvent</span><span class="p">()</span>
+    <span class="n">a</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="render-depth-map-py">
+<h2>render_depth_map.py<a class="headerlink" href="#render-depth-map-py" title="Link to this heading"></a></h2>
+<blockquote>
+<div><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># With this sample, you can obtain and save the depth map rendered with the jet color scheme.</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">cv2</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.shared</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.area_scan_3d_camera</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.area_scan_3d_camera_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">find_and_connect</span><span class="p">,</span> <span class="n">confirm_capture_3d</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">RenderedDepthMap</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">camera</span> <span class="o">=</span> <span class="n">Camera</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">render_depth_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">depth</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">depth</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">depth</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([])</span>
+
+        <span class="n">mask</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">depth</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
+        <span class="n">min_depth_value</span><span class="p">,</span> <span class="n">max_depth_value</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">minMaxLoc</span><span class="p">(</span><span class="n">depth</span><span class="p">,</span> <span class="n">mask</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">max_depth_value</span> <span class="o">-</span> <span class="n">min_depth_value</span><span class="p">,</span> <span class="mi">0</span><span class="p">):</span>
+            <span class="n">depth8U</span> <span class="o">=</span> <span class="n">depth</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">depth8U</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">convertScaleAbs</span><span class="p">(</span><span class="n">depth</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="p">(</span><span class="mf">255.0</span> <span class="o">/</span> <span class="p">(</span><span class="n">min_depth_value</span> <span class="o">-</span> <span class="n">max_depth_value</span><span class="p">)),</span> <span class="n">beta</span><span class="o">=</span><span class="p">(</span>
+                <span class="p">(</span><span class="n">max_depth_value</span> <span class="o">*</span> <span class="mf">255.0</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">max_depth_value</span> <span class="o">-</span> <span class="n">min_depth_value</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+
+        <span class="k">if</span> <span class="n">depth8U</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([])</span>
+
+        <span class="n">colored_depth</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">applyColorMap</span><span class="p">(</span><span class="n">depth8U</span><span class="p">,</span> <span class="n">cv2</span><span class="o">.</span><span class="n">COLORMAP_JET</span><span class="p">)</span>
+        <span class="n">colored_depth</span><span class="p">[</span><span class="n">depth8U</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+
+        <span class="k">return</span> <span class="n">colored_depth</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">capture_rendered_depth_map</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">frame3d</span> <span class="o">=</span> <span class="n">Frame3D</span><span class="p">()</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">capture_3d</span><span class="p">(</span><span class="n">frame3d</span><span class="p">))</span>
+
+        <span class="n">rendered_depth_map</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">render_depth_data</span><span class="p">(</span>
+            <span class="n">frame3d</span><span class="o">.</span><span class="n">get_depth_map</span><span class="p">()</span><span class="o">.</span><span class="n">data</span><span class="p">())</span>
+        <span class="n">rendered_depth_file</span> <span class="o">=</span> <span class="s2">&quot;RenderedDepthMap.tiff&quot;</span>
+        <span class="n">cv2</span><span class="o">.</span><span class="n">imwrite</span><span class="p">(</span><span class="n">rendered_depth_file</span><span class="p">,</span> <span class="n">rendered_depth_map</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Capture and save the rendered depth map: </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+            <span class="n">rendered_depth_file</span><span class="p">))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">find_and_connect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="p">):</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">confirm_capture_3d</span><span class="p">():</span>
+                <span class="k">return</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">capture_rendered_depth_map</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">disconnect</span><span class="p">()</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Disconnected from the camera successfully.&quot;</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">RenderedDepthMap</span><span class="p">()</span>
+    <span class="n">a</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="set-parameters-of-laser-cameras-py">
+<h2>set_parameters_of_laser_cameras.py<a class="headerlink" href="#set-parameters-of-laser-cameras-py" title="Link to this heading"></a></h2>
+<blockquote>
+<div><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># With this sample, you can set the parameters specific to laser cameras (the DEEP and LSR series).</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.shared</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.area_scan_3d_camera</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.area_scan_3d_camera_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">find_and_connect</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">SetParametersOfLaserCameras</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">camera</span> <span class="o">=</span> <span class="n">Camera</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_laser_partition_count</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">current_user_set</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">current_user_set</span><span class="p">()</span>
+        <span class="n">error</span><span class="p">,</span> <span class="n">laser_partition_count</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">get_int_value</span><span class="p">(</span>
+            <span class="n">LaserFramePartitionCount</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Old frame partition count: </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">laser_partition_count</span><span class="p">))</span>
+
+        <span class="c1"># Set the laser scan partition count. If the set value is greater than 1, the scan of the entire FOV</span>
+        <span class="c1"># will be partitioned into multiple parts. It is recommended to use multiple parts for</span>
+        <span class="c1"># extremely dark objects.</span>
+        <span class="n">error</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">set_int_value</span><span class="p">(</span>
+            <span class="n">LaserFramePartitionCount</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+        <span class="n">error</span><span class="p">,</span> <span class="n">laser_partition_count</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">get_int_value</span><span class="p">(</span>
+            <span class="n">LaserFramePartitionCount</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;New frame partition count: </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">laser_partition_count</span><span class="p">))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_laser_frame_range</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">current_user_set</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">current_user_set</span><span class="p">()</span>
+        <span class="n">error</span><span class="p">,</span> <span class="n">laser_frame_range</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">get_range_value</span><span class="p">(</span>
+            <span class="n">LaserFrameRange</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Old frame range: </span><span class="si">{}</span><span class="s2"> to </span><span class="si">{}</span><span class="s2">.&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+            <span class="n">laser_frame_range</span><span class="o">.</span><span class="n">min</span><span class="p">,</span> <span class="n">laser_frame_range</span><span class="o">.</span><span class="n">max</span><span class="p">))</span>
+
+        <span class="c1"># Set the laser scan range. The entire projector FOV is from 0 to 100.</span>
+        <span class="n">laser_frame_range</span><span class="o">.</span><span class="n">min</span> <span class="o">=</span> <span class="mi">20</span>
+        <span class="n">laser_frame_range</span><span class="o">.</span><span class="n">max</span> <span class="o">=</span> <span class="mi">80</span>
+        <span class="n">error</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">set_range_value</span><span class="p">(</span>
+            <span class="n">LaserFrameRange</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">laser_frame_range</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+        <span class="n">error</span><span class="p">,</span> <span class="n">laser_frame_range</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">get_range_value</span><span class="p">(</span>
+            <span class="n">LaserFrameRange</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;New frame range: </span><span class="si">{0}</span><span class="s2"> to </span><span class="si">{1}</span><span class="s2">.&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">laser_frame_range</span><span class="o">.</span><span class="n">min</span><span class="p">,</span>
+                                                    <span class="n">laser_frame_range</span><span class="o">.</span><span class="n">max</span><span class="p">))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_laser_fringe_coding_mode</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">current_user_set</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">current_user_set</span><span class="p">()</span>
+        <span class="n">error</span><span class="p">,</span> <span class="n">laser_fringe_coding_mode</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">get_enum_value_string</span><span class="p">(</span>
+            <span class="n">LaserFringeCodingMode</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Old fringe coding mode: </span><span class="si">{}</span><span class="s2">.&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">laser_fringe_coding_mode</span><span class="p">))</span>
+
+        <span class="c1"># Set the &quot;Fringe Coding Mode&quot; parameter, which controls the pattern of the structured light. The &quot;Fast&quot; mode enhances the</span>
+        <span class="c1"># capture speed but provides lower depth data accuracy. The &quot;Accurate&quot; mode provides better depth data accuracy but reduces the capture speed.</span>
+        <span class="n">error</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">set_enum_value</span><span class="p">(</span>
+            <span class="n">LaserFringeCodingMode</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">LaserFringeCodingMode</span><span class="o">.</span><span class="n">Value_Accurate</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+        <span class="n">error</span><span class="p">,</span> <span class="n">laser_fringe_coding_mode</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">get_enum_value_string</span><span class="p">(</span>
+            <span class="n">LaserFringeCodingMode</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;New fringe coding mode: </span><span class="si">{}</span><span class="s2">.&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">laser_fringe_coding_mode</span><span class="p">))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_laser_power_level</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">current_user_set</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">current_user_set</span><span class="p">()</span>
+        <span class="n">error</span><span class="p">,</span> <span class="n">laser_power_level</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">get_int_value</span><span class="p">(</span>
+            <span class="n">LaserPowerLevel</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Old power level: </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">laser_power_level</span><span class="p">))</span>
+
+        <span class="c1"># Set the &quot;Laser Power&quot; parameter, which is the output power of the projector as a percentage of the maximum output power. This affects the</span>
+        <span class="c1"># intensity of the projected structured light.</span>
+        <span class="n">laser_power_level</span> <span class="o">=</span> <span class="mi">80</span>
+        <span class="n">error</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">set_int_value</span><span class="p">(</span>
+            <span class="n">LaserPowerLevel</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">laser_power_level</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+        <span class="n">error</span><span class="p">,</span> <span class="n">laser_power_level</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">get_int_value</span><span class="p">(</span>
+            <span class="n">LaserPowerLevel</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;New power level: </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">laser_power_level</span><span class="p">))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">find_and_connect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">set_laser_power_level</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">set_laser_fringe_coding_mode</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">set_laser_frame_range</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">set_laser_partition_count</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">disconnect</span><span class="p">()</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Disconnected from the camera successfully.&quot;</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">SetParametersOfLaserCameras</span><span class="p">()</span>
+    <span class="n">a</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="set-parameters-of-uhp-cameras-py">
+<h2>set_parameters_of_uhp_cameras.py<a class="headerlink" href="#set-parameters-of-uhp-cameras-py" title="Link to this heading"></a></h2>
+<blockquote>
+<div><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># With this sample, you can set the parameters specific to the UHP series.</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.shared</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.area_scan_3d_camera</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.area_scan_3d_camera_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">find_and_connect</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">SetParametersOfUHPCameras</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">camera</span> <span class="o">=</span> <span class="n">Camera</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_uhp_capture_mode</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">current_user_set</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">current_user_set</span><span class="p">()</span>
+        <span class="n">error</span><span class="p">,</span> <span class="n">uhp_settings</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">get_enum_value_string</span><span class="p">(</span>
+            <span class="n">UhpCaptureMode</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Old capture mode: </span><span class="si">{}</span><span class="s2">.&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">uhp_settings</span><span class="p">))</span>
+
+        <span class="c1"># set the capture mode to &quot;Merge&quot;</span>
+        <span class="n">error</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">set_enum_value</span><span class="p">(</span>
+            <span class="n">UhpCaptureMode</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">UhpCaptureMode</span><span class="o">.</span><span class="n">Value_Merge</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+        <span class="n">error</span><span class="p">,</span> <span class="n">uhp_settings</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">get_enum_value_string</span><span class="p">(</span>
+            <span class="n">UhpCaptureMode</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;New capture mode: </span><span class="si">{}</span><span class="s2">.&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">uhp_settings</span><span class="p">))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">find_and_connect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">set_uhp_capture_mode</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">disconnect</span><span class="p">()</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Disconnected from the camera successfully.&quot;</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">SetParametersOfUHPCameras</span><span class="p">()</span>
+    <span class="n">a</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="transform-point-cloud-py">
+<h2>transform_point_cloud.py<a class="headerlink" href="#transform-point-cloud-py" title="Link to this heading"></a></h2>
+<blockquote>
+<div><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># With this sample, you can retrieve point clouds in the custom reference frame.</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.shared</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.area_scan_3d_camera</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.area_scan_3d_camera_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">find_and_connect</span><span class="p">,</span> <span class="n">confirm_capture_3d</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">TransformPointCloud</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">camera</span> <span class="o">=</span> <span class="n">Camera</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">frame_all_2d_3d</span> <span class="o">=</span> <span class="n">Frame2DAnd3D</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_transformed_point_cloud</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># Transform the reference frame of the point cloud and save the point cloud</span>
+        <span class="n">transformation</span> <span class="o">=</span> <span class="n">get_transformation_params</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="p">)</span>
+        <span class="n">frame_3d</span> <span class="o">=</span> <span class="n">Frame3D</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">frame_all_2d_3d</span><span class="o">.</span><span class="n">frame_3d</span><span class="p">())</span>
+        <span class="n">transformed_point_cloud</span> <span class="o">=</span> <span class="n">transform_point_cloud</span><span class="p">(</span>
+            <span class="n">transformation</span><span class="p">,</span> <span class="n">frame_3d</span><span class="o">.</span><span class="n">get_untextured_point_cloud</span><span class="p">())</span>
+        <span class="n">point_cloud_file</span> <span class="o">=</span> <span class="s2">&quot;PointCloud.ply&quot;</span>
+        <span class="n">success_message</span> <span class="o">=</span> <span class="s2">&quot;Capture and save the point cloud: </span><span class="si">{}</span><span class="s2">.&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+            <span class="n">point_cloud_file</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">Frame3D</span><span class="o">.</span><span class="n">save_point_cloud</span><span class="p">(</span>
+            <span class="n">transformed_point_cloud</span><span class="p">,</span> <span class="n">FileFormat_PLY</span><span class="p">,</span> <span class="n">point_cloud_file</span><span class="p">),</span> <span class="n">success_message</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_transformed_textured_point_cloud</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># Transform the reference frame of the textured point cloud and save the point cloud</span>
+        <span class="n">transformation</span> <span class="o">=</span> <span class="n">get_transformation_params</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="p">)</span>
+        <span class="n">transformed_textured_point_cloud</span> <span class="o">=</span> <span class="n">transform_textured_point_cloud</span><span class="p">(</span>
+            <span class="n">transformation</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">frame_all_2d_3d</span><span class="o">.</span><span class="n">get_textured_point_cloud</span><span class="p">())</span>
+        <span class="n">textured_point_cloud_file</span> <span class="o">=</span> <span class="s2">&quot;TexturedPointCloud.ply&quot;</span>
+        <span class="n">success_message</span> <span class="o">=</span> <span class="s2">&quot;Capture and save the textured point cloud: </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+            <span class="n">textured_point_cloud_file</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">Frame2DAnd3D</span><span class="o">.</span><span class="n">save_point_cloud</span><span class="p">(</span><span class="n">transformed_textured_point_cloud</span><span class="p">,</span> <span class="n">FileFormat_PLY</span><span class="p">,</span>
+                                                 <span class="n">textured_point_cloud_file</span><span class="p">),</span> <span class="n">success_message</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_transformed_point_cloud_with_normals</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+       <span class="c1"># Transform the reference frame of the point cloud with normals and save the point cloud</span>
+        <span class="n">transformation</span> <span class="o">=</span> <span class="n">get_transformation_params</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="p">)</span>
+        <span class="n">frame_3d</span> <span class="o">=</span> <span class="n">Frame3D</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">frame_all_2d_3d</span><span class="o">.</span><span class="n">frame_3d</span><span class="p">())</span>
+        <span class="n">transformed_point_cloud_with_normals</span> <span class="o">=</span> <span class="n">transform_point_cloud_with_normals</span><span class="p">(</span>
+            <span class="n">transformation</span><span class="p">,</span> <span class="n">frame_3d</span><span class="o">.</span><span class="n">get_untextured_point_cloud</span><span class="p">())</span>
+        <span class="n">point_cloud_with_normals_file</span> <span class="o">=</span> <span class="s2">&quot;PointCloudWithNormals.ply&quot;</span>
+        <span class="n">success_message</span> <span class="o">=</span> <span class="s2">&quot;Capture and save the point cloud with normals: </span><span class="si">{}</span><span class="s2">.&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+            <span class="n">point_cloud_with_normals_file</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span>
+            <span class="n">Frame3D</span><span class="o">.</span><span class="n">save_point_cloud_with_normals</span><span class="p">(</span><span class="n">transformed_point_cloud_with_normals</span><span class="p">,</span> <span class="n">FileFormat_PLY</span><span class="p">,</span> <span class="n">point_cloud_with_normals_file</span><span class="p">,</span> <span class="kc">False</span><span class="p">),</span> <span class="n">success_message</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_transformed_textured_point_cloud_with_normals</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># Transform the reference frame of the textured point cloud with normals and save the point cloud</span>
+        <span class="n">transformation</span> <span class="o">=</span> <span class="n">get_transformation_params</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="p">)</span>
+        <span class="n">transformed_textured_point_cloud_with_normals</span> <span class="o">=</span> <span class="n">transform_textured_point_cloud_with_normals</span><span class="p">(</span>
+            <span class="n">transformation</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">frame_all_2d_3d</span><span class="o">.</span><span class="n">get_textured_point_cloud</span><span class="p">())</span>
+        <span class="n">textured_point_cloud_with_normals_file</span> <span class="o">=</span> <span class="s2">&quot;TexturedPointCloudWithNormals.ply&quot;</span>
+        <span class="n">success_message</span> <span class="o">=</span> <span class="s2">&quot;Capture and save the textured point cloud: </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+            <span class="n">textured_point_cloud_with_normals_file</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">Frame2DAnd3D</span><span class="o">.</span><span class="n">save_point_cloud_with_normals</span><span class="p">(</span><span class="n">transformed_textured_point_cloud_with_normals</span><span class="p">,</span> <span class="n">FileFormat_PLY</span><span class="p">,</span>
+                                                              <span class="n">textured_point_cloud_with_normals_file</span><span class="p">,</span> <span class="kc">False</span><span class="p">),</span> <span class="n">success_message</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">find_and_connect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="p">):</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">confirm_capture_3d</span><span class="p">():</span>
+                <span class="k">return</span>
+            <span class="n">show_error</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">capture_2d_and_3d</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">frame_all_2d_3d</span><span class="p">))</span>
+            <span class="n">transformation</span> <span class="o">=</span> <span class="n">get_transformation_params</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="p">)</span>
+            <span class="c1"># Obtain the rigid body transformation from the camera reference frame to the custom reference</span>
+            <span class="c1"># frame</span>
+            <span class="c1"># The custom reference frame can be adjusted using the &quot;Custom Reference Frame&quot; tool in</span>
+            <span class="c1"># Mech-Eye Viewer. The rigid body transformations are automatically calculated after the</span>
+            <span class="c1"># settings in this tool have been applied</span>
+            <span class="k">if</span> <span class="p">(</span><span class="n">transformation</span><span class="o">.</span><span class="n">__is__valid__</span><span class="p">()</span> <span class="o">==</span> <span class="kc">False</span><span class="p">):</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Transformation parameters are not set. Please configure the transformation parameters using the custom coordinate system tool in the client.&quot;</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">get_transformed_point_cloud</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">get_transformed_textured_point_cloud</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">get_transformed_point_cloud_with_normals</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">get_transformed_textured_point_cloud_with_normals</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">disconnect</span><span class="p">()</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Disconnected from the camera successfully.&quot;</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">TransformPointCloud</span><span class="p">()</span>
+    <span class="n">a</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="warm-up-py">
+<h2>warm_up.py<a class="headerlink" href="#warm-up-py" title="Link to this heading"></a></h2>
+<blockquote>
+<div><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#With this sample, you can obtain and save 2D images and point clouds</span>
+<span class="c1">#periodically for the specified duration from a camera.</span>
+
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">cv2</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">threading</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">signal</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.shared</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.area_scan_3d_camera</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.area_scan_3d_camera_utils</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">IntRange</span><span class="p">:</span>
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="nb">min</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="nb">max</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">default</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">unit</span><span class="p">:</span> <span class="nb">str</span>
+
+<span class="n">WARMUP_TIME</span> <span class="o">=</span> <span class="n">IntRange</span><span class="p">(</span><span class="s2">&quot;warmup-time&quot;</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="s2">&quot;minutes&quot;</span><span class="p">)</span>
+<span class="n">SAMPLE_INTERVAL</span> <span class="o">=</span> <span class="n">IntRange</span><span class="p">(</span><span class="s2">&quot;sample-interval&quot;</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="s2">&quot;seconds&quot;</span><span class="p">)</span>
+
+<span class="n">WarmupTimeOfLsrsAndUhp</span> <span class="o">=</span> <span class="mi">60</span>
+<span class="n">SampleIntervalOfUhp</span> <span class="o">=</span> <span class="mi">3</span>   
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">WarmUp</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">args</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">warmup_time_minutes</span> <span class="o">=</span> <span class="n">args</span><span class="o">.</span><span class="n">warmup_time</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">sample_interval_seconds</span> <span class="o">=</span> <span class="n">args</span><span class="o">.</span><span class="n">sample_interval</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">user_set_warmup_time</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">args</span><span class="p">,</span> <span class="s2">&quot;warmup_time_user_set&quot;</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">sample_interval_user_set</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">args</span><span class="p">,</span> <span class="s2">&quot;sample_interval_user_set&quot;</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">camera</span> <span class="o">=</span> <span class="n">Camera</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stop_flag</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">Event</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">is_capturing</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">Lock</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">original_user_set</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">warmup_user_set</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">signal_handler</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sig</span><span class="p">,</span> <span class="n">frame</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">[Interrupt] Ctrl+C received. Cleaning up...&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stop_flag</span><span class="o">.</span><span class="n">set</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">connect_camera</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">find_and_connect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="p">):</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Camera connected.&quot;</span><span class="p">)</span>
+            <span class="k">return</span> <span class="kc">True</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">False</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">disconnect_camera</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">disconnect</span><span class="p">()</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Camera disconnected.&quot;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_current_user_set</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">error</span><span class="p">,</span> <span class="n">raw_name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">current_user_set</span><span class="p">()</span><span class="o">.</span><span class="n">get_name</span><span class="p">()</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">name</span> <span class="o">=</span> <span class="n">raw_name</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">&quot;latin1&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">&quot;utf-8&quot;</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+            <span class="n">name</span> <span class="o">=</span> <span class="n">raw_name</span>
+        <span class="k">return</span> <span class="n">name</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">create_warmup_group_name</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">group_names</span><span class="p">,</span> <span class="n">base_name</span><span class="o">=</span><span class="s2">&quot;warmup&quot;</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">base_name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">group_names</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">base_name</span>
+
+        <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="n">random_num</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">9999</span><span class="p">)</span>
+            <span class="n">new_name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">base_name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">random_num</span><span class="si">:</span><span class="s2">04d</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="k">if</span> <span class="n">new_name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">group_names</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">new_name</span>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">switch_to_warmup_user_set</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">status</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">original_user_set</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">current_user_set</span><span class="p">()</span><span class="o">.</span><span class="n">get_name</span><span class="p">()</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">status</span><span class="o">.</span><span class="n">is_ok</span><span class="p">():</span>
+            <span class="n">show_error</span><span class="p">(</span><span class="n">status</span><span class="p">)</span>
+            <span class="k">return</span> <span class="kc">False</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;[Info] Original user set: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">original_user_set</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        
+        <span class="n">status</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">user_set_manager</span><span class="p">()</span><span class="o">.</span><span class="n">select_user_set</span><span class="p">(</span><span class="s2">&quot;calib&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">status</span><span class="o">.</span><span class="n">is_ok</span><span class="p">():</span>
+            <span class="n">show_error</span><span class="p">(</span><span class="n">status</span><span class="p">)</span>
+            <span class="k">return</span> <span class="kc">False</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Current user set is now &quot;calib&quot;.&#39;</span><span class="p">)</span>
+
+        <span class="n">status</span><span class="p">,</span> <span class="n">user_sets</span> <span class="o">=</span>  <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">user_set_manager</span><span class="p">()</span><span class="o">.</span><span class="n">get_all_user_set_names</span><span class="p">()</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">status</span><span class="o">.</span><span class="n">is_ok</span><span class="p">():</span>
+            <span class="n">show_error</span><span class="p">(</span><span class="n">status</span><span class="p">)</span>
+            <span class="k">return</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">warmup_use_set</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">create_warmup_group_name</span><span class="p">(</span><span class="n">user_sets</span><span class="p">)</span>
+
+        <span class="n">status</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">user_set_manager</span><span class="p">()</span><span class="o">.</span><span class="n">add_user_set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">warmup_use_set</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">status</span><span class="o">.</span><span class="n">is_ok</span><span class="p">():</span>
+            <span class="n">show_error</span><span class="p">(</span><span class="n">status</span><span class="p">)</span>
+            <span class="k">return</span> <span class="kc">False</span>
+
+        <span class="n">status</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">user_set_manager</span><span class="p">()</span><span class="o">.</span><span class="n">select_user_set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">warmup_use_set</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">status</span><span class="o">.</span><span class="n">is_ok</span><span class="p">():</span>
+            <span class="n">show_error</span><span class="p">(</span><span class="n">status</span><span class="p">)</span>
+            <span class="k">return</span> <span class="kc">False</span>
+
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;[Info] Switched to user set </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">warmup_use_set</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kc">True</span>
+    
+    <span class="k">def</span><span class="w"> </span><span class="nf">restore_user_set</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">original_user_set</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;[Restore] Switching back to: &quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">original_user_set</span><span class="si">}</span><span class="s1">&quot;&#39;</span><span class="p">)</span>
+            <span class="n">show_error</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">user_set_manager</span><span class="p">()</span><span class="o">.</span><span class="n">select_user_set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">original_user_set</span><span class="p">),</span>
+                <span class="sa">f</span><span class="s1">&#39;Select user set &quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">original_user_set</span><span class="si">}</span><span class="s1">&quot;&#39;</span>
+            <span class="p">)</span>
+            <span class="n">show_error</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">user_set_manager</span><span class="p">()</span><span class="o">.</span><span class="n">delete_user_set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">warmup_use_set</span><span class="p">),</span>
+                <span class="sa">f</span><span class="s1">&#39;Delete user set &quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">original_user_set</span><span class="si">}</span><span class="s1">&quot;&#39;</span>
+            <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">capture_sample</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sample_count</span><span class="p">):</span>
+        <span class="n">frame_all_2d_3d</span> <span class="o">=</span> <span class="n">Frame2DAnd3D</span><span class="p">()</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_capturing</span><span class="p">:</span>
+            <span class="n">status</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">capture_2d_and_3d</span><span class="p">(</span><span class="n">frame_all_2d_3d</span><span class="p">)</span>
+            <span class="n">show_error</span><span class="p">(</span><span class="n">status</span><span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">status</span><span class="o">.</span><span class="n">is_ok</span><span class="p">():</span>
+                <span class="k">return</span> <span class="kc">False</span>
+
+            <span class="n">status</span> <span class="o">=</span> <span class="n">CameraStatus</span><span class="p">()</span>
+            <span class="n">camera_status_ret</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">get_camera_status</span><span class="p">(</span><span class="n">status</span><span class="p">)</span>
+            <span class="n">show_error</span><span class="p">(</span><span class="n">camera_status_ret</span><span class="p">)</span>
+
+            <span class="n">total_seconds</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">warmup_time_minutes</span> <span class="o">*</span> <span class="mi">60</span>
+            <span class="n">elapsed_seconds</span> <span class="o">=</span> <span class="n">sample_count</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">sample_interval_seconds</span>
+            <span class="n">progress_ratio</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">elapsed_seconds</span> <span class="o">/</span> <span class="n">total_seconds</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+            <span class="n">progress_percent</span> <span class="o">=</span> <span class="n">progress_ratio</span> <span class="o">*</span> <span class="mi">100</span>
+
+            <span class="n">timestamp</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">&quot;%Y-%m-</span><span class="si">%d</span><span class="s2"> %H:%M:%S&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">+</span> <span class="s2">&quot;-&quot;</span> <span class="o">*</span> <span class="mi">30</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;[</span><span class="si">{</span><span class="n">timestamp</span><span class="si">}</span><span class="s2">] Warmup sample #</span><span class="si">{</span><span class="n">sample_count</span><span class="si">}</span><span class="s2"> completed. [Progress] </span><span class="si">{</span><span class="n">progress_percent</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">%&quot;</span><span class="p">)</span>
+            <span class="n">print_camera_status</span><span class="p">(</span><span class="n">status</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;-&quot;</span> <span class="o">*</span> <span class="mi">30</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kc">True</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">warmup_thread_func</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">sample_count</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">next_capture_time</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+
+        <span class="k">while</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">stop_flag</span><span class="o">.</span><span class="n">is_set</span><span class="p">():</span>
+            <span class="n">now</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">now</span> <span class="o">&gt;=</span> <span class="n">next_capture_time</span><span class="p">:</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_capturing</span><span class="o">.</span><span class="n">locked</span><span class="p">():</span>
+                    <span class="n">sample_count</span> <span class="o">+=</span> <span class="mi">1</span>
+                    <span class="n">threading</span><span class="o">.</span><span class="n">Thread</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">capture_sample</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="p">(</span><span class="n">sample_count</span><span class="p">,),</span> <span class="n">daemon</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;[INFO] Previous capture still in progress, skipping this interval.&quot;</span><span class="p">)</span>
+                <span class="n">next_capture_time</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sample_interval_seconds</span>
+            <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.05</span><span class="p">)</span>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">start_warmup</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;[Config] warmup_time = </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">warmup_time_minutes</span><span class="si">}</span><span class="s2"> min, sample_interval = </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">sample_interval_seconds</span><span class="si">}</span><span class="s2"> sec&quot;</span><span class="p">)</span>
+            <span class="n">warmup_thread</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">Thread</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">warmup_thread_func</span><span class="p">,</span> <span class="n">daemon</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="n">warmup_thread</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+
+            <span class="n">deadline</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">warmup_time_minutes</span> <span class="o">*</span> <span class="mi">60</span>
+            <span class="k">while</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">deadline</span> <span class="ow">and</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">stop_flag</span><span class="o">.</span><span class="n">is_set</span><span class="p">():</span>
+                <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.2</span><span class="p">)</span>
+
+            <span class="bp">self</span><span class="o">.</span><span class="n">stop_flag</span><span class="o">.</span><span class="n">set</span><span class="p">()</span>
+            <span class="n">warmup_thread</span><span class="o">.</span><span class="n">join</span><span class="p">()</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;[Init] Warmup completed.&quot;</span><span class="p">)</span>
+
+        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;[ERROR] Warmup error: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">signal</span><span class="o">.</span><span class="n">signal</span><span class="p">(</span><span class="n">signal</span><span class="o">.</span><span class="n">SIGINT</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">signal_handler</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">connect_camera</span><span class="p">():</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;[ERROR] Failed to connect to camera.&quot;</span><span class="p">)</span>
+            <span class="k">return</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">switch_to_warmup_user_set</span><span class="p">():</span>
+                <span class="k">return</span> <span class="o">-</span><span class="mi">1</span>
+
+
+            <span class="n">info</span> <span class="o">=</span> <span class="n">CameraInfo</span><span class="p">()</span>
+            <span class="n">status</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">get_camera_info</span><span class="p">(</span><span class="n">info</span><span class="p">)</span>
+            <span class="k">if</span><span class="p">(</span><span class="n">status</span><span class="o">.</span><span class="n">is_ok</span><span class="p">()):</span>
+                <span class="k">if</span> <span class="n">info</span><span class="o">.</span><span class="n">model</span> <span class="o">==</span> <span class="s2">&quot;Mech-Eye LSR S&quot;</span> <span class="ow">or</span> <span class="s2">&quot;Mech-Eye UHP&quot;</span> <span class="ow">in</span> <span class="n">info</span><span class="o">.</span><span class="n">model</span><span class="p">:</span>
+                    <span class="n">WARMUP_TIME</span><span class="o">.</span><span class="n">default</span> <span class="o">=</span> <span class="n">WarmupTimeOfLsrsAndUhp</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;[Info] Detected </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">model</span><span class="si">}</span><span class="s2">, warmup time adjusted to </span><span class="si">{</span><span class="n">WARMUP_TIME</span><span class="o">.</span><span class="n">default</span><span class="si">}</span><span class="s2"> minutes.&quot;</span><span class="p">)</span> 
+                
+                <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">user_set_warmup_time</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">warmup_time_minutes</span> <span class="o">=</span> <span class="n">WARMUP_TIME</span><span class="o">.</span><span class="n">default</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;[Info] Sample interval set to </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">warmup_time_minutes</span><span class="si">}</span><span class="s2"> seconds.&quot;</span><span class="p">)</span>
+
+                <span class="k">if</span> <span class="s2">&quot;Mech-Eye UHP&quot;</span> <span class="ow">in</span> <span class="n">info</span><span class="o">.</span><span class="n">model</span><span class="p">:</span>
+                    <span class="n">SAMPLE_INTERVAL</span><span class="o">.</span><span class="n">default</span> <span class="o">=</span> <span class="n">SampleIntervalOfUhp</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;[Info] Detected </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">model</span><span class="si">}</span><span class="s2">, interval time adjusted to </span><span class="si">{</span><span class="n">SAMPLE_INTERVAL</span><span class="o">.</span><span class="n">default</span><span class="si">}</span><span class="s2"> minutes.&quot;</span><span class="p">)</span> 
+
+                <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">sample_interval_user_set</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">sample_interval_seconds</span> <span class="o">=</span> <span class="n">SAMPLE_INTERVAL</span><span class="o">.</span><span class="n">default</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;[Info] Sample interval set to </span><span class="si">{</span><span class="w"> </span><span class="bp">self</span><span class="o">.</span><span class="n">sample_interval_seconds</span><span class="si">}</span><span class="s2"> seconds.&quot;</span><span class="p">)</span>
+
+            <span class="bp">self</span><span class="o">.</span><span class="n">start_warmup</span><span class="p">()</span>
+        <span class="k">finally</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">restore_user_set</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">disconnect_camera</span><span class="p">()</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">restricted_int</span><span class="p">(</span><span class="n">range_def</span><span class="p">:</span> <span class="n">IntRange</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">checker</span><span class="p">(</span><span class="n">val</span><span class="p">):</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">val</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentTypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">range_def</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> must be an integer.&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">val</span> <span class="o">&lt;</span> <span class="n">range_def</span><span class="o">.</span><span class="n">min</span> <span class="ow">or</span> <span class="n">val</span> <span class="o">&gt;</span> <span class="n">range_def</span><span class="o">.</span><span class="n">max</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentTypeError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">range_def</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> must be between </span><span class="si">{</span><span class="n">range_def</span><span class="o">.</span><span class="n">min</span><span class="si">}</span><span class="s2"> and </span><span class="si">{</span><span class="n">range_def</span><span class="o">.</span><span class="n">max</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="n">val</span>
+    <span class="k">return</span> <span class="n">checker</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">parse_args</span><span class="p">():</span>
+    <span class="n">parser</span> <span class="o">=</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Camera Warmup Tool: Periodically captures images to warm up the camera.&quot;</span>
+    <span class="p">)</span>
+
+    <span class="k">class</span><span class="w"> </span><span class="nc">StoreWithFlag</span><span class="p">(</span><span class="n">argparse</span><span class="o">.</span><span class="n">Action</span><span class="p">):</span>
+        <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parser</span><span class="p">,</span> <span class="n">namespace</span><span class="p">,</span> <span class="n">values</span><span class="p">,</span> <span class="n">option_string</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+            <span class="nb">setattr</span><span class="p">(</span><span class="n">namespace</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">dest</span><span class="p">,</span> <span class="n">values</span><span class="p">)</span>
+            <span class="nb">setattr</span><span class="p">(</span><span class="n">namespace</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">dest</span> <span class="o">+</span> <span class="s2">&quot;_user_set&quot;</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+        <span class="s2">&quot;-w&quot;</span><span class="p">,</span> <span class="s2">&quot;--warmup-time&quot;</span><span class="p">,</span>
+        <span class="nb">type</span><span class="o">=</span><span class="n">restricted_int</span><span class="p">(</span><span class="n">WARMUP_TIME</span><span class="p">),</span>
+        <span class="n">default</span><span class="o">=</span><span class="n">WARMUP_TIME</span><span class="o">.</span><span class="n">default</span><span class="p">,</span>
+        <span class="n">metavar</span><span class="o">=</span><span class="n">WARMUP_TIME</span><span class="o">.</span><span class="n">unit</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;Warmup time in </span><span class="si">{</span><span class="n">WARMUP_TIME</span><span class="o">.</span><span class="n">unit</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">WARMUP_TIME</span><span class="o">.</span><span class="n">min</span><span class="si">}</span><span class="s2">–</span><span class="si">{</span><span class="n">WARMUP_TIME</span><span class="o">.</span><span class="n">max</span><span class="si">}</span><span class="s2">), default: </span><span class="si">{</span><span class="n">WARMUP_TIME</span><span class="o">.</span><span class="n">default</span><span class="si">}</span><span class="s2"> (UHP and LSRS camera default: 60m)&quot;</span><span class="p">,</span>
+        <span class="n">action</span><span class="o">=</span><span class="n">StoreWithFlag</span>
+    <span class="p">)</span>
+
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+        <span class="s2">&quot;-i&quot;</span><span class="p">,</span> <span class="s2">&quot;--sample-interval&quot;</span><span class="p">,</span>
+        <span class="nb">type</span><span class="o">=</span><span class="n">restricted_int</span><span class="p">(</span><span class="n">SAMPLE_INTERVAL</span><span class="p">),</span>
+        <span class="n">default</span><span class="o">=</span><span class="n">SAMPLE_INTERVAL</span><span class="o">.</span><span class="n">default</span><span class="p">,</span>
+        <span class="n">metavar</span><span class="o">=</span><span class="n">SAMPLE_INTERVAL</span><span class="o">.</span><span class="n">unit</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;Sample interval in </span><span class="si">{</span><span class="n">SAMPLE_INTERVAL</span><span class="o">.</span><span class="n">unit</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">SAMPLE_INTERVAL</span><span class="o">.</span><span class="n">min</span><span class="si">}</span><span class="s2">–</span><span class="si">{</span><span class="n">SAMPLE_INTERVAL</span><span class="o">.</span><span class="n">max</span><span class="si">}</span><span class="s2">), &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;default: </span><span class="si">{</span><span class="n">SAMPLE_INTERVAL</span><span class="o">.</span><span class="n">default</span><span class="si">}</span><span class="s2">. &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;(UHP camera default: 3s)&quot;</span>
+        <span class="p">),</span>
+        <span class="n">action</span><span class="o">=</span><span class="n">StoreWithFlag</span>
+    <span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">set_defaults</span><span class="p">(</span><span class="n">warmup_time_user_set</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">set_defaults</span><span class="p">(</span><span class="n">sample_interval_user_set</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">args</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">args</span>
+
+
+
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+    <span class="n">args</span> <span class="o">=</span> <span class="n">parse_args</span><span class="p">()</span>
+    <span class="n">warmup</span> <span class="o">=</span> <span class="n">WarmUp</span><span class="p">(</span><span class="n">args</span><span class="p">)</span>
+    <span class="n">warmup</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../README.html" class="btn btn-neutral float-left" title="Python Samples for Mech-Eye Industrial 3D Camera" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../basic/index.html" class="btn btn-neutral float-right" title="Basic Samples" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

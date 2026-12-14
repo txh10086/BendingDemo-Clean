@@ -1,0 +1,493 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profiler Event &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Profiler Info" href="profiler_info.html" />
+    <link rel="prev" title="Virtual Profiler" href="virtual_profiler.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">C++ Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../area_scan_3d_camera/index.html">Industrial 3D Camera</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">3D Laser Profiler</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="profiler.html">Profiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="virtual_profiler.html">Virtual Profiler</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Profiler Event</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5mmind3eye13ProfilerEventE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::ProfilerEvent</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye13ProfilerEvent5EventE"><code class="docutils literal notranslate"><span class="pre">Event</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye13ProfilerEvent13EventCallbackE"><code class="docutils literal notranslate"><span class="pre">EventCallback</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye13ProfilerEvent7PayloadE"><code class="docutils literal notranslate"><span class="pre">Payload</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye13ProfilerEvent21ProfilerEventCallbackE"><code class="docutils literal notranslate"><span class="pre">ProfilerEventCallback</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye13ProfilerEvent29registerProfilerEventCallbackER8Profiler13EventCallbackPvj"><code class="docutils literal notranslate"><span class="pre">registerProfilerEventCallback()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye13ProfilerEvent18getSupportedEventsERK8ProfilerRNSt6vectorI9EventInfoEE"><code class="docutils literal notranslate"><span class="pre">getSupportedEvents()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye13ProfilerEvent29registerProfilerEventCallbackER8Profiler8uint16_tRK21ProfilerEventCallback"><code class="docutils literal notranslate"><span class="pre">registerProfilerEventCallback()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye13ProfilerEvent31unregisterProfilerEventCallbackER8Profiler8uint16_t"><code class="docutils literal notranslate"><span class="pre">unregisterProfilerEventCallback()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye13ProfilerEvent9EventDataE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::ProfilerEvent::EventData</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye13ProfilerEvent9EventInfoE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::ProfilerEvent::EventInfo</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye13ProfilerEvent13PayloadMemberE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::ProfilerEvent::PayloadMember</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="profiler_info.html">Profiler Info</a></li>
+<li class="toctree-l3"><a class="reference internal" href="profile_data.html">Profile Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="batch_array.html">Batch Array</a></li>
+<li class="toctree-l3"><a class="reference internal" href="point_cloud_transformation.html">PointCloudTransformation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parameters/index.html">3D Laser Profiler Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/README.html">Mech-Eye API C++ Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../csharp/index.html">C# Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">C++ Documentation</a></li>
+          <li class="breadcrumb-item"><a href="index.html">3D Laser Profiler</a></li>
+      <li class="breadcrumb-item active">Profiler Event</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="profiler-event">
+<h1>Profiler Event<a class="headerlink" href="#profiler-event" title="Link to this heading"></a></h1>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye13ProfilerEventE">
+<span id="_CPPv3N5mmind3eye13ProfilerEventE"></span><span id="_CPPv2N5mmind3eye13ProfilerEventE"></span><span id="mmind::eye::ProfilerEvent"></span><span class="target" id="classmmind_1_1eye_1_1_profiler_event"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ProfilerEvent</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye13ProfilerEventE" title="Link to this definition"></a><br /></dt>
+<dd><p>Describes the event of profiler. Use <a class="reference internal" href="#classmmind_1_1eye_1_1_profiler_event_1ae47c28ec183ef3f85f46ea6e158c20fd"><span class="std std-ref">ProfilerEvent::registerProfilerEventCallback</span></a> to register an event of interest. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cpp enum">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye13ProfilerEvent5EventE">
+<span id="_CPPv3N5mmind3eye13ProfilerEvent5EventE"></span><span id="_CPPv2N5mmind3eye13ProfilerEvent5EventE"></span><span class="target" id="classmmind_1_1eye_1_1_profiler_event_1affe618ba1381f588b210ea8bd90dd959"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Event</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye13ProfilerEvent5EventE" title="Link to this definition"></a><br /></dt>
+<dd><p>Describes the types of <a class="reference internal" href="#classmmind_1_1eye_1_1_profiler_event_1affe618ba1381f588b210ea8bd90dd959"><span class="std std-ref">Event</span></a>. </p>
+<p><dl>
+<dt class="sig sig-object cpp">
+<em><span class="pre">Deprecated:</span></em></dt>
+<dd><p>This enum is deprecated since version 2.5.0. Please use the following method: <a class="reference internal" href="#classmmind_1_1eye_1_1_profiler_event_1a36688b528f421c6981e4802e2c60e494"><span class="std std-ref">getSupportedEvents(const Profiler&amp;, std::vector&lt;EventInfo&gt;&amp;)</span></a> to get supported events. </p>
+</dd></dl>
+
+</p>
+<p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye13ProfilerEvent5Event27PROFILER_EVENT_DISCONNECTEDE">
+<span id="_CPPv3N5mmind3eye13ProfilerEvent5Event27PROFILER_EVENT_DISCONNECTEDE"></span><span id="_CPPv2N5mmind3eye13ProfilerEvent5Event27PROFILER_EVENT_DISCONNECTEDE"></span><span class="target" id="classmmind_1_1eye_1_1_profiler_event_1affe618ba1381f588b210ea8bd90dd959a44ed08d7a1afde2c04f20ca90c1bef8c"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PROFILER_EVENT_DISCONNECTED</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye13ProfilerEvent5Event27PROFILER_EVENT_DISCONNECTEDE" title="Link to this definition"></a><br /></dt>
+<dd><p>The profiler has disconnected. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye13ProfilerEvent5Event18PROFILER_EVENT_ALLE">
+<span id="_CPPv3N5mmind3eye13ProfilerEvent5Event18PROFILER_EVENT_ALLE"></span><span id="_CPPv2N5mmind3eye13ProfilerEvent5Event18PROFILER_EVENT_ALLE"></span><span class="target" id="classmmind_1_1eye_1_1_profiler_event_1affe618ba1381f588b210ea8bd90dd959a7617698ded318c87c76f8b50a73c9b23"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PROFILER_EVENT_ALL</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye13ProfilerEvent5Event18PROFILER_EVENT_ALLE" title="Link to this definition"></a><br /></dt>
+<dd><p>All profiler events. </p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye13ProfilerEvent13EventCallbackE">
+<span id="_CPPv3N5mmind3eye13ProfilerEvent13EventCallbackE"></span><span id="_CPPv2N5mmind3eye13ProfilerEvent13EventCallbackE"></span><span class="target" id="classmmind_1_1eye_1_1_profiler_event_1af437a3c12a95c9f392ed048fbbc0e024"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">EventCallback</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">function</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">void</span></span><span class="p"><span class="pre">(</span></span><a class="reference internal" href="#_CPPv4N5mmind3eye13ProfilerEvent5EventE" title="mmind::eye::ProfilerEvent::Event"><span class="n"><span class="pre">Event</span></span></a><span class="w"> </span><span class="n"><span class="pre">event</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">pUser</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye13ProfilerEvent13EventCallbackE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye13ProfilerEvent7PayloadE">
+<span id="_CPPv3N5mmind3eye13ProfilerEvent7PayloadE"></span><span id="_CPPv2N5mmind3eye13ProfilerEvent7PayloadE"></span><span class="target" id="classmmind_1_1eye_1_1_profiler_event_1a5bec811fb24651a138a95f6cbf5abba2"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Payload</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N5mmind3eye13ProfilerEvent13PayloadMemberE" title="mmind::eye::ProfilerEvent::PayloadMember"><span class="n"><span class="pre">PayloadMember</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye13ProfilerEvent7PayloadE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye13ProfilerEvent21ProfilerEventCallbackE">
+<span id="_CPPv3N5mmind3eye13ProfilerEvent21ProfilerEventCallbackE"></span><span id="_CPPv2N5mmind3eye13ProfilerEvent21ProfilerEventCallbackE"></span><span class="target" id="classmmind_1_1eye_1_1_profiler_event_1abbc8df667e0a164867f3cf0e3b4574f2"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ProfilerEventCallback</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">function</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">void</span></span><span class="p"><span class="pre">(</span></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N5mmind3eye13ProfilerEvent9EventDataE" title="mmind::eye::ProfilerEvent::EventData"><span class="n"><span class="pre">EventData</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">eventData</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">extraPayload</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye13ProfilerEvent21ProfilerEventCallbackE" title="Link to this definition"></a><br /></dt>
+<dd><p>callback function for a camera event. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param eventData<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> shared data among events. </p>
+</dd>
+<dt class="field-even">Param extraPayload<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> event-specific data. </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye13ProfilerEvent29registerProfilerEventCallbackER8Profiler13EventCallbackPvj">
+<span id="_CPPv3N5mmind3eye13ProfilerEvent29registerProfilerEventCallbackER8Profiler13EventCallbackPvj"></span><span id="_CPPv2N5mmind3eye13ProfilerEvent29registerProfilerEventCallbackER8Profiler13EventCallbackPvj"></span><span id="mmind::eye::ProfilerEvent::registerProfilerEventCallback__ProfilerR.EventCallback.voidP.unsigned-i"></span><span class="target" id="classmmind_1_1eye_1_1_profiler_event_1ae47c28ec183ef3f85f46ea6e158c20fd"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">registerProfilerEventCallback</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="profiler.html#_CPPv4N5mmind3eye8ProfilerE" title="mmind::eye::Profiler"><span class="n"><span class="pre">Profiler</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">profiler</span></span>, <a class="reference internal" href="#_CPPv4N5mmind3eye13ProfilerEvent13EventCallbackE" title="mmind::eye::ProfilerEvent::EventCallback"><span class="n"><span class="pre">EventCallback</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">callback</span></span>, <span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">pUser</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">events</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye13ProfilerEvent29registerProfilerEventCallbackER8Profiler13EventCallbackPvj" title="Link to this definition"></a><br /></dt>
+<dd><p>Registers a profiler event of interest. </p>
+<p><dl>
+<dt class="sig sig-object cpp">
+<em><span class="pre">Deprecated:</span></em></dt>
+<dd><p>This method is deprecated since version 2.5.0. Please use the following method: <a class="reference internal" href="#classmmind_1_1eye_1_1_profiler_event_1a9bf68c9aebe7c8c9bef99287e7540019"><span class="std std-ref">registerProfilerEventCallback(Profiler&amp;, uint16_t, const ProfilerEventCallback&amp;)</span></a>. </p>
+</dd></dl>
+
+<p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>profiler</strong> – <strong>[in]</strong> The profiler handle. </p></li>
+<li><p><strong>callback</strong> – <strong>[in]</strong> The callback function for responding to profiler events. </p></li>
+<li><p><strong>pUser</strong> – <strong>[in]</strong> Pointer used by the user. </p></li>
+<li><p><strong>events</strong> – <strong>[in]</strong> The profiler event. See <a class="reference internal" href="#classmmind_1_1eye_1_1_profiler_event_1affe618ba1381f588b210ea8bd90dd959"><span class="std std-ref">ProfilerEvent::Event</span></a> for details. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid profiler handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> <a class="reference internal" href="profiler.html#classmmind_1_1eye_1_1_profiler"><span class="std std-ref">Profiler</span></a> disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a4680c8e9749cfebf1aaf70e0dac066da"><span class="std std-ref">ErrorStatus::MMIND_STATUS_NO_SUPPORT_ERROR</span></a> Not supported profiler model or firmware version.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye13ProfilerEvent18getSupportedEventsERK8ProfilerRNSt6vectorI9EventInfoEE">
+<span id="_CPPv3N5mmind3eye13ProfilerEvent18getSupportedEventsERK8ProfilerRNSt6vectorI9EventInfoEE"></span><span id="_CPPv2N5mmind3eye13ProfilerEvent18getSupportedEventsERK8ProfilerRNSt6vectorI9EventInfoEE"></span><span id="mmind::eye::ProfilerEvent::getSupportedEvents__ProfilerCR.std::vector:EventInfo:R"></span><span class="target" id="classmmind_1_1eye_1_1_profiler_event_1a36688b528f421c6981e4802e2c60e494"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getSupportedEvents</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="profiler.html#_CPPv4N5mmind3eye8ProfilerE" title="mmind::eye::Profiler"><span class="n"><span class="pre">Profiler</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">profiler</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N5mmind3eye13ProfilerEvent9EventInfoE" title="mmind::eye::ProfilerEvent::EventInfo"><span class="n"><span class="pre">EventInfo</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">eventInfos</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye13ProfilerEvent18getSupportedEventsERK8ProfilerRNSt6vectorI9EventInfoEE" title="Link to this definition"></a><br /></dt>
+<dd><p>Get supported events by the profiler. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>profiler</strong> – The profiler for which to get supported events. </p></li>
+<li><p><strong>eventInfos</strong> – The information of the events supported. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid camera handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> <a class="reference internal" href="../area_scan_3d_camera/camera.html#classmmind_1_1eye_1_1_camera"><span class="std std-ref">Camera</span></a> disconnected.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye13ProfilerEvent29registerProfilerEventCallbackER8Profiler8uint16_tRK21ProfilerEventCallback">
+<span id="_CPPv3N5mmind3eye13ProfilerEvent29registerProfilerEventCallbackER8Profiler8uint16_tRK21ProfilerEventCallback"></span><span id="_CPPv2N5mmind3eye13ProfilerEvent29registerProfilerEventCallbackER8Profiler8uint16_tRK21ProfilerEventCallback"></span><span id="mmind::eye::ProfilerEvent::registerProfilerEventCallback__ProfilerR.uint16_t.ProfilerEventCallbackCR"></span><span class="target" id="classmmind_1_1eye_1_1_profiler_event_1a9bf68c9aebe7c8c9bef99287e7540019"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">registerProfilerEventCallback</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="profiler.html#_CPPv4N5mmind3eye8ProfilerE" title="mmind::eye::Profiler"><span class="n"><span class="pre">Profiler</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">profiler</span></span>, <span class="n"><span class="pre">uint16_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">event</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N5mmind3eye13ProfilerEvent21ProfilerEventCallbackE" title="mmind::eye::ProfilerEvent::ProfilerEventCallback"><span class="n"><span class="pre">ProfilerEventCallback</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">callback</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye13ProfilerEvent29registerProfilerEventCallbackER8Profiler8uint16_tRK21ProfilerEventCallback" title="Link to this definition"></a><br /></dt>
+<dd><p>Registers a callback function to be executed when the specified <a class="reference internal" href="#classmmind_1_1eye_1_1_profiler_event_1affe618ba1381f588b210ea8bd90dd959"><span class="std std-ref">Event</span></a> occurs on the specified <a class="reference internal" href="profiler.html#classmmind_1_1eye_1_1_profiler"><span class="std std-ref">Profiler</span></a> object. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>profiler</strong> – The profiler for which the callback function is registered. </p></li>
+<li><p><strong>event</strong> – The event for which the callback function is registered. </p></li>
+<li><p><strong>callback</strong> – The callback function to be executed when the specified event occurs.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid profiler handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> <a class="reference internal" href="profiler.html#classmmind_1_1eye_1_1_profiler"><span class="std std-ref">Profiler</span></a> disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a4680c8e9749cfebf1aaf70e0dac066da"><span class="std std-ref">ErrorStatus::MMIND_STATUS_NO_SUPPORT_ERROR</span></a> Unsupported profiler model or firmware version.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a1b7487cb85910952b2246ad7ec8e1878"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_CALLBACKFUNC</span></a> The registered callback function is invalid.<p> ErrorStatus.MMIND_STATUS_DUPLICATED_REGISTRATION A callback function for this event has already been registered.</p>
+<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410adfc84ade290f31282dc0a760b27c83c7"><span class="std std-ref">ErrorStatus::MMIND_STATUS_MESSAGE_CHANNEL_ERROR</span></a> Failed to establish the channel for delivering the event occurrence.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye13ProfilerEvent31unregisterProfilerEventCallbackER8Profiler8uint16_t">
+<span id="_CPPv3N5mmind3eye13ProfilerEvent31unregisterProfilerEventCallbackER8Profiler8uint16_t"></span><span id="_CPPv2N5mmind3eye13ProfilerEvent31unregisterProfilerEventCallbackER8Profiler8uint16_t"></span><span id="mmind::eye::ProfilerEvent::unregisterProfilerEventCallback__ProfilerR.uint16_t"></span><span class="target" id="classmmind_1_1eye_1_1_profiler_event_1aefef54ae9dccf4fcd76364e2ba77e6c9"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">unregisterProfilerEventCallback</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="profiler.html#_CPPv4N5mmind3eye8ProfilerE" title="mmind::eye::Profiler"><span class="n"><span class="pre">Profiler</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">profiler</span></span>, <span class="n"><span class="pre">uint16_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">event</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye13ProfilerEvent31unregisterProfilerEventCallbackER8Profiler8uint16_t" title="Link to this definition"></a><br /></dt>
+<dd><p>Cancels the registration of a callback function for the specified event and <a class="reference internal" href="profiler.html#classmmind_1_1eye_1_1_profiler"><span class="std std-ref">Profiler</span></a> object. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>profiler</strong> – The <a class="reference internal" href="profiler.html#classmmind_1_1eye_1_1_profiler"><span class="std std-ref">Profiler</span></a> for which to cancel the registration of the callback function. </p></li>
+<li><p><strong>event</strong> – The event for which to cancel the registration of the callback function.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid profiler handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> <a class="reference internal" href="profiler.html#classmmind_1_1eye_1_1_profiler"><span class="std std-ref">Profiler</span></a> disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a4680c8e9749cfebf1aaf70e0dac066da"><span class="std std-ref">ErrorStatus::MMIND_STATUS_NO_SUPPORT_ERROR</span></a> Unsupported profiler model or firmware version.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a1b7487cb85910952b2246ad7ec8e1878"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_CALLBACKFUNC</span></a> The registered callback function is invalid.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410adfc84ade290f31282dc0a760b27c83c7"><span class="std std-ref">ErrorStatus::MMIND_STATUS_MESSAGE_CHANNEL_ERROR</span></a> Failed to close the channel for delivering the event occurrence.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye13ProfilerEvent9EventDataE">
+<span id="_CPPv3N5mmind3eye13ProfilerEvent9EventDataE"></span><span id="_CPPv2N5mmind3eye13ProfilerEvent9EventDataE"></span><span id="mmind::eye::ProfilerEvent::EventData"></span><span class="target" id="structmmind_1_1eye_1_1_profiler_event_1_1_event_data"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">EventData</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye13ProfilerEvent9EventDataE" title="Link to this definition"></a><br /></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye13ProfilerEvent9EventData7eventIdE">
+<span id="_CPPv3N5mmind3eye13ProfilerEvent9EventData7eventIdE"></span><span id="_CPPv2N5mmind3eye13ProfilerEvent9EventData7eventIdE"></span><span id="mmind::eye::ProfilerEvent::EventData::eventId__i"></span><span class="target" id="structmmind_1_1eye_1_1_profiler_event_1_1_event_data_1a0402246fccdb2223490bfbfd0086b3c1"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">eventId</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye13ProfilerEvent9EventData7eventIdE" title="Link to this definition"></a><br /></dt>
+<dd><p><a class="reference internal" href="#classmmind_1_1eye_1_1_profiler_event_1affe618ba1381f588b210ea8bd90dd959"><span class="std std-ref">Event</span></a> ID, defined in <a class="reference internal" href="#classmmind_1_1eye_1_1_profiler_event_1affe618ba1381f588b210ea8bd90dd959"><span class="std std-ref">ProfilerEvent::Event</span></a>. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye13ProfilerEvent9EventData9eventNameE">
+<span id="_CPPv3N5mmind3eye13ProfilerEvent9EventData9eventNameE"></span><span id="_CPPv2N5mmind3eye13ProfilerEvent9EventData9eventNameE"></span><span id="mmind::eye::ProfilerEvent::EventData::eventName__ss"></span><span class="target" id="structmmind_1_1eye_1_1_profiler_event_1_1_event_data_1a42293e89ce8c97bef12538202037e6d1"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">eventName</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye13ProfilerEvent9EventData9eventNameE" title="Link to this definition"></a><br /></dt>
+<dd><p><a class="reference internal" href="#classmmind_1_1eye_1_1_profiler_event_1affe618ba1381f588b210ea8bd90dd959"><span class="std std-ref">Event</span></a> name. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye13ProfilerEvent9EventData9timestampE">
+<span id="_CPPv3N5mmind3eye13ProfilerEvent9EventData9timestampE"></span><span id="_CPPv2N5mmind3eye13ProfilerEvent9EventData9timestampE"></span><span id="mmind::eye::ProfilerEvent::EventData::timestamp__int64_t"></span><span class="target" id="structmmind_1_1eye_1_1_profiler_event_1_1_event_data_1a911c38009f29f65ebc1f195213a95dea"></span><span class="n"><span class="pre">int64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">timestamp</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye13ProfilerEvent9EventData9timestampE" title="Link to this definition"></a><br /></dt>
+<dd><p>The timestamp of the event occurrence. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye13ProfilerEvent9EventInfoE">
+<span id="_CPPv3N5mmind3eye13ProfilerEvent9EventInfoE"></span><span id="_CPPv2N5mmind3eye13ProfilerEvent9EventInfoE"></span><span id="mmind::eye::ProfilerEvent::EventInfo"></span><span class="target" id="structmmind_1_1eye_1_1_profiler_event_1_1_event_info"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">EventInfo</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye13ProfilerEvent9EventInfoE" title="Link to this definition"></a><br /></dt>
+<dd><p>Describes the event information. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye13ProfilerEvent9EventInfo9EventInfoEv">
+<span id="_CPPv3N5mmind3eye13ProfilerEvent9EventInfo9EventInfoEv"></span><span id="_CPPv2N5mmind3eye13ProfilerEvent9EventInfo9EventInfoEv"></span><span id="mmind::eye::ProfilerEvent::EventInfo::EventInfo"></span><span class="target" id="structmmind_1_1eye_1_1_profiler_event_1_1_event_info_1a51dd2ed408690570be83fbca7c1ad825"></span><span class="sig-name descname"><span class="n"><span class="pre">EventInfo</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">default</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye13ProfilerEvent9EventInfo9EventInfoEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye13ProfilerEvent9EventInfo9EventInfoERKNSt6stringE8uint16_t">
+<span id="_CPPv3N5mmind3eye13ProfilerEvent9EventInfo9EventInfoERKNSt6stringE8uint16_t"></span><span id="_CPPv2N5mmind3eye13ProfilerEvent9EventInfo9EventInfoERKNSt6stringE8uint16_t"></span><span id="mmind::eye::ProfilerEvent::EventInfo::EventInfo__ssCR.uint16_t"></span><span class="target" id="structmmind_1_1eye_1_1_profiler_event_1_1_event_info_1a26acc3496f030ac03943bab11c17f1b3"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">EventInfo</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">eventName</span></span>, <span class="n"><span class="pre">uint16_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">eventId</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye13ProfilerEvent9EventInfo9EventInfoERKNSt6stringE8uint16_t" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye13ProfilerEvent9EventInfo9eventNameE">
+<span id="_CPPv3N5mmind3eye13ProfilerEvent9EventInfo9eventNameE"></span><span id="_CPPv2N5mmind3eye13ProfilerEvent9EventInfo9eventNameE"></span><span id="mmind::eye::ProfilerEvent::EventInfo::eventName__ss"></span><span class="target" id="structmmind_1_1eye_1_1_profiler_event_1_1_event_info_1ab5d4bc106dbe224b467176be72a3d17f"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">eventName</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye13ProfilerEvent9EventInfo9eventNameE" title="Link to this definition"></a><br /></dt>
+<dd><p>The name of the event. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye13ProfilerEvent9EventInfo7eventIdE">
+<span id="_CPPv3N5mmind3eye13ProfilerEvent9EventInfo7eventIdE"></span><span id="_CPPv2N5mmind3eye13ProfilerEvent9EventInfo7eventIdE"></span><span id="mmind::eye::ProfilerEvent::EventInfo::eventId__uint16_t"></span><span class="target" id="structmmind_1_1eye_1_1_profiler_event_1_1_event_info_1a48935008592f05d910c1756ef84e1a94"></span><span class="n"><span class="pre">uint16_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">eventId</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">0x0000</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye13ProfilerEvent9EventInfo7eventIdE" title="Link to this definition"></a><br /></dt>
+<dd><p>The ID of the event. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye13ProfilerEvent13PayloadMemberE">
+<span id="_CPPv3N5mmind3eye13ProfilerEvent13PayloadMemberE"></span><span id="_CPPv2N5mmind3eye13ProfilerEvent13PayloadMemberE"></span><span id="mmind::eye::ProfilerEvent::PayloadMember"></span><span class="target" id="structmmind_1_1eye_1_1_profiler_event_1_1_payload_member"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PayloadMember</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye13ProfilerEvent13PayloadMemberE" title="Link to this definition"></a><br /></dt>
+<dd><p>Describes the data member of the event’s payload. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cpp enum-class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye13ProfilerEvent13PayloadMember4TypeE">
+<span id="_CPPv3N5mmind3eye13ProfilerEvent13PayloadMember4TypeE"></span><span id="_CPPv2N5mmind3eye13ProfilerEvent13PayloadMember4TypeE"></span><span class="target" id="structmmind_1_1eye_1_1_profiler_event_1_1_payload_member_1a7a7e279b79bacf3af53b3971348356b0"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Type</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye13ProfilerEvent13PayloadMember4TypeE" title="Link to this definition"></a><br /></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye13ProfilerEvent13PayloadMember4Type7_UInt32E">
+<span id="_CPPv3N5mmind3eye13ProfilerEvent13PayloadMember4Type7_UInt32E"></span><span id="_CPPv2N5mmind3eye13ProfilerEvent13PayloadMember4Type7_UInt32E"></span><span class="target" id="structmmind_1_1eye_1_1_profiler_event_1_1_payload_member_1a7a7e279b79bacf3af53b3971348356b0ace833676a721e964422feb4f71b2aca0"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">_UInt32</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye13ProfilerEvent13PayloadMember4Type7_UInt32E" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye13ProfilerEvent13PayloadMember4Type6_Int32E">
+<span id="_CPPv3N5mmind3eye13ProfilerEvent13PayloadMember4Type6_Int32E"></span><span id="_CPPv2N5mmind3eye13ProfilerEvent13PayloadMember4Type6_Int32E"></span><span class="target" id="structmmind_1_1eye_1_1_profiler_event_1_1_payload_member_1a7a7e279b79bacf3af53b3971348356b0a6e67bb54a30317e8417853c3d7dfef53"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">_Int32</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye13ProfilerEvent13PayloadMember4Type6_Int32E" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye13ProfilerEvent13PayloadMember4Type6_Int64E">
+<span id="_CPPv3N5mmind3eye13ProfilerEvent13PayloadMember4Type6_Int64E"></span><span id="_CPPv2N5mmind3eye13ProfilerEvent13PayloadMember4Type6_Int64E"></span><span class="target" id="structmmind_1_1eye_1_1_profiler_event_1_1_payload_member_1a7a7e279b79bacf3af53b3971348356b0ab5e1c287b43b785f44a8a911c9a4e0c4"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">_Int64</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye13ProfilerEvent13PayloadMember4Type6_Int64E" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye13ProfilerEvent13PayloadMember4Type6_FloatE">
+<span id="_CPPv3N5mmind3eye13ProfilerEvent13PayloadMember4Type6_FloatE"></span><span id="_CPPv2N5mmind3eye13ProfilerEvent13PayloadMember4Type6_FloatE"></span><span class="target" id="structmmind_1_1eye_1_1_profiler_event_1_1_payload_member_1a7a7e279b79bacf3af53b3971348356b0aff6c728100d5e05ab06dc67a1121c286"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">_Float</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye13ProfilerEvent13PayloadMember4Type6_FloatE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye13ProfilerEvent13PayloadMember4Type7_DoubleE">
+<span id="_CPPv3N5mmind3eye13ProfilerEvent13PayloadMember4Type7_DoubleE"></span><span id="_CPPv2N5mmind3eye13ProfilerEvent13PayloadMember4Type7_DoubleE"></span><span class="target" id="structmmind_1_1eye_1_1_profiler_event_1_1_payload_member_1a7a7e279b79bacf3af53b3971348356b0ae2f2eeaa15a10113a3af19d13c01c116"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">_Double</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye13ProfilerEvent13PayloadMember4Type7_DoubleE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye13ProfilerEvent13PayloadMember4Type5_BoolE">
+<span id="_CPPv3N5mmind3eye13ProfilerEvent13PayloadMember4Type5_BoolE"></span><span id="_CPPv2N5mmind3eye13ProfilerEvent13PayloadMember4Type5_BoolE"></span><span class="target" id="structmmind_1_1eye_1_1_profiler_event_1_1_payload_member_1a7a7e279b79bacf3af53b3971348356b0af6bef327cf567713c625c6debc682a51"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">_Bool</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye13ProfilerEvent13PayloadMember4Type5_BoolE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye13ProfilerEvent13PayloadMember4Type7_StringE">
+<span id="_CPPv3N5mmind3eye13ProfilerEvent13PayloadMember4Type7_StringE"></span><span id="_CPPv2N5mmind3eye13ProfilerEvent13PayloadMember4Type7_StringE"></span><span class="target" id="structmmind_1_1eye_1_1_profiler_event_1_1_payload_member_1a7a7e279b79bacf3af53b3971348356b0a348f8e83733a6d4aa87e2879c54e770e"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">_String</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye13ProfilerEvent13PayloadMember4Type7_StringE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye13ProfilerEvent13PayloadMember4nameE">
+<span id="_CPPv3N5mmind3eye13ProfilerEvent13PayloadMember4nameE"></span><span id="_CPPv2N5mmind3eye13ProfilerEvent13PayloadMember4nameE"></span><span id="mmind::eye::ProfilerEvent::PayloadMember::name__ss"></span><span class="target" id="structmmind_1_1eye_1_1_profiler_event_1_1_payload_member_1ab0ae09f949c2bf48cf97f74257562c3a"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye13ProfilerEvent13PayloadMember4nameE" title="Link to this definition"></a><br /></dt>
+<dd><p>Member name. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye13ProfilerEvent13PayloadMember4typeE">
+<span id="_CPPv3N5mmind3eye13ProfilerEvent13PayloadMember4typeE"></span><span id="_CPPv2N5mmind3eye13ProfilerEvent13PayloadMember4typeE"></span><span id="mmind::eye::ProfilerEvent::PayloadMember::type__Type"></span><span class="target" id="structmmind_1_1eye_1_1_profiler_event_1_1_payload_member_1a108573e90cb7f6ce96cdf4b8bead2826"></span><a class="reference internal" href="#_CPPv4N5mmind3eye13ProfilerEvent13PayloadMember4TypeE" title="mmind::eye::ProfilerEvent::PayloadMember::Type"><span class="n"><span class="pre">Type</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">type</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye13ProfilerEvent13PayloadMember4typeE" title="Link to this definition"></a><br /></dt>
+<dd><p>Member type. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye13ProfilerEvent13PayloadMember5valueE">
+<span id="_CPPv3N5mmind3eye13ProfilerEvent13PayloadMember5valueE"></span><span id="_CPPv2N5mmind3eye13ProfilerEvent13PayloadMember5valueE"></span><span id="mmind::eye::ProfilerEvent::PayloadMember::value__MemberValue"></span><span class="target" id="structmmind_1_1eye_1_1_profiler_event_1_1_payload_member_1ac417dc67d4388bfc5d55a7e013d4265e"></span><a class="reference internal" href="#_CPPv4N5mmind3eye13ProfilerEvent13PayloadMember11MemberValueE" title="mmind::eye::ProfilerEvent::PayloadMember::MemberValue"><span class="n"><span class="pre">MemberValue</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">value</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye13ProfilerEvent13PayloadMember5valueE" title="Link to this definition"></a><br /></dt>
+<dd><p>Member value. </p>
+</dd></dl>
+
+</div>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye13ProfilerEvent13PayloadMember11MemberValueE">
+<span id="_CPPv3N5mmind3eye13ProfilerEvent13PayloadMember11MemberValueE"></span><span id="_CPPv2N5mmind3eye13ProfilerEvent13PayloadMember11MemberValueE"></span><span id="mmind::eye::ProfilerEvent::PayloadMember::MemberValue"></span><span class="target" id="structmmind_1_1eye_1_1_profiler_event_1_1_payload_member_1_1_member_value"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MemberValue</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye13ProfilerEvent13PayloadMember11MemberValueE" title="Link to this definition"></a><br /></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye13ProfilerEvent13PayloadMember11MemberValue11uint32ValueE">
+<span id="_CPPv3N5mmind3eye13ProfilerEvent13PayloadMember11MemberValue11uint32ValueE"></span><span id="_CPPv2N5mmind3eye13ProfilerEvent13PayloadMember11MemberValue11uint32ValueE"></span><span id="mmind::eye::ProfilerEvent::PayloadMember::MemberValue::uint32Value__uint32_t"></span><span class="target" id="structmmind_1_1eye_1_1_profiler_event_1_1_payload_member_1_1_member_value_1a6107f056c1d664b2ff0f9bec87f0b247"></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uint32Value</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye13ProfilerEvent13PayloadMember11MemberValue11uint32ValueE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye13ProfilerEvent13PayloadMember11MemberValue10int32ValueE">
+<span id="_CPPv3N5mmind3eye13ProfilerEvent13PayloadMember11MemberValue10int32ValueE"></span><span id="_CPPv2N5mmind3eye13ProfilerEvent13PayloadMember11MemberValue10int32ValueE"></span><span id="mmind::eye::ProfilerEvent::PayloadMember::MemberValue::int32Value__int32_t"></span><span class="target" id="structmmind_1_1eye_1_1_profiler_event_1_1_payload_member_1_1_member_value_1aadebbc36bb6b0c9847314d9f575275e5"></span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">int32Value</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye13ProfilerEvent13PayloadMember11MemberValue10int32ValueE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye13ProfilerEvent13PayloadMember11MemberValue10int64ValueE">
+<span id="_CPPv3N5mmind3eye13ProfilerEvent13PayloadMember11MemberValue10int64ValueE"></span><span id="_CPPv2N5mmind3eye13ProfilerEvent13PayloadMember11MemberValue10int64ValueE"></span><span id="mmind::eye::ProfilerEvent::PayloadMember::MemberValue::int64Value__int64_t"></span><span class="target" id="structmmind_1_1eye_1_1_profiler_event_1_1_payload_member_1_1_member_value_1a1ef1de0a151c0e557cc04bb50541a766"></span><span class="n"><span class="pre">int64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">int64Value</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye13ProfilerEvent13PayloadMember11MemberValue10int64ValueE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye13ProfilerEvent13PayloadMember11MemberValue10floatValueE">
+<span id="_CPPv3N5mmind3eye13ProfilerEvent13PayloadMember11MemberValue10floatValueE"></span><span id="_CPPv2N5mmind3eye13ProfilerEvent13PayloadMember11MemberValue10floatValueE"></span><span id="mmind::eye::ProfilerEvent::PayloadMember::MemberValue::floatValue__float"></span><span class="target" id="structmmind_1_1eye_1_1_profiler_event_1_1_payload_member_1_1_member_value_1ad29e6b02c52cef4e9554ba4b82ab16f1"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">floatValue</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye13ProfilerEvent13PayloadMember11MemberValue10floatValueE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye13ProfilerEvent13PayloadMember11MemberValue11doubleValueE">
+<span id="_CPPv3N5mmind3eye13ProfilerEvent13PayloadMember11MemberValue11doubleValueE"></span><span id="_CPPv2N5mmind3eye13ProfilerEvent13PayloadMember11MemberValue11doubleValueE"></span><span id="mmind::eye::ProfilerEvent::PayloadMember::MemberValue::doubleValue__double"></span><span class="target" id="structmmind_1_1eye_1_1_profiler_event_1_1_payload_member_1_1_member_value_1a46d4dee630148ad25d63ac3d3dcb2561"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">doubleValue</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye13ProfilerEvent13PayloadMember11MemberValue11doubleValueE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye13ProfilerEvent13PayloadMember11MemberValue9boolValueE">
+<span id="_CPPv3N5mmind3eye13ProfilerEvent13PayloadMember11MemberValue9boolValueE"></span><span id="_CPPv2N5mmind3eye13ProfilerEvent13PayloadMember11MemberValue9boolValueE"></span><span id="mmind::eye::ProfilerEvent::PayloadMember::MemberValue::boolValue__b"></span><span class="target" id="structmmind_1_1eye_1_1_profiler_event_1_1_payload_member_1_1_member_value_1a3e947deac9f7f94e5769f5d1b5743537"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">boolValue</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye13ProfilerEvent13PayloadMember11MemberValue9boolValueE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye13ProfilerEvent13PayloadMember11MemberValue11stringValueE">
+<span id="_CPPv3N5mmind3eye13ProfilerEvent13PayloadMember11MemberValue11stringValueE"></span><span id="_CPPv2N5mmind3eye13ProfilerEvent13PayloadMember11MemberValue11stringValueE"></span><span id="mmind::eye::ProfilerEvent::PayloadMember::MemberValue::stringValue__ss"></span><span class="target" id="structmmind_1_1eye_1_1_profiler_event_1_1_payload_member_1_1_member_value_1ad8fcfdf99ab4b14afd8942555c14ae05"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">stringValue</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye13ProfilerEvent13PayloadMember11MemberValue11stringValueE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="virtual_profiler.html" class="btn btn-neutral float-left" title="Virtual Profiler" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="profiler_info.html" class="btn btn-neutral float-right" title="Profiler Info" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

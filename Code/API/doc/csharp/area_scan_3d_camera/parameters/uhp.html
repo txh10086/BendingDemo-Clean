@@ -1,0 +1,197 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parameters for UHP-140 Camera &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/favicon.ico"/>
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="3D Laser Profiler" href="../../profiler/index.html" />
+    <link rel="prev" title="Laser Parameters" href="laser.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../cpp/index.html">C++ Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">C# Documentation</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">Industrial 3D Camera</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../camera.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../camera_event.html">Camera Event</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../camera_properties.html">Camera Properties</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../frame_2d.html">Frame2D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../frame_3d.html">Frame3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../frame_2d_and_3d.html">Frame2DAnd3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hand_eye_calibration.html">Hand-Eye Calibration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../mapping_2d_to_depth.html">Mapping2DToDepth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../point_cloud_transformation.html">PointCloudTransformation</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="index.html">Industrial 3D Camera Parameters</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="scanning2d.html">2D Scanning Parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scanning3d.html">3D Scanning Parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="point_cloud_processing.html">Point Cloud Processing Parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="projector.html">Projector Parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="laser.html">Laser Parameters</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Parameters for UHP-140 Camera</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#namespace-MMind.Eye.UhpSetting"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::UhpSetting</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../profiler/index.html">3D Laser Profiler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../samples/README.html">Mech-Eye API C# Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">C# Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Industrial 3D Camera</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Industrial 3D Camera Parameters</a></li>
+      <li class="breadcrumb-item active">Parameters for UHP-140 Camera</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="parameters-for-uhp-140-camera">
+<h1>Parameters for UHP-140 Camera<a class="headerlink" href="#parameters-for-uhp-140-camera" title="Link to this heading"></a></h1>
+<dl class="cs namespace">
+<dt class="sig sig-object cs" id="namespace-MMind.Eye.UhpSetting">
+<span class="target" id="namespace_m_mind_1_1_eye_1_1_uhp_setting"></span><em class="property"><span class="pre">namespace</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.UhpSetting</span></span><a class="headerlink" href="#namespace-MMind.Eye.UhpSetting" title="Link to this definition"></a></dt>
+<dd><dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.UhpSetting.CaptureMode">
+<span class="target" id="class_m_mind_1_1_eye_1_1_uhp_setting_1_1_capture_mode"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">CaptureMode</span></span><a class="headerlink" href="#class-MMind.Eye.UhpSetting.CaptureMode" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cs enum">
+<dt class="sig sig-object cs" id="enum-MMind.Eye.UhpSetting.CaptureMode.Value">
+<span class="target" id="class_m_mind_1_1_eye_1_1_uhp_setting_1_1_capture_mode_1ac85027f3db3521e319d11702c2d31f2a"></span><em class="property"><span class="pre">enum</span> </em><span class="sig-name descname"><span class="pre">Value</span></span><a class="headerlink" href="#enum-MMind.Eye.UhpSetting.CaptureMode.Value" title="Link to this definition"></a></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.UhpSetting.CaptureMode.Value.Camera1">
+<span class="target" id="class_m_mind_1_1_eye_1_1_uhp_setting_1_1_capture_mode_1ac85027f3db3521e319d11702c2d31f2aa57cdd3834f3fb565f49db42c2438f5f5"></span><span class="sig-name descname"><span class="pre">Camera1</span></span><a class="headerlink" href="#enumerator-MMind.Eye.UhpSetting.CaptureMode.Value.Camera1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.UhpSetting.CaptureMode.Value.Camera2">
+<span class="target" id="class_m_mind_1_1_eye_1_1_uhp_setting_1_1_capture_mode_1ac85027f3db3521e319d11702c2d31f2aaf854a1f295f6345c22847fa1b6745257"></span><span class="sig-name descname"><span class="pre">Camera2</span></span><a class="headerlink" href="#enumerator-MMind.Eye.UhpSetting.CaptureMode.Value.Camera2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.UhpSetting.CaptureMode.Value.Merge">
+<span class="target" id="class_m_mind_1_1_eye_1_1_uhp_setting_1_1_capture_mode_1ac85027f3db3521e319d11702c2d31f2aa68be4837f6c739877233e527a996dd00"></span><span class="sig-name descname"><span class="pre">Merge</span></span><a class="headerlink" href="#enumerator-MMind.Eye.UhpSetting.CaptureMode.Value.Merge" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.UhpSetting.CaptureMode.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_uhp_setting_1_1_capture_mode_1a20d53dc9af5396571e6bcdd077c7d688"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“UhpCaptureMode”</span><a class="headerlink" href="#var-MMind.Eye.UhpSetting.CaptureMode.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.UhpSetting.CaptureMode.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_uhp_setting_1_1_capture_mode_1a3a2eb096914be377d5adbdcdf6d6cb5a"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Set</span> <span class="pre">the</span> <span class="pre">capture</span> <span class="pre">mode</span> <span class="pre">for</span> <span class="pre">the</span> <span class="pre">UHP</span> <span class="pre">series.</span> <span class="pre">Camera1:</span> <span class="pre">Use</span> <span class="pre">2D</span> <span class="pre">camera</span> <span class="pre">1</span> <span class="pre">to</span> <span class="pre">capture</span> <span class="pre">images.</span> <span class="pre">Camera2:</span> <span class="pre">Use</span> <span class="pre">2D</span> <span class="pre">camera</span> <span class="pre">2</span> <span class="pre">to</span> <span class="pre">capture</span> <span class="pre">images.</span> <span class="pre">Merge:</span> <span class="pre">Use</span> <span class="pre">both</span> <span class="pre">2D</span> <span class="pre">cameras</span> <span class="pre">to</span> <span class="pre">capture</span> <span class="pre">images.</span> <span class="pre">The</span> <span class="pre">depth</span> <span class="pre">map</span> <span class="pre">and</span> <span class="pre">point</span> <span class="pre">cloud</span> <span class="pre">are</span> <span class="pre">generated</span> <span class="pre">by</span> <span class="pre">merging</span> <span class="pre">the</span> <span class="pre">images.</span> <span class="pre">2D</span> <span class="pre">images</span> <span class="pre">are</span> <span class="pre">captured</span> <span class="pre">by</span> <span class="pre">2D</span> <span class="pre">camera</span> <span class="pre">1.</span> <span class="pre">Note:</span> <span class="pre">Only</span> <span class="pre">Camera1</span> <span class="pre">mode</span> <span class="pre">supports</span> <span class="pre">setting</span> <span class="pre">an</span> <span class="pre">ROI.”</span><a class="headerlink" href="#var-MMind.Eye.UhpSetting.CaptureMode.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.UhpSetting.CaptureMode.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_uhp_setting_1_1_capture_mode_1a7433c3788d94ef36edd7b6b4a43df015"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Enum</span><a class="headerlink" href="#var-MMind.Eye.UhpSetting.CaptureMode.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="laser.html" class="btn btn-neutral float-left" title="Laser Parameters" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../../profiler/index.html" class="btn btn-neutral float-right" title="3D Laser Profiler" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,702 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Util Samples &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../../../_static/favicon.ico"/>
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="prev" title="Basic Samples" href="../Basic/index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../../cpp/index.html">C++ Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../csharp/index.html">C# Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../index.html">Python Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../area_scan_3d_camera/index.html">Industrial 3D Camera</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../profiler/index.html">3D Laser Profiler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../README.html">Mech-Eye API Python Samples</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../../area_scan_3d_camera/README.html">Python Samples for Mech-Eye Industrial 3D Camera</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../README.html">Python Samples for Mech-Eye 3D Laser Profiler</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../Advanced/index.html">Advanced Samples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Basic/index.html">Basic Samples</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Util Samples</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#handle-nan-and-negative-in-depth-py">handle_nan_and_negative_in_depth.py</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#manage-user-sets-py">manage_user_sets.py</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#print-profiler-status-py">print_profiler_status.py</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#render-depth-map-py">render_depth_map.py</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="../README.html#sample-list">Sample List</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../README.html#run-the-samples">Run the Samples</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Python Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../../README.html">Mech-Eye API Python Samples</a></li>
+          <li class="breadcrumb-item"><a href="../README.html">Python Samples for Mech-Eye 3D Laser Profiler</a></li>
+      <li class="breadcrumb-item active">Util Samples</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="util-samples">
+<h1>Util Samples<a class="headerlink" href="#util-samples" title="Link to this heading"></a></h1>
+<section id="handle-nan-and-negative-in-depth-py">
+<h2>handle_nan_and_negative_in_depth.py<a class="headerlink" href="#handle-nan-and-negative-in-depth-py" title="Link to this heading"></a></h2>
+<blockquote>
+<div><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.shared</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.profiler</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.profiler_utils</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">cv2</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">time</span><span class="w"> </span><span class="kn">import</span> <span class="n">sleep</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">multiprocessing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Lock</span>
+
+<span class="n">mutex</span> <span class="o">=</span> <span class="n">Lock</span><span class="p">()</span>
+<span class="n">k_custom_invalid_depth_value</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">k_custom_offset</span> <span class="o">=</span> <span class="mi">0</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">CustomAcquisitionCallback</span><span class="p">(</span><span class="n">AcquisitionCallbackBase</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">width</span><span class="p">):</span>
+        <span class="n">AcquisitionCallbackBase</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">profile_batch</span> <span class="o">=</span> <span class="n">ProfileBatch</span><span class="p">(</span><span class="n">width</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">batch</span><span class="p">):</span>
+        <span class="n">mutex</span><span class="o">.</span><span class="n">acquire</span><span class="p">()</span>
+        <span class="k">if</span> <span class="p">(</span><span class="ow">not</span> <span class="n">batch</span><span class="o">.</span><span class="n">get_error_status</span><span class="p">()</span><span class="o">.</span><span class="n">is_ok</span><span class="p">()):</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Error occurred during data acquisition.&quot;</span><span class="p">)</span>
+            <span class="n">show_error</span><span class="p">(</span><span class="n">batch</span><span class="o">.</span><span class="n">get_error_status</span><span class="p">())</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">profile_batch</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">batch</span><span class="p">)</span>
+        <span class="n">mutex</span><span class="o">.</span><span class="n">release</span><span class="p">()</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">HandleNanAndNegativeInDepth</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">profiler</span> <span class="o">=</span> <span class="n">Profiler</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_timed_exposure</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">exposure_time</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
+        <span class="c1"># Set the exposure mode to timed</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">user_set</span><span class="o">.</span><span class="n">set_enum_value</span><span class="p">(</span>
+            <span class="n">ExposureMode</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">ExposureMode</span><span class="o">.</span><span class="n">Value_Timed</span><span class="p">))</span>
+
+        <span class="c1"># Set the exposure time to {exposure_time} μs</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">user_set</span><span class="o">.</span><span class="n">set_int_value</span><span class="p">(</span>
+            <span class="n">ExposureTime</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">exposure_time</span><span class="p">))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_hdr_exposure</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">exposure_time</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">proportion1</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">proportion2</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">first_threshold</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">second_threshold</span><span class="p">:</span> <span class="nb">float</span><span class="p">):</span>
+        <span class="c1"># Set the &quot;Exposure Mode&quot; parameter to &quot;HDR&quot;</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">user_set</span><span class="o">.</span><span class="n">set_enum_value</span><span class="p">(</span>
+            <span class="n">ExposureMode</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">ExposureMode</span><span class="o">.</span><span class="n">Value_HDR</span><span class="p">))</span>
+
+        <span class="c1"># Set the total exposure time to {exposure_time} μs</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">user_set</span><span class="o">.</span><span class="n">set_int_value</span><span class="p">(</span>
+            <span class="n">ExposureTime</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">exposure_time</span><span class="p">))</span>
+
+        <span class="c1"># Set the proportion of the first exposure phase to {proportion1}%</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">user_set</span><span class="o">.</span><span class="n">set_float_value</span><span class="p">(</span>
+            <span class="n">HdrExposureTimeProportion1</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">proportion1</span><span class="p">))</span>
+
+        <span class="c1"># Set the proportion of the first + second exposure phases to {proportion2}% (that is, the</span>
+        <span class="c1"># second exposure phase occupies {proportion2 - proportion1}%, and the third exposure phase</span>
+        <span class="c1"># occupies {100 - proportion2}% of the total exposure time)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">user_set</span><span class="o">.</span><span class="n">set_float_value</span><span class="p">(</span>
+            <span class="n">HdrExposureTimeProportion2</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">proportion2</span><span class="p">))</span>
+
+        <span class="c1"># Set the first threshold to {first_threshold}. This limits the maximum grayscale value to</span>
+        <span class="c1"># {first_threshold} after the first exposure phase is completed.</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">user_set</span><span class="o">.</span><span class="n">set_float_value</span><span class="p">(</span>
+            <span class="n">HdrFirstThreshold</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">first_threshold</span><span class="p">))</span>
+
+        <span class="c1"># Set the second threshold to {second_threshold}. This limits the maximum grayscale value to</span>
+        <span class="c1"># {second_threshold} after the second exposure phase is completed.</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">user_set</span><span class="o">.</span><span class="n">set_float_value</span><span class="p">(</span>
+            <span class="n">HdrSecondThreshold</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">second_threshold</span><span class="p">))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_parameters</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">user_set</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">profiler</span><span class="o">.</span><span class="n">current_user_set</span><span class="p">()</span>
+
+        <span class="c1"># Set the exposure mode to timed</span>
+        <span class="c1"># Set the exposure time to 100 μs</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">set_timed_exposure</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>
+
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        You can also use the HDR exposure mode, in which the laser profiler exposes in three phases</span>
+<span class="sd">        while acquiring one profile. In this mode, you need to set the total exposure time, the</span>
+<span class="sd">        proportions of the three exposure phases, as well as the two thresholds of grayscale values. The</span>
+<span class="sd">        code for setting the relevant parameters for the HDR exposure mode is given in the following</span>
+<span class="sd">        comments.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="c1"># # Set the &quot;Exposure Mode&quot; parameter to &quot;HDR&quot;</span>
+        <span class="c1"># # Set the total exposure time to 100 μs</span>
+        <span class="c1"># # Set the proportion of the first exposure phase to 40%</span>
+        <span class="c1"># # Set the proportion of the first + second exposure phases to 80% (that is, the second</span>
+        <span class="c1"># # exposure phase occupies 40%, and the third exposure phase occupies 20% of the total</span>
+        <span class="c1"># # exposure</span>
+        <span class="c1"># # Set the first threshold to 10. This limits the maximum grayscale value to 10 after the</span>
+        <span class="c1"># # first exposure phase is completed.</span>
+        <span class="c1"># # Set the second threshold to 60. This limits the maximum grayscale value to 60 after the</span>
+        <span class="c1"># # second exposure phase is completed.</span>
+        <span class="c1"># self.set_hdr_exposure(100, 40, 80, 10, 60)</span>
+
+        <span class="c1"># # Enable outlier removal and adjust the outlier removal intensity.</span>
+        <span class="c1"># # Set the &quot;EnableOutlierRemoval&quot; parameter to true</span>
+        <span class="c1"># show_error(self.user_set.set_bool_value(EnableOutlierRemoval.name,True))</span>
+        <span class="c1"># # Set the &quot;OutlierRemovalIntensity&quot; parameter to &quot;VeryLow&quot;</span>
+        <span class="c1"># show_error(self.user_set.set_enum_value(OutlierRemovalIntensity.name,OutlierRemovalIntensity.Value_VeryLow))</span>
+
+        <span class="c1"># Set the &quot;Data Acquisition Trigger Source&quot; parameter to &quot;Software&quot;</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">user_set</span><span class="o">.</span><span class="n">set_enum_value</span><span class="p">(</span>
+            <span class="n">DataAcquisitionTriggerSource</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">DataAcquisitionTriggerSource</span><span class="o">.</span><span class="n">Value_Software</span><span class="p">))</span>
+
+        <span class="c1"># Set the &quot;Line Scan Trigger Source&quot; parameter to &quot;Fixed rate&quot;</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">user_set</span><span class="o">.</span><span class="n">set_enum_value</span><span class="p">(</span>
+            <span class="n">LineScanTriggerSource</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">LineScanTriggerSource</span><span class="o">.</span><span class="n">Value_FixedRate</span><span class="p">))</span>
+        <span class="c1"># Set the &quot; Software Trigger Rate&quot; to 1000 Hz</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">user_set</span><span class="o">.</span><span class="n">set_float_value</span><span class="p">(</span>
+            <span class="n">SoftwareTriggerRate</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="mi">1000</span><span class="p">))</span>
+
+        <span class="c1"># Set the &quot;Scan Line Count&quot; parameter (the number of lines to be scanned) to 1600</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">user_set</span><span class="o">.</span><span class="n">set_int_value</span><span class="p">(</span><span class="n">ScanLineCount</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="mi">1600</span><span class="p">))</span>
+        <span class="c1"># Set the &quot;Travel Speed&quot; parameter to 100 mm/s. This value is used to calculate the</span>
+        <span class="c1"># Y-axis resolution and scan distance when line scan is triggered at a fixed rate.</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">user_set</span><span class="o">.</span><span class="n">set_float_value</span><span class="p">(</span><span class="n">TravelSpeed</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="mf">100.0</span><span class="p">))</span>
+
+        <span class="c1"># Set the &quot;Laser Power&quot; parameter to 100</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">user_set</span><span class="o">.</span><span class="n">set_int_value</span><span class="p">(</span><span class="n">LaserPower</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="mi">100</span><span class="p">))</span>
+        <span class="c1"># Set the &quot;Analog Gain&quot; parameter to &quot;Gain_2&quot;</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">user_set</span><span class="o">.</span><span class="n">set_enum_value</span><span class="p">(</span>
+            <span class="n">AnalogGain</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">AnalogGain</span><span class="o">.</span><span class="n">Value_Gain_2</span><span class="p">))</span>
+        <span class="c1"># Set the &quot;Digital Gain&quot; parameter to 0</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">user_set</span><span class="o">.</span><span class="n">set_int_value</span><span class="p">(</span><span class="n">DigitalGain</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+
+        <span class="c1"># Set the &quot;Minimum Grayscale Value&quot; parameter to 50</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">user_set</span><span class="o">.</span><span class="n">set_int_value</span><span class="p">(</span><span class="n">MinGrayscaleValue</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="mi">50</span><span class="p">))</span>
+        <span class="c1"># Set the &quot;Minimum Laser Line Width&quot; parameter to 2</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">user_set</span><span class="o">.</span><span class="n">set_int_value</span><span class="p">(</span><span class="n">MinLaserLineWidth</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+        <span class="c1"># Set the &quot;Maximum Laser Line Width&quot; parameter to 20</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">user_set</span><span class="o">.</span><span class="n">set_int_value</span><span class="p">(</span><span class="n">MaxLaserLineWidth</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="mi">20</span><span class="p">))</span>
+        <span class="c1"># Set the &quot;Spot Selection&quot; parameter to &quot;Strongest&quot;</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">user_set</span><span class="o">.</span><span class="n">set_enum_value</span><span class="p">(</span>
+            <span class="n">SpotSelection</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">SpotSelection</span><span class="o">.</span><span class="n">Value_Strongest</span><span class="p">))</span>
+
+        <span class="c1"># This parameter is only effective for firmware 2.2.1 and below. For firmware 2.3.0 and above,</span>
+        <span class="c1"># adjustment of this parameter does not take effect.</span>
+        <span class="c1"># Set the minimum laser line intensity to 10</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">user_set</span><span class="o">.</span><span class="n">set_int_value</span><span class="p">(</span><span class="n">MinSpotIntensity</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="mi">51</span><span class="p">))</span>
+        <span class="c1"># This parameter is only effective for firmware 2.2.1 and below. For firmware 2.3.0 and above,</span>
+        <span class="c1"># adjustment of this parameter does not take effect.</span>
+        <span class="c1"># Set the maximum laser line intensity to 205</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">user_set</span><span class="o">.</span><span class="n">set_int_value</span><span class="p">(</span><span class="n">MaxSpotIntensity</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="mi">205</span><span class="p">))</span>
+
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Set the &quot;Gap Filling&quot; parameter to 16, which controls the size of the gaps that can be filled</span>
+<span class="sd">        in the profile. When the number of consecutive data points in a gap in the profile is no</span>
+<span class="sd">        greater than 16, this gap will be filled.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">user_set</span><span class="o">.</span><span class="n">set_int_value</span><span class="p">(</span><span class="n">GapFilling</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="mi">16</span><span class="p">))</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Set the &quot;Filter&quot; parameter to &quot;Mean&quot;. The &quot;Mean Filter Window Size&quot; parameter needs to be set</span>
+<span class="sd">        as well. This parameter controls the window size of mean filter. If the &quot;Filter&quot; parameter is</span>
+<span class="sd">        set to &quot;Median&quot;, the &quot;Median Filter Window Size&quot; parameter needs to be set. This parameter</span>
+<span class="sd">        controls the window size of median filter.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">user_set</span><span class="o">.</span><span class="n">set_enum_value</span><span class="p">(</span>
+            <span class="n">Filter</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">Filter</span><span class="o">.</span><span class="n">Value_Mean</span><span class="p">))</span>
+        <span class="c1"># Set the &quot;Mean Filter Window Size&quot; parameter to 2</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">user_set</span><span class="o">.</span><span class="n">set_enum_value</span><span class="p">(</span>
+            <span class="n">MeanFilterWindowSize</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">MeanFilterWindowSize</span><span class="o">.</span><span class="n">Value_WindowSize_2</span><span class="p">))</span>
+
+        <span class="n">error</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">data_width</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">user_set</span><span class="o">.</span><span class="n">get_int_value</span><span class="p">(</span>
+            <span class="n">DataPointsPerProfile</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+
+        <span class="n">error</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">capture_line_count</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">user_set</span><span class="o">.</span><span class="n">get_int_value</span><span class="p">(</span>
+            <span class="n">ScanLineCount</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+
+        <span class="n">error</span><span class="p">,</span> <span class="n">data_acquisition_trigger_source</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">user_set</span><span class="o">.</span><span class="n">get_enum_value</span><span class="p">(</span>
+            <span class="n">DataAcquisitionTriggerSource</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">is_software_trigger</span> <span class="o">=</span> <span class="n">data_acquisition_trigger_source</span> <span class="o">==</span> <span class="n">DataAcquisitionTriggerSource</span><span class="o">.</span><span class="n">Value_Software</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">acquire_profile_data</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Call start_acquisition() to enter the laser profiler into the acquisition ready status, and</span>
+<span class="sd">        then call trigger_software() to start the data acquisition (triggered by software).</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Start data acquisition.&quot;</span><span class="p">)</span>
+        <span class="n">status</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">profiler</span><span class="o">.</span><span class="n">start_acquisition</span><span class="p">()</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">status</span><span class="o">.</span><span class="n">is_ok</span><span class="p">():</span>
+            <span class="n">show_error</span><span class="p">(</span><span class="n">status</span><span class="p">)</span>
+            <span class="k">return</span> <span class="kc">False</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_software_trigger</span><span class="p">:</span>
+            <span class="n">status</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">profiler</span><span class="o">.</span><span class="n">trigger_software</span><span class="p">()</span>
+            <span class="k">if</span> <span class="p">(</span><span class="ow">not</span> <span class="n">status</span><span class="o">.</span><span class="n">is_ok</span><span class="p">()):</span>
+                <span class="n">show_error</span><span class="p">(</span><span class="n">status</span><span class="p">)</span>
+                <span class="k">return</span> <span class="kc">False</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">profile_batch</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">profile_batch</span><span class="o">.</span><span class="n">reserve</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">capture_line_count</span><span class="p">)</span>
+
+        <span class="k">while</span> <span class="bp">self</span><span class="o">.</span><span class="n">profile_batch</span><span class="o">.</span><span class="n">height</span><span class="p">()</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">capture_line_count</span><span class="p">:</span>
+            <span class="c1"># Retrieve the profile data</span>
+            <span class="n">batch</span> <span class="o">=</span> <span class="n">ProfileBatch</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data_width</span><span class="p">)</span>
+            <span class="n">status</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">profiler</span><span class="o">.</span><span class="n">retrieve_batch_data</span><span class="p">(</span><span class="n">batch</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">status</span><span class="o">.</span><span class="n">is_ok</span><span class="p">():</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">profile_batch</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">batch</span><span class="p">)</span>
+                <span class="n">sleep</span><span class="p">(</span><span class="mf">0.2</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">show_error</span><span class="p">(</span><span class="n">status</span><span class="p">)</span>
+                <span class="k">return</span> <span class="kc">False</span>
+
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Stop data acquisition.&quot;</span><span class="p">)</span>
+        <span class="n">status</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">profiler</span><span class="o">.</span><span class="n">stop_acquisition</span><span class="p">()</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">status</span><span class="o">.</span><span class="n">is_ok</span><span class="p">():</span>
+            <span class="n">show_error</span><span class="p">(</span><span class="n">status</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">status</span><span class="o">.</span><span class="n">is_ok</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">acquire_profile_data_using_callback</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">profile_batch</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+
+        <span class="c1"># Set a large CallbackRetrievalTimeout</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">user_set</span><span class="o">.</span><span class="n">set_int_value</span><span class="p">(</span>
+            <span class="n">CallbackRetrievalTimeout</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="mi">60000</span><span class="p">))</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">callback</span> <span class="o">=</span> <span class="n">CustomAcquisitionCallback</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data_width</span><span class="p">)</span>
+
+        <span class="c1"># Register the callback function</span>
+        <span class="n">status</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">profiler</span><span class="o">.</span><span class="n">register_acquisition_callback</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">callback</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">status</span><span class="o">.</span><span class="n">is_ok</span><span class="p">():</span>
+            <span class="n">show_error</span><span class="p">(</span><span class="n">status</span><span class="p">)</span>
+            <span class="k">return</span> <span class="kc">False</span>
+
+        <span class="c1"># Call the start_acquisition to take the laser profiler into the acquisition ready status</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Start data acquisition&quot;</span><span class="p">)</span>
+        <span class="n">status</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">profiler</span><span class="o">.</span><span class="n">start_acquisition</span><span class="p">()</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">status</span><span class="o">.</span><span class="n">is_ok</span><span class="p">():</span>
+            <span class="n">show_error</span><span class="p">(</span><span class="n">status</span><span class="p">)</span>
+            <span class="k">return</span> <span class="kc">False</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_software_trigger</span><span class="p">:</span>
+            <span class="n">status</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">profiler</span><span class="o">.</span><span class="n">trigger_software</span><span class="p">()</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">status</span><span class="o">.</span><span class="n">is_ok</span><span class="p">():</span>
+                <span class="n">show_error</span><span class="p">(</span><span class="n">status</span><span class="p">)</span>
+                <span class="k">return</span> <span class="kc">False</span>
+
+        <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="n">mutex</span><span class="o">.</span><span class="n">acquire</span><span class="p">()</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">callback</span><span class="o">.</span><span class="n">profile_batch</span><span class="o">.</span><span class="n">is_empty</span><span class="p">():</span>
+                <span class="n">mutex</span><span class="o">.</span><span class="n">release</span><span class="p">()</span>
+                <span class="n">sleep</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">mutex</span><span class="o">.</span><span class="n">release</span><span class="p">()</span>
+                <span class="k">break</span>
+
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Stop data acquisition.&quot;</span><span class="p">)</span>
+        <span class="n">status</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">profiler</span><span class="o">.</span><span class="n">stop_acquisition</span><span class="p">()</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">status</span><span class="o">.</span><span class="n">is_ok</span><span class="p">():</span>
+            <span class="n">show_error</span><span class="p">(</span><span class="n">status</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">profile_batch</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">callback</span><span class="o">.</span><span class="n">profile_batch</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kc">True</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">handle_values_and_save_depth_map</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">depth_file_name</span><span class="p">):</span>
+        <span class="n">depth</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">Mat</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">profile_batch</span><span class="o">.</span><span class="n">get_depth_map</span><span class="p">()</span><span class="o">.</span><span class="n">data</span><span class="p">())</span>
+        <span class="n">valid_depth_mask</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">Mat</span><span class="p">(</span>
+            <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">profile_batch</span><span class="o">.</span><span class="n">height</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">profile_batch</span><span class="o">.</span><span class="n">width</span><span class="p">()),</span> <span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">))</span>
+        <span class="n">nan_mask</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">Mat</span><span class="p">(</span>
+            <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">profile_batch</span><span class="o">.</span><span class="n">height</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">profile_batch</span><span class="o">.</span><span class="n">width</span><span class="p">()),</span> <span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">))</span>
+        <span class="n">cv2</span><span class="o">.</span><span class="n">compare</span><span class="p">(</span><span class="n">depth</span><span class="p">,</span> <span class="n">depth</span><span class="p">,</span> <span class="n">cv2</span><span class="o">.</span><span class="n">CMP_EQ</span><span class="p">,</span> <span class="n">valid_depth_mask</span><span class="p">)</span>
+        <span class="n">cv2</span><span class="o">.</span><span class="n">bitwise_not</span><span class="p">(</span><span class="n">valid_depth_mask</span><span class="p">,</span> <span class="n">nan_mask</span><span class="p">)</span>
+        <span class="n">min_depth_value</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">minMaxLoc</span><span class="p">(</span><span class="n">depth</span><span class="p">,</span> <span class="n">valid_depth_mask</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">min_depth_value</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">k_custom_offset</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">depth</span> <span class="o">=</span> <span class="n">depth</span> <span class="o">+</span> <span class="p">(</span><span class="o">-</span><span class="n">min_depth_value</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">depth</span> <span class="o">=</span> <span class="n">depth</span> <span class="o">+</span> <span class="n">k_custom_offset</span>
+        <span class="n">depth</span><span class="p">[</span><span class="n">nan_mask</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">k_custom_invalid_depth_value</span>
+        <span class="n">cv2</span><span class="o">.</span><span class="n">imwrite</span><span class="p">(</span><span class="n">depth_file_name</span><span class="p">,</span> <span class="n">depth</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">save_intensity</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">intensity_file_name</span><span class="p">):</span>
+        <span class="n">cv2</span><span class="o">.</span><span class="n">imwrite</span><span class="p">(</span><span class="n">intensity_file_name</span><span class="p">,</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">profile_batch</span><span class="o">.</span><span class="n">get_intensity_image</span><span class="p">()</span><span class="o">.</span><span class="n">data</span><span class="p">())</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">find_and_connect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">profiler</span><span class="p">):</span>
+            <span class="k">return</span> <span class="o">-</span><span class="mi">1</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">confirm_capture</span><span class="p">():</span>
+            <span class="k">return</span> <span class="o">-</span><span class="mi">1</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">set_parameters</span><span class="p">()</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">profile_batch</span> <span class="o">=</span> <span class="n">ProfileBatch</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data_width</span><span class="p">)</span>
+
+        <span class="c1"># Acquire profile data without using callback</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">acquire_profile_data</span><span class="p">():</span>
+            <span class="k">return</span> <span class="o">-</span><span class="mi">1</span>
+
+        <span class="c1"># # Acquire the profile data using the callback function</span>
+        <span class="c1"># if not self.acquire_profile_data_using_callback():</span>
+            <span class="c1"># return -1</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">profile_batch</span><span class="o">.</span><span class="n">check_flag</span><span class="p">(</span><span class="n">ProfileBatch</span><span class="o">.</span><span class="n">BatchFlag_Incomplete</span><span class="p">):</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Part of the batch&#39;s data is lost, the number of valid profiles is:&quot;</span><span class="p">,</span>
+                  <span class="bp">self</span><span class="o">.</span><span class="n">profile_batch</span><span class="o">.</span><span class="n">valid_height</span><span class="p">())</span>
+
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Save the depth map and intensity image&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">handle_values_and_save_depth_map</span><span class="p">(</span>
+            <span class="s2">&quot;depth_without_nan_and_negative.tiff&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">save_intensity</span><span class="p">(</span><span class="s2">&quot;intensity.png&quot;</span><span class="p">)</span>
+        <span class="n">save_point_cloud</span><span class="p">(</span><span class="n">profile_batch</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">profile_batch</span><span class="p">,</span> <span class="n">user_set</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">user_set</span><span class="p">,</span>
+                         <span class="n">save_ply</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">save_csv</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">is_organized</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+        <span class="c1"># # Uncomment the following line to save a virtual device file using the ProfileBatch acquired.</span>
+        <span class="c1"># self.profiler.save_virtual_device_file(self.profile_batch, &quot;test.mraw&quot;)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">profiler</span><span class="o">.</span><span class="n">disconnect</span><span class="p">()</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Disconnected from the Mech-Eye Profiler successfully&quot;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="mi">0</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">HandleNanAndNegativeInDepth</span><span class="p">()</span>
+    <span class="n">a</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="manage-user-sets-py">
+<h2>manage_user_sets.py<a class="headerlink" href="#manage-user-sets-py" title="Link to this heading"></a></h2>
+<blockquote>
+<div><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># With this sample, you can manage user sets, such as obtaining the names of all user sets, adding a user set, switching the user set, and saving parameter settings to the user set.</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.shared</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.profiler</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.profiler_utils</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">ManageUserSets</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">profiler</span> <span class="o">=</span> <span class="n">Profiler</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">find_and_connect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">profiler</span><span class="p">):</span>
+            <span class="k">return</span>
+
+        <span class="n">user_set_manager</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">profiler</span><span class="o">.</span><span class="n">user_set_manager</span><span class="p">()</span>
+        <span class="n">error</span><span class="p">,</span> <span class="n">user_sets</span> <span class="o">=</span> <span class="n">user_set_manager</span><span class="o">.</span><span class="n">get_all_user_set_names</span><span class="p">()</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;All user sets: &quot;</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">user_set</span> <span class="ow">in</span> <span class="n">user_sets</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">user_set</span><span class="p">)</span>
+
+        <span class="n">current_user_set</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">profiler</span><span class="o">.</span><span class="n">current_user_set</span><span class="p">()</span>
+        <span class="n">error</span><span class="p">,</span> <span class="n">name</span> <span class="o">=</span> <span class="n">current_user_set</span><span class="o">.</span><span class="n">get_name</span><span class="p">()</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Current user set: &quot;</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+
+        <span class="n">success_message</span> <span class="o">=</span> <span class="s2">&quot;Set </span><span class="se">\\</span><span class="s2">&quot;</span> <span class="o">+</span> \
+            <span class="n">user_sets</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\\</span><span class="s2"> as the current user set.&quot;</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">user_set_manager</span><span class="o">.</span><span class="n">select_user_set</span><span class="p">(</span>
+            <span class="n">user_sets</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="n">success_message</span><span class="p">)</span>
+
+        <span class="n">success_message</span> <span class="o">=</span> <span class="s2">&quot;Save all parameters to current user set.&quot;</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">current_user_set</span><span class="o">.</span><span class="n">save_all_parameters_to_device</span><span class="p">(),</span>
+                   <span class="n">success_message</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">profiler</span><span class="o">.</span><span class="n">disconnect</span><span class="p">()</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Disconnected from the Mech-Eye Profiler successfully&quot;</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">ManageUserSets</span><span class="p">()</span>
+    <span class="n">a</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="print-profiler-status-py">
+<h2>print_profiler_status.py<a class="headerlink" href="#print-profiler-status-py" title="Link to this heading"></a></h2>
+<blockquote>
+<div><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># With this sample, you can obtain and print the laser profiler&#39;s information, such as model, serial number, firmware version, and temperatures.</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.shared</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.profiler</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.profiler_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">find_and_connect</span><span class="p">,</span> <span class="n">print_profiler_status</span><span class="p">,</span> <span class="n">print_profiler_info</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">PrintProfilerStatus</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">profiler</span> <span class="o">=</span> <span class="n">Profiler</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">profiler_info</span> <span class="o">=</span> <span class="n">ProfilerInfo</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">profiler_status</span> <span class="o">=</span> <span class="n">ProfilerStatus</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">print_profiler_info</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">profiler</span><span class="o">.</span><span class="n">get_profiler_info</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">profiler_info</span><span class="p">))</span>
+        <span class="n">print_profiler_info</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">profiler_info</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">print_profiler_status</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">profiler</span><span class="o">.</span><span class="n">get_profiler_status</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">profiler_status</span><span class="p">))</span>
+        <span class="n">print_profiler_status</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">profiler_status</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">find_and_connect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">profiler</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">print_profiler_info</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">print_profiler_status</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">profiler</span><span class="o">.</span><span class="n">disconnect</span><span class="p">()</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Disconnected from the profiler successfully.&quot;</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">PrintProfilerStatus</span><span class="p">()</span>
+    <span class="n">a</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="render-depth-map-py">
+<h2>render_depth_map.py<a class="headerlink" href="#render-depth-map-py" title="Link to this heading"></a></h2>
+<blockquote>
+<div><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># With this sample, you can obtain and save the depth map rendered with the jet color scheme.</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.shared</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.profiler</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.profiler_utils</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">cv2</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">time</span><span class="w"> </span><span class="kn">import</span> <span class="n">sleep</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">multiprocessing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Lock</span>
+
+<span class="n">mutex</span> <span class="o">=</span> <span class="n">Lock</span><span class="p">()</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">CustomAcquisitionCallback</span><span class="p">(</span><span class="n">AcquisitionCallbackBase</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">width</span><span class="p">):</span>
+        <span class="n">AcquisitionCallbackBase</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">profile_batch</span> <span class="o">=</span> <span class="n">ProfileBatch</span><span class="p">(</span><span class="n">width</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">batch</span><span class="p">):</span>
+        <span class="n">mutex</span><span class="o">.</span><span class="n">acquire</span><span class="p">()</span>
+        <span class="k">if</span> <span class="p">(</span><span class="ow">not</span> <span class="n">batch</span><span class="o">.</span><span class="n">get_error_status</span><span class="p">()</span><span class="o">.</span><span class="n">is_ok</span><span class="p">()):</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Error occurred during data acquisition.&quot;</span><span class="p">)</span>
+            <span class="n">show_error</span><span class="p">(</span><span class="n">batch</span><span class="o">.</span><span class="n">get_error_status</span><span class="p">())</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">profile_batch</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">batch</span><span class="p">)</span>
+        <span class="n">mutex</span><span class="o">.</span><span class="n">release</span><span class="p">()</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">RenderedDepthMap</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">profiler</span> <span class="o">=</span> <span class="n">Profiler</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">acquire_profile_data_using_callback</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">profile_batch</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+
+        <span class="c1"># Set a large CallbackRetrievalTimeout</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">user_set</span><span class="o">.</span><span class="n">set_int_value</span><span class="p">(</span>
+            <span class="n">CallbackRetrievalTimeout</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="mi">60000</span><span class="p">))</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">callback</span> <span class="o">=</span> <span class="n">CustomAcquisitionCallback</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data_width</span><span class="p">)</span>
+
+        <span class="c1"># Register the callback function</span>
+        <span class="n">status</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">profiler</span><span class="o">.</span><span class="n">register_acquisition_callback</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">callback</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">status</span><span class="o">.</span><span class="n">is_ok</span><span class="p">():</span>
+            <span class="n">show_error</span><span class="p">(</span><span class="n">status</span><span class="p">)</span>
+            <span class="k">return</span> <span class="kc">False</span>
+
+        <span class="c1"># Call the start_acquisition to take the laser profiler into the acquisition ready status</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Start data acquisition&quot;</span><span class="p">)</span>
+        <span class="n">status</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">profiler</span><span class="o">.</span><span class="n">start_acquisition</span><span class="p">()</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">status</span><span class="o">.</span><span class="n">is_ok</span><span class="p">():</span>
+            <span class="n">show_error</span><span class="p">(</span><span class="n">status</span><span class="p">)</span>
+            <span class="k">return</span> <span class="kc">False</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_software_trigger</span><span class="p">:</span>
+            <span class="n">status</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">profiler</span><span class="o">.</span><span class="n">trigger_software</span><span class="p">()</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">status</span><span class="o">.</span><span class="n">is_ok</span><span class="p">():</span>
+                <span class="n">show_error</span><span class="p">(</span><span class="n">status</span><span class="p">)</span>
+                <span class="k">return</span> <span class="kc">False</span>
+
+        <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="n">mutex</span><span class="o">.</span><span class="n">acquire</span><span class="p">()</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">callback</span><span class="o">.</span><span class="n">profile_batch</span><span class="o">.</span><span class="n">is_empty</span><span class="p">():</span>
+                <span class="n">mutex</span><span class="o">.</span><span class="n">release</span><span class="p">()</span>
+                <span class="n">sleep</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">mutex</span><span class="o">.</span><span class="n">release</span><span class="p">()</span>
+                <span class="k">break</span>
+
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Stop data acquisition.&quot;</span><span class="p">)</span>
+        <span class="n">status</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">profiler</span><span class="o">.</span><span class="n">stop_acquisition</span><span class="p">()</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">status</span><span class="o">.</span><span class="n">is_ok</span><span class="p">():</span>
+            <span class="n">show_error</span><span class="p">(</span><span class="n">status</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">profile_batch</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">callback</span><span class="o">.</span><span class="n">profile_batch</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kc">True</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">render_depth_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">depth</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">depth</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">depth</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([])</span>
+
+        <span class="n">mask</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">depth</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
+        <span class="n">min_depth_value</span><span class="p">,</span> <span class="n">max_depth_value</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">minMaxLoc</span><span class="p">(</span><span class="n">depth</span><span class="p">,</span> <span class="n">mask</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">max_depth_value</span> <span class="o">-</span> <span class="n">min_depth_value</span><span class="p">,</span> <span class="mi">0</span><span class="p">):</span>
+            <span class="n">depth8U</span> <span class="o">=</span> <span class="n">depth</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">depth8U</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">convertScaleAbs</span><span class="p">(</span><span class="n">depth</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="p">(</span><span class="mf">255.0</span> <span class="o">/</span> <span class="p">(</span><span class="n">min_depth_value</span> <span class="o">-</span> <span class="n">max_depth_value</span><span class="p">)),</span> <span class="n">beta</span><span class="o">=</span><span class="p">(</span>
+                <span class="p">(</span><span class="n">max_depth_value</span> <span class="o">*</span> <span class="mf">255.0</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">max_depth_value</span> <span class="o">-</span> <span class="n">min_depth_value</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+
+        <span class="k">if</span> <span class="n">depth8U</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([])</span>
+
+        <span class="n">colored_depth</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">applyColorMap</span><span class="p">(</span><span class="n">depth8U</span><span class="p">,</span> <span class="n">cv2</span><span class="o">.</span><span class="n">COLORMAP_JET</span><span class="p">)</span>
+        <span class="n">colored_depth</span><span class="p">[</span><span class="n">depth8U</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+
+        <span class="k">return</span> <span class="n">colored_depth</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">save_depth_and_intensity</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">depth_file_name</span><span class="p">,</span> <span class="n">intensity_file_name</span><span class="p">,</span> <span class="n">color_depth_file_name</span><span class="p">):</span>
+        <span class="n">cv2</span><span class="o">.</span><span class="n">imwrite</span><span class="p">(</span><span class="n">depth_file_name</span><span class="p">,</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">profile_batch</span><span class="o">.</span><span class="n">get_depth_map</span><span class="p">()</span><span class="o">.</span><span class="n">data</span><span class="p">())</span>
+        <span class="n">cv2</span><span class="o">.</span><span class="n">imwrite</span><span class="p">(</span><span class="n">intensity_file_name</span><span class="p">,</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">profile_batch</span><span class="o">.</span><span class="n">get_intensity_image</span><span class="p">()</span><span class="o">.</span><span class="n">data</span><span class="p">())</span>
+        <span class="n">rendered_depth</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">render_depth_data</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">profile_batch</span><span class="o">.</span><span class="n">get_depth_map</span><span class="p">()</span><span class="o">.</span><span class="n">data</span><span class="p">())</span>
+        <span class="n">cv2</span><span class="o">.</span><span class="n">imwrite</span><span class="p">(</span><span class="n">color_depth_file_name</span><span class="p">,</span> <span class="n">rendered_depth</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">find_and_connect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">profiler</span><span class="p">):</span>
+            <span class="k">return</span> <span class="o">-</span><span class="mi">1</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">confirm_capture</span><span class="p">():</span>
+            <span class="k">return</span> <span class="o">-</span><span class="mi">1</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">user_set</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">profiler</span><span class="o">.</span><span class="n">current_user_set</span><span class="p">()</span>
+        <span class="n">error</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">data_width</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">user_set</span><span class="o">.</span><span class="n">get_int_value</span><span class="p">(</span>
+            <span class="n">DataPointsPerProfile</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">profile_batch</span> <span class="o">=</span> <span class="n">ProfileBatch</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data_width</span><span class="p">)</span>
+
+        <span class="n">error</span><span class="p">,</span> <span class="n">data_acquisition_trigger_source</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">user_set</span><span class="o">.</span><span class="n">get_enum_value</span><span class="p">(</span>
+            <span class="n">DataAcquisitionTriggerSource</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">is_software_trigger</span> <span class="o">=</span> <span class="n">data_acquisition_trigger_source</span> <span class="o">==</span> <span class="n">DataAcquisitionTriggerSource</span><span class="o">.</span><span class="n">Value_Software</span>
+        <span class="c1"># Acquire the profile data using the callback function</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">acquire_profile_data_using_callback</span><span class="p">():</span>
+            <span class="k">return</span> <span class="o">-</span><span class="mi">1</span>
+
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Save the depth map and intensity image&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">save_depth_and_intensity</span><span class="p">(</span>
+            <span class="s2">&quot;depth.tiff&quot;</span><span class="p">,</span> <span class="s2">&quot;intensity.png&quot;</span><span class="p">,</span> <span class="s2">&quot;renderedDepthMap.tiff&quot;</span><span class="p">)</span>
+
+        <span class="c1"># # Uncomment the following line to save a virtual device file using the ProfileBatch acquired.</span>
+        <span class="c1"># self.profiler.save_virtual_device_file(self.profile_batch, &quot;test.mraw&quot;)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">profiler</span><span class="o">.</span><span class="n">disconnect</span><span class="p">()</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Disconnected from the Mech-Eye Profiler successfully&quot;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="mi">0</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">RenderedDepthMap</span><span class="p">()</span>
+    <span class="n">a</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../Basic/index.html" class="btn btn-neutral float-left" title="Basic Samples" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

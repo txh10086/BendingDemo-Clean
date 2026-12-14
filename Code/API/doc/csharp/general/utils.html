@@ -1,0 +1,377 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Utils &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Mech-Eye API C# Samples" href="../samples/README.html" />
+    <link rel="prev" title="Version" href="version.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../cpp/index.html">C++ Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">C# Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../area_scan_3d_camera/index.html">Industrial 3D Camera</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../profiler/index.html">3D Laser Profiler</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Shared Contents</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="common_types.html">Common Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="error_status.html">Error Status</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parameter.html">Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_set.html">User Set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="virtual_user_set.html">Virtual User Set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_set_manager.html">User Set Manager</a></li>
+<li class="toctree-l3"><a class="reference internal" href="version.html">Version</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Utils</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#class-MMind.Eye.Utils"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::Utils</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Utils.ShowError"><code class="docutils literal notranslate"><span class="pre">ShowError()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Utils.PrintCameraInfo"><code class="docutils literal notranslate"><span class="pre">PrintCameraInfo()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Utils.PrintProfilerInfo"><code class="docutils literal notranslate"><span class="pre">PrintProfilerInfo()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Utils.PrintCameraStatus"><code class="docutils literal notranslate"><span class="pre">PrintCameraStatus()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Utils.PrintProfilerStatus"><code class="docutils literal notranslate"><span class="pre">PrintProfilerStatus()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Utils.PrintCameraResolutions"><code class="docutils literal notranslate"><span class="pre">PrintCameraResolutions()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Utils.PrintCameraMatrix"><code class="docutils literal notranslate"><span class="pre">PrintCameraMatrix()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Utils.PrintCameraDistortion"><code class="docutils literal notranslate"><span class="pre">PrintCameraDistortion()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Utils.PrintTransformation"><code class="docutils literal notranslate"><span class="pre">PrintTransformation()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Utils.PrintCameraIntrinsics"><code class="docutils literal notranslate"><span class="pre">PrintCameraIntrinsics()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Utils.FindAndConnect"><code class="docutils literal notranslate"><span class="pre">FindAndConnect()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Utils.FindAndConnectMultiCamera"><code class="docutils literal notranslate"><span class="pre">FindAndConnectMultiCamera()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Utils.FindAndConnectMultiProfiler"><code class="docutils literal notranslate"><span class="pre">FindAndConnectMultiProfiler()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Utils.ConfirmCapture3D"><code class="docutils literal notranslate"><span class="pre">ConfirmCapture3D()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Utils.ConfirmCapture"><code class="docutils literal notranslate"><span class="pre">ConfirmCapture()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Utils.ShiftEncoderValsAroundZero"><code class="docutils literal notranslate"><span class="pre">ShiftEncoderValsAroundZero()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Utils.AddText"><code class="docutils literal notranslate"><span class="pre">AddText()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Utils.SaveDepthDataToCSV"><code class="docutils literal notranslate"><span class="pre">SaveDepthDataToCSV()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Utils.SaveDepthDataToPly"><code class="docutils literal notranslate"><span class="pre">SaveDepthDataToPly()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Utils.SavePointCloud"><code class="docutils literal notranslate"><span class="pre">SavePointCloud()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/README.html">Mech-Eye API C# Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">C# Documentation</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Shared Contents</a></li>
+      <li class="breadcrumb-item active">Utils</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="utils">
+<h1>Utils<a class="headerlink" href="#utils" title="Link to this heading"></a></h1>
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.Utils">
+<span class="target" id="class_m_mind_1_1_eye_1_1_utils"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.Utils</span></span><a class="headerlink" href="#class-MMind.Eye.Utils" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Utils.ShowError">
+<span class="target" id="class_m_mind_1_1_eye_1_1_utils_1a1106e74722b492baaa817d5a1d8df3c7"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">ShowError</span></span> <span class="sig-paren">(</span><span class="pre">ErrorStatus</span> <em><span class="pre">status</span></em>, <span class="pre">string</span> <em><span class="pre">successMessage</span></em><em> <span class="pre">=</span> <span class="pre">&quot;&quot;</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Utils.ShowError" title="Link to this definition"></a></dt>
+<dd><p>Prints the error code and its description. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param status<span class="colon">:</span></dt>
+<dd class="field-odd"><p>See MMind.Eye.ErrorStatus for details.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Utils.PrintCameraInfo">
+<span class="target" id="class_m_mind_1_1_eye_1_1_utils_1afa4cedb06200ea09f3b38176cb4ec989"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">PrintCameraInfo</span></span> <span class="sig-paren">(</span><a class="reference internal" href="../area_scan_3d_camera/camera_properties.html#class-MMind.Eye.CameraInfo" title="C# class: MMind.Eye.CameraInfo"><span class="pre">CameraInfo</span></a> <em><span class="pre">cameraInfo</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Utils.PrintCameraInfo" title="Link to this definition"></a></dt>
+<dd><p>Prints the camera information. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param cameraInfo<span class="colon">:</span></dt>
+<dd class="field-odd"><p>See <a class="reference internal" href="../area_scan_3d_camera/camera_properties.html#class_m_mind_1_1_eye_1_1_camera_info"><span class="std std-ref">MMind.Eye.CameraInfo</span></a> for details.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Utils.PrintProfilerInfo">
+<span class="target" id="class_m_mind_1_1_eye_1_1_utils_1a9732340ee2bebbaa9d7e977394e297d3"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">PrintProfilerInfo</span></span> <span class="sig-paren">(</span><a class="reference internal" href="../profiler/profiler_info.html#class-MMind.Eye.ProfilerInfo" title="C# class: MMind.Eye.ProfilerInfo"><span class="pre">ProfilerInfo</span></a> <em><span class="pre">profilerInfo</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Utils.PrintProfilerInfo" title="Link to this definition"></a></dt>
+<dd><p>Prints the profiler information. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param profilerInfo<span class="colon">:</span></dt>
+<dd class="field-odd"><p>See <a class="reference internal" href="../profiler/profiler_info.html#class_m_mind_1_1_eye_1_1_profiler_info"><span class="std std-ref">MMind.Eye.ProfilerInfo</span></a> for details.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Utils.PrintCameraStatus">
+<span class="target" id="class_m_mind_1_1_eye_1_1_utils_1ab8984337cb6772aea7786c9d5b366508"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">PrintCameraStatus</span></span> <span class="sig-paren">(</span><a class="reference internal" href="../area_scan_3d_camera/camera_properties.html#struct-MMind.Eye.CameraStatus" title="C# struct: MMind.Eye.CameraStatus"><span class="pre">CameraStatus</span></a> <em><span class="pre">cameraStatus</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Utils.PrintCameraStatus" title="Link to this definition"></a></dt>
+<dd><p>Prints the camera status. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param cameraStatus<span class="colon">:</span></dt>
+<dd class="field-odd"><p>See <a class="reference internal" href="../area_scan_3d_camera/camera_properties.html#struct_m_mind_1_1_eye_1_1_camera_status"><span class="std std-ref">MMind.Eye.CameraStatus</span></a> for details.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Utils.PrintProfilerStatus">
+<span class="target" id="class_m_mind_1_1_eye_1_1_utils_1af6de59993fa67a407f79375b044cc394"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">PrintProfilerStatus</span></span> <span class="sig-paren">(</span><a class="reference internal" href="../profiler/profiler.html#struct-MMind.Eye.ProfilerStatus" title="C# struct: MMind.Eye.ProfilerStatus"><span class="pre">ProfilerStatus</span></a> <em><span class="pre">profilerStatus</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Utils.PrintProfilerStatus" title="Link to this definition"></a></dt>
+<dd><p>Prints the the laser profiler’s statuses. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param profilerStatus<span class="colon">:</span></dt>
+<dd class="field-odd"><p>See <a class="reference internal" href="../profiler/profiler.html#struct_m_mind_1_1_eye_1_1_profiler_status"><span class="std std-ref">MMind.Eye.ProfilerStatus</span></a> for details.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Utils.PrintCameraResolutions">
+<span class="target" id="class_m_mind_1_1_eye_1_1_utils_1a3e8cae16fb655d011c9c3d703d53cb0b"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">PrintCameraResolutions</span></span> <span class="sig-paren">(</span><a class="reference internal" href="../area_scan_3d_camera/camera_properties.html#class-MMind.Eye.CameraResolutions" title="C# class: MMind.Eye.CameraResolutions"><span class="pre">CameraResolutions</span></a> <em><span class="pre">resolutions</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Utils.PrintCameraResolutions" title="Link to this definition"></a></dt>
+<dd><p>Prints the camera resolutions. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param resolutions<span class="colon">:</span></dt>
+<dd class="field-odd"><p>See <a class="reference internal" href="../area_scan_3d_camera/camera_properties.html#class_m_mind_1_1_eye_1_1_camera_resolutions"><span class="std std-ref">MMind.Eye.CameraResolutions</span></a> for details.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Utils.PrintCameraMatrix">
+<span class="target" id="class_m_mind_1_1_eye_1_1_utils_1a5a9cbbade15f219f95eb9b6cdc388996"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">PrintCameraMatrix</span></span> <span class="sig-paren">(</span><span class="pre">string</span> <em><span class="pre">title</span></em>, <a class="reference internal" href="../area_scan_3d_camera/camera_properties.html#struct-MMind.Eye.CameraMatrix" title="C# struct: MMind.Eye.CameraMatrix"><span class="pre">CameraMatrix</span></a> <em><span class="pre">cameraMatrix</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Utils.PrintCameraMatrix" title="Link to this definition"></a></dt>
+<dd><p>Prints the camera intrinsics matrix. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param cameraMatrix<span class="colon">:</span></dt>
+<dd class="field-odd"><p>See <a class="reference internal" href="../area_scan_3d_camera/camera_properties.html#struct_m_mind_1_1_eye_1_1_camera_matrix"><span class="std std-ref">MMind.Eye.CameraMatrix</span></a> for details.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Utils.PrintCameraDistortion">
+<span class="target" id="class_m_mind_1_1_eye_1_1_utils_1a5c7c46707c866a3d047601080a437410"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">PrintCameraDistortion</span></span> <span class="sig-paren">(</span><span class="pre">string</span> <em><span class="pre">title</span></em>, <a class="reference internal" href="../area_scan_3d_camera/camera_properties.html#struct-MMind.Eye.CameraDistortion" title="C# struct: MMind.Eye.CameraDistortion"><span class="pre">CameraDistortion</span></a> <em><span class="pre">cameraDistortion</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Utils.PrintCameraDistortion" title="Link to this definition"></a></dt>
+<dd><p>Prints the camera distortion coefficients. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param cameraDistortion<span class="colon">:</span></dt>
+<dd class="field-odd"><p>See <a class="reference internal" href="../area_scan_3d_camera/camera_properties.html#struct_m_mind_1_1_eye_1_1_camera_distortion"><span class="std std-ref">MMind.Eye.CameraDistortion</span></a> for details.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Utils.PrintTransformation">
+<span class="target" id="class_m_mind_1_1_eye_1_1_utils_1aaa3d62573b4612907d1ba73d85877941"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">PrintTransformation</span></span> <span class="sig-paren">(</span><span class="pre">string</span> <em><span class="pre">title</span></em>, <a class="reference internal" href="../area_scan_3d_camera/camera_properties.html#struct-MMind.Eye.Transformation" title="C# struct: MMind.Eye.Transformation"><span class="pre">Transformation</span></a> <em><span class="pre">transform</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Utils.PrintTransformation" title="Link to this definition"></a></dt>
+<dd><p>Prints the transformation. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param transform<span class="colon">:</span></dt>
+<dd class="field-odd"><p>See <a class="reference internal" href="../area_scan_3d_camera/camera_properties.html#struct_m_mind_1_1_eye_1_1_transformation"><span class="std std-ref">MMind.Eye.Transformation</span></a> for details.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Utils.PrintCameraIntrinsics">
+<span class="target" id="class_m_mind_1_1_eye_1_1_utils_1a92cf71816b4d796b38f0d2939a038d22"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">PrintCameraIntrinsics</span></span> <span class="sig-paren">(</span><a class="reference internal" href="../area_scan_3d_camera/camera_properties.html#struct-MMind.Eye.CameraIntrinsics" title="C# struct: MMind.Eye.CameraIntrinsics"><span class="pre">CameraIntrinsics</span></a> <em><span class="pre">intrinsics</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Utils.PrintCameraIntrinsics" title="Link to this definition"></a></dt>
+<dd><p>Prints the camera intrinsics. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param intrinsics<span class="colon">:</span></dt>
+<dd class="field-odd"><p>See <a class="reference internal" href="../area_scan_3d_camera/camera_properties.html#struct_m_mind_1_1_eye_1_1_camera_intrinsics"><span class="std std-ref">MMind.Eye.CameraIntrinsics</span></a> for details.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Utils.FindAndConnect">
+<span class="target" id="class_m_mind_1_1_eye_1_1_utils_1ad79c8c55ac96793dbc981be03c062a75"></span><span class="pre">bool</span> <span class="sig-name descname"><span class="pre">FindAndConnect</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="../area_scan_3d_camera/camera.html#class-MMind.Eye.Camera" title="C# class: MMind.Eye.Camera"><span class="pre">Camera</span></a> <em><span class="pre">camera</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Utils.FindAndConnect" title="Link to this definition"></a></dt>
+<dd><p>Finds and connects to a camera. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param camera<span class="colon">:</span></dt>
+<dd class="field-odd"><p>See <a class="reference internal" href="../area_scan_3d_camera/camera.html#class_m_mind_1_1_eye_1_1_camera"><span class="std std-ref">MMind.Eye.Camera</span></a> for details.</p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p>Returns true if successfully connected to a camera.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Utils.FindAndConnectMultiCamera">
+<span class="target" id="class_m_mind_1_1_eye_1_1_utils_1a43c889b41413f2872c2b0e610b19281b"></span><a class="reference external" href="https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.List-1" title="C# type: msdn ~&gt; System.Collections.Generic.List"><span class="pre">List</span></a><span class="pre">&lt;</span><a class="reference internal" href="../area_scan_3d_camera/camera.html#class-MMind.Eye.Camera" title="C# class: MMind.Eye.Camera"><span class="pre">Camera</span></a><span class="pre">&gt;</span> <span class="sig-name descname"><span class="pre">FindAndConnectMultiCamera</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Utils.FindAndConnectMultiCamera" title="Link to this definition"></a></dt>
+<dd><p>Finds and connects to multiple cameras. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The list of cameras connected.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Utils.FindAndConnectMultiProfiler">
+<span class="target" id="class_m_mind_1_1_eye_1_1_utils_1a93eb489e08bf65798863465bc29d4371"></span><a class="reference external" href="https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.List-1" title="C# type: msdn ~&gt; System.Collections.Generic.List"><span class="pre">List</span></a><span class="pre">&lt;</span><a class="reference internal" href="../profiler/profiler.html#class-MMind.Eye.Profiler" title="C# class: MMind.Eye.Profiler"><span class="pre">Profiler</span></a><span class="pre">&gt;</span> <span class="sig-name descname"><span class="pre">FindAndConnectMultiProfiler</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Utils.FindAndConnectMultiProfiler" title="Link to this definition"></a></dt>
+<dd><p>Finds and connects to multiple profilers. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The list of profilers connected.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Utils.ConfirmCapture3D">
+<span class="target" id="class_m_mind_1_1_eye_1_1_utils_1a8d31d87929e63ad95ee8e53e7efbd76b"></span><span class="pre">bool</span> <span class="sig-name descname"><span class="pre">ConfirmCapture3D</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Utils.ConfirmCapture3D" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs">
+<span class="target" id="class_m_mind_1_1_eye_1_1_utils_1adea8dae632543dbea5744b56d65c93d4"></span><span class="pre">bool</span> <span class="sig-name descname"><span class="pre">FindAndConnect</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="../profiler/profiler.html#class-MMind.Eye.Profiler" title="C# class: MMind.Eye.Profiler"><span class="pre">Profiler</span></a> <em><span class="pre">profiler</span></em><span class="sig-paren">)</span></dt>
+<dd><p>Finds and connects to a profiler. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param profiler<span class="colon">:</span></dt>
+<dd class="field-odd"><p>See <a class="reference internal" href="../profiler/profiler.html#class_m_mind_1_1_eye_1_1_profiler"><span class="std std-ref">MMind.Eye.Profiler</span></a> for details.</p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p>Returns true if successfully connected to a profiler.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Utils.ConfirmCapture">
+<span class="target" id="class_m_mind_1_1_eye_1_1_utils_1a52b4d9040766885dce5ac1d0b0673738"></span><span class="pre">bool</span> <span class="sig-name descname"><span class="pre">ConfirmCapture</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Utils.ConfirmCapture" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Utils.ShiftEncoderValsAroundZero">
+<span class="target" id="class_m_mind_1_1_eye_1_1_utils_1a68bb36b0163b8f5603878344f4ef8ab9"></span><span class="pre">int</span> <span class="sig-name descname"><span class="pre">ShiftEncoderValsAroundZero</span></span> <span class="sig-paren">(</span><span class="pre">uint</span> <em><span class="pre">oriVal</span></em>, <span class="pre">long</span> <em><span class="pre">initValue</span></em><em> <span class="pre">=</span> <span class="pre">0x0FFFFFFF</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Utils.ShiftEncoderValsAroundZero" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Utils.AddText">
+<span class="target" id="class_m_mind_1_1_eye_1_1_utils_1a724e1f467dc1fafed01aa8d96d0938f2"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">AddText</span></span> <span class="sig-paren">(</span><span class="pre">FileStream</span> <em><span class="pre">fs</span></em>, <span class="pre">string</span> <em><span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Utils.AddText" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Utils.SaveDepthDataToCSV">
+<span class="target" id="class_m_mind_1_1_eye_1_1_utils_1a44149c898797c6e040f4eb606985e783"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">SaveDepthDataToCSV</span></span> <span class="sig-paren">(</span><a class="reference internal" href="../profiler/batch_array.html#class-MMind.Eye.ProfileDepthMap" title="C# class: MMind.Eye.ProfileDepthMap"><span class="pre">ProfileDepthMap</span></a> <em><span class="pre">depth</span></em>, <span class="pre">int</span><span class="pre">[]</span> <em><span class="pre">yValues</span></em>, <span class="pre">double</span> <em><span class="pre">xResolution</span></em>, <span class="pre">double</span> <em><span class="pre">yResolution</span></em>, <span class="pre">string</span> <em><span class="pre">fileName</span></em>, <span class="pre">bool</span> <em><span class="pre">isOrganized</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Utils.SaveDepthDataToCSV" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Utils.SaveDepthDataToPly">
+<span class="target" id="class_m_mind_1_1_eye_1_1_utils_1a12d0906240288980e45a88c3d172127e"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">SaveDepthDataToPly</span></span> <span class="sig-paren">(</span><a class="reference internal" href="../profiler/batch_array.html#class-MMind.Eye.ProfileDepthMap" title="C# class: MMind.Eye.ProfileDepthMap"><span class="pre">ProfileDepthMap</span></a> <em><span class="pre">depth</span></em>, <span class="pre">int</span><span class="pre">[]</span> <em><span class="pre">yValues</span></em>, <span class="pre">double</span> <em><span class="pre">xResolution</span></em>, <span class="pre">double</span> <em><span class="pre">yResolution</span></em>, <span class="pre">string</span> <em><span class="pre">fileName</span></em>, <span class="pre">bool</span> <em><span class="pre">isOrganized</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Utils.SaveDepthDataToPly" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Utils.SavePointCloud">
+<span class="target" id="class_m_mind_1_1_eye_1_1_utils_1a4e8d5ea05ed89b82cf0e8bce9f2e6217"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">SavePointCloud</span></span> <span class="sig-paren">(</span><a class="reference internal" href="../profiler/profile_data.html#class-MMind.Eye.ProfileBatch" title="C# class: MMind.Eye.ProfileBatch"><span class="pre">ProfileBatch</span></a> <em><span class="pre">batch</span></em>, <a class="reference internal" href="user_set.html#class-MMind.Eye.UserSet" title="C# class: MMind.Eye.UserSet"><span class="pre">UserSet</span></a> <em><span class="pre">userSet</span></em>, <span class="pre">bool</span> <em><span class="pre">savePLY</span></em><em> <span class="pre">=</span> <span class="pre">true</span></em>, <span class="pre">bool</span> <em><span class="pre">saveCSV</span></em><em> <span class="pre">=</span> <span class="pre">true</span></em>, <span class="pre">bool</span> <em><span class="pre">isOrganized</span></em><em> <span class="pre">=</span> <span class="pre">true</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Utils.SavePointCloud" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="version.html" class="btn btn-neutral float-left" title="Version" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../samples/README.html" class="btn btn-neutral float-right" title="Mech-Eye API C# Samples" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

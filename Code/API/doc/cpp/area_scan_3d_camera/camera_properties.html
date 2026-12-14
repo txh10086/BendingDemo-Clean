@@ -1,0 +1,504 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Camera Properties &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Frame2D" href="frame_2d.html" />
+    <link rel="prev" title="Camera Event" href="camera_event.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">C++ Documentation</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Industrial 3D Camera</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="camera.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="camera_event.html">Camera Event</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Camera Properties</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5mmind3eye10CameraInfoE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::CameraInfo</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye10CameraInfo5modelE"><code class="docutils literal notranslate"><span class="pre">model</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye10CameraInfo10deviceNameE"><code class="docutils literal notranslate"><span class="pre">deviceName</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye10CameraInfo12serialNumberE"><code class="docutils literal notranslate"><span class="pre">serialNumber</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye10CameraInfo8platformE"><code class="docutils literal notranslate"><span class="pre">platform</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye10CameraInfo15hardwareVersionE"><code class="docutils literal notranslate"><span class="pre">hardwareVersion</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye10CameraInfo15firmwareVersionE"><code class="docutils literal notranslate"><span class="pre">firmwareVersion</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye10CameraInfo9ipAddressE"><code class="docutils literal notranslate"><span class="pre">ipAddress</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye10CameraInfo10subnetMaskE"><code class="docutils literal notranslate"><span class="pre">subnetMask</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye10CameraInfo18ipAssignmentMethodE"><code class="docutils literal notranslate"><span class="pre">ipAssignmentMethod</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye10CameraInfo4portE"><code class="docutils literal notranslate"><span class="pre">port</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye10CameraInfo9supportedE"><code class="docutils literal notranslate"><span class="pre">supported</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye10CameraInfo20lastSupportedVersionE"><code class="docutils literal notranslate"><span class="pre">lastSupportedVersion</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5mmind3eye16CameraDistortionE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::CameraDistortion</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye16CameraDistortion2k1E"><code class="docutils literal notranslate"><span class="pre">k1</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye16CameraDistortion2k2E"><code class="docutils literal notranslate"><span class="pre">k2</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye16CameraDistortion2p1E"><code class="docutils literal notranslate"><span class="pre">p1</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye16CameraDistortion2p2E"><code class="docutils literal notranslate"><span class="pre">p2</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye16CameraDistortion2k3E"><code class="docutils literal notranslate"><span class="pre">k3</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5mmind3eye12CameraMatrixE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::CameraMatrix</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye12CameraMatrix2fxE"><code class="docutils literal notranslate"><span class="pre">fx</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye12CameraMatrix2fyE"><code class="docutils literal notranslate"><span class="pre">fy</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye12CameraMatrix2cxE"><code class="docutils literal notranslate"><span class="pre">cx</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye12CameraMatrix2cyE"><code class="docutils literal notranslate"><span class="pre">cy</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5mmind3eye18Intrinsics2DCameraE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::Intrinsics2DCamera</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye18Intrinsics2DCamera16cameraDistortionE"><code class="docutils literal notranslate"><span class="pre">cameraDistortion</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye18Intrinsics2DCamera12cameraMatrixE"><code class="docutils literal notranslate"><span class="pre">cameraMatrix</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5mmind3eye14TransformationE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::Transformation</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye14Transformation8rotationE"><code class="docutils literal notranslate"><span class="pre">rotation</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye14Transformation11translationE"><code class="docutils literal notranslate"><span class="pre">translation</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5mmind3eye17DeviceTemperatureE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::DeviceTemperature</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye17DeviceTemperature14cpuTemperatureE"><code class="docutils literal notranslate"><span class="pre">cpuTemperature</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye17DeviceTemperature20projectorTemperatureE"><code class="docutils literal notranslate"><span class="pre">projectorTemperature</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5mmind3eye12CameraStatusE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::CameraStatus</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye12CameraStatus11temperatureE"><code class="docutils literal notranslate"><span class="pre">temperature</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5mmind3eye16CameraIntrinsicsE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::CameraIntrinsics</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye16CameraIntrinsics7textureE"><code class="docutils literal notranslate"><span class="pre">texture</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye16CameraIntrinsics5depthE"><code class="docutils literal notranslate"><span class="pre">depth</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye16CameraIntrinsics14depthToTextureE"><code class="docutils literal notranslate"><span class="pre">depthToTexture</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5mmind3eye17CameraResolutionsE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::CameraResolutions</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye17CameraResolutions7textureE"><code class="docutils literal notranslate"><span class="pre">texture</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye17CameraResolutions5depthE"><code class="docutils literal notranslate"><span class="pre">depth</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5mmind3eye19ColorTypeOf2DCameraE"><code class="docutils literal notranslate"><span class="pre">ColorTypeOf2DCamera</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye19ColorTypeOf2DCamera10MonochromeE"><code class="docutils literal notranslate"><span class="pre">Monochrome</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye19ColorTypeOf2DCamera5ColorE"><code class="docutils literal notranslate"><span class="pre">Color</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye19ColorTypeOf2DCamera9UndefinedE"><code class="docutils literal notranslate"><span class="pre">Undefined</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="frame_2d.html">Frame2D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_3d.html">Frame3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_2d_and_3d.html">Frame2DAnd3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hand_eye_calibration.html">Hand-Eye Calibration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mapping_2d_to_depth.html">Mapping2DToDepth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="point_cloud_transformation.html">PointCloudTransformation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parameters/index.html">Industrial 3D Camera Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../profiler/index.html">3D Laser Profiler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/README.html">Mech-Eye API C++ Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../csharp/index.html">C# Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">C++ Documentation</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Industrial 3D Camera</a></li>
+      <li class="breadcrumb-item active">Camera Properties</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="camera-properties">
+<h1>Camera Properties<a class="headerlink" href="#camera-properties" title="Link to this heading"></a></h1>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye10CameraInfoE">
+<span id="_CPPv3N5mmind3eye10CameraInfoE"></span><span id="_CPPv2N5mmind3eye10CameraInfoE"></span><span id="mmind::eye::CameraInfo"></span><span class="target" id="structmmind_1_1eye_1_1_camera_info"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">CameraInfo</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye10CameraInfoE" title="Link to this definition"></a><br /></dt>
+<dd><p>Defines the camera information. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye10CameraInfo5modelE">
+<span id="_CPPv3N5mmind3eye10CameraInfo5modelE"></span><span id="_CPPv2N5mmind3eye10CameraInfo5modelE"></span><span id="mmind::eye::CameraInfo::model__ss"></span><span class="target" id="structmmind_1_1eye_1_1_camera_info_1a8a4860b945d244919f957a25935f236c"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">model</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye10CameraInfo5modelE" title="Link to this definition"></a><br /></dt>
+<dd><p>The device model, such as Mech-Eye NANO. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye10CameraInfo10deviceNameE">
+<span id="_CPPv3N5mmind3eye10CameraInfo10deviceNameE"></span><span id="_CPPv2N5mmind3eye10CameraInfo10deviceNameE"></span><span id="mmind::eye::CameraInfo::deviceName__ss"></span><span class="target" id="structmmind_1_1eye_1_1_camera_info_1a623af379d569f5e8e7f46d1b38cf80d1"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">deviceName</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye10CameraInfo10deviceNameE" title="Link to this definition"></a><br /></dt>
+<dd><p>The device name (UTF-8 encoded). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye10CameraInfo12serialNumberE">
+<span id="_CPPv3N5mmind3eye10CameraInfo12serialNumberE"></span><span id="_CPPv2N5mmind3eye10CameraInfo12serialNumberE"></span><span id="mmind::eye::CameraInfo::serialNumber__ss"></span><span class="target" id="structmmind_1_1eye_1_1_camera_info_1a2b75abcd9f34f5fe2a6bc677fd337f38"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">serialNumber</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye10CameraInfo12serialNumberE" title="Link to this definition"></a><br /></dt>
+<dd><p>The serial number of the device. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye10CameraInfo8platformE">
+<span id="_CPPv3N5mmind3eye10CameraInfo8platformE"></span><span id="_CPPv2N5mmind3eye10CameraInfo8platformE"></span><span id="mmind::eye::CameraInfo::platform__Platform"></span><span class="target" id="structmmind_1_1eye_1_1_camera_info_1a07d464c8f81f638722f65c29d6102ca6"></span><span class="n"><span class="pre">Platform</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">platform</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye10CameraInfo8platformE" title="Link to this definition"></a><br /></dt>
+<dd><p>The platform name of the device. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye10CameraInfo15hardwareVersionE">
+<span id="_CPPv3N5mmind3eye10CameraInfo15hardwareVersionE"></span><span id="_CPPv2N5mmind3eye10CameraInfo15hardwareVersionE"></span><span id="mmind::eye::CameraInfo::hardwareVersion__Version"></span><span class="target" id="structmmind_1_1eye_1_1_camera_info_1a3c3e8697d0aaf96c6dfe4e85586d3934"></span><a class="reference internal" href="../general/version.html#_CPPv4N5mmind3eye7VersionE" title="mmind::eye::Version"><span class="n"><span class="pre">Version</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">hardwareVersion</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye10CameraInfo15hardwareVersionE" title="Link to this definition"></a><br /></dt>
+<dd><p>The version of the hardware (pre-determined in the factory). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye10CameraInfo15firmwareVersionE">
+<span id="_CPPv3N5mmind3eye10CameraInfo15firmwareVersionE"></span><span id="_CPPv2N5mmind3eye10CameraInfo15firmwareVersionE"></span><span id="mmind::eye::CameraInfo::firmwareVersion__Version"></span><span class="target" id="structmmind_1_1eye_1_1_camera_info_1a8ee0468e4cefec1e65154eabfaec2987"></span><a class="reference internal" href="../general/version.html#_CPPv4N5mmind3eye7VersionE" title="mmind::eye::Version"><span class="n"><span class="pre">Version</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">firmwareVersion</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye10CameraInfo15firmwareVersionE" title="Link to this definition"></a><br /></dt>
+<dd><p>The version of the firmware (upgradable). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye10CameraInfo9ipAddressE">
+<span id="_CPPv3N5mmind3eye10CameraInfo9ipAddressE"></span><span id="_CPPv2N5mmind3eye10CameraInfo9ipAddressE"></span><span id="mmind::eye::CameraInfo::ipAddress__ss"></span><span class="target" id="structmmind_1_1eye_1_1_camera_info_1ac81cca5042d8645835101f05723f6b88"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ipAddress</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye10CameraInfo9ipAddressE" title="Link to this definition"></a><br /></dt>
+<dd><p>The IP address of the device. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye10CameraInfo10subnetMaskE">
+<span id="_CPPv3N5mmind3eye10CameraInfo10subnetMaskE"></span><span id="_CPPv2N5mmind3eye10CameraInfo10subnetMaskE"></span><span id="mmind::eye::CameraInfo::subnetMask__ss"></span><span class="target" id="structmmind_1_1eye_1_1_camera_info_1a95be99e0e43206763041bc7f490487a5"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">subnetMask</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="s"><span class="pre">&quot;255.255.255.0&quot;</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye10CameraInfo10subnetMaskE" title="Link to this definition"></a><br /></dt>
+<dd><p>The subnet mask of the device. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye10CameraInfo18ipAssignmentMethodE">
+<span id="_CPPv3N5mmind3eye10CameraInfo18ipAssignmentMethodE"></span><span id="_CPPv2N5mmind3eye10CameraInfo18ipAssignmentMethodE"></span><span id="mmind::eye::CameraInfo::ipAssignmentMethod__IpAssignmentMethod"></span><span class="target" id="structmmind_1_1eye_1_1_camera_info_1a0aafdca02c48d32d73be28da2423ebea"></span><a class="reference internal" href="../general/common_types.html#_CPPv4N5mmind3eye18IpAssignmentMethodE" title="mmind::eye::IpAssignmentMethod"><span class="n"><span class="pre">IpAssignmentMethod</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ipAssignmentMethod</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye10CameraInfo18ipAssignmentMethodE" title="Link to this definition"></a><br /></dt>
+<dd><p>The IP address assignment method of the device. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye10CameraInfo4portE">
+<span id="_CPPv3N5mmind3eye10CameraInfo4portE"></span><span id="_CPPv2N5mmind3eye10CameraInfo4portE"></span><span id="mmind::eye::CameraInfo::port__uint16_t"></span><span class="target" id="structmmind_1_1eye_1_1_camera_info_1ad6065250aab4d41d658490db81233cd9"></span><span class="n"><span class="pre">uint16_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">port</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye10CameraInfo4portE" title="Link to this definition"></a><br /></dt>
+<dd><p>The port used by the device. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye10CameraInfo9supportedE">
+<span id="_CPPv3N5mmind3eye10CameraInfo9supportedE"></span><span id="_CPPv2N5mmind3eye10CameraInfo9supportedE"></span><span id="mmind::eye::CameraInfo::supported__b"></span><span class="target" id="structmmind_1_1eye_1_1_camera_info_1a509e0098642a1853c7e4432fd8b73ceb"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">supported</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="k"><span class="pre">true</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye10CameraInfo9supportedE" title="Link to this definition"></a><br /></dt>
+<dd><p>The support status of the device. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye10CameraInfo20lastSupportedVersionE">
+<span id="_CPPv3N5mmind3eye10CameraInfo20lastSupportedVersionE"></span><span id="_CPPv2N5mmind3eye10CameraInfo20lastSupportedVersionE"></span><span id="mmind::eye::CameraInfo::lastSupportedVersion__Version"></span><span class="target" id="structmmind_1_1eye_1_1_camera_info_1aae6b348eceb1711dd26a77db780a4e54"></span><a class="reference internal" href="../general/version.html#_CPPv4N5mmind3eye7VersionE" title="mmind::eye::Version"><span class="n"><span class="pre">Version</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">lastSupportedVersion</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye10CameraInfo20lastSupportedVersionE" title="Link to this definition"></a><br /></dt>
+<dd><p>The last supported version of the device. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16CameraDistortionE">
+<span id="_CPPv3N5mmind3eye16CameraDistortionE"></span><span id="_CPPv2N5mmind3eye16CameraDistortionE"></span><span id="mmind::eye::CameraDistortion"></span><span class="target" id="structmmind_1_1eye_1_1_camera_distortion"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">CameraDistortion</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16CameraDistortionE" title="Link to this definition"></a><br /></dt>
+<dd><p>Describes the distortion parameters. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16CameraDistortion2k1E">
+<span id="_CPPv3N5mmind3eye16CameraDistortion2k1E"></span><span id="_CPPv2N5mmind3eye16CameraDistortion2k1E"></span><span id="mmind::eye::CameraDistortion::k1__double"></span><span class="target" id="structmmind_1_1eye_1_1_camera_distortion_1a043815a5551aa245fea6370d315fa370"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">k1</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16CameraDistortion2k1E" title="Link to this definition"></a><br /></dt>
+<dd><p>Radial distortion coefficients. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16CameraDistortion2k2E">
+<span id="_CPPv3N5mmind3eye16CameraDistortion2k2E"></span><span id="_CPPv2N5mmind3eye16CameraDistortion2k2E"></span><span id="mmind::eye::CameraDistortion::k2__double"></span><span class="target" id="structmmind_1_1eye_1_1_camera_distortion_1aa7aa3e2d5a5b9e61214354753f16d0ec"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">k2</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16CameraDistortion2k2E" title="Link to this definition"></a><br /></dt>
+<dd><p>Radial distortion coefficients. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16CameraDistortion2p1E">
+<span id="_CPPv3N5mmind3eye16CameraDistortion2p1E"></span><span id="_CPPv2N5mmind3eye16CameraDistortion2p1E"></span><span id="mmind::eye::CameraDistortion::p1__double"></span><span class="target" id="structmmind_1_1eye_1_1_camera_distortion_1ac096951dec2ace148c354b40543d5c1a"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">p1</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16CameraDistortion2p1E" title="Link to this definition"></a><br /></dt>
+<dd><p>Tangential distortion coefficients. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16CameraDistortion2p2E">
+<span id="_CPPv3N5mmind3eye16CameraDistortion2p2E"></span><span id="_CPPv2N5mmind3eye16CameraDistortion2p2E"></span><span id="mmind::eye::CameraDistortion::p2__double"></span><span class="target" id="structmmind_1_1eye_1_1_camera_distortion_1a826ad774eeca95925d98cb90b8963139"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">p2</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16CameraDistortion2p2E" title="Link to this definition"></a><br /></dt>
+<dd><p>Tangential distortion coefficients. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16CameraDistortion2k3E">
+<span id="_CPPv3N5mmind3eye16CameraDistortion2k3E"></span><span id="_CPPv2N5mmind3eye16CameraDistortion2k3E"></span><span id="mmind::eye::CameraDistortion::k3__double"></span><span class="target" id="structmmind_1_1eye_1_1_camera_distortion_1a75cd003f683c96ab71c6f4589c620568"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">k3</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16CameraDistortion2k3E" title="Link to this definition"></a><br /></dt>
+<dd><p>Radial distortion coefficients. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye12CameraMatrixE">
+<span id="_CPPv3N5mmind3eye12CameraMatrixE"></span><span id="_CPPv2N5mmind3eye12CameraMatrixE"></span><span id="mmind::eye::CameraMatrix"></span><span class="target" id="structmmind_1_1eye_1_1_camera_matrix"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">CameraMatrix</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye12CameraMatrixE" title="Link to this definition"></a><br /></dt>
+<dd><p>Describes the camera intrinsic parameter matrix. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye12CameraMatrix2fxE">
+<span id="_CPPv3N5mmind3eye12CameraMatrix2fxE"></span><span id="_CPPv2N5mmind3eye12CameraMatrix2fxE"></span><span id="mmind::eye::CameraMatrix::fx__double"></span><span class="target" id="structmmind_1_1eye_1_1_camera_matrix_1adb066c85bcbb29d522064bd98ee2611a"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fx</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye12CameraMatrix2fxE" title="Link to this definition"></a><br /></dt>
+<dd><p>Focal lengths. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye12CameraMatrix2fyE">
+<span id="_CPPv3N5mmind3eye12CameraMatrix2fyE"></span><span id="_CPPv2N5mmind3eye12CameraMatrix2fyE"></span><span id="mmind::eye::CameraMatrix::fy__double"></span><span class="target" id="structmmind_1_1eye_1_1_camera_matrix_1a605ec21bf5dd490d562490d0f388e23c"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fy</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye12CameraMatrix2fyE" title="Link to this definition"></a><br /></dt>
+<dd><p>Focal lengths. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye12CameraMatrix2cxE">
+<span id="_CPPv3N5mmind3eye12CameraMatrix2cxE"></span><span id="_CPPv2N5mmind3eye12CameraMatrix2cxE"></span><span id="mmind::eye::CameraMatrix::cx__double"></span><span class="target" id="structmmind_1_1eye_1_1_camera_matrix_1a5be4b377bffedd2f6d8e5cc90fba7869"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">cx</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye12CameraMatrix2cxE" title="Link to this definition"></a><br /></dt>
+<dd><p>Principal point. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye12CameraMatrix2cyE">
+<span id="_CPPv3N5mmind3eye12CameraMatrix2cyE"></span><span id="_CPPv2N5mmind3eye12CameraMatrix2cyE"></span><span id="mmind::eye::CameraMatrix::cy__double"></span><span class="target" id="structmmind_1_1eye_1_1_camera_matrix_1a9ba151cced89c65621a5c83f8705c091"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">cy</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye12CameraMatrix2cyE" title="Link to this definition"></a><br /></dt>
+<dd><p>Principal point. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18Intrinsics2DCameraE">
+<span id="_CPPv3N5mmind3eye18Intrinsics2DCameraE"></span><span id="_CPPv2N5mmind3eye18Intrinsics2DCameraE"></span><span id="mmind::eye::Intrinsics2DCamera"></span><span class="target" id="structmmind_1_1eye_1_1_intrinsics2_d_camera"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Intrinsics2DCamera</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18Intrinsics2DCameraE" title="Link to this definition"></a><br /></dt>
+<dd><p>Describes the intrinsic parameters of the 2D camera in the 3D camera based on the pinhole camera model, including the camera matrix and camera distortion parameters. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18Intrinsics2DCamera16cameraDistortionE">
+<span id="_CPPv3N5mmind3eye18Intrinsics2DCamera16cameraDistortionE"></span><span id="_CPPv2N5mmind3eye18Intrinsics2DCamera16cameraDistortionE"></span><span id="mmind::eye::Intrinsics2DCamera::cameraDistortion__CameraDistortion"></span><span class="target" id="structmmind_1_1eye_1_1_intrinsics2_d_camera_1a794b923a43ff1344c274663706db0af1"></span><a class="reference internal" href="#_CPPv4N5mmind3eye16CameraDistortionE" title="mmind::eye::CameraDistortion"><span class="n"><span class="pre">CameraDistortion</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">cameraDistortion</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18Intrinsics2DCamera16cameraDistortionE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18Intrinsics2DCamera12cameraMatrixE">
+<span id="_CPPv3N5mmind3eye18Intrinsics2DCamera12cameraMatrixE"></span><span id="_CPPv2N5mmind3eye18Intrinsics2DCamera12cameraMatrixE"></span><span id="mmind::eye::Intrinsics2DCamera::cameraMatrix__CameraMatrix"></span><span class="target" id="structmmind_1_1eye_1_1_intrinsics2_d_camera_1a107b5d35948a7661e80d6b3615dba3c3"></span><a class="reference internal" href="#_CPPv4N5mmind3eye12CameraMatrixE" title="mmind::eye::CameraMatrix"><span class="n"><span class="pre">CameraMatrix</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">cameraMatrix</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18Intrinsics2DCamera12cameraMatrixE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye14TransformationE">
+<span id="_CPPv3N5mmind3eye14TransformationE"></span><span id="_CPPv2N5mmind3eye14TransformationE"></span><span id="mmind::eye::Transformation"></span><span class="target" id="structmmind_1_1eye_1_1_transformation"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Transformation</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye14TransformationE" title="Link to this definition"></a><br /></dt>
+<dd><p>Defines the rigid body transformations, including rotation matrix and translation vector. </p>
+<p><dl>
+<dt class="sig sig-object cpp">
+<em><span class="pre">Deprecated:</span></em></dt>
+<dd><p>This struct has been deprecated and replaced by <a class="reference internal" href="../general/common_types.html#structmmind_1_1eye_1_1_frame_transformation"><span class="std std-ref">FrameTransformation</span></a>, please use <a class="reference internal" href="../general/common_types.html#structmmind_1_1eye_1_1_frame_transformation"><span class="std std-ref">FrameTransformation</span></a> instead. </p>
+</dd></dl>
+
+</p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye14Transformation8rotationE">
+<span id="_CPPv3N5mmind3eye14Transformation8rotationE"></span><span id="_CPPv2N5mmind3eye14Transformation8rotationE"></span><span id="mmind::eye::Transformation::rotation__doubleAA"></span><span class="target" id="structmmind_1_1eye_1_1_transformation_1a39c3e1d13f4fddf50e308321572ecfcb"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">rotation</span></span></span><span class="p"><span class="pre">[</span></span><span class="m"><span class="pre">3</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">[</span></span><span class="m"><span class="pre">3</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">1</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">}</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">1</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">}</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">1</span></span><span class="p"><span class="pre">}</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye14Transformation8rotationE" title="Link to this definition"></a><br /></dt>
+<dd><p>3*3 rotation matrix. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye14Transformation11translationE">
+<span id="_CPPv3N5mmind3eye14Transformation11translationE"></span><span id="_CPPv2N5mmind3eye14Transformation11translationE"></span><span id="mmind::eye::Transformation::translation__doubleA"></span><span class="target" id="structmmind_1_1eye_1_1_transformation_1a8302e94d662430013ad51107bd80e612"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">translation</span></span></span><span class="p"><span class="pre">[</span></span><span class="m"><span class="pre">3</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye14Transformation11translationE" title="Link to this definition"></a><br /></dt>
+<dd><p>3*1 translation vector in [x(mm), y(mm), z(mm)]. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye17DeviceTemperatureE">
+<span id="_CPPv3N5mmind3eye17DeviceTemperatureE"></span><span id="_CPPv2N5mmind3eye17DeviceTemperatureE"></span><span id="mmind::eye::DeviceTemperature"></span><span class="target" id="structmmind_1_1eye_1_1_device_temperature"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DeviceTemperature</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye17DeviceTemperatureE" title="Link to this definition"></a><br /></dt>
+<dd><p>Describes the device temperatures. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye17DeviceTemperature14cpuTemperatureE">
+<span id="_CPPv3N5mmind3eye17DeviceTemperature14cpuTemperatureE"></span><span id="_CPPv2N5mmind3eye17DeviceTemperature14cpuTemperatureE"></span><span id="mmind::eye::DeviceTemperature::cpuTemperature__float"></span><span class="target" id="structmmind_1_1eye_1_1_device_temperature_1ac347308bdfb1ab32f319cb4bc563a95c"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">cpuTemperature</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye17DeviceTemperature14cpuTemperatureE" title="Link to this definition"></a><br /></dt>
+<dd><p>The temperature (in °C) of the camera CPU. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye17DeviceTemperature20projectorTemperatureE">
+<span id="_CPPv3N5mmind3eye17DeviceTemperature20projectorTemperatureE"></span><span id="_CPPv2N5mmind3eye17DeviceTemperature20projectorTemperatureE"></span><span id="mmind::eye::DeviceTemperature::projectorTemperature__float"></span><span class="target" id="structmmind_1_1eye_1_1_device_temperature_1a5f6799b0cbe40e87a0623b18047b0e8f"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">projectorTemperature</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye17DeviceTemperature20projectorTemperatureE" title="Link to this definition"></a><br /></dt>
+<dd><p>The temperature (in °C) of the camera projector. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye12CameraStatusE">
+<span id="_CPPv3N5mmind3eye12CameraStatusE"></span><span id="_CPPv2N5mmind3eye12CameraStatusE"></span><span id="mmind::eye::CameraStatus"></span><span class="target" id="structmmind_1_1eye_1_1_camera_status"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">CameraStatus</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye12CameraStatusE" title="Link to this definition"></a><br /></dt>
+<dd><p>Describes the camera’s statuses. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye12CameraStatus11temperatureE">
+<span id="_CPPv3N5mmind3eye12CameraStatus11temperatureE"></span><span id="_CPPv2N5mmind3eye12CameraStatus11temperatureE"></span><span id="mmind::eye::CameraStatus::temperature__DeviceTemperature"></span><span class="target" id="structmmind_1_1eye_1_1_camera_status_1a7963f5c7884bc674f2f49decc39ccc08"></span><a class="reference internal" href="#_CPPv4N5mmind3eye17DeviceTemperatureE" title="mmind::eye::DeviceTemperature"><span class="n"><span class="pre">DeviceTemperature</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">temperature</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye12CameraStatus11temperatureE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16CameraIntrinsicsE">
+<span id="_CPPv3N5mmind3eye16CameraIntrinsicsE"></span><span id="_CPPv2N5mmind3eye16CameraIntrinsicsE"></span><span id="mmind::eye::CameraIntrinsics"></span><span class="target" id="structmmind_1_1eye_1_1_camera_intrinsics"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">CameraIntrinsics</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16CameraIntrinsicsE" title="Link to this definition"></a><br /></dt>
+<dd><p>Defines the 3D camera intrinsic parameters, including the intrinsic parameters of the texture 2D camera, the intrinsic parameters of the depth 2D camera(s), and the transformation between them. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16CameraIntrinsics7textureE">
+<span id="_CPPv3N5mmind3eye16CameraIntrinsics7textureE"></span><span id="_CPPv2N5mmind3eye16CameraIntrinsics7textureE"></span><span id="mmind::eye::CameraIntrinsics::texture__Intrinsics2DCamera"></span><span class="target" id="structmmind_1_1eye_1_1_camera_intrinsics_1a2824edceffb67ea69b005ed895626444"></span><a class="reference internal" href="#_CPPv4N5mmind3eye18Intrinsics2DCameraE" title="mmind::eye::Intrinsics2DCamera"><span class="n"><span class="pre">Intrinsics2DCamera</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">texture</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16CameraIntrinsics7textureE" title="Link to this definition"></a><br /></dt>
+<dd><p>The intrinsic parameters of the texture 2D camera for capturing the 2D image (texture). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16CameraIntrinsics5depthE">
+<span id="_CPPv3N5mmind3eye16CameraIntrinsics5depthE"></span><span id="_CPPv2N5mmind3eye16CameraIntrinsics5depthE"></span><span id="mmind::eye::CameraIntrinsics::depth__Intrinsics2DCamera"></span><span class="target" id="structmmind_1_1eye_1_1_camera_intrinsics_1aa62673af7bddda2f53d124a5f1cc7a9b"></span><a class="reference internal" href="#_CPPv4N5mmind3eye18Intrinsics2DCameraE" title="mmind::eye::Intrinsics2DCamera"><span class="n"><span class="pre">Intrinsics2DCamera</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">depth</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16CameraIntrinsics5depthE" title="Link to this definition"></a><br /></dt>
+<dd><p>The intrinsic parameters of the depth 2D camera(s) for capturing the depth map. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16CameraIntrinsics14depthToTextureE">
+<span id="_CPPv3N5mmind3eye16CameraIntrinsics14depthToTextureE"></span><span id="_CPPv2N5mmind3eye16CameraIntrinsics14depthToTextureE"></span><span id="mmind::eye::CameraIntrinsics::depthToTexture__Transformation"></span><span class="target" id="structmmind_1_1eye_1_1_camera_intrinsics_1aeecf5318d856a32778ff2c09cbaaa0e9"></span><a class="reference internal" href="#_CPPv4N5mmind3eye14TransformationE" title="mmind::eye::Transformation"><span class="n"><span class="pre">Transformation</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">depthToTexture</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16CameraIntrinsics14depthToTextureE" title="Link to this definition"></a><br /></dt>
+<dd><p>The rigid body transformation from the reference frame of the depth 2D camera(s) to the reference frame of the texture 2D camera. If the texture 2D camera is the same as the depth 2D camera, no transformation is provided. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye17CameraResolutionsE">
+<span id="_CPPv3N5mmind3eye17CameraResolutionsE"></span><span id="_CPPv2N5mmind3eye17CameraResolutionsE"></span><span id="mmind::eye::CameraResolutions"></span><span class="target" id="structmmind_1_1eye_1_1_camera_resolutions"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">CameraResolutions</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye17CameraResolutionsE" title="Link to this definition"></a><br /></dt>
+<dd><p>Defines the camera image resolutions, including the resolutions of the 2D image (texture) and depth map. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye17CameraResolutions7textureE">
+<span id="_CPPv3N5mmind3eye17CameraResolutions7textureE"></span><span id="_CPPv2N5mmind3eye17CameraResolutions7textureE"></span><span id="mmind::eye::CameraResolutions::texture__Size"></span><span class="target" id="structmmind_1_1eye_1_1_camera_resolutions_1a19b61442d743fbee640074eaaea88b0d"></span><a class="reference internal" href="../general/common_types.html#_CPPv4N5mmind3eye4SizeE" title="mmind::eye::Size"><span class="n"><span class="pre">Size</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">texture</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye17CameraResolutions7textureE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye17CameraResolutions5depthE">
+<span id="_CPPv3N5mmind3eye17CameraResolutions5depthE"></span><span id="_CPPv2N5mmind3eye17CameraResolutions5depthE"></span><span id="mmind::eye::CameraResolutions::depth__Size"></span><span class="target" id="structmmind_1_1eye_1_1_camera_resolutions_1ae9000a76534e540863559bade6281a64"></span><a class="reference internal" href="../general/common_types.html#_CPPv4N5mmind3eye4SizeE" title="mmind::eye::Size"><span class="n"><span class="pre">Size</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">depth</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye17CameraResolutions5depthE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp enum-class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye19ColorTypeOf2DCameraE">
+<span id="_CPPv3N5mmind3eye19ColorTypeOf2DCameraE"></span><span id="_CPPv2N5mmind3eye19ColorTypeOf2DCameraE"></span><span class="target" id="namespacemmind_1_1eye_1a775c6a5bbbd04711a9bf83472abb5a6f"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">mmind</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">eye</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">ColorTypeOf2DCamera</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye19ColorTypeOf2DCameraE" title="Link to this definition"></a><br /></dt>
+<dd><p>Defines the color type of the 2D camera in the 3D camera. </p>
+<p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye19ColorTypeOf2DCamera10MonochromeE">
+<span id="_CPPv3N5mmind3eye19ColorTypeOf2DCamera10MonochromeE"></span><span id="_CPPv2N5mmind3eye19ColorTypeOf2DCamera10MonochromeE"></span><span class="target" id="namespacemmind_1_1eye_1a775c6a5bbbd04711a9bf83472abb5a6fa7d51f2b8ce7130e9f9d023ad7f887589"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Monochrome</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye19ColorTypeOf2DCamera10MonochromeE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye19ColorTypeOf2DCamera5ColorE">
+<span id="_CPPv3N5mmind3eye19ColorTypeOf2DCamera5ColorE"></span><span id="_CPPv2N5mmind3eye19ColorTypeOf2DCamera5ColorE"></span><span class="target" id="namespacemmind_1_1eye_1a775c6a5bbbd04711a9bf83472abb5a6facb5feb1b7314637725a2e73bdc9f7295"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Color</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye19ColorTypeOf2DCamera5ColorE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye19ColorTypeOf2DCamera9UndefinedE">
+<span id="_CPPv3N5mmind3eye19ColorTypeOf2DCamera9UndefinedE"></span><span id="_CPPv2N5mmind3eye19ColorTypeOf2DCamera9UndefinedE"></span><span class="target" id="namespacemmind_1_1eye_1a775c6a5bbbd04711a9bf83472abb5a6faec0fc0100c4fc1ce4eea230c3dc10360"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Undefined</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye19ColorTypeOf2DCamera9UndefinedE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="camera_event.html" class="btn btn-neutral float-left" title="Camera Event" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="frame_2d.html" class="btn btn-neutral float-right" title="Frame2D" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

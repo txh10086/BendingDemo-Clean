@@ -1,0 +1,1461 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MultipleProfilersCalibration Sample &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../../../../_static/favicon.ico"/>
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" />
+    <link rel="next" title="WidthExpansionCalibration Sample" href="../WidthExpansionCalibration/README.html" />
+    <link rel="prev" title="MoveDirVecCalibration Sample" href="../MoveDirVecCalibration/README.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../../../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../../../index.html">C++ Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../../area_scan_3d_camera/index.html">Industrial 3D Camera</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../profiler/index.html">3D Laser Profiler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../../README.html">Mech-Eye API C++ Samples</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../../../area_scan_3d_camera/README.html">C++ Samples for Mech-Eye Industrial 3D Camera</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../../README.html">C++ Samples for Mech-Eye 3D Laser Profiler</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../../Advanced/index.html">Advanced Samples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../Basic/index.html">Basic Samples</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="../index.html">Calibration Samples</a><ul class="current">
+<li class="toctree-l5"><a class="reference internal" href="../MoveDirVecCalibration/README.html">MoveDirVecCalibration Sample</a></li>
+<li class="toctree-l5 current"><a class="current reference internal" href="#">MultipleProfilersCalibration Sample</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../WidthExpansionCalibration/README.html">WidthExpansionCalibration Sample</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="../../Pcl/index.html">PCL Samples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../Util/index.html">Util Samples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../README.html#sample-list">Sample List</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../README.html#build-the-samples">Build the Samples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../README.html#license">License</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../csharp/index.html">C# Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">C++ Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../../../README.html">Mech-Eye API C++ Samples</a></li>
+          <li class="breadcrumb-item"><a href="../../README.html">C++ Samples for Mech-Eye 3D Laser Profiler</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Calibration Samples</a></li>
+      <li class="breadcrumb-item active">MultipleProfilersCalibration Sample</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="multipleprofilerscalibration-sample">
+<h1>MultipleProfilersCalibration Sample<a class="headerlink" href="#multipleprofilerscalibration-sample" title="Link to this heading"></a></h1>
+<p>With this sample, you can calibrate multiple profilers that simultaneously scan the same target object, and output the calibration results and errors, stitching results, the stitched depth map, and the stitched point cloud.</p>
+<p>If you have any questions or have anything to share, feel free to post on the <a class="reference external" href="https://community.mech-mind.com/">Mech-Mind Online Community</a>. The community also contains a <a class="reference external" href="https://community.mech-mind.com/c/mech-eye-sdk-development/19">specific category for development with Mech-Eye SDK</a>.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>#include &lt;thread&gt;
+#include &lt;future&gt;
+#include &lt;chrono&gt;
+#include &lt;opencv2/highgui/highgui.hpp&gt;
+#include &quot;profiler/api_util.h&quot;
+#include &quot;MultipleProfilersCalibrationUtil.h&quot;
+
+using namespace mmind::eye;
+using Calibration = mmind::eye::ProfilerCalibrationInterfaces;
+namespace Util = profiler_calibration_util;
+namespace {
+bool captureImages(std::vector&lt;mmind::eye::Profiler&gt;&amp; profilerList, ProfilerImage&amp; majorImage,
+                   std::vector&lt;cv::Mat&gt;&amp; minorDepths, std::vector&lt;ProfilerImage&gt;&amp; minorImages)
+{
+    if (!Util::captureImagesForEachProfiler(profilerList, majorImage, minorDepths, minorImages)) {
+        std::cout &lt;&lt; &quot;Capture failed, please make sure each device can capture normally.&quot;
+                  &lt;&lt; std::endl;
+        return false;
+    }
+    return true;
+}
+
+void stitchAndFuseImages(Calibration&amp; calibInstance, const ProfilerImage&amp; majorImage,
+                         const std::vector&lt;ProfilerImage&gt;&amp; minorImages,
+                         const std::vector&lt;CalibResult&gt;&amp; calibResults, const std::string&amp; filePath,
+                         bool&amp; ifExit)
+{
+    // Variables to store stitching status and results
+    MultiStitchResultZParallel stitchResults;
+
+    // Perform image stitching for Z-parallel calibration
+    auto stitchStatus = calibInstance.stitchImagesForZParallel(majorImage, minorImages,
+                                                               calibResults, stitchResults);
+
+    // Check if stitching was successful
+    if (!stitchStatus.isOK()) {
+        Util::printError(stitchStatus);
+        ifExit = true;
+        return;
+    }
+
+    // Perform cloud stitching
+    const auto cloudStitchOption = Util::inputCloudStitchOption();
+    stitchStatus = calibInstance.stitchPointCloud(
+        majorImage, minorImages, cloudStitchOption,
+        static_cast&lt;int&gt;(Calibration::StitchParamRefineOption::RefineT), calibResults);
+
+    // Check if stitching was successful
+    if (!stitchStatus.isOK()) {
+        Util::printError(stitchStatus);
+        ifExit = true;
+        return;
+    }
+
+    // Prompt whether to save calibration files if stitching parameters were refined
+    if ((cloudStitchOption &amp;
+         static_cast&lt;int&gt;(Calibration::CloudStitchOption::RefineStitchParameters)) != 0) {
+        std::cout &lt;&lt; &quot;Do you want to save the calibration files with refined stitching parameters? &quot;
+                     &quot;Enter &#39;y&#39; to save the calibration files or any other key to continue without &quot;
+                     &quot;saving.&quot;
+                  &lt;&lt; std::endl;
+        std::string key;
+        std::cin &gt;&gt; key;
+        if (key == &quot;y&quot; &amp;&amp; !calibInstance.saveCalibFiles(false, filePath)) {
+            std::cout &lt;&lt; &quot;Error: Failed to save calibration files! Please ensure the target folder &quot;
+                         &quot;exists at &quot;
+                      &lt;&lt; filePath &lt;&lt; &quot; and you have write permissions.&quot; &lt;&lt; std::endl;
+            ifExit = true;
+            return;
+        }
+    }
+
+    // Save the stitched files to the specified file path
+    if (!calibInstance.saveStitchFilesForZParallel(filePath)) {
+        std::cout &lt;&lt; &quot;Error: Failed to save Z-parallel stitching files! Please ensure the target &quot;
+                     &quot;folder exists at &quot;
+                  &lt;&lt; filePath &lt;&lt; &quot; and you have write permissions.&quot; &lt;&lt; std::endl;
+        ifExit = true;
+        return;
+    }
+
+    // Get and save stitched point cloud
+    ProfileBatch::TexturedPointCloud pointCloud(0);
+    if (const auto errorStatus = calibInstance.getStitchedPointCloud(pointCloud);
+        !errorStatus.isOK()) {
+        Util::printError(errorStatus);
+        ifExit = true;
+        return;
+    }
+    ProfileBatch::saveTexturedPointCloud(pointCloud, FileFormat::PLY,
+                                         filePath + &quot;/StitchedPointCloud&quot;);
+
+    std::cout &lt;&lt; &quot;Stitch completed successfully. Stitched files saved in: &quot; &lt;&lt; filePath
+              &lt;&lt; std::endl;
+    std::cout &lt;&lt; &quot;Save process finished.&quot; &lt;&lt; std::endl;
+
+    // Prompt the user to continue with image fusion or end the calibration
+    std::cout &lt;&lt; &quot;\nImage fusion can only be performed effectively if the profilers&#39; z-axis are &quot;
+                 &quot;parallel and they are not in a bi-directional (opposing) setup. &quot;
+                 &quot;Would you like to proceed with image fusion? Enter &#39;y&#39; to continue or any other &quot;
+                 &quot;key to end the calibration.&quot;
+              &lt;&lt; std::endl;
+    std::string key;
+    std::cin &gt;&gt; key;
+
+    // Check if the user wants to proceed with image fusion
+    if (key != &quot;y&quot;) {
+        ifExit = true;
+        return;
+    }
+
+    FusionResult fusionResult;
+
+    // Perform image fusion for Z-parallel calibration
+    auto fusionStatus = calibInstance.imageFusionForZParallel(fusionResult);
+
+    /* In the &quot;handleStitchMultiMajorDevice&quot; function, consider the following scenario:
+     * - Profiler 0 and Profiler 1 are placed side-by-side,
+     * - Profiler 2 and Profiler 3 are also placed side-by-side,
+     * - Profiler 0 and Profiler 2 are positioned opposite each other.
+     * In this case, only the images from Profiler 0 and Profiler 1, as well as Profiler 2 and
+     * Profiler 3, can be fused. If all profilers are arranged side-by-side or in opposite
+     * positions, then all images can be fused.
+     */
+    //// Fuse images of profiler 2 and 3
+    // auto fusionStatus = calibInstance.imageFusionForZParallel(
+    //     stitchResults.minorStitchResults[1].stitchResultImage,
+    //     { stitchResults.minorStitchResults[2] }, stitchResults.minorStitchResults[1].bias,
+    //     fusionResult);
+
+    // Check if fusion was successful
+    if (!fusionStatus.isOK()) {
+        Util::printError(fusionStatus);
+        ifExit = true;
+        return;
+    }
+
+    // Save the fused depth image to the specified file path
+    std::cout &lt;&lt; &quot;Fusion Success.&quot; &lt;&lt; std::endl;
+    std::string fusionFilePath = filePath + &quot;/fusionResult.tiff&quot;;
+    cv::imwrite(fusionFilePath, fusionResult.combinedImage.depth);
+    ifExit = false;
+}
+} // namespace
+
+void handleCalibration(bool&amp; ifExit);
+void handleStitchSingleMajorDevice(bool&amp; ifExit);
+void handleStitchMultiMajorDevice(bool&amp; ifExit);
+
+int main()
+{
+    bool ifExit = false;
+    do {
+        ifExit = false;
+        switch (Util::enterCommand()) {
+        case Util::CommandType::Calibration:
+            handleCalibration(ifExit);
+            break;
+        case Util::CommandType::StitchSingleMajorDevice:
+            handleStitchSingleMajorDevice(ifExit);
+            break;
+        case Util::CommandType::StitchMultiMajorDevice:
+            handleStitchMultiMajorDevice(ifExit);
+            break;
+        case Util::CommandType::Unknown:
+            std::cout &lt;&lt; &quot;Error: Unknown command&quot; &lt;&lt; std::endl;
+            std::cout &lt;&lt; &quot;Do you want to exit? Enter &#39;y&#39; to quit or any other key to continue : &quot;;
+            char choice;
+            std::cin &gt;&gt; choice;
+            if (choice == &#39;y&#39; || choice == &#39;Y&#39;) {
+                ifExit = true;
+            }
+            break;
+        }
+    } while (!ifExit);
+    return 0;
+}
+
+void handleCalibration(bool&amp; ifExit)
+{
+    // Set the target size
+    TargetSize targetSize;
+    bool continueProcess = false;
+
+    while (!continueProcess) {
+        std::cout &lt;&lt; &quot;\nEnter the target top length: &quot; &lt;&lt; std::endl;
+        targetSize.targetTopLength = Util::getInputNumber&lt;double&gt;();
+
+        std::cout &lt;&lt; &quot;\nEnter the target bottom length: &quot; &lt;&lt; std::endl;
+        targetSize.targetBottomLength = Util::getInputNumber&lt;double&gt;();
+
+        std::cout &lt;&lt; &quot;\nEnter the target height: &quot; &lt;&lt; std::endl;
+        targetSize.targetHeight = Util::getInputNumber&lt;double&gt;();
+
+        // Show the input values for confirmation
+        std::cout &lt;&lt; &quot;\nYou entered the following values:&quot;
+                  &lt;&lt; &quot;\nTop Length: &quot; &lt;&lt; targetSize.targetTopLength
+                  &lt;&lt; &quot;\nBottom Length: &quot; &lt;&lt; targetSize.targetBottomLength
+                  &lt;&lt; &quot;\nHeight: &quot; &lt;&lt; targetSize.targetHeight &lt;&lt; std::endl;
+
+        // Ask user if they want to continue or reinput
+        std::cout &lt;&lt; &quot;\nContinue with the process? (y to continue, any other key to reinput): &quot;;
+        char choice;
+        std::cin &gt;&gt; choice;
+        continueProcess = (choice == &#39;y&#39; || choice == &#39;Y&#39;);
+    }
+
+    // Choose the device for calibration
+    std::vector&lt;mmind::eye::Profiler&gt; profilerList =
+        Util::findAndConnectMultiProfilerForCalibration();
+
+    if (profilerList.empty()) {
+        std::cout &lt;&lt; &quot;No profilers connected.&quot; &lt;&lt; std::endl;
+        ifExit = true;
+        return;
+    }
+
+    // Get the major device Info by retrieving user input
+    std::cout &lt;&lt; &quot;\nGet the major deviceInfo&quot; &lt;&lt; std::endl;
+    DeviceInfo majorDeviceInfo = Util::getDeviceInfo(profilerList[0]);
+    std::vector&lt;DeviceInfo&gt; minorDeviceInfos;
+
+    // Get the minor device Infos by retrieving user input
+    for (int i = 1; i &lt; profilerList.size(); i++) {
+        std::cout &lt;&lt; &quot;\nGet the minor deviceInfo&quot; &lt;&lt; std::endl;
+        minorDeviceInfos.push_back(Util::getDeviceInfo(profilerList[i]));
+    }
+
+    // Set the target poses
+    std::vector&lt;TargetPose&gt; targetsPoses;
+    for (int i = 0; i &lt; minorDeviceInfos.size(); i++) {
+        TargetPose targetPose;
+        bool continuePoseProcess = false;
+        while (!continuePoseProcess) {
+            std::cout &lt;&lt; &quot;\nEnter the pose between targets major and minor-&quot; &lt;&lt; i &lt;&lt; &quot;:&quot;
+                      &lt;&lt; std::endl;
+            std::cout &lt;&lt; &quot;\nEnter the distance between targets: &quot; &lt;&lt; std::endl;
+            targetPose.translateDistance = Util::getInputNumber&lt;double&gt;();
+
+            std::cout &lt;&lt; &quot;\nEnter the rotation angle between targets: &quot; &lt;&lt; std::endl;
+            targetPose.rotateAngleInDegree = Util::getInputNumber&lt;double&gt;();
+
+            std::cout &lt;&lt; &quot;\nEnter the rotation radius between targets: &quot; &lt;&lt; std::endl;
+            targetPose.rotateRadius = Util::getInputNumber&lt;double&gt;();
+
+            // Show the input values for confirmation
+            std::cout &lt;&lt; &quot;\nYou entered the following values:&quot;
+                      &lt;&lt; &quot;\nDistance: &quot; &lt;&lt; targetPose.translateDistance
+                      &lt;&lt; &quot;\nRotation Angle: &quot; &lt;&lt; targetPose.rotateAngleInDegree
+                      &lt;&lt; &quot;\nRotation Radius: &quot; &lt;&lt; targetPose.rotateRadius &lt;&lt; std::endl;
+
+            // Ask user if they want to continue or reinput
+            std::cout &lt;&lt; &quot;\nContinue with the process? (y to continue, any other key to reinput): &quot;;
+            char choice;
+            std::cin &gt;&gt; choice;
+            continuePoseProcess = (choice == &#39;y&#39; || choice == &#39;Y&#39;);
+        }
+
+        // Set the calib mode
+        ProfilerCalibrationMode calibMode = Util::inputCalibType();
+
+        // Set the transform axis
+        Util::TargetTransformAxis transformAxis = Util::inputTargetTransformAxis();
+
+        // Set the translation/rotation axis parameters based on the calibration mode type
+        targetPose.mode = calibMode;
+
+        switch (calibMode) {
+        case ProfilerCalibrationMode::Wide:
+            targetPose.translateAxis = TargetTranslateAxis(static_cast&lt;int&gt;(transformAxis));
+            targetPose.rotateAxis = TargetRotateAxis::NullAxis;
+            break;
+
+        case ProfilerCalibrationMode::Angle:
+            targetPose.rotateAxis = TargetRotateAxis(static_cast&lt;int&gt;(transformAxis));
+            targetPose.translateAxis = TargetTranslateAxis::NullAxis;
+            break;
+        }
+        targetsPoses.push_back(targetPose);
+    }
+
+    std::cout &lt;&lt; &quot;\n++++++++++++++++++++++Start calibration+++++++++++++++++++++++++&quot; &lt;&lt; std::endl;
+
+    ProfilerImage majorImage;
+    std::vector&lt;cv::Mat&gt; minorDepths;
+    std::vector&lt;ProfilerImage&gt; minorImages;
+
+    // Get the major profiler info
+    mmind::eye::ProfilerInfo majorProfilerInfo;
+    auto status = profilerList[0].getProfilerInfo(majorProfilerInfo);
+    if (!status.isOK()) {
+        showError(status);
+        ifExit = true;
+        return;
+    }
+
+    // Start to capture images for calibration
+    if (!captureImages(profilerList, majorImage, minorDepths, minorImages)) {
+        ifExit = true;
+        return;
+    }
+
+    // Set the params for calibration
+    Calibration calibInstance(majorProfilerInfo.model, majorDeviceInfo, minorDeviceInfos,
+                              targetSize, targetsPoses);
+
+    // Start to calibrate.
+    std::vector&lt;CalibResult&gt; calibResults;
+    auto errorStatus =
+        calibInstance.calculateCalibration(majorImage.depth, minorDepths, calibResults);
+
+    if (!errorStatus.isOK()) {
+        Util::printError(errorStatus);
+        ifExit = true;
+        return;
+    }
+
+    std::cout &lt;&lt; &quot;\nCalibration completed successfully.&quot; &lt;&lt; std::endl;
+
+    std::string filePath;
+    std::cout &lt;&lt; &quot;Enter the path to save the calibration files (please use English characters for &quot;
+                 &quot;the path): &quot;;
+    std::cin &gt;&gt; filePath;
+
+    if (!calibInstance.saveCalibFiles(true, filePath)) {
+        std::cout
+            &lt;&lt; &quot;Error: Failed to save calibration files! Please ensure the target folder exists at &quot;
+            &lt;&lt; filePath &lt;&lt; &quot; and you have write permissions.&quot; &lt;&lt; std::endl;
+        ifExit = true;
+        return;
+    }
+
+    std::cout &lt;&lt; &quot;Files saved successfully. Path: &quot; &lt;&lt; filePath &lt;&lt; std::endl;
+
+    std::cout &lt;&lt; &quot;\nWould you like to proceed with image stitching? Enter &#39;y&#39; to continue or any &quot;
+                 &quot;other key to end the calibration.&quot;
+              &lt;&lt; std::endl;
+
+    std::string key;
+    std::cin &gt;&gt; key;
+    if (key == &quot;y&quot;)
+        stitchAndFuseImages(calibInstance, majorImage, minorImages, calibResults, filePath, ifExit);
+    ifExit = false;
+}
+
+void handleStitchSingleMajorDevice(bool&amp; ifExit)
+{
+    // Choose the device for stitching.
+    std::vector&lt;mmind::eye::Profiler&gt; profilerList =
+        Util::findAndConnectMultiProfilerForCalibration();
+    ProfilerImage majorImage;
+    std::vector&lt;cv::Mat&gt; minorDepths;
+    std::vector&lt;ProfilerImage&gt; minorImages;
+
+    // Capture images for stitching.
+    if (!captureImages(profilerList, majorImage, minorDepths, minorImages)) {
+        ifExit = true;
+        return;
+    }
+
+    // Initialize calibration instance and get the file path for calibration properties
+    Calibration calibInstance;
+    std::string filePath;
+    std::cout &lt;&lt; &quot;Enter the calibration file path (please use English characters for the path): &quot;;
+    std::cin &gt;&gt; filePath;
+
+    // Load calibration properties from the specified file path
+    auto loadErrorStatus = calibInstance.loadCalibProperties(filePath);
+
+    // Check if calibration properties were loaded successfully
+    if (!loadErrorStatus.isOK()) {
+        Util::printError(loadErrorStatus);
+        return;
+    }
+
+    // Retrieve current calibration results
+    const auto calibResults = calibInstance.getCurrentCalibResults();
+    stitchAndFuseImages(calibInstance, majorImage, minorImages, calibResults, filePath, ifExit);
+}
+
+void handleStitchMultiMajorDevice(bool&amp; ifExit)
+{
+    // Initialize calibration instances for different profiler groups
+    Calibration calibInstance01, calibInstance02, calibInstance23;
+
+    // Load calibration properties for each profiler group
+
+    // &quot;CalibInstance01&quot; means major profiler is profiler 0, minor profiler is profiler 1
+    bool success01 = Util::loadCalibration(
+        calibInstance01, &quot;Enter the calibration file path (camera 0 and camera 1): &quot;);
+    // &quot;CalibInstance02&quot; means major profiler is profiler 0, minor profiler is profiler 2
+    bool success02 = Util::loadCalibration(
+        calibInstance02, &quot;Enter the calibration file path (camera 0 and camera 2): &quot;);
+    // &quot;CalibInstance23&quot; means major profiler is profiler 2, minor profiler is profiler 3
+    bool success23 = Util::loadCalibration(
+        calibInstance23, &quot;Enter the calibration file path (camera 2 and camera 3): &quot;);
+
+    if (success01 &amp;&amp; success02 &amp;&amp; success23) {
+        std::cout &lt;&lt; &quot;All calibration files loaded successfully!&quot; &lt;&lt; std::endl;
+    } else {
+        if (!success01)
+            std::cerr &lt;&lt; &quot;Failed to load calibration file for camera 0 and camera 1.&quot; &lt;&lt; std::endl;
+        if (!success02)
+            std::cerr &lt;&lt; &quot;Failed to load calibration file for camera 0 and camera 2.&quot; &lt;&lt; std::endl;
+        if (!success23)
+            std::cerr &lt;&lt; &quot;Failed to load calibration file for camera 2 and camera 3.&quot; &lt;&lt; std::endl;
+        std::cerr &lt;&lt; &quot;Please check the file paths and try again.&quot; &lt;&lt; std::endl;
+        ifExit = true;
+        return;
+    }
+
+    // Retrieve calibration results for each profiler group
+    const CalibResult calibResults01 = calibInstance01.getCurrentCalibResults()[0];
+    const CalibResult calibResults02 = calibInstance02.getCurrentCalibResults()[0];
+    const CalibResult calibResults23 = calibInstance23.getCurrentCalibResults()[0];
+
+    // Create new calibration results for profiler group contain profiler 0,1,2,3, the major
+    // profiler of new group is profiler 0
+    std::vector&lt;CalibResult&gt; calibResults;
+    calibResults.push_back(calibResults01);
+    calibResults.push_back(calibResults02);
+
+    CalibResult calibResults03(calibResults23);
+
+    // The relevant settings of the major profiler will adopt the settings of profiler 0
+    calibResults03.params.majorMoveDirVec = calibResults01.params.majorMoveDirVec;
+
+    // The transformation matrix between profiler 2 and 3 needs to be converted to the
+    // transformation matrix between 0 and 3
+    calibResults03.params.matrixRT = Util::computeTransformProduct(calibResults02.params.matrixRT,
+                                                                   calibResults23.params.matrixRT);
+
+    // calibResults23 transform to calibResults03
+    calibResults.push_back(calibResults03);
+
+    // Collect minor device information and target poses from calibration instances
+    std::vector&lt;DeviceInfo&gt; minorDeviceInfos;
+    std::vector&lt;TargetPose&gt; targetPoses;
+    minorDeviceInfos.push_back(calibInstance01.getMinorDeviceInfos()[0]);
+    minorDeviceInfos.push_back(calibInstance02.getMinorDeviceInfos()[0]);
+    minorDeviceInfos.push_back(calibInstance23.getMinorDeviceInfos()[0]);
+
+    targetPoses.push_back(calibInstance01.getTargetPoses()[0]);
+    targetPoses.push_back(calibInstance02.getTargetPoses()[0]);
+    targetPoses.push_back(calibInstance23.getTargetPoses()[0]);
+
+    // Initialize the Calibration instance using the new constructor to reduce code volume
+    // Parameters in order:
+    // 1. calibInstance01.getCameraModel(): Set the camera model, same as profiler 0
+    // 2. calibInstance01.getMajorDeviceInfo(): Set the major device info, same as profiler 0
+    // 3. minorDeviceInfos: Set the minor device infos, containing profiler 1, 2, 3
+    // 4. calibInstance01.getTargetSize(): Set the calibration target size, same as profiler 0
+    // 5. targetPoses: Set the poses of the calibration target
+    Calibration calibInstance(calibInstance01.getCameraModel(),
+                              calibInstance01.getMajorDeviceInfo(), minorDeviceInfos,
+                              calibInstance01.getTargetSize(), targetPoses);
+
+    // Choose the device for stitching.
+    std::vector&lt;mmind::eye::Profiler&gt; profilerList =
+        Util::findAndConnectMultiProfilerForCalibration();
+
+    // Variables to store the major image and minor images for stitching
+    ProfilerImage majorImage;
+    std::vector&lt;cv::Mat&gt; minorDepths;
+    std::vector&lt;ProfilerImage&gt; minorImages;
+
+    // Capture images from each profiler device
+    if (!captureImages(profilerList, majorImage, minorDepths, minorImages)) {
+        ifExit = true;
+        return;
+    }
+
+    std::string filePath;
+    std::cout &lt;&lt; &quot;Enter the path you want to save the stitch result (please use English characters &quot;
+                 &quot;for the path): &quot;;
+    std::cin &gt;&gt; filePath;
+    stitchAndFuseImages(calibInstance, majorImage, minorImages, calibResults, filePath, ifExit);
+}
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>#include &lt;chrono&gt;
+#include &lt;thread&gt;
+#include &lt;future&gt;
+#include &lt;unordered_set&gt;
+#include &lt;opencv2/imgcodecs.hpp&gt;
+#include &quot;profiler/api_util.h&quot;
+#include &quot;profiler/parameters/RawImageParameters.h&quot;
+#include &quot;MultipleProfilersCalibrationUtil.h&quot;
+
+namespace profiler_calibration_util {
+
+// Get user input as a string
+std::string getInputCommand()
+{
+    std::string command;
+    std::cin.clear();
+    std::cin &gt;&gt; command;
+    if (std::cin.rdbuf()-&gt;in_avail() != 0) {
+        std::cin.ignore((std::numeric_limits&lt;std::streamsize&gt;::max)(), &#39;\n&#39;);
+    }
+    return command;
+}
+
+/*Prompts the user to input a boolean valueand validates the input.
+Accepts &quot;true&quot;, &quot;false&quot;, &quot;1&quot;, or &quot;0&quot; (case-insensitive).*/
+bool getInputBool()
+{
+    std::string inputStr;
+    while (true) {
+        std::cin.clear();
+        std::getline(std::cin, inputStr);
+        std::transform(inputStr.begin(), inputStr.end(), inputStr.begin(), ::tolower);
+        if (inputStr == &quot;true&quot; || inputStr == &quot;1&quot;) {
+            return true;
+        } else if (inputStr == &quot;false&quot; || inputStr == &quot;0&quot;) {
+            return false;
+        } else {
+            std::cout &lt;&lt; &quot;Invalid input. Please enter &#39;true&#39;, &#39;false&#39;, &#39;1&#39;, or &#39;0&#39;.&quot; &lt;&lt; std::endl;
+        }
+    }
+}
+
+// Prompt the user to select a command type
+CommandType enterCommand()
+{
+    std::cout &lt;&lt; &quot;\nEnter the letter that represents the action you want to perform.&quot; &lt;&lt; std::endl;
+    std::cout &lt;&lt; &quot;C: Calibration and stitching using real-time camera capture.&quot; &lt;&lt; std::endl;
+    std::cout &lt;&lt; &quot;S: Stitching using historical calibration files with single major device.&quot;
+              &lt;&lt; std::endl;
+    std::cout &lt;&lt; &quot;M: Stitching using historical calibration files with multi major device.&quot;
+              &lt;&lt; std::endl;
+    const auto command = getInputCommand();
+
+    if (command == &quot;C&quot; || command == &quot;c&quot;) {
+        return CommandType::Calibration;
+    }
+    if (command == &quot;S&quot; || command == &quot;s&quot;) {
+        return CommandType::StitchSingleMajorDevice;
+    }
+
+    if (command == &quot;M&quot; || command == &quot;m&quot;) {
+        return CommandType::StitchMultiMajorDevice;
+    }
+    return CommandType::Unknown;
+}
+
+// Set the calibration mode based on user input
+mmind::eye::ProfilerCalibrationMode inputCalibType()
+{
+    while (true) {
+        std::cout &lt;&lt; &quot;\nEnter the number that represents the calibration types:&quot;
+                  &lt;&lt; &quot;\n1: Wide&quot;
+                  &lt;&lt; &quot;\n2: Angle&quot; &lt;&lt; std::endl;
+
+        switch (getInputNumber&lt;int&gt;()) {
+        case 1:
+            return mmind::eye::ProfilerCalibrationMode::Wide;
+        case 2:
+            return mmind::eye::ProfilerCalibrationMode::Angle;
+        default:
+            std::cout &lt;&lt; &quot;Invalid input! Please enter 1 or 2.&quot; &lt;&lt; std::endl;
+        }
+    }
+}
+
+// Set the target transformation axis based on user input
+TargetTransformAxis inputTargetTransformAxis()
+{
+    while (true) {
+        std::cout &lt;&lt; &quot;\nEnter the number that represents the transform axis:&quot;
+                  &lt;&lt; &quot;\n1: X&quot;
+                  &lt;&lt; &quot;\n2: Y&quot; &lt;&lt; std::endl;
+
+        switch (getInputNumber&lt;int&gt;()) {
+        case 1:
+            return TargetTransformAxis::X;
+        case 2:
+            return TargetTransformAxis::Y;
+        default:
+            std::cout &lt;&lt; &quot;Invalid input! Please enter 1 or 2.&quot; &lt;&lt; std::endl;
+        }
+    }
+}
+
+// Set the cloud stitching option
+int inputCloudStitchOption()
+{
+    while (true) {
+        std::cout &lt;&lt; &quot;\nEnter the number that represents the cloud stitching option:&quot;
+                  &lt;&lt; &quot;\n1: Refine stitching parameters and do overlap region uniform sampling&quot;
+                  &lt;&lt; &quot;\n2: Only do overlap region uniform sampling&quot;
+                  &lt;&lt; &quot;\n3: Do neither of the above processes&quot; &lt;&lt; std::endl;
+        switch (getInputNumber&lt;int&gt;()) {
+        case 1:
+            return static_cast&lt;int&gt;(mmind::eye::ProfilerCalibrationInterfaces::CloudStitchOption::
+                                        RefineStitchParameters) |
+                   static_cast&lt;int&gt;(mmind::eye::ProfilerCalibrationInterfaces::CloudStitchOption::
+                                        OverlapRegionUniformSampling);
+        case 2:
+            return static_cast&lt;int&gt;(mmind::eye::ProfilerCalibrationInterfaces::CloudStitchOption::
+                                        OverlapRegionUniformSampling);
+        case 3:
+            return 0;
+        default:
+            break;
+        }
+    }
+}
+
+// Print error messages when stitching fails
+void printError(mmind::eye::MultiProfilerErrorStatus errorStatus)
+{
+    std::cout &lt;&lt; &quot;\nerrorStatus:&quot; &lt;&lt; errorStatus.errorCode &lt;&lt; std::endl;
+    std::cout &lt;&lt; &quot;\nerrorDescription:&quot; &lt;&lt; errorStatus.errorDescription &lt;&lt; std::endl;
+    std::cout &lt;&lt; &quot;\nerrorSource:&quot; &lt;&lt; errorStatus.errorSource &lt;&lt; &quot; &quot; &lt;&lt; errorStatus.groupID
+              &lt;&lt; std::endl;
+}
+
+/* Discovers and connects multiple Mech-Eye 3D Laser Profilers for calibration.
+ * Ensures that all connected profilers are of the same model for calibration.*/
+std::vector&lt;mmind::eye::Profiler&gt; findAndConnectMultiProfilerForCalibration()
+{
+    std::cout &lt;&lt; &quot;Find Mech-Eye 3D Laser Profilers...&quot; &lt;&lt; std::endl;
+    std::vector&lt;mmind::eye::ProfilerInfo&gt; profilerInfoList =
+        mmind::eye::Profiler::discoverProfilers();
+
+    if (profilerInfoList.empty()) {
+        std::cout &lt;&lt; &quot;No Mech-Eye 3D Laser Profilers found.&quot; &lt;&lt; std::endl;
+        return {};
+    }
+
+    for (size_t i = 0; i &lt; profilerInfoList.size(); i++) {
+        std::cout &lt;&lt; &quot;Mech-Eye 3D Laser Profiler index : &quot; &lt;&lt; i &lt;&lt; std::endl;
+        printProfilerInfo(profilerInfoList[i]);
+    }
+
+    std::string str;
+    std::vector&lt;unsigned&gt; indices;
+    std::unordered_set&lt;unsigned&gt; uniqueIndices; // Prevent duplicate inputs
+    while (true) {
+        if (indices.empty()) {
+            std::cout &lt;&lt; &quot;Please enter the device index you want to choose as major profiler: &quot;
+                      &lt;&lt; std::endl;
+        } else {
+            std::cout &lt;&lt; &quot;Please enter the device index you want to choose as minor profiler: &quot;
+                      &lt;&lt; std::endl;
+            std::cout &lt;&lt; &quot;Enter the character &#39;c&#39; to terminate adding devices&quot; &lt;&lt; std::endl;
+        }
+
+        std::cin &gt;&gt; str;
+        if (str == &quot;c&quot; &amp;&amp; indices.size() &gt; 1)
+            break;
+        if (std::regex_match(str.begin(), str.end(), std::regex{&quot;[0-9]+&quot;}) &amp;&amp;
+            static_cast&lt;unsigned&gt;(atoi(str.c_str())) &lt; profilerInfoList.size()) {
+            unsigned index = static_cast&lt;unsigned&gt;(atoi(str.c_str()));
+
+            // Ensure all devices are of the same model
+            if (!indices.empty() &amp;&amp;
+                profilerInfoList[index].model != profilerInfoList[indices[0]].model) {
+                std::cout &lt;&lt; &quot;Input invalid. Please choose the same model device to connect: &quot;;
+                continue;
+            }
+            if (uniqueIndices.insert(index).second) { // Insert successful, no duplicate
+                indices.push_back(index);
+            }
+        } else {
+            std::cout &lt;&lt; &quot;Input invalid. Please enter the device index you want to connect: &quot;;
+        }
+    }
+
+    // Connect to selected profilers
+    std::vector&lt;mmind::eye::Profiler&gt; profilerList{};
+    for (auto index : indices) {
+        mmind::eye::Profiler profiler;
+        auto status = profiler.connect(profilerInfoList[index]);
+        if (status.isOK())
+            profilerList.push_back(profiler);
+        else
+            showError(status);
+    }
+    return profilerList;
+}
+
+// Acquire profile data from a profiler
+bool acquireProfileData(mmind::eye::Profiler&amp; profiler, mmind::eye::ProfileBatch&amp; totalBatch,
+                        int captureLineCount, int dataWidth, bool isSoftwareTrigger)
+{
+    std::cout &lt;&lt; &quot;Start data acquisition.&quot; &lt;&lt; std::endl;
+    auto status = profiler.startAcquisition();
+    if (!status.isOK()) {
+        showError(status);
+        return false;
+    }
+
+    if (isSoftwareTrigger) {
+        status = profiler.triggerSoftware();
+        if (!status.isOK()) {
+            showError(status);
+            return false;
+        }
+    }
+
+    totalBatch.clear();
+    totalBatch.reserve(captureLineCount);
+    while (totalBatch.height() &lt; captureLineCount) {
+        mmind::eye::ProfileBatch batch(dataWidth);
+        status = profiler.retrieveBatchData(batch);
+        if (status.isOK()) {
+            if (!totalBatch.append(batch))
+                break;
+            std::this_thread::sleep_for(std::chrono::milliseconds(200));
+        } else {
+            showError(status);
+            return false;
+        }
+    }
+
+    std::cout &lt;&lt; &quot;Stop data acquisition.&quot; &lt;&lt; std::endl;
+    status = profiler.stopAcquisition();
+    if (!status.isOK())
+        showError(status);
+    return status.isOK();
+}
+
+// Get device information and interact with the user for additional parameters
+mmind::eye::DeviceInfo getDeviceInfo(mmind::eye::Profiler&amp; profiler)
+{
+    mmind::eye::UserSet userSet = profiler.currentUserSet();
+    mmind::eye::ProfilerInfo profilerInfo;
+    auto status = profiler.getProfilerInfo(profilerInfo);
+    if (!status.isOK()) {
+        showError(status);
+        return {};
+    }
+    printProfilerInfo(profilerInfo);
+
+    // Get X-axis resolution
+    double xResolution{};
+    status = userSet.getFloatValue(mmind::eye::point_cloud_resolutions::XAxisResolution::name,
+                                   xResolution);
+    if (!status.isOK()) {
+        showError(status);
+        return {};
+    }
+
+    /*When scanning is triggered by an encoder, the Y - axis resolution can be calculated using the
+    following equation :
+    Y-axis resolution = encoder resolution * Trigger Interval / Trigger Signal Counting Mode * 4*/
+    double yResolution{};
+    status =
+        userSet.getFloatValue(mmind::eye::point_cloud_resolutions::YResolution::name, yResolution);
+    if (!status.isOK()) {
+        showError(status);
+        return {};
+    }
+
+    // Get ROI (Region of Interest) value
+    mmind::eye::ProfileROI roiValue;
+    status = userSet.getProfileRoiValue(mmind::eye::roi::ROI::name, roiValue);
+    if (!status.isOK()) {
+        showError(status);
+        return {};
+    }
+
+    // Prompt user for downsampling intervals and camera motion direction
+    std::cout &lt;&lt; &quot;\nEnter the downsampling interval in the X direction: &quot; &lt;&lt; std::endl;
+    unsigned int downsampleX = getInputNumber&lt;unsigned int&gt;();
+
+    std::cout &lt;&lt; &quot;\nEnter the downsampling interval in the Y direction: &quot; &lt;&lt; std::endl;
+    unsigned int downsampleY = getInputNumber&lt;unsigned int&gt;();
+
+    std::cout &lt;&lt; &quot;\nEnter the Camera motion direction: &quot; &lt;&lt; std::endl;
+    bool directionPositive = getInputNumber&lt;bool&gt;();
+
+    std::cout &lt;&lt; &quot;Please confirm the following device settings:&quot; &lt;&lt; std::endl;
+    std::cout &lt;&lt; &quot;--------------------------------------------&quot; &lt;&lt; std::endl;
+    std::cout &lt;&lt; &quot;1. X-Axis Resolution (mm): &quot; &lt;&lt; float(xResolution / 1000) &lt;&lt; std::endl;
+    std::cout &lt;&lt; &quot;2. Y-Axis Resolution (mm): &quot; &lt;&lt; float(yResolution / 1000) &lt;&lt; std::endl;
+    std::cout &lt;&lt; &quot;3. Downsampling Factor (X): &quot; &lt;&lt; downsampleX &lt;&lt; std::endl;
+    std::cout &lt;&lt; &quot;4. Downsampling Factor (Y): &quot; &lt;&lt; downsampleY &lt;&lt; std::endl;
+    std::cout &lt;&lt; &quot;5. Motion Direction Sign: &quot; &lt;&lt; directionPositive &lt;&lt; std::endl;
+    std::cout &lt;&lt; &quot;6. ROI Size (Width , Height): (&quot; &lt;&lt; roiValue.width &lt;&lt; &quot; , &quot; &lt;&lt; roiValue.height
+              &lt;&lt; &quot;)&quot; &lt;&lt; std::endl;
+    std::cout &lt;&lt; &quot;7. ROI Center (X, Y): (&quot; &lt;&lt; roiValue.xAxisCenter &lt;&lt; &quot; , &quot; &lt;&lt; 0 &lt;&lt; &quot;)&quot;
+              &lt;&lt; std::endl;
+    std::cout &lt;&lt; &quot;--------------------------------------------&quot; &lt;&lt; std::endl;
+
+    return {
+        float(xResolution / 1000),
+        float(yResolution / 1000),
+        downsampleX,
+        downsampleY,
+        directionPositive,
+        {static_cast&lt;float&gt;(roiValue.width), static_cast&lt;float&gt;(roiValue.height)},
+        {static_cast&lt;float&gt;(roiValue.xAxisCenter), 0},
+    };
+}
+
+// Asynchronously capture images from a profiler
+mmind::eye::ProfilerImage captureAsync(mmind::eye::Profiler&amp; profiler)
+{
+    mmind::eye::ProfilerInfo profilerInfo;
+    showError(profiler.getProfilerInfo(profilerInfo));
+
+    // Select &quot;calib&quot; user set to capture image.
+    const std::string calibSetting{&quot;calib&quot;};
+    mmind::eye::UserSetManager&amp; userSetManager = profiler.userSetManager();
+    std::string successMessage = &quot;Set current set as the \&quot;&quot; + calibSetting + &quot;\&quot; user set.&quot;;
+    showError(userSetManager.selectUserSet(calibSetting), successMessage);
+
+    mmind::eye::UserSet userSet = profiler.currentUserSet();
+
+    int dataWidth = 0;
+    showError(
+        userSet.getIntValue(mmind::eye::scan_settings::DataPointsPerProfile::name, dataWidth));
+    int captureLineCount = 0;
+    userSet.getIntValue(mmind::eye::scan_settings::ScanLineCount::name, captureLineCount);
+
+    mmind::eye::ProfileBatch profileBatch(dataWidth);
+
+    int dataAcquisitionTriggerSource{};
+    showError(userSet.getEnumValue(mmind::eye::trigger_settings::DataAcquisitionTriggerSource::name,
+                                   dataAcquisitionTriggerSource));
+
+    //// Adjust the &quot;Trigger Delay&quot; appropriately to avoid interference between devices and ensure
+    /// optimal imaging performance.
+    // showError(userSet.setEnumValue(mmind::eye::trigger_settings::TriggerDelay::name, 100));
+
+    bool isSoftwareTrigger =
+        dataAcquisitionTriggerSource ==
+        static_cast&lt;int&gt;(
+            mmind::eye::trigger_settings::DataAcquisitionTriggerSource::Value::Software);
+
+    if (!acquireProfileData(profiler, profileBatch, captureLineCount, dataWidth, isSoftwareTrigger))
+        return {};
+
+    if (profileBatch.checkFlag(mmind::eye::ProfileBatch::BatchFlag::Incomplete))
+        std::cout &lt;&lt; &quot;Part of the batch&#39;s data is lost, the number of valid profiles is: &quot;
+                  &lt;&lt; profileBatch.validHeight() &lt;&lt; &quot;.&quot; &lt;&lt; std::endl;
+
+    mmind::eye::ProfilerImage result;
+    result.depth =
+        cv::Mat(captureLineCount, dataWidth, CV_32FC1, profileBatch.getDepthMap().data()).clone();
+    result.intensity =
+        cv::Mat(captureLineCount, dataWidth, CV_8UC1, profileBatch.getIntensityImage().data())
+            .clone();
+    return result;
+}
+
+// Convert a 3x4 matrix to a 4x4 homogeneous matrix
+cv::Matx44f convert34To44(const cv::Matx34f&amp; mat34)
+{
+    cv::Matx44f mat44;
+    for (int i = 0; i &lt; 3; ++i) {
+        for (int j = 0; j &lt; 4; ++j) {
+            mat44(i, j) = mat34(i, j);
+        }
+    }
+    mat44(3, 0) = 0.0f;
+    mat44(3, 1) = 0.0f;
+    mat44(3, 2) = 0.0f;
+    mat44(3, 3) = 1.0f;
+    return mat44;
+}
+
+// Truncate a 4x4 homogeneous matrix to a 3x4 matrix (remove the last row)
+cv::Matx34f convert44To34(const cv::Matx44f&amp; mat44)
+{
+    cv::Matx34f mat34;
+    for (int i = 0; i &lt; 3; ++i) {
+        for (int j = 0; j &lt; 4; ++j) {
+            mat34(i, j) = mat44(i, j);
+        }
+    }
+    return mat34;
+}
+
+// Capture images from each profiler in the list
+bool captureImagesForEachProfiler(std::vector&lt;mmind::eye::Profiler&gt;&amp; profilerList,
+                                  mmind::eye::ProfilerImage&amp; majorImage,
+                                  std::vector&lt;cv::Mat&gt;&amp; minorDepths,
+                                  std::vector&lt;mmind::eye::ProfilerImage&gt;&amp; minorImages)
+{
+    // Validate the profiler list
+    if (profilerList.empty()) {
+        std::cout &lt;&lt; &quot;No profilers connected.&quot; &lt;&lt; std::endl;
+        return false;
+    }
+
+    // Confirm capture with the user
+    if (!confirmCapture()) {
+        for (auto&amp; profiler : profilerList)
+            profiler.disconnect();
+        return false;
+    }
+
+    std::vector&lt;std::future&lt;mmind::eye::ProfilerImage&gt;&gt; container;
+
+    // Start asynchronous capture for each profiler
+    for (size_t i = 0; i &lt; profilerList.size(); ++i) {
+        container.emplace_back(
+            std::async(std::launch::async, captureAsync, std::ref(profilerList[i])));
+    }
+
+    // Process the results
+    try {
+        for (size_t i = 0; i &lt; container.size(); ++i) {
+            mmind::eye::ProfilerImage result = container[i].get();
+            if (i == 0) {
+                majorImage.depth = result.depth.clone(); // Use clone to ensure data independence
+                majorImage.intensity = result.intensity.clone();
+            } else {
+                minorDepths.emplace_back(result.depth.clone());
+                minorImages.emplace_back(
+                    mmind::eye::ProfilerImage{result.depth.clone(), result.intensity.clone()});
+            }
+            profilerList[i].disconnect();
+        }
+    } catch (const std::exception&amp; e) {
+        std::cerr &lt;&lt; &quot;Capture failed: &quot; &lt;&lt; e.what() &lt;&lt; std::endl;
+        return false;
+    }
+
+    return true;
+}
+
+bool loadCalibration(mmind::eye::ProfilerCalibrationInterfaces&amp; calibInstance,
+                     const std::string&amp; prompt)
+{
+    std::string filePath;
+
+    // Display the user prompt and get file path input
+    std::cout &lt;&lt; prompt;
+    std::cin &gt;&gt; filePath;
+
+    // Attempt to load calibration properties from the specified file
+    auto loadErrorStatus = calibInstance.loadCalibProperties(filePath);
+
+    // Handle loading failure
+    if (!loadErrorStatus.isOK()) {
+        std::cerr &lt;&lt; &quot;Failed to load calibration from &quot; &lt;&lt; filePath &lt;&lt; std::endl;
+        return false;
+    }
+    return true;
+}
+
+cv::Matx34f computeTransformProduct(const cv::Matx34f&amp; baseTransform,
+                                    const cv::Matx34f&amp; additionalTransform)
+{
+    // Convert 3x4 matrices to 4x4 homogeneous coordinates
+    cv::Matx44f baseTransform44 = convert34To44(baseTransform);
+    cv::Matx44f additionalTransform44 = convert34To44(additionalTransform);
+
+    // Matrix multiplication: Result = baseTransform * additionalTransform
+    // Note: OpenCV uses left-to-right multiplication order (column-major)
+    cv::Matx44f result44 = baseTransform44 * additionalTransform44;
+
+    // Convert back to 3x4 matrix format
+    return convert44To34(result44);
+}
+} // namespace profiler_calibration_util
+</pre></div>
+</div>
+<section id="build-the-sample">
+<h2>Build the Sample<a class="headerlink" href="#build-the-sample" title="Link to this heading"></a></h2>
+<p>Prerequisites and instructions for building the sample on Windows and Ubuntu are provided.</p>
+<section id="windows">
+<h3>Windows<a class="headerlink" href="#windows" title="Link to this heading"></a></h3>
+<section id="prerequisites">
+<h4>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h4>
+<p>The following software are required to build this sample. Please download and install these software.</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://downloads.mech-mind.com/?tab=tab-sdk">Mech-Eye SDK (latest version)</a></p></li>
+<li><p><a class="reference external" href="https://visualstudio.microsoft.com/vs/community/">Visual Studio (version 2017 or above)</a></p></li>
+<li><p><a class="reference external" href="https://cmake.org/download/">CMake (version 3.2 or above)</a></p></li>
+<li><p><a class="reference external" href="https://opencv.org/releases/">OpenCV (version 3.4.5 or above)</a></p></li>
+</ul>
+</section>
+<section id="instructions">
+<h4>Instructions<a class="headerlink" href="#instructions" title="Link to this heading"></a></h4>
+<ol class="arabic simple">
+<li><p>Make sure that the sample is stored in a location with read and write permissions.</p></li>
+<li><p>Add the following directories to the <strong>Path</strong> environment variable:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">xxx/opencv/build/x64/vc14/bin</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">xxx/opencv/build/x64/vc14/lib</span></code></p></li>
+</ul>
+</li>
+<li><p>Run Cmake and set the source and build paths:</p></li>
+</ol>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Path</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Where is the source code</p></td>
+<td><p>xxx/MultipleProfilersCalibration</p></td>
+</tr>
+<tr class="row-odd"><td><p>Where to build the binaries</p></td>
+<td><p>xxx/MultipleProfilersCalibration/build</p></td>
+</tr>
+</tbody>
+</table>
+<ol class="arabic simple">
+<li><p>Click the <strong>Configure</strong> button. In the pop-up window, set the generator and platform according to the actual situation, and then click the <strong>Finish</strong> button.</p></li>
+<li><p>When the log displays <strong>Configuring done</strong>, click the <strong>Generate</strong> button. When the log displays <strong>Generating done</strong>, click the <strong>Open Project</strong> button.</p></li>
+<li><p>In Visual Studio toolbar, change the solution configuration from <strong>Debug</strong> to <strong>Release</strong>.</p></li>
+<li><p>In the <strong>Solution Explorer</strong> panel, right-click the sample, and select <strong>Set as Startup Project</strong>.</p></li>
+<li><p>Click the <strong>Local Windows Debugger</strong> button in the toolbar to run the sample.</p></li>
+<li><p>Enter the index of the laser profiler to which you want to connect, and press the Enter key. The obtained files are saved to the <code class="docutils literal notranslate"><span class="pre">build</span></code> folder.</p></li>
+</ol>
+</section>
+</section>
+<section id="ubuntu">
+<h3>Ubuntu<a class="headerlink" href="#ubuntu" title="Link to this heading"></a></h3>
+<p>Ubuntu 18 or above is required.</p>
+<section id="id1">
+<h4>Prerequisites<a class="headerlink" href="#id1" title="Link to this heading"></a></h4>
+<ul>
+<li><p>Update the software source list.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt-get<span class="w"> </span>update
+</pre></div>
+</div>
+</li>
+<li><p>Install required tools.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>build-essential<span class="w"> </span>pkg-config<span class="w"> </span>cmake
+</pre></div>
+</div>
+</li>
+<li><p>Install <a class="reference external" href="https://downloads.mech-mind.com/?tab=tab-sdk">Mech-Eye SDK (latest version)</a>.</p>
+<blockquote>
+<div><p>Note: If you have installed Mech-Eye SDK before, please uninstall it first with the following command:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>dpkg<span class="w"> </span>-P<span class="w"> </span>MechEyeApi
+</pre></div>
+</div>
+</div></blockquote>
+<ul>
+<li><p>If the system architecture is AMD64, execute the following command:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>dpkg<span class="w"> </span>-i<span class="w"> </span><span class="s1">&#39;Mech-Eye_API_x.x.x_amd64.deb&#39;</span>
+</pre></div>
+</div>
+</li>
+<li><p>If the system architecture is ARM64, execute the following command:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>dpkg<span class="w"> </span>-i<span class="w"> </span><span class="s1">&#39;Mech-Eye_API_x.x.x_arm64.deb&#39;</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p>Install third-party libraries: OpenCV is required.</p>
+<ul>
+<li><p>Install OpenCV (latest version):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>unzip
+wget<span class="w"> </span>-O<span class="w"> </span>opencv.zip<span class="w"> </span>https://github.com/opencv/opencv/archive/4.x.zip
+unzip<span class="w"> </span>opencv.zip
+mkdir<span class="w"> </span>build<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>build
+cmake<span class="w"> </span>../opencv-4.x
+cmake<span class="w"> </span>--build<span class="w"> </span>.
+sudo<span class="w"> </span>make<span class="w"> </span>install
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="id3">
+<h4>Instructions<a class="headerlink" href="#id3" title="Link to this heading"></a></h4>
+<ol class="arabic">
+<li><p>Navigate to the directory of the sample.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>xxx/profiler/Calibration/MultipleProfilersCalibration/
+</pre></div>
+</div>
+</li>
+<li><p>Configure and build the sample.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>mkdir<span class="w"> </span>build<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>build
+sudo<span class="w"> </span>cmake<span class="w"> </span>..
+sudo<span class="w"> </span>make
+</pre></div>
+</div>
+</li>
+<li><p>Run the sample.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>./MultipleProfilersCalibration
+</pre></div>
+</div>
+</li>
+<li><p>Enter the index of the laser profiler to which you want to connect, and press the Enter key. The obtained files are saved to <code class="docutils literal notranslate"><span class="pre">/MultipleProfilersCalibration/build</span></code>.</p></li>
+</ol>
+</section>
+</section>
+</section>
+<section id="sample-usage">
+<h2>Sample Usage<a class="headerlink" href="#sample-usage" title="Link to this heading"></a></h2>
+<section id="overview">
+<h3>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h3>
+<p>This sample program performs calibration and stitching operations for multiple laser profilers that scan the same object. It supports:</p>
+<ol class="arabic simple">
+<li><p>Calibration of laser profilers relative to a primary device.</p></li>
+<li><p>Point cloud stitching in the scenario of one primary device.</p></li>
+<li><p>Point cloud stitching in the scenario of multiple primary devices.</p></li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="main-menu-operations">
+<h3>1. Main Menu Operations<a class="headerlink" href="#main-menu-operations" title="Link to this heading"></a></h3>
+<p>Launch the program and choose an operation:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">C</span></code></p></td>
+<td><p>Calibrate secondary profilers relative to a primary laser profiler</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">S</span></code></p></td>
+<td><p>Stitch point clouds using one primary laser profiler</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">M</span></code></p></td>
+<td><p>Stitch point clouds using multiple primary laser profilers</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="calibration-workflow-option-c">
+<h3>2. Calibration Workflow (Option: <code class="docutils literal notranslate"><span class="pre">C</span></code>)<a class="headerlink" href="#calibration-workflow-option-c" title="Link to this heading"></a></h3>
+<section id="step-1-define-frustum-dimensions">
+<h4>Step 1: Define Frustum Dimensions<a class="headerlink" href="#step-1-define-frustum-dimensions" title="Link to this heading"></a></h4>
+<p>Input the dimensions of the frustums of the calibration target when prompted:</p>
+<ul class="simple">
+<li><p><strong>Top Length</strong> (mm): Upper base length of the frustums (e.g., <code class="docutils literal notranslate"><span class="pre">100.0</span></code>).</p></li>
+<li><p><strong>Bottom Length</strong> (mm): Lower base length of the frustums (e.g., <code class="docutils literal notranslate"><span class="pre">150.0</span></code>).</p></li>
+<li><p><strong>Height</strong> (mm): Height of the frustums (e.g., <code class="docutils literal notranslate"><span class="pre">50.0</span></code>).</p></li>
+</ul>
+<blockquote>
+<div><p>💡 <em>Confirm values with ``y`` or re-enter if incorrect.</em></p>
+</div></blockquote>
+</section>
+<section id="step-2-connect-profilers">
+<h4>Step 2: Connect Profilers<a class="headerlink" href="#step-2-connect-profilers" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>Automatic detection connects all available profilers.</p></li>
+<li><p>Ensure devices are powered and accessible via SDK.</p></li>
+</ul>
+</section>
+<section id="step-3-identify-devices">
+<h4>Step 3: Identify Devices<a class="headerlink" href="#step-3-identify-devices" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><strong>Major Profiler</strong>: Primary reference device (usually first in the device list)</p></li>
+<li><p><strong>Minor Profilers</strong>: Secondary devices to calibrate relative to the primary device.</p></li>
+</ul>
+</section>
+<section id="step-4-set-calibration-parameters">
+<h4>Step 4: Set Calibration Parameters<a class="headerlink" href="#step-4-set-calibration-parameters" title="Link to this heading"></a></h4>
+<p>For each secondary laser profiler, configure:</p>
+<p><strong>Mode Selection:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">wide</span></code> (translation-based, i.e., side-by-side or in the reversed direction)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">angle</span></code> (rotation-based, i.e., in the opposite direction or around a circle)</p></li>
+</ul>
+<p><strong>Pose Parameters:</strong></p>
+<ul class="simple">
+<li><p><em>Translation Mode</em>:</p>
+<ul>
+<li><p>Distance (mm) between two frustums of the calibration target (e.g., <code class="docutils literal notranslate"><span class="pre">200.0</span></code>).</p></li>
+<li><p>Translation axis (<code class="docutils literal notranslate"><span class="pre">X</span></code>, <code class="docutils literal notranslate"><span class="pre">Y</span></code>, or <code class="docutils literal notranslate"><span class="pre">Z</span></code>): the axis along which one frustum is translated relative to another.</p></li>
+</ul>
+</li>
+<li><p><em>Rotation Mode</em>:</p>
+<ul>
+<li><p>Rotation angle (°) between two frustums of the calibration target (e.g., <code class="docutils literal notranslate"><span class="pre">30.0</span></code>).</p></li>
+<li><p>Rotation radius (mm): distance from the rotation center to the midpoint of the frustum’s height (e.g., <code class="docutils literal notranslate"><span class="pre">50.0</span></code>).</p></li>
+<li><p>Rotation axis (<code class="docutils literal notranslate"><span class="pre">X</span></code>, <code class="docutils literal notranslate"><span class="pre">Y</span></code>, or <code class="docutils literal notranslate"><span class="pre">Z</span></code>): the axis along which one frustum is rotated relative to another.</p></li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<div><p>💡 <em>Review inputs and confirm with ``y``.</em></p>
+</div></blockquote>
+</section>
+<section id="step-5-execute-calibration">
+<h4>Step 5: Execute Calibration<a class="headerlink" href="#step-5-execute-calibration" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>Data acquisition is initiated automatically.</p></li>
+<li><p><strong>Ensure</strong>:</p>
+<ul>
+<li><p>A clear view of the calibration target</p></li>
+<li><p>Stable ambient lighting conditions</p></li>
+</ul>
+</li>
+<li><p>Results are saved automatically to the specified folder (e.g., <code class="docutils literal notranslate"><span class="pre">C:/calibration_results</span></code>)</p></li>
+</ul>
+</section>
+<section id="step-6-stitching-optional">
+<h4>Step 6: Stitching (Optional)<a class="headerlink" href="#step-6-stitching-optional" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>After calibration, enter <code class="docutils literal notranslate"><span class="pre">y</span></code> to start stitching and/or fusing:</p>
+<ul>
+<li><p>Stitched point cloud is saved as a <code class="docutils literal notranslate"><span class="pre">.ply</span></code> file.</p></li>
+<li><p>Perform fusion if the laser profilers are Z-parallel and not in the opposite setup.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="single-primary-stitching-option-s">
+<h3>3. Single Primary Stitching (Option: <code class="docutils literal notranslate"><span class="pre">S</span></code>)<a class="headerlink" href="#single-primary-stitching-option-s" title="Link to this heading"></a></h3>
+<section id="step-1-connect-laser-profilers">
+<h4>Step 1: Connect Laser Profilers<a class="headerlink" href="#step-1-connect-laser-profilers" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>Devices are automatically detected.</p></li>
+</ul>
+</section>
+<section id="step-2-acquire-data">
+<h4>Step 2: Acquire Data<a class="headerlink" href="#step-2-acquire-data" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>System acquires 2D images and depth maps from all profilers.</p></li>
+</ul>
+</section>
+<section id="step-3-load-calibration-data">
+<h4>Step 3: Load Calibration Data<a class="headerlink" href="#step-3-load-calibration-data" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>Provide path to existing calibration files (e.g., <code class="docutils literal notranslate"><span class="pre">C:/calibration_files</span></code>)</p></li>
+</ul>
+</section>
+<section id="step-4-stitch-and-save">
+<h4>Step 4: Stitch and Save<a class="headerlink" href="#step-4-stitch-and-save" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>Stitched point cloud is generated and saved at specified path.</p></li>
+<li><p>Follow on-screen prompts for fusion (if applicable).</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="multi-primary-stitching-option-m">
+<h3>4. Multi-Primary Stitching (Option: <code class="docutils literal notranslate"><span class="pre">M</span></code>)<a class="headerlink" href="#multi-primary-stitching-option-m" title="Link to this heading"></a></h3>
+<section id="step-1-load-multiple-calibration-files">
+<h4>Step 1: Load Multiple Calibration Files<a class="headerlink" href="#step-1-load-multiple-calibration-files" title="Link to this heading"></a></h4>
+<p>Input paths for three calibration pairs:</p>
+<ol class="arabic simple">
+<li><p>Primary 0 + Secondary 1 (e.g., <code class="docutils literal notranslate"><span class="pre">C:/calib_01</span></code>)</p></li>
+<li><p>Primary 0 + Secondary 2 (e.g., <code class="docutils literal notranslate"><span class="pre">C:/calib_02</span></code>)</p></li>
+<li><p>Primary 2 + Secondary 3 (e.g., <code class="docutils literal notranslate"><span class="pre">C:/calib_23</span></code>)</p></li>
+</ol>
+</section>
+<section id="id4">
+<h4>Step 2: Connect Profilers<a class="headerlink" href="#id4" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>System verifies connection for all laser profilers.</p></li>
+</ul>
+</section>
+<section id="step-3-acquire-data">
+<h4>Step 3: Acquire Data<a class="headerlink" href="#step-3-acquire-data" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>Data is automatically acquired from all laser profilers.</p></li>
+</ul>
+</section>
+<section id="step-4-stitch-across-devices">
+<h4>Step 4: Stitch Across Devices<a class="headerlink" href="#step-4-stitch-across-devices" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>Computes transformations using loaded calibration data.</p></li>
+<li><p>Saves stitched point cloud to user-defined path.</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="key-notes">
+<h3>Key Notes<a class="headerlink" href="#key-notes" title="Link to this heading"></a></h3>
+<section id="file-paths">
+<h4>File Paths<a class="headerlink" href="#file-paths" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>Use <strong>English-only characters</strong> in paths (e.g., avoid characters in <code class="docutils literal notranslate"><span class="pre">中文</span></code> or <code class="docutils literal notranslate"><span class="pre">日本語</span></code>)</p></li>
+<li><p>Ensure write permissions to target folders</p></li>
+</ul>
+</section>
+<section id="profiler-arrangement">
+<h4>Profiler Arrangement<a class="headerlink" href="#profiler-arrangement" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>Z-parallel setups yield best fusion results.</p></li>
+<li><p>Opposite setups may prevent fusion.</p></li>
+</ul>
+</section>
+<section id="error-handling">
+<h4>Error Handling<a class="headerlink" href="#error-handling" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>Detailed error messages are displayed for failed data acquisition or calibrations.</p></li>
+<li><p>Check device connections and retry.</p></li>
+</ul>
+</section>
+</section>
+<section id="troubleshooting-tips">
+<h3>Troubleshooting Tips<a class="headerlink" href="#troubleshooting-tips" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Error Message</p></th>
+<th class="head"><p>Solution</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>“Capture failed”</p></td>
+<td><p>Ensure all laser profilers are visible to system</p></td>
+</tr>
+<tr class="row-odd"><td><p>“Failed to save files”</p></td>
+<td><p>Verify folder permissions and path validity</p></td>
+</tr>
+<tr class="row-even"><td><p>Calibration errors</p></td>
+<td><p>Re-measure target dimensions and retry</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../MoveDirVecCalibration/README.html" class="btn btn-neutral float-left" title="MoveDirVecCalibration Sample" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../WidthExpansionCalibration/README.html" class="btn btn-neutral float-right" title="WidthExpansionCalibration Sample" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

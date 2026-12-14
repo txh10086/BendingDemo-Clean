@@ -1,0 +1,345 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shared Contents &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Common Types" href="common_types.html" />
+    <link rel="prev" title="Profile Processing Parameters" href="../profiler/parameters/profile_processing.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../cpp/index.html">C++ Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../csharp/index.html">C# Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Python Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../area_scan_3d_camera/index.html">Industrial 3D Camera</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../profiler/index.html">3D Laser Profiler</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Shared Contents</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="common_types.html">Common Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="error_status.html">Error Status</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parameter.html">Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_set.html">User Set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="virtual_user_set.html">Virtual User Set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_set_manager.html">User Set Manager</a></li>
+<li class="toctree-l3"><a class="reference internal" href="version.html">Version</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/README.html">Mech-Eye API Python Samples</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Python Documentation</a></li>
+      <li class="breadcrumb-item active">Shared Contents</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="shared-contents">
+<h1>Shared Contents<a class="headerlink" href="#shared-contents" title="Link to this heading"></a></h1>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="common_types.html">Common Types</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="common_types.html#init__"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="common_types.html#thisown"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="common_types.html#min"><code class="docutils literal notranslate"><span class="pre">min</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="common_types.html#max"><code class="docutils literal notranslate"><span class="pre">max</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="common_types.html#id3"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="common_types.html#id0"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="common_types.html#id1"><code class="docutils literal notranslate"><span class="pre">min</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="common_types.html#id2"><code class="docutils literal notranslate"><span class="pre">max</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="common_types.html#id7"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="common_types.html#id4"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="common_types.html#id5"><code class="docutils literal notranslate"><span class="pre">min</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="common_types.html#id6"><code class="docutils literal notranslate"><span class="pre">max</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="common_types.html#id9"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="common_types.html#eq__"><code class="docutils literal notranslate"><span class="pre">__eq__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="common_types.html#id8"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="common_types.html#width"><code class="docutils literal notranslate"><span class="pre">width</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="common_types.html#height"><code class="docutils literal notranslate"><span class="pre">height</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="common_types.html#id13"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="common_types.html#id14"><code class="docutils literal notranslate"><span class="pre">__eq__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="common_types.html#id10"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="common_types.html#upper_left_x"><code class="docutils literal notranslate"><span class="pre">upper_left_x</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="common_types.html#upper_left_y"><code class="docutils literal notranslate"><span class="pre">upper_left_y</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="common_types.html#id11"><code class="docutils literal notranslate"><span class="pre">width</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="common_types.html#id12"><code class="docutils literal notranslate"><span class="pre">height</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="common_types.html#id16"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="common_types.html#rotate"><code class="docutils literal notranslate"><span class="pre">rotate()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="common_types.html#translate"><code class="docutils literal notranslate"><span class="pre">translate()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="common_types.html#is_valid"><code class="docutils literal notranslate"><span class="pre">is_valid()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="common_types.html#id15"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="common_types.html#rotation"><code class="docutils literal notranslate"><span class="pre">rotation</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="common_types.html#translation"><code class="docutils literal notranslate"><span class="pre">translation</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="common_types.html#Axis_X"><code class="docutils literal notranslate"><span class="pre">Axis_X</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="common_types.html#Axis_Y"><code class="docutils literal notranslate"><span class="pre">Axis_Y</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="common_types.html#Axis_Z"><code class="docutils literal notranslate"><span class="pre">Axis_Z</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="common_types.html#mecheye.shared.IpAssignmentMethod_Unknown"><code class="docutils literal notranslate"><span class="pre">IpAssignmentMethod_Unknown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="common_types.html#mecheye.shared.IpAssignmentMethod_DHCP"><code class="docutils literal notranslate"><span class="pre">IpAssignmentMethod_DHCP</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="common_types.html#mecheye.shared.IpAssignmentMethod_Static"><code class="docutils literal notranslate"><span class="pre">IpAssignmentMethod_Static</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="common_types.html#mecheye.shared.IpAssignmentMethod_LLA"><code class="docutils literal notranslate"><span class="pre">IpAssignmentMethod_LLA</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="common_types.html#mecheye.shared.ip_assignment_method_to_string"><code class="docutils literal notranslate"><span class="pre">ip_assignment_method_to_string()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="error_status.html">Error Status</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="error_status.html#init__"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="error_status.html#is_ok"><code class="docutils literal notranslate"><span class="pre">is_ok()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="error_status.html#thisown"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="error_status.html#error_code"><code class="docutils literal notranslate"><span class="pre">error_code</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="error_status.html#error_description"><code class="docutils literal notranslate"><span class="pre">error_description</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="error_status.html#MMIND_STATUS_SUCCESS"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_SUCCESS</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="error_status.html#MMIND_STATUS_INVALID_DEVICE"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_INVALID_DEVICE</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="error_status.html#MMIND_STATUS_DEVICE_OFFLINE"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_DEVICE_OFFLINE</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="error_status.html#MMIND_STATUS_NO_SUPPORT_ERROR"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_NO_SUPPORT_ERROR</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="error_status.html#MMIND_STATUS_OUT_OF_RANGE_ERROR"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_OUT_OF_RANGE_ERROR</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="error_status.html#MMIND_STATUS_PARAMETER_ERROR"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_PARAMETER_ERROR</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="error_status.html#MMIND_STATUS_NO_DATA_ERROR"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_NO_DATA_ERROR</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="error_status.html#MMIND_STATUS_INVALID_INPUT_ERROR"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_INVALID_INPUT_ERROR</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="error_status.html#MMIND_STATUS_FILE_IO_ERROR"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_FILE_IO_ERROR</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="error_status.html#MMIND_STATUS_TIMEOUT_ERROR"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_TIMEOUT_ERROR</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="error_status.html#MMIND_HANDEYE_CALIBRATION_EXECUTION_ERROR"><code class="docutils literal notranslate"><span class="pre">MMIND_HANDEYE_CALIBRATION_EXECUTION_ERROR</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="error_status.html#MMIND_STATUS_REPLY_WITH_ERROR"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_REPLY_WITH_ERROR</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="error_status.html#MMIND_STATUS_ACQUISITION_TRIGGER_WAIT"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_ACQUISITION_TRIGGER_WAIT</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="error_status.html#MMIND_STATUS_DEVICE_BUSY"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_DEVICE_BUSY</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="error_status.html#MMIND_STATUS_INVALID_CALLBACKFUNC"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_INVALID_CALLBACKFUNC</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="error_status.html#MMIND_STATUS_RESPONSE_PARSE_ERROR"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_RESPONSE_PARSE_ERROR</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="error_status.html#MMIND_STATUS_PROFILE_POST_PROCESS_ERROR"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_PROFILE_POST_PROCESS_ERROR</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="error_status.html#MMIND_STATUS_MESSAGE_CHANNEL_ERROR"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_MESSAGE_CHANNEL_ERROR</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="error_status.html#MMIND_STATUS_DUPLICATE_REGISTRATION"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_DUPLICATE_REGISTRATION</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="error_status.html#MMIND_STATUS_MESSAGE_CHANNEL_OCCUPPIED"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_MESSAGE_CHANNEL_OCCUPPIED</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="error_status.html#MMIND_STATUS_BUFFER_FULL"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_BUFFER_FULL</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="parameter.html">Parameters</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#init__"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#name"><code class="docutils literal notranslate"><span class="pre">name()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#type"><code class="docutils literal notranslate"><span class="pre">type()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#description"><code class="docutils literal notranslate"><span class="pre">description()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#is_writable"><code class="docutils literal notranslate"><span class="pre">is_writable()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#is_readable"><code class="docutils literal notranslate"><span class="pre">is_readable()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#thisown"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#id1"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#get_value"><code class="docutils literal notranslate"><span class="pre">get_value()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#set_value"><code class="docutils literal notranslate"><span class="pre">set_value()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#get_min"><code class="docutils literal notranslate"><span class="pre">get_min()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#get_max"><code class="docutils literal notranslate"><span class="pre">get_max()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#get_step"><code class="docutils literal notranslate"><span class="pre">get_step()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#get_unit"><code class="docutils literal notranslate"><span class="pre">get_unit()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#id0"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#convert_from_parameter"><code class="docutils literal notranslate"><span class="pre">convert_from_parameter()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#id3"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#id4"><code class="docutils literal notranslate"><span class="pre">get_value()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#id5"><code class="docutils literal notranslate"><span class="pre">set_value()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#id6"><code class="docutils literal notranslate"><span class="pre">get_min()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#id7"><code class="docutils literal notranslate"><span class="pre">get_max()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#id8"><code class="docutils literal notranslate"><span class="pre">get_step()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#id9"><code class="docutils literal notranslate"><span class="pre">get_unit()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#id2"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#id10"><code class="docutils literal notranslate"><span class="pre">convert_from_parameter()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#id12"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#id13"><code class="docutils literal notranslate"><span class="pre">get_value()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#get_value_string"><code class="docutils literal notranslate"><span class="pre">get_value_string()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#id14"><code class="docutils literal notranslate"><span class="pre">set_value()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#get_values"><code class="docutils literal notranslate"><span class="pre">get_values()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#id11"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#id15"><code class="docutils literal notranslate"><span class="pre">convert_from_parameter()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#id17"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#id18"><code class="docutils literal notranslate"><span class="pre">get_value()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#id19"><code class="docutils literal notranslate"><span class="pre">set_value()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#id16"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#id20"><code class="docutils literal notranslate"><span class="pre">convert_from_parameter()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#id22"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#id23"><code class="docutils literal notranslate"><span class="pre">get_value()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#id24"><code class="docutils literal notranslate"><span class="pre">set_value()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#get_max_roi_size"><code class="docutils literal notranslate"><span class="pre">get_max_roi_size()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#id21"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#id25"><code class="docutils literal notranslate"><span class="pre">convert_from_parameter()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#id27"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#id28"><code class="docutils literal notranslate"><span class="pre">get_value()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#id29"><code class="docutils literal notranslate"><span class="pre">set_value()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#id30"><code class="docutils literal notranslate"><span class="pre">get_min()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#id31"><code class="docutils literal notranslate"><span class="pre">get_max()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#id32"><code class="docutils literal notranslate"><span class="pre">get_step()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#id33"><code class="docutils literal notranslate"><span class="pre">get_unit()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#id26"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#id34"><code class="docutils literal notranslate"><span class="pre">convert_from_parameter()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#id36"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#id37"><code class="docutils literal notranslate"><span class="pre">get_min()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#id38"><code class="docutils literal notranslate"><span class="pre">get_max()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#get_max_array_size"><code class="docutils literal notranslate"><span class="pre">get_max_array_size()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#id39"><code class="docutils literal notranslate"><span class="pre">get_step()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#id40"><code class="docutils literal notranslate"><span class="pre">get_unit()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#id41"><code class="docutils literal notranslate"><span class="pre">get_value()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#id42"><code class="docutils literal notranslate"><span class="pre">set_value()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#id35"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter.html#id43"><code class="docutils literal notranslate"><span class="pre">convert_from_parameter()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="user_set.html">User Set</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="user_set.html#init__"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_set.html#get_name"><code class="docutils literal notranslate"><span class="pre">get_name()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_set.html#rename"><code class="docutils literal notranslate"><span class="pre">rename()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_set.html#get_available_parameter_names"><code class="docutils literal notranslate"><span class="pre">get_available_parameter_names()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_set.html#reset_all_parameters_to_default_values"><code class="docutils literal notranslate"><span class="pre">reset_all_parameters_to_default_values()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_set.html#save_all_parameters_to_device"><code class="docutils literal notranslate"><span class="pre">save_all_parameters_to_device()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_set.html#get_available_parameters"><code class="docutils literal notranslate"><span class="pre">get_available_parameters()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_set.html#get_parameter"><code class="docutils literal notranslate"><span class="pre">get_parameter()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_set.html#get_int_value"><code class="docutils literal notranslate"><span class="pre">get_int_value()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_set.html#set_int_value"><code class="docutils literal notranslate"><span class="pre">set_int_value()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_set.html#get_float_value"><code class="docutils literal notranslate"><span class="pre">get_float_value()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_set.html#set_float_value"><code class="docutils literal notranslate"><span class="pre">set_float_value()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_set.html#get_bool_value"><code class="docutils literal notranslate"><span class="pre">get_bool_value()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_set.html#set_bool_value"><code class="docutils literal notranslate"><span class="pre">set_bool_value()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_set.html#get_enum_value"><code class="docutils literal notranslate"><span class="pre">get_enum_value()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_set.html#get_enum_value_string"><code class="docutils literal notranslate"><span class="pre">get_enum_value_string()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_set.html#set_enum_value"><code class="docutils literal notranslate"><span class="pre">set_enum_value()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_set.html#get_roi_value"><code class="docutils literal notranslate"><span class="pre">get_roi_value()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_set.html#set_roi_value"><code class="docutils literal notranslate"><span class="pre">set_roi_value()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_set.html#get_profile_roi_value"><code class="docutils literal notranslate"><span class="pre">get_profile_roi_value()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_set.html#set_profile_roi_value"><code class="docutils literal notranslate"><span class="pre">set_profile_roi_value()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_set.html#get_roi_array_value"><code class="docutils literal notranslate"><span class="pre">get_roi_array_value()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_set.html#get_range_value"><code class="docutils literal notranslate"><span class="pre">get_range_value()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_set.html#set_range_value"><code class="docutils literal notranslate"><span class="pre">set_range_value()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_set.html#getitem__"><code class="docutils literal notranslate"><span class="pre">__getitem__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_set.html#get_float_array_value"><code class="docutils literal notranslate"><span class="pre">get_float_array_value()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_set.html#set_float_array_value"><code class="docutils literal notranslate"><span class="pre">set_float_array_value()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_set.html#thisown"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="virtual_user_set.html">Virtual User Set</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="virtual_user_set.html#init__"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="virtual_user_set.html#get_name"><code class="docutils literal notranslate"><span class="pre">get_name()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="virtual_user_set.html#get_available_parameter_names"><code class="docutils literal notranslate"><span class="pre">get_available_parameter_names()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="virtual_user_set.html#get_available_parameters"><code class="docutils literal notranslate"><span class="pre">get_available_parameters()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="virtual_user_set.html#get_parameter"><code class="docutils literal notranslate"><span class="pre">get_parameter()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="virtual_user_set.html#get_int_value"><code class="docutils literal notranslate"><span class="pre">get_int_value()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="virtual_user_set.html#get_float_value"><code class="docutils literal notranslate"><span class="pre">get_float_value()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="virtual_user_set.html#get_bool_value"><code class="docutils literal notranslate"><span class="pre">get_bool_value()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="virtual_user_set.html#get_enum_value"><code class="docutils literal notranslate"><span class="pre">get_enum_value()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="virtual_user_set.html#get_enum_value_string"><code class="docutils literal notranslate"><span class="pre">get_enum_value_string()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="virtual_user_set.html#get_roi_value"><code class="docutils literal notranslate"><span class="pre">get_roi_value()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="virtual_user_set.html#get_profile_roi_value"><code class="docutils literal notranslate"><span class="pre">get_profile_roi_value()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="virtual_user_set.html#get_range_value"><code class="docutils literal notranslate"><span class="pre">get_range_value()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="virtual_user_set.html#getitem__"><code class="docutils literal notranslate"><span class="pre">__getitem__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="virtual_user_set.html#get_float_array_value"><code class="docutils literal notranslate"><span class="pre">get_float_array_value()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="virtual_user_set.html#thisown"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="user_set_manager.html">User Set Manager</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="user_set_manager.html#init__"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_set_manager.html#current_user_set"><code class="docutils literal notranslate"><span class="pre">current_user_set()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_set_manager.html#get_all_user_set_names"><code class="docutils literal notranslate"><span class="pre">get_all_user_set_names()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_set_manager.html#select_user_set"><code class="docutils literal notranslate"><span class="pre">select_user_set()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_set_manager.html#add_user_set"><code class="docutils literal notranslate"><span class="pre">add_user_set()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_set_manager.html#delete_user_set"><code class="docutils literal notranslate"><span class="pre">delete_user_set()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_set_manager.html#save_to_file"><code class="docutils literal notranslate"><span class="pre">save_to_file()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_set_manager.html#load_from_file"><code class="docutils literal notranslate"><span class="pre">load_from_file()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_set_manager.html#thisown"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="version.html">Version</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="version.html#mecheye.shared.get_api_version_info"><code class="docutils literal notranslate"><span class="pre">get_api_version_info()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="version.html#init__"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="version.html#eq__"><code class="docutils literal notranslate"><span class="pre">__eq__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="version.html#ne__"><code class="docutils literal notranslate"><span class="pre">__ne__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="version.html#ge__"><code class="docutils literal notranslate"><span class="pre">__ge__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="version.html#lt__"><code class="docutils literal notranslate"><span class="pre">__lt__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="version.html#le__"><code class="docutils literal notranslate"><span class="pre">__le__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="version.html#to_string"><code class="docutils literal notranslate"><span class="pre">to_string()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="version.html#from_string"><code class="docutils literal notranslate"><span class="pre">from_string()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="version.html#is_empty"><code class="docutils literal notranslate"><span class="pre">is_empty()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="version.html#thisown"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../profiler/parameters/profile_processing.html" class="btn btn-neutral float-left" title="Profile Processing Parameters" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="common_types.html" class="btn btn-neutral float-right" title="Common Types" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

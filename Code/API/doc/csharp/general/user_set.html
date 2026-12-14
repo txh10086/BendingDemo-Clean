@@ -1,0 +1,689 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Set &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Virtual User Set" href="virtual_user_set.html" />
+    <link rel="prev" title="Parameters" href="parameter.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../cpp/index.html">C++ Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">C# Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../area_scan_3d_camera/index.html">Industrial 3D Camera</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../profiler/index.html">3D Laser Profiler</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Shared Contents</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="common_types.html">Common Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="error_status.html">Error Status</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parameter.html">Parameters</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">User Set</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#class-MMind.Eye.UserSet"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::UserSet</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.UserSet.GetName"><code class="docutils literal notranslate"><span class="pre">GetName()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.UserSet.Rename"><code class="docutils literal notranslate"><span class="pre">Rename()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.UserSet.GetAvailableParameterNames"><code class="docutils literal notranslate"><span class="pre">GetAvailableParameterNames()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.UserSet.ResetAllParametersToDefaultValues"><code class="docutils literal notranslate"><span class="pre">ResetAllParametersToDefaultValues()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.UserSet.SaveAllParametersToDevice"><code class="docutils literal notranslate"><span class="pre">SaveAllParametersToDevice()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.UserSet.GetAvailableParameters"><code class="docutils literal notranslate"><span class="pre">GetAvailableParameters()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.UserSet.GetAvailableParametersArr"><code class="docutils literal notranslate"><span class="pre">GetAvailableParametersArr()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.UserSet.GetParameter"><code class="docutils literal notranslate"><span class="pre">GetParameter()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.UserSet.GetIntValue"><code class="docutils literal notranslate"><span class="pre">GetIntValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.UserSet.SetIntValue"><code class="docutils literal notranslate"><span class="pre">SetIntValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.UserSet.GetFloatValue"><code class="docutils literal notranslate"><span class="pre">GetFloatValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.UserSet.SetFloatValue"><code class="docutils literal notranslate"><span class="pre">SetFloatValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.UserSet.GetBoolValue"><code class="docutils literal notranslate"><span class="pre">GetBoolValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.UserSet.SetBoolValue"><code class="docutils literal notranslate"><span class="pre">SetBoolValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.UserSet.GetEnumValue"><code class="docutils literal notranslate"><span class="pre">GetEnumValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.UserSet.SetEnumValue"><code class="docutils literal notranslate"><span class="pre">SetEnumValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.UserSet.GetRoiValue"><code class="docutils literal notranslate"><span class="pre">GetRoiValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.UserSet.SetRoiValue"><code class="docutils literal notranslate"><span class="pre">SetRoiValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.UserSet.GetProfileRoiValue"><code class="docutils literal notranslate"><span class="pre">GetProfileRoiValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.UserSet.SetProfileRoiValue"><code class="docutils literal notranslate"><span class="pre">SetProfileRoiValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.UserSet.getRoiArrayValue"><code class="docutils literal notranslate"><span class="pre">getRoiArrayValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.UserSet.GetFloatArrayValue"><code class="docutils literal notranslate"><span class="pre">GetFloatArrayValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.UserSet.SetFloatArrayValue"><code class="docutils literal notranslate"><span class="pre">SetFloatArrayValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.UserSet.GetRangeValue"><code class="docutils literal notranslate"><span class="pre">GetRangeValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.UserSet.SetRangeValue"><code class="docutils literal notranslate"><span class="pre">SetRangeValue()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="virtual_user_set.html">Virtual User Set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_set_manager.html">User Set Manager</a></li>
+<li class="toctree-l3"><a class="reference internal" href="version.html">Version</a></li>
+<li class="toctree-l3"><a class="reference internal" href="utils.html">Utils</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/README.html">Mech-Eye API C# Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">C# Documentation</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Shared Contents</a></li>
+      <li class="breadcrumb-item active">User Set</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="user-set">
+<h1>User Set<a class="headerlink" href="#user-set" title="Link to this heading"></a></h1>
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.UserSet">
+<span class="target" id="class_m_mind_1_1_eye_1_1_user_set"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.UserSet</span></span><a class="headerlink" href="#class-MMind.Eye.UserSet" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.UserSet.GetName">
+<span class="target" id="class_m_mind_1_1_eye_1_1_user_set_1ad4503e06c6511ccf5cdf83d5192b8c2b"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">GetName</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.UserSet.GetName" title="Link to this definition"></a></dt>
+<dd><p>Gets the name of the current user set. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The current user set name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.UserSet.Rename">
+<span class="target" id="class_m_mind_1_1_eye_1_1_user_set_1a372dad2e2eaae6b7160b25dbeac811b2"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">Rename</span></span> <span class="sig-paren">(</span><span class="pre">string</span> <em><span class="pre">userSetName</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.UserSet.Rename" title="Link to this definition"></a></dt>
+<dd><p>Renames the current device user set. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param userSetName<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The new user set name.</p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a> Invalid device handle.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a> Device disconnected.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a0761564fe69e3b7ddcb8497d1a4f9ecd"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_INPUT_ERROR</span></a> The user set name entered is empty or too long.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a4859108f8d287e65a4d73a4a563d03f1"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Response parsing error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ae4b42c37d8482274ee235adb31a228b2"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_REPLY_WITH_ERROR</span></a> The reply from the device contains errors.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.UserSet.GetAvailableParameterNames">
+<span class="target" id="class_m_mind_1_1_eye_1_1_user_set_1a608532d9722e4005ef7ec3ebc9c488bb"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetAvailableParameterNames</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <a class="reference external" href="https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.List-1" title="C# type: msdn ~&gt; System.Collections.Generic.List"><span class="pre">List</span></a><span class="pre">&lt;</span><span class="pre">string</span><span class="pre">&gt;</span> <em><span class="pre">parameterArrayNames</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.UserSet.GetAvailableParameterNames" title="Link to this definition"></a></dt>
+<dd><p>Gets the names of all available device parameters in the current device user set. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param parameterArrayNames<span class="colon">:</span></dt>
+<dd class="field-odd"><p>An array storing the parameter names.</p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a> Invalid device handle.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.UserSet.ResetAllParametersToDefaultValues">
+<span class="target" id="class_m_mind_1_1_eye_1_1_user_set_1a04f93a05884070a1726a00665ba813b8"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">ResetAllParametersToDefaultValues</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.UserSet.ResetAllParametersToDefaultValues" title="Link to this definition"></a></dt>
+<dd><p>Resets all device parameters in the current device user set to default values. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a> Invalid device handle.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a> Device disconnected.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a4859108f8d287e65a4d73a4a563d03f1"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Response parsing error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ae4b42c37d8482274ee235adb31a228b2"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_REPLY_WITH_ERROR</span></a> The reply from the device contains errors.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.UserSet.SaveAllParametersToDevice">
+<span class="target" id="class_m_mind_1_1_eye_1_1_user_set_1a09d1dde9268838495032cd943cae0268"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">SaveAllParametersToDevice</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.UserSet.SaveAllParametersToDevice" title="Link to this definition"></a></dt>
+<dd><p>Saves the values of all device parameters in the current device user set to the device. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a> Invalid device handle.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a> Device disconnected.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a4859108f8d287e65a4d73a4a563d03f1"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Response parsing error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ae4b42c37d8482274ee235adb31a228b2"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_REPLY_WITH_ERROR</span></a> The reply from the device contains errors.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.UserSet.GetAvailableParameters">
+<span class="target" id="class_m_mind_1_1_eye_1_1_user_set_1a1afee2f509a47b0f6d8834884edf0917"></span><a class="reference external" href="https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.List-1" title="C# type: msdn ~&gt; System.Collections.Generic.List"><span class="pre">List</span></a><span class="pre">&lt;</span><a class="reference internal" href="parameter.html#class-MMind.Eye.Parameter" title="C# class: MMind.Eye.Parameter"><span class="pre">Parameter</span></a><span class="pre">&gt;</span> <span class="sig-name descname"><span class="pre">GetAvailableParameters</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.UserSet.GetAvailableParameters" title="Link to this definition"></a></dt>
+<dd><p>Gets the List of all device parameters in the current device user set. </p>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.UserSet.GetAvailableParametersArr">
+<span class="target" id="class_m_mind_1_1_eye_1_1_user_set_1af89d7f7a05b6eaebbca383abdcdbb76a"></span><a class="reference internal" href="parameter.html#class-MMind.Eye.Parameter" title="C# class: MMind.Eye.Parameter"><span class="pre">Parameter</span></a><span class="pre">[]</span> <span class="sig-name descname"><span class="pre">GetAvailableParametersArr</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.UserSet.GetAvailableParametersArr" title="Link to this definition"></a></dt>
+<dd><p>Gets the array of all device parameters in the current device user set. </p>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.UserSet.GetParameter">
+<span class="target" id="class_m_mind_1_1_eye_1_1_user_set_1ae4b298a1182705ca493fca6e786fa489"></span><a class="reference internal" href="parameter.html#class-MMind.Eye.Parameter" title="C# class: MMind.Eye.Parameter"><span class="pre">Parameter</span></a> <span class="sig-name descname"><span class="pre">GetParameter</span></span> <span class="sig-paren">(</span><span class="pre">string</span> <em><span class="pre">parameterName</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.UserSet.GetParameter" title="Link to this definition"></a></dt>
+<dd><p>Gets the <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_parameter"><span class="std std-ref">MMind.Eye.Parameter</span></a> by its name. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param parameterName<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.UserSet.GetIntValue">
+<span class="target" id="class_m_mind_1_1_eye_1_1_user_set_1a1fcc80b4148aa6d481cc7805fa1a9c68"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetIntValue</span></span> <span class="sig-paren">(</span><span class="pre">string</span> <em><span class="pre">parameterName</span></em>, <em class="property"><span class="pre">ref</span></em> <span class="pre">int</span> <em><span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.UserSet.GetIntValue" title="Link to this definition"></a></dt>
+<dd><p>Gets the current value of an _Int-type device parameter. See <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_int_parameter"><span class="std std-ref">MMind.Eye.IntParameter</span></a> for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a> Invalid device handle.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a> Device disconnected.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a4859108f8d287e65a4d73a4a563d03f1"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Response parsing error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ae4b42c37d8482274ee235adb31a228b2"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_REPLY_WITH_ERROR</span></a> The reply from the device contains errors.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a5d793ad156fb7baa36bfe1ffe3c528d5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found, please check the input parameter name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.UserSet.SetIntValue">
+<span class="target" id="class_m_mind_1_1_eye_1_1_user_set_1a0e7265a351caa2fa964776af4eb4c9ee"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">SetIntValue</span></span> <span class="sig-paren">(</span><span class="pre">string</span> <em><span class="pre">parameterName</span></em>, <span class="pre">int</span> <em><span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.UserSet.SetIntValue" title="Link to this definition"></a></dt>
+<dd><p>Sets the value of an _Int-type device parameter. See <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_int_parameter"><span class="std std-ref">MMind.Eye.IntParameter</span></a> for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a> Invalid device handle.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a> Device disconnected.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a4859108f8d287e65a4d73a4a563d03f1"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Response parsing error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ae4b42c37d8482274ee235adb31a228b2"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_REPLY_WITH_ERROR</span></a> The reply from the device contains errors.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a5d793ad156fb7baa36bfe1ffe3c528d5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found, please check the input parameter name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.UserSet.GetFloatValue">
+<span class="target" id="class_m_mind_1_1_eye_1_1_user_set_1a6159d4dce5f96396f680432c207077cc"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetFloatValue</span></span> <span class="sig-paren">(</span><span class="pre">string</span> <em><span class="pre">parameterName</span></em>, <em class="property"><span class="pre">ref</span></em> <span class="pre">double</span> <em><span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.UserSet.GetFloatValue" title="Link to this definition"></a></dt>
+<dd><p>Gets the current value of a _Float-type device parameter. See <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_float_parameter"><span class="std std-ref">MMind.Eye.FloatParameter</span></a> for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a> Invalid device handle.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a> Device disconnected.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a4859108f8d287e65a4d73a4a563d03f1"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Response parsing error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ae4b42c37d8482274ee235adb31a228b2"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_REPLY_WITH_ERROR</span></a> The reply from the device contains errors.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a5d793ad156fb7baa36bfe1ffe3c528d5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found, please check the input parameter name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.UserSet.SetFloatValue">
+<span class="target" id="class_m_mind_1_1_eye_1_1_user_set_1a8b190e459b5de03d6caf479445e52e11"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">SetFloatValue</span></span> <span class="sig-paren">(</span><span class="pre">string</span> <em><span class="pre">parameterName</span></em>, <span class="pre">double</span> <em><span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.UserSet.SetFloatValue" title="Link to this definition"></a></dt>
+<dd><p>Sets the value of a _Float-type device parameter. See <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_float_parameter"><span class="std std-ref">MMind.Eye.FloatParameter</span></a> for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a> Invalid device handle.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a> Device disconnected.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a4859108f8d287e65a4d73a4a563d03f1"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Response parsing error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ae4b42c37d8482274ee235adb31a228b2"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_REPLY_WITH_ERROR</span></a> The reply from the device contains errors.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a5d793ad156fb7baa36bfe1ffe3c528d5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found, please check the input parameter name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.UserSet.GetBoolValue">
+<span class="target" id="class_m_mind_1_1_eye_1_1_user_set_1af4a78850dc25af55f28b0b8d3852960c"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetBoolValue</span></span> <span class="sig-paren">(</span><span class="pre">string</span> <em><span class="pre">parameterName</span></em>, <em class="property"><span class="pre">ref</span></em> <span class="pre">bool</span> <em><span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.UserSet.GetBoolValue" title="Link to this definition"></a></dt>
+<dd><p>Gets the current value of a _Bool-type device parameter. See <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_bool_parameter"><span class="std std-ref">MMind.Eye.BoolParameter</span></a> for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a> Invalid device handle.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a> Device disconnected.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a4859108f8d287e65a4d73a4a563d03f1"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Response parsing error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ae4b42c37d8482274ee235adb31a228b2"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_REPLY_WITH_ERROR</span></a> The reply from the device contains errors.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a5d793ad156fb7baa36bfe1ffe3c528d5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found, please check the input parameter name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.UserSet.SetBoolValue">
+<span class="target" id="class_m_mind_1_1_eye_1_1_user_set_1abca44cc59f1f9b03fc5995c63be86390"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">SetBoolValue</span></span> <span class="sig-paren">(</span><span class="pre">string</span> <em><span class="pre">parameterName</span></em>, <span class="pre">bool</span> <em><span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.UserSet.SetBoolValue" title="Link to this definition"></a></dt>
+<dd><p>Sets the value of a _Bool-type device parameter. See <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_bool_parameter"><span class="std std-ref">MMind.Eye.BoolParameter</span></a> for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a> Invalid device handle.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a> Device disconnected.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a4859108f8d287e65a4d73a4a563d03f1"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Response parsing error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ae4b42c37d8482274ee235adb31a228b2"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_REPLY_WITH_ERROR</span></a> The reply from the device contains errors.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a5d793ad156fb7baa36bfe1ffe3c528d5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found, please check the input parameter name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.UserSet.GetEnumValue">
+<span class="target" id="class_m_mind_1_1_eye_1_1_user_set_1ad624332518cc0435e34b4394a3b2c248"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetEnumValue</span></span> <span class="sig-paren">(</span><span class="pre">string</span> <em><span class="pre">parameterName</span></em>, <em class="property"><span class="pre">ref</span></em> <span class="pre">int</span> <em><span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.UserSet.GetEnumValue" title="Link to this definition"></a></dt>
+<dd><p>Gets the current value of a _Enum-type device parameter in the form of the integer value. See <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_enum_parameter"><span class="std std-ref">MMind.Eye.EnumParameter</span></a> for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a> Invalid device handle.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a> Device disconnected.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a4859108f8d287e65a4d73a4a563d03f1"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Response parsing error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ae4b42c37d8482274ee235adb31a228b2"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_REPLY_WITH_ERROR</span></a> The reply from the device contains errors.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a5d793ad156fb7baa36bfe1ffe3c528d5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found, please check the input parameter name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.UserSet.SetEnumValue">
+<span class="target" id="class_m_mind_1_1_eye_1_1_user_set_1a19c35dbea1915ca11d3e990dc91b1da7"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">SetEnumValue</span></span> <span class="sig-paren">(</span><span class="pre">string</span> <em><span class="pre">parameterName</span></em>, <span class="pre">int</span> <em><span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.UserSet.SetEnumValue" title="Link to this definition"></a></dt>
+<dd><p>Sets the value of a _Enum-type device parameter with the integer value. See <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_bool_parameter"><span class="std std-ref">MMind.Eye.BoolParameter</span></a> for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a> Invalid device handle.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a> Device disconnected.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a4859108f8d287e65a4d73a4a563d03f1"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Response parsing error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ae4b42c37d8482274ee235adb31a228b2"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_REPLY_WITH_ERROR</span></a> The reply from the device contains errors.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a5d793ad156fb7baa36bfe1ffe3c528d5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found, please check the input parameter name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs">
+<span class="target" id="class_m_mind_1_1_eye_1_1_user_set_1a183f7247dd39d67b30cc83185c00215a"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetEnumValue</span></span> <span class="sig-paren">(</span><span class="pre">string</span> <em><span class="pre">parameterName</span></em>, <em class="property"><span class="pre">ref</span></em> <span class="pre">string</span> <em><span class="pre">value</span></em><span class="sig-paren">)</span></dt>
+<dd><p>Gets the current value of a _Enum-type device parameter in the form of the string value. See <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_enum_parameter"><span class="std std-ref">MMind.Eye.EnumParameter</span></a> for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a> Invalid device handle.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a> Device disconnected.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a4859108f8d287e65a4d73a4a563d03f1"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Response parsing error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ae4b42c37d8482274ee235adb31a228b2"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_REPLY_WITH_ERROR</span></a> The reply from the device contains errors.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a5d793ad156fb7baa36bfe1ffe3c528d5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found, please check the input parameter name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs">
+<span class="target" id="class_m_mind_1_1_eye_1_1_user_set_1ad4ed21e5464182ee3f5a47f98bb7fb61"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">SetEnumValue</span></span> <span class="sig-paren">(</span><span class="pre">string</span> <em><span class="pre">parameterName</span></em>, <span class="pre">string</span> <em><span class="pre">value</span></em><span class="sig-paren">)</span></dt>
+<dd><p>Sets the value of a _Enum-type device parameter with the string value. See <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_bool_parameter"><span class="std std-ref">MMind.Eye.BoolParameter</span></a> for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a> Invalid device handle.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a> Device disconnected.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a4859108f8d287e65a4d73a4a563d03f1"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Response parsing error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ae4b42c37d8482274ee235adb31a228b2"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_REPLY_WITH_ERROR</span></a> The reply from the device contains errors.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a5d793ad156fb7baa36bfe1ffe3c528d5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found, please check the input parameter name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.UserSet.GetRoiValue">
+<span class="target" id="class_m_mind_1_1_eye_1_1_user_set_1af9eeaa2ba869b3fe26be818a7d027926"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetRoiValue</span></span> <span class="sig-paren">(</span><span class="pre">string</span> <em><span class="pre">parameterName</span></em>, <em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="common_types.html#class-MMind.Eye.ROI" title="C# class: MMind.Eye.ROI"><span class="pre">ROI</span></a> <em><span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.UserSet.GetRoiValue" title="Link to this definition"></a></dt>
+<dd><p>Gets the current value of a _Roi-type device parameter. See <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_roi_parameter"><span class="std std-ref">MMind.Eye.RoiParameter</span></a> for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a> Invalid device handle.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a> Device disconnected.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a4859108f8d287e65a4d73a4a563d03f1"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Response parsing error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ae4b42c37d8482274ee235adb31a228b2"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_REPLY_WITH_ERROR</span></a> The reply from the device contains errors.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a5d793ad156fb7baa36bfe1ffe3c528d5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found, please check the input parameter name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.UserSet.SetRoiValue">
+<span class="target" id="class_m_mind_1_1_eye_1_1_user_set_1afe95ffac5376c88459ccccb400d4367f"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">SetRoiValue</span></span> <span class="sig-paren">(</span><span class="pre">string</span> <em><span class="pre">parameterName</span></em>, <a class="reference internal" href="common_types.html#class-MMind.Eye.ROI" title="C# class: MMind.Eye.ROI"><span class="pre">ROI</span></a> <em><span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.UserSet.SetRoiValue" title="Link to this definition"></a></dt>
+<dd><p>Sets the value of a _Roi-type device parameter. See <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_roi_parameter"><span class="std std-ref">MMind.Eye.RoiParameter</span></a> for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a> Invalid device handle.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a> Device disconnected.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a4859108f8d287e65a4d73a4a563d03f1"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Response parsing error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ae4b42c37d8482274ee235adb31a228b2"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_REPLY_WITH_ERROR</span></a> The reply from the device contains errors.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.UserSet.GetProfileRoiValue">
+<span class="target" id="class_m_mind_1_1_eye_1_1_user_set_1af94289761e4e27fdc2ccf49f9c97dbc9"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetProfileRoiValue</span></span> <span class="sig-paren">(</span><span class="pre">string</span> <em><span class="pre">parameterName</span></em>, <em class="property"><span class="pre">ref</span></em> <span class="pre">ProfileROI</span> <em><span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.UserSet.GetProfileRoiValue" title="Link to this definition"></a></dt>
+<dd><p>Gets the current value of a _ProfileRoi-type device parameter. See MMind.Eye.ProfileRoiParameter for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a> Invalid device handle.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a> Device disconnected.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a4859108f8d287e65a4d73a4a563d03f1"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Response parsing error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ae4b42c37d8482274ee235adb31a228b2"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_REPLY_WITH_ERROR</span></a> The reply from the device contains errors.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a5d793ad156fb7baa36bfe1ffe3c528d5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found, please check the input parameter name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.UserSet.SetProfileRoiValue">
+<span class="target" id="class_m_mind_1_1_eye_1_1_user_set_1acedcb0fe6749e724e1e04fd93e51e016"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">SetProfileRoiValue</span></span> <span class="sig-paren">(</span><span class="pre">string</span> <em><span class="pre">parameterName</span></em>, <span class="pre">ProfileROI</span> <em><span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.UserSet.SetProfileRoiValue" title="Link to this definition"></a></dt>
+<dd><p>Sets the value of a _ProfileRoi-type device parameter. See MMind.Eye.ProfileRoiParameter for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a> Invalid device handle.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a> Device disconnected.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a4859108f8d287e65a4d73a4a563d03f1"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Response parsing error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ae4b42c37d8482274ee235adb31a228b2"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_REPLY_WITH_ERROR</span></a> The reply from the device contains errors.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.UserSet.getRoiArrayValue">
+<span class="target" id="class_m_mind_1_1_eye_1_1_user_set_1aa90bcda63561f87eb71c199115f41c32"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">getRoiArrayValue</span></span> <span class="sig-paren">(</span><span class="pre">string</span> <em><span class="pre">parameterName</span></em>, <em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="common_types.html#class-MMind.Eye.ROI" title="C# class: MMind.Eye.ROI"><span class="pre">ROI</span></a><span class="pre">[]</span> <em><span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.UserSet.getRoiArrayValue" title="Link to this definition"></a></dt>
+<dd><p>Gets the current value of a _RoiArray-type device parameter in the form of an array. See MMind.Eye.RoiArrayParameter for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a> Invalid device handle.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a> Device disconnected.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a4859108f8d287e65a4d73a4a563d03f1"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Response parsing error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ae4b42c37d8482274ee235adb31a228b2"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_REPLY_WITH_ERROR</span></a> The reply from the device contains errors.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a5d793ad156fb7baa36bfe1ffe3c528d5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found, please check the input parameter name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs">
+<span class="target" id="class_m_mind_1_1_eye_1_1_user_set_1ade914b840472160cc9fc96eb52e01dc2"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">getRoiArrayValue</span></span> <span class="sig-paren">(</span><span class="pre">string</span> <em><span class="pre">parameterName</span></em>, <em class="property"><span class="pre">ref</span></em> <a class="reference external" href="https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.List-1" title="C# type: msdn ~&gt; System.Collections.Generic.List"><span class="pre">List</span></a><span class="pre">&lt;</span><a class="reference internal" href="common_types.html#class-MMind.Eye.ROI" title="C# class: MMind.Eye.ROI"><span class="pre">ROI</span></a><span class="pre">&gt;</span> <em><span class="pre">value</span></em><span class="sig-paren">)</span></dt>
+<dd><p>Gets the current value of a _RoiArray-type device parameter in the form of a List. See MMind.Eye.RoiArrayParameter for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a> Invalid device handle.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a> Device disconnected.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a4859108f8d287e65a4d73a4a563d03f1"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Response parsing error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ae4b42c37d8482274ee235adb31a228b2"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_REPLY_WITH_ERROR</span></a> The reply from the device contains errors.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a5d793ad156fb7baa36bfe1ffe3c528d5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found, please check the input parameter name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.UserSet.GetFloatArrayValue">
+<span class="target" id="class_m_mind_1_1_eye_1_1_user_set_1a71bcf777c774eb084d85b97d73026829"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetFloatArrayValue</span></span> <span class="sig-paren">(</span><span class="pre">string</span> <em><span class="pre">parameterName</span></em>, <em class="property"><span class="pre">ref</span></em> <a class="reference external" href="https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.List-1" title="C# type: msdn ~&gt; System.Collections.Generic.List"><span class="pre">List</span></a><span class="pre">&lt;</span><span class="pre">double</span><span class="pre">&gt;</span> <em><span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.UserSet.GetFloatArrayValue" title="Link to this definition"></a></dt>
+<dd><p>Gets the current value of a _FloatArray-type device parameter in the form of a List. See <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_float_array_parameter"><span class="std std-ref">MMind.Eye.FloatArrayParameter</span></a> for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a> Invalid device handle.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a> Device disconnected.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a4859108f8d287e65a4d73a4a563d03f1"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Response parsing error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ae4b42c37d8482274ee235adb31a228b2"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_REPLY_WITH_ERROR</span></a> The reply from the device contains errors.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a5d793ad156fb7baa36bfe1ffe3c528d5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found, please check the input parameter name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs">
+<span class="target" id="class_m_mind_1_1_eye_1_1_user_set_1aec086e8ae27d3b8608bd2712b1ce56d6"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetFloatArrayValue</span></span> <span class="sig-paren">(</span><span class="pre">string</span> <em><span class="pre">parameterName</span></em>, <em class="property"><span class="pre">ref</span></em> <span class="pre">double</span><span class="pre">[]</span> <em><span class="pre">value</span></em><span class="sig-paren">)</span></dt>
+<dd><p>Gets the current value of a _FloatArray-type device parameter in the form of an array. See <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_float_array_parameter"><span class="std std-ref">MMind.Eye.FloatArrayParameter</span></a> for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a> Invalid device handle.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a> Device disconnected.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a4859108f8d287e65a4d73a4a563d03f1"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Response parsing error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ae4b42c37d8482274ee235adb31a228b2"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_REPLY_WITH_ERROR</span></a> The reply from the device contains errors.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a5d793ad156fb7baa36bfe1ffe3c528d5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found, please check the input parameter name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.UserSet.SetFloatArrayValue">
+<span class="target" id="class_m_mind_1_1_eye_1_1_user_set_1a6158cd53726a22e5c46c16bf423443f1"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">SetFloatArrayValue</span></span> <span class="sig-paren">(</span><span class="pre">string</span> <em><span class="pre">parameterName</span></em>, <a class="reference external" href="https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.List-1" title="C# type: msdn ~&gt; System.Collections.Generic.List"><span class="pre">List</span></a><span class="pre">&lt;</span><span class="pre">double</span><span class="pre">&gt;</span> <em><span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.UserSet.SetFloatArrayValue" title="Link to this definition"></a></dt>
+<dd><p>Sets the value of a _FloatArray-type device parameter with a List. See <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_float_array_parameter"><span class="std std-ref">MMind.Eye.FloatArrayParameter</span></a> for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a> Invalid device handle.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a> Device disconnected.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a4859108f8d287e65a4d73a4a563d03f1"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Response parsing error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ae4b42c37d8482274ee235adb31a228b2"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_REPLY_WITH_ERROR</span></a> The reply from the device contains errors.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a5d793ad156fb7baa36bfe1ffe3c528d5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found, please check the input parameter name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs">
+<span class="target" id="class_m_mind_1_1_eye_1_1_user_set_1aa8637148b6ca50d13dce31eabc20c78a"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">SetFloatArrayValue</span></span> <span class="sig-paren">(</span><span class="pre">string</span> <em><span class="pre">parameterName</span></em>, <span class="pre">double</span><span class="pre">[]</span> <em><span class="pre">value</span></em><span class="sig-paren">)</span></dt>
+<dd><p>Sets the value of a _FloatArray-type device parameter with an array. See <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_float_array_parameter"><span class="std std-ref">MMind.Eye.FloatArrayParameter</span></a> for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a> Invalid device handle.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a> Device disconnected.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a4859108f8d287e65a4d73a4a563d03f1"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Response parsing error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ae4b42c37d8482274ee235adb31a228b2"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_REPLY_WITH_ERROR</span></a> The reply from the device contains errors.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a5d793ad156fb7baa36bfe1ffe3c528d5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found, please check the input parameter name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.UserSet.GetRangeValue">
+<span class="target" id="class_m_mind_1_1_eye_1_1_user_set_1aff741c8b8e94a48bbea0d3c08276ac17"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetRangeValue</span></span> <span class="sig-paren">(</span><span class="pre">string</span> <em><span class="pre">parameterName</span></em>, <em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="common_types.html#class-MMind.Eye.IntRange" title="C# class: MMind.Eye.IntRange"><span class="pre">IntRange</span></a> <em><span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.UserSet.GetRangeValue" title="Link to this definition"></a></dt>
+<dd><p>Gets the current value of a _Range-type device parameter. See <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_range_parameter"><span class="std std-ref">MMind.Eye.RangeParameter</span></a> for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a> Invalid device handle.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a> Device disconnected.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a4859108f8d287e65a4d73a4a563d03f1"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Response parsing error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ae4b42c37d8482274ee235adb31a228b2"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_REPLY_WITH_ERROR</span></a> The reply from the device contains errors.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a5d793ad156fb7baa36bfe1ffe3c528d5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found, please check the input parameter name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.UserSet.SetRangeValue">
+<span class="target" id="class_m_mind_1_1_eye_1_1_user_set_1a1be9d3bc6c0bdd1040982aa8c28bf53a"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">SetRangeValue</span></span> <span class="sig-paren">(</span><span class="pre">string</span> <em><span class="pre">parameterName</span></em>, <a class="reference internal" href="common_types.html#class-MMind.Eye.IntRange" title="C# class: MMind.Eye.IntRange"><span class="pre">IntRange</span></a> <em><span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.UserSet.SetRangeValue" title="Link to this definition"></a></dt>
+<dd><p>Sets the value of a _Range-type device parameter. See <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_range_parameter"><span class="std std-ref">MMind.Eye.RangeParameter</span></a> for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a> Invalid device handle.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a> Device disconnected.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a4859108f8d287e65a4d73a4a563d03f1"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Response parsing error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ae4b42c37d8482274ee235adb31a228b2"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_REPLY_WITH_ERROR</span></a> The reply from the device contains errors.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a5d793ad156fb7baa36bfe1ffe3c528d5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found, please check the input parameter name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="cs property">
+<dt class="sig sig-object cs">
+<span class="target" id="class_m_mind_1_1_eye_1_1_user_set_1a49fd097a024b215bffffc5bbde7f4e73"></span><span class="sig-name descname"><span class="pre">Parameter</span> <span class="pre">this[string</span> <span class="pre">parameterName]</span> <span class="pre">{get;set;}</span></span></dt>
+<dd><p>Gets the <a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_parameter"><span class="std std-ref">MMind.Eye.Parameter</span></a> by its name. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param parameterName<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="parameter.html#class_m_mind_1_1_eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="parameter.html" class="btn btn-neutral float-left" title="Parameters" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="virtual_user_set.html" class="btn btn-neutral float-right" title="Virtual User Set" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

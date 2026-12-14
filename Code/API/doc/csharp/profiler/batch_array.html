@@ -1,0 +1,745 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Batch Array &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="PointCloudTransformation" href="point_cloud_transformation.html" />
+    <link rel="prev" title="Profile Data" href="profile_data.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../cpp/index.html">C++ Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">C# Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../area_scan_3d_camera/index.html">Industrial 3D Camera</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">3D Laser Profiler</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="profiler.html">Profiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="virtual_profiler.html">Virtual Profiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="profiler_event.html">Profiler Event</a></li>
+<li class="toctree-l3"><a class="reference internal" href="profiler_info.html">Profiler Info</a></li>
+<li class="toctree-l3"><a class="reference internal" href="profile_data.html">Profile Data</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Batch Array</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#class-MMind.Eye.ProfileIndexArray"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::ProfileIndexArray</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileIndexArray.ProfileIndexArray"><code class="docutils literal notranslate"><span class="pre">ProfileIndexArray()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileIndexArray.Width"><code class="docutils literal notranslate"><span class="pre">Width()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileIndexArray.Height"><code class="docutils literal notranslate"><span class="pre">Height()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileIndexArray.Capacity"><code class="docutils literal notranslate"><span class="pre">Capacity()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileIndexArray.IsEmpty"><code class="docutils literal notranslate"><span class="pre">IsEmpty()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileIndexArray.Reserve"><code class="docutils literal notranslate"><span class="pre">Reserve()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileIndexArray.Append"><code class="docutils literal notranslate"><span class="pre">Append()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileIndexArray.Data"><code class="docutils literal notranslate"><span class="pre">Data()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileIndexArray.At"><code class="docutils literal notranslate"><span class="pre">At()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileIndexArray.SetHeight"><code class="docutils literal notranslate"><span class="pre">SetHeight()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileIndexArray.Clone"><code class="docutils literal notranslate"><span class="pre">Clone()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileIndexArray.Clear"><code class="docutils literal notranslate"><span class="pre">Clear()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileIndexArray.Flip"><code class="docutils literal notranslate"><span class="pre">Flip()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#class-MMind.Eye.EncoderArray"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::EncoderArray</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.EncoderArray.EncoderArray"><code class="docutils literal notranslate"><span class="pre">EncoderArray()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.EncoderArray.Width"><code class="docutils literal notranslate"><span class="pre">Width()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.EncoderArray.Height"><code class="docutils literal notranslate"><span class="pre">Height()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.EncoderArray.Capacity"><code class="docutils literal notranslate"><span class="pre">Capacity()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.EncoderArray.IsEmpty"><code class="docutils literal notranslate"><span class="pre">IsEmpty()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.EncoderArray.Reserve"><code class="docutils literal notranslate"><span class="pre">Reserve()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.EncoderArray.Append"><code class="docutils literal notranslate"><span class="pre">Append()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.EncoderArray.Data"><code class="docutils literal notranslate"><span class="pre">Data()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.EncoderArray.At"><code class="docutils literal notranslate"><span class="pre">At()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.EncoderArray.SetHeight"><code class="docutils literal notranslate"><span class="pre">SetHeight()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.EncoderArray.Clone"><code class="docutils literal notranslate"><span class="pre">Clone()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.EncoderArray.Clear"><code class="docutils literal notranslate"><span class="pre">Clear()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.EncoderArray.Flip"><code class="docutils literal notranslate"><span class="pre">Flip()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#class-MMind.Eye.IntensityImage"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::IntensityImage</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.IntensityImage.IntensityImage"><code class="docutils literal notranslate"><span class="pre">IntensityImage()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.IntensityImage.Width"><code class="docutils literal notranslate"><span class="pre">Width()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.IntensityImage.Height"><code class="docutils literal notranslate"><span class="pre">Height()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.IntensityImage.Capacity"><code class="docutils literal notranslate"><span class="pre">Capacity()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.IntensityImage.IsEmpty"><code class="docutils literal notranslate"><span class="pre">IsEmpty()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.IntensityImage.Reserve"><code class="docutils literal notranslate"><span class="pre">Reserve()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.IntensityImage.Append"><code class="docutils literal notranslate"><span class="pre">Append()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.IntensityImage.Data"><code class="docutils literal notranslate"><span class="pre">Data()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.IntensityImage.At"><code class="docutils literal notranslate"><span class="pre">At()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.IntensityImage.SetHeight"><code class="docutils literal notranslate"><span class="pre">SetHeight()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.IntensityImage.Clone"><code class="docutils literal notranslate"><span class="pre">Clone()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.IntensityImage.Clear"><code class="docutils literal notranslate"><span class="pre">Clear()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.IntensityImage.Flip"><code class="docutils literal notranslate"><span class="pre">Flip()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.IntensityImage.ToBitmap"><code class="docutils literal notranslate"><span class="pre">ToBitmap()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.IntensityImage.Save"><code class="docutils literal notranslate"><span class="pre">Save()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#class-MMind.Eye.ProfileDepthMap"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::ProfileDepthMap</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileDepthMap.ProfileDepthMap"><code class="docutils literal notranslate"><span class="pre">ProfileDepthMap()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileDepthMap.Width"><code class="docutils literal notranslate"><span class="pre">Width()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileDepthMap.Height"><code class="docutils literal notranslate"><span class="pre">Height()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileDepthMap.Capacity"><code class="docutils literal notranslate"><span class="pre">Capacity()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileDepthMap.IsEmpty"><code class="docutils literal notranslate"><span class="pre">IsEmpty()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileDepthMap.Reserve"><code class="docutils literal notranslate"><span class="pre">Reserve()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileDepthMap.Append"><code class="docutils literal notranslate"><span class="pre">Append()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileDepthMap.Data"><code class="docutils literal notranslate"><span class="pre">Data()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileDepthMap.At"><code class="docutils literal notranslate"><span class="pre">At()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileDepthMap.SetHeight"><code class="docutils literal notranslate"><span class="pre">SetHeight()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileDepthMap.Clone"><code class="docutils literal notranslate"><span class="pre">Clone()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileDepthMap.Clear"><code class="docutils literal notranslate"><span class="pre">Clear()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileDepthMap.Flip"><code class="docutils literal notranslate"><span class="pre">Flip()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileDepthMap.ToBitmap"><code class="docutils literal notranslate"><span class="pre">ToBitmap()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileDepthMap.Save"><code class="docutils literal notranslate"><span class="pre">Save()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#class-MMind.Eye.ProfileUntexturedPointCloud"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::ProfileUntexturedPointCloud</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileUntexturedPointCloud.ProfileUntexturedPointCloud"><code class="docutils literal notranslate"><span class="pre">ProfileUntexturedPointCloud()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileUntexturedPointCloud.Width"><code class="docutils literal notranslate"><span class="pre">Width()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileUntexturedPointCloud.Height"><code class="docutils literal notranslate"><span class="pre">Height()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileUntexturedPointCloud.Capacity"><code class="docutils literal notranslate"><span class="pre">Capacity()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileUntexturedPointCloud.IsEmpty"><code class="docutils literal notranslate"><span class="pre">IsEmpty()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileUntexturedPointCloud.Reserve"><code class="docutils literal notranslate"><span class="pre">Reserve()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileUntexturedPointCloud.Append"><code class="docutils literal notranslate"><span class="pre">Append()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileUntexturedPointCloud.Data"><code class="docutils literal notranslate"><span class="pre">Data()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileUntexturedPointCloud.At"><code class="docutils literal notranslate"><span class="pre">At()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileUntexturedPointCloud.SetHeight"><code class="docutils literal notranslate"><span class="pre">SetHeight()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileUntexturedPointCloud.Clone"><code class="docutils literal notranslate"><span class="pre">Clone()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileUntexturedPointCloud.Clear"><code class="docutils literal notranslate"><span class="pre">Clear()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileUntexturedPointCloud.Flip"><code class="docutils literal notranslate"><span class="pre">Flip()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#class-MMind.Eye.ProfileTexturedPointCloud"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::ProfileTexturedPointCloud</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileTexturedPointCloud.ProfileTexturedPointCloud"><code class="docutils literal notranslate"><span class="pre">ProfileTexturedPointCloud()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileTexturedPointCloud.Width"><code class="docutils literal notranslate"><span class="pre">Width()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileTexturedPointCloud.Height"><code class="docutils literal notranslate"><span class="pre">Height()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileTexturedPointCloud.Capacity"><code class="docutils literal notranslate"><span class="pre">Capacity()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileTexturedPointCloud.IsEmpty"><code class="docutils literal notranslate"><span class="pre">IsEmpty()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileTexturedPointCloud.Reserve"><code class="docutils literal notranslate"><span class="pre">Reserve()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileTexturedPointCloud.Append"><code class="docutils literal notranslate"><span class="pre">Append()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileTexturedPointCloud.Data"><code class="docutils literal notranslate"><span class="pre">Data()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileTexturedPointCloud.At"><code class="docutils literal notranslate"><span class="pre">At()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileTexturedPointCloud.SetHeight"><code class="docutils literal notranslate"><span class="pre">SetHeight()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileTexturedPointCloud.Clone"><code class="docutils literal notranslate"><span class="pre">Clone()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileTexturedPointCloud.Clear"><code class="docutils literal notranslate"><span class="pre">Clear()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileTexturedPointCloud.Flip"><code class="docutils literal notranslate"><span class="pre">Flip()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="point_cloud_transformation.html">PointCloudTransformation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parameters/index.html">3D Laser Profiler Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/README.html">Mech-Eye API C# Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">C# Documentation</a></li>
+          <li class="breadcrumb-item"><a href="index.html">3D Laser Profiler</a></li>
+      <li class="breadcrumb-item active">Batch Array</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="batch-array">
+<h1>Batch Array<a class="headerlink" href="#batch-array" title="Link to this heading"></a></h1>
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.ProfileIndexArray">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_index_array"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.ProfileIndexArray</span></span><a class="headerlink" href="#class-MMind.Eye.ProfileIndexArray" title="Link to this definition"></a></dt>
+<dd><p>Indices of the profiles. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileIndexArray.ProfileIndexArray">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_index_array_1a607d5c947488d2a5265306a69cf5e417"></span><span class="sig-name descname"><span class="pre">ProfileIndexArray</span></span> <span class="sig-paren">(</span><span class="pre">ulong</span> <em><span class="pre">width</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileIndexArray.ProfileIndexArray" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileIndexArray.Width">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_index_array_1a2fe822d5c7a2965ee8ba50ec4790b45a"></span><span class="pre">ulong</span> <span class="sig-name descname"><span class="pre">Width</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileIndexArray.Width" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileIndexArray.Height">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_index_array_1a4756fe991cdaa3c3ee28afb71bd4eda0"></span><span class="pre">ulong</span> <span class="sig-name descname"><span class="pre">Height</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileIndexArray.Height" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileIndexArray.Capacity">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_index_array_1a100b3567ccbf67b68261f36da1179dd1"></span><span class="pre">ulong</span> <span class="sig-name descname"><span class="pre">Capacity</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileIndexArray.Capacity" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileIndexArray.IsEmpty">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_index_array_1ae56f38a955d4c6d5f310a83dbd40886e"></span><span class="pre">bool</span> <span class="sig-name descname"><span class="pre">IsEmpty</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileIndexArray.IsEmpty" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileIndexArray.Reserve">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_index_array_1a91b2dfd4073e6f8d63d4b03dbd1419ef"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">Reserve</span></span> <span class="sig-paren">(</span><span class="pre">ulong</span> <em><span class="pre">height</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileIndexArray.Reserve" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileIndexArray.Append">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_index_array_1aa8590cbacbd2a637db7bab43371c7bdb"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">Append</span></span> <span class="sig-paren">(</span><a class="reference internal" href="#class-MMind.Eye.ProfileIndexArray" title="C# class: MMind.Eye.ProfileIndexArray"><span class="pre">ProfileIndexArray</span></a> <em><span class="pre">other</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileIndexArray.Append" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileIndexArray.Data">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_index_array_1ac1d0a8f747ab661a480c36e5bc05ec30"></span><span class="pre">IntPtr</span> <span class="sig-name descname"><span class="pre">Data</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileIndexArray.Data" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileIndexArray.At">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_index_array_1aa5d1baf9c6ca55e385198b38dbfb1a6a"></span><span class="pre">uint</span> <span class="sig-name descname"><span class="pre">At</span></span> <span class="sig-paren">(</span><span class="pre">ulong</span> <em><span class="pre">row</span></em>, <span class="pre">ulong</span> <em><span class="pre">col</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileIndexArray.At" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileIndexArray.SetHeight">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_index_array_1a7187cfcfac46cbc68654e4a0d04b7150"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">SetHeight</span></span> <span class="sig-paren">(</span><span class="pre">ulong</span> <em><span class="pre">height</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileIndexArray.SetHeight" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileIndexArray.Clone">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_index_array_1a6cf853572a4377602d99968e56b0487c"></span><a class="reference internal" href="#class-MMind.Eye.ProfileIndexArray" title="C# class: MMind.Eye.ProfileIndexArray"><span class="pre">ProfileIndexArray</span></a> <span class="sig-name descname"><span class="pre">Clone</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileIndexArray.Clone" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileIndexArray.Clear">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_index_array_1a95c3d449f774a253740e34c8983b57ab"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">Clear</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileIndexArray.Clear" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileIndexArray.Flip">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_index_array_1a905b05f998138b0330648c7cbc870d6e"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">Flip</span></span> <span class="sig-paren">(</span><span class="pre">bool</span> <em><span class="pre">flipX</span></em>, <span class="pre">bool</span> <em><span class="pre">flipY</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileIndexArray.Flip" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="cs property">
+<dt class="sig sig-object cs">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_index_array_1a7bf9719c7352c9b522b9989e6f149b77"></span><span class="sig-name descname"><span class="pre">uint</span> <span class="pre">this[ulong</span> <span class="pre">index]</span> <span class="pre">{get;set;}</span></span></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.EncoderArray">
+<span class="target" id="class_m_mind_1_1_eye_1_1_encoder_array"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.EncoderArray</span></span><a class="headerlink" href="#class-MMind.Eye.EncoderArray" title="Link to this definition"></a></dt>
+<dd><p>Corresponding encoder values of the profiles. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.EncoderArray.EncoderArray">
+<span class="target" id="class_m_mind_1_1_eye_1_1_encoder_array_1a2651ff84a1c56d21fcc29dc8349506f2"></span><span class="sig-name descname"><span class="pre">EncoderArray</span></span> <span class="sig-paren">(</span><span class="pre">ulong</span> <em><span class="pre">width</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.EncoderArray.EncoderArray" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.EncoderArray.Width">
+<span class="target" id="class_m_mind_1_1_eye_1_1_encoder_array_1a688411cb20d2a9d7129596c3eab61d40"></span><span class="pre">ulong</span> <span class="sig-name descname"><span class="pre">Width</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.EncoderArray.Width" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.EncoderArray.Height">
+<span class="target" id="class_m_mind_1_1_eye_1_1_encoder_array_1a66ffa0ebcadfd78059d4e1f2f01747a6"></span><span class="pre">ulong</span> <span class="sig-name descname"><span class="pre">Height</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.EncoderArray.Height" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.EncoderArray.Capacity">
+<span class="target" id="class_m_mind_1_1_eye_1_1_encoder_array_1a6aba5fb962badf9e521a93527edacd5e"></span><span class="pre">ulong</span> <span class="sig-name descname"><span class="pre">Capacity</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.EncoderArray.Capacity" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.EncoderArray.IsEmpty">
+<span class="target" id="class_m_mind_1_1_eye_1_1_encoder_array_1a541d2444213c27adb7ace062412a5c57"></span><span class="pre">bool</span> <span class="sig-name descname"><span class="pre">IsEmpty</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.EncoderArray.IsEmpty" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.EncoderArray.Reserve">
+<span class="target" id="class_m_mind_1_1_eye_1_1_encoder_array_1a5a9617e37ad591325c0cf525addf2fe8"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">Reserve</span></span> <span class="sig-paren">(</span><span class="pre">ulong</span> <em><span class="pre">height</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.EncoderArray.Reserve" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.EncoderArray.Append">
+<span class="target" id="class_m_mind_1_1_eye_1_1_encoder_array_1a5f4c259322fa19370caa09b66d288f7a"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">Append</span></span> <span class="sig-paren">(</span><a class="reference internal" href="#class-MMind.Eye.EncoderArray" title="C# class: MMind.Eye.EncoderArray"><span class="pre">EncoderArray</span></a> <em><span class="pre">other</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.EncoderArray.Append" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.EncoderArray.Data">
+<span class="target" id="class_m_mind_1_1_eye_1_1_encoder_array_1ac812b402de231f5b6be1cd3ee719f9a5"></span><span class="pre">IntPtr</span> <span class="sig-name descname"><span class="pre">Data</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.EncoderArray.Data" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.EncoderArray.At">
+<span class="target" id="class_m_mind_1_1_eye_1_1_encoder_array_1afb1cf394efc2b134377ae09e23303fb8"></span><span class="pre">uint</span> <span class="sig-name descname"><span class="pre">At</span></span> <span class="sig-paren">(</span><span class="pre">ulong</span> <em><span class="pre">row</span></em>, <span class="pre">ulong</span> <em><span class="pre">col</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.EncoderArray.At" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.EncoderArray.SetHeight">
+<span class="target" id="class_m_mind_1_1_eye_1_1_encoder_array_1a200a825087707810cd38b4cbf59404f0"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">SetHeight</span></span> <span class="sig-paren">(</span><span class="pre">ulong</span> <em><span class="pre">height</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.EncoderArray.SetHeight" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.EncoderArray.Clone">
+<span class="target" id="class_m_mind_1_1_eye_1_1_encoder_array_1ab11ca360db57cc7223c4e23444f9c4e7"></span><a class="reference internal" href="#class-MMind.Eye.EncoderArray" title="C# class: MMind.Eye.EncoderArray"><span class="pre">EncoderArray</span></a> <span class="sig-name descname"><span class="pre">Clone</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.EncoderArray.Clone" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.EncoderArray.Clear">
+<span class="target" id="class_m_mind_1_1_eye_1_1_encoder_array_1a22a02b7867e8f86658423f4f70510eb8"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">Clear</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.EncoderArray.Clear" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.EncoderArray.Flip">
+<span class="target" id="class_m_mind_1_1_eye_1_1_encoder_array_1a32743631d5f9421ae177e4aad67cbd9b"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">Flip</span></span> <span class="sig-paren">(</span><span class="pre">bool</span> <em><span class="pre">flipX</span></em>, <span class="pre">bool</span> <em><span class="pre">flipY</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.EncoderArray.Flip" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="cs property">
+<dt class="sig sig-object cs">
+<span class="target" id="class_m_mind_1_1_eye_1_1_encoder_array_1ac910187cdc1ead506dd43cabf2679a2d"></span><span class="sig-name descname"><span class="pre">uint</span> <span class="pre">this[ulong</span> <span class="pre">index]</span> <span class="pre">{get;set;}</span></span></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.IntensityImage">
+<span class="target" id="class_m_mind_1_1_eye_1_1_intensity_image"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.IntensityImage</span></span><a class="headerlink" href="#class-MMind.Eye.IntensityImage" title="Link to this definition"></a></dt>
+<dd><p>Intensity image. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.IntensityImage.IntensityImage">
+<span class="target" id="class_m_mind_1_1_eye_1_1_intensity_image_1ab876a49224c80b8ae6764fa8d933cdcf"></span><span class="sig-name descname"><span class="pre">IntensityImage</span></span> <span class="sig-paren">(</span><span class="pre">ulong</span> <em><span class="pre">width</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.IntensityImage.IntensityImage" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.IntensityImage.Width">
+<span class="target" id="class_m_mind_1_1_eye_1_1_intensity_image_1aad9de3d266c12a10de2bb11280aa7409"></span><span class="pre">ulong</span> <span class="sig-name descname"><span class="pre">Width</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.IntensityImage.Width" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.IntensityImage.Height">
+<span class="target" id="class_m_mind_1_1_eye_1_1_intensity_image_1a7f530ae24a2f7f8931bbfd6fb9ed0570"></span><span class="pre">ulong</span> <span class="sig-name descname"><span class="pre">Height</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.IntensityImage.Height" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.IntensityImage.Capacity">
+<span class="target" id="class_m_mind_1_1_eye_1_1_intensity_image_1a99de0500a4a76819b6d47946f292a5b2"></span><span class="pre">ulong</span> <span class="sig-name descname"><span class="pre">Capacity</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.IntensityImage.Capacity" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.IntensityImage.IsEmpty">
+<span class="target" id="class_m_mind_1_1_eye_1_1_intensity_image_1ab7a52fd5eb5dc487456c1673b77a7326"></span><span class="pre">bool</span> <span class="sig-name descname"><span class="pre">IsEmpty</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.IntensityImage.IsEmpty" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.IntensityImage.Reserve">
+<span class="target" id="class_m_mind_1_1_eye_1_1_intensity_image_1aa32cc4c3b0c5f0e53ab82364eca03193"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">Reserve</span></span> <span class="sig-paren">(</span><span class="pre">ulong</span> <em><span class="pre">height</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.IntensityImage.Reserve" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.IntensityImage.Append">
+<span class="target" id="class_m_mind_1_1_eye_1_1_intensity_image_1a5622f6a42e40806a508d66c5a9280ea0"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">Append</span></span> <span class="sig-paren">(</span><a class="reference internal" href="#class-MMind.Eye.IntensityImage" title="C# class: MMind.Eye.IntensityImage"><span class="pre">IntensityImage</span></a> <em><span class="pre">other</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.IntensityImage.Append" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.IntensityImage.Data">
+<span class="target" id="class_m_mind_1_1_eye_1_1_intensity_image_1a489ca79bb70c6de91e63cf148a849463"></span><span class="pre">IntPtr</span> <span class="sig-name descname"><span class="pre">Data</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.IntensityImage.Data" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.IntensityImage.At">
+<span class="target" id="class_m_mind_1_1_eye_1_1_intensity_image_1adf60df1eb13951e2139f78d5f36e548d"></span><span class="pre">byte</span> <span class="sig-name descname"><span class="pre">At</span></span> <span class="sig-paren">(</span><span class="pre">ulong</span> <em><span class="pre">row</span></em>, <span class="pre">ulong</span> <em><span class="pre">col</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.IntensityImage.At" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.IntensityImage.SetHeight">
+<span class="target" id="class_m_mind_1_1_eye_1_1_intensity_image_1a511ec35ba34b6ad8066ccbb6113a5233"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">SetHeight</span></span> <span class="sig-paren">(</span><span class="pre">ulong</span> <em><span class="pre">height</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.IntensityImage.SetHeight" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.IntensityImage.Clone">
+<span class="target" id="class_m_mind_1_1_eye_1_1_intensity_image_1a283a206a0debb12f8a646f12ab5fd161"></span><a class="reference internal" href="#class-MMind.Eye.IntensityImage" title="C# class: MMind.Eye.IntensityImage"><span class="pre">IntensityImage</span></a> <span class="sig-name descname"><span class="pre">Clone</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.IntensityImage.Clone" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.IntensityImage.Clear">
+<span class="target" id="class_m_mind_1_1_eye_1_1_intensity_image_1a6541f7d9e0cae9fb19e0b7bd86de531c"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">Clear</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.IntensityImage.Clear" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.IntensityImage.Flip">
+<span class="target" id="class_m_mind_1_1_eye_1_1_intensity_image_1ae99c1ea26562d2f7bb02d1ffe9dbf678"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">Flip</span></span> <span class="sig-paren">(</span><span class="pre">bool</span> <em><span class="pre">flipX</span></em>, <span class="pre">bool</span> <em><span class="pre">flipY</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.IntensityImage.Flip" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.IntensityImage.ToBitmap">
+<span class="target" id="class_m_mind_1_1_eye_1_1_intensity_image_1ae250a446d0868fc18921fe2e14499653"></span><span class="pre">SKBitmap</span> <span class="sig-name descname"><span class="pre">ToBitmap</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.IntensityImage.ToBitmap" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.IntensityImage.Save">
+<span class="target" id="class_m_mind_1_1_eye_1_1_intensity_image_1a2507fd54a46d0f93558d290a2b3f2780"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">Save</span></span> <span class="sig-paren">(</span><span class="pre">string</span> <em><span class="pre">fileName</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.IntensityImage.Save" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="cs property">
+<dt class="sig sig-object cs">
+<span class="target" id="class_m_mind_1_1_eye_1_1_intensity_image_1a810dfc3b5e4b0e142d909f265fc2846b"></span><span class="sig-name descname"><span class="pre">byte</span> <span class="pre">this[ulong</span> <span class="pre">index]</span> <span class="pre">{get;set;}</span></span></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.ProfileDepthMap">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_depth_map"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.ProfileDepthMap</span></span><a class="headerlink" href="#class-MMind.Eye.ProfileDepthMap" title="Link to this definition"></a></dt>
+<dd><p>Depth map for profiler. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileDepthMap.ProfileDepthMap">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_depth_map_1a04e78937d86641f7268550614e1cb7d5"></span><span class="sig-name descname"><span class="pre">ProfileDepthMap</span></span> <span class="sig-paren">(</span><span class="pre">ulong</span> <em><span class="pre">width</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileDepthMap.ProfileDepthMap" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileDepthMap.Width">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_depth_map_1a24ebc46769e0378cb8b8524d7ed8f61a"></span><span class="pre">ulong</span> <span class="sig-name descname"><span class="pre">Width</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileDepthMap.Width" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileDepthMap.Height">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_depth_map_1a77b2216a04d7927af65f4d256455a3fb"></span><span class="pre">ulong</span> <span class="sig-name descname"><span class="pre">Height</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileDepthMap.Height" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileDepthMap.Capacity">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_depth_map_1a1814e58a40564ccf82a0aac3050f4cac"></span><span class="pre">ulong</span> <span class="sig-name descname"><span class="pre">Capacity</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileDepthMap.Capacity" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileDepthMap.IsEmpty">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_depth_map_1a4f980d491753531cd79d7cc6a65b6246"></span><span class="pre">bool</span> <span class="sig-name descname"><span class="pre">IsEmpty</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileDepthMap.IsEmpty" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileDepthMap.Reserve">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_depth_map_1a6a70d3b8173de2894d176b630d002f5d"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">Reserve</span></span> <span class="sig-paren">(</span><span class="pre">ulong</span> <em><span class="pre">height</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileDepthMap.Reserve" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileDepthMap.Append">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_depth_map_1a533e06d730bf937fccb23ad61781f440"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">Append</span></span> <span class="sig-paren">(</span><a class="reference internal" href="#class-MMind.Eye.ProfileDepthMap" title="C# class: MMind.Eye.ProfileDepthMap"><span class="pre">ProfileDepthMap</span></a> <em><span class="pre">other</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileDepthMap.Append" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileDepthMap.Data">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_depth_map_1ad742b159476d3e5ac13101f725d85364"></span><span class="pre">IntPtr</span> <span class="sig-name descname"><span class="pre">Data</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileDepthMap.Data" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileDepthMap.At">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_depth_map_1a51189cfca8a110263086b9645080ac0f"></span><span class="pre">float</span> <span class="sig-name descname"><span class="pre">At</span></span> <span class="sig-paren">(</span><span class="pre">ulong</span> <em><span class="pre">row</span></em>, <span class="pre">ulong</span> <em><span class="pre">col</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileDepthMap.At" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileDepthMap.SetHeight">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_depth_map_1aeb4436eea4cbf6c4ac6f8c05da4bdd15"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">SetHeight</span></span> <span class="sig-paren">(</span><span class="pre">ulong</span> <em><span class="pre">height</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileDepthMap.SetHeight" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileDepthMap.Clone">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_depth_map_1a05e108bf098bbdd5ed8bb5f10c075d9b"></span><a class="reference internal" href="#class-MMind.Eye.ProfileDepthMap" title="C# class: MMind.Eye.ProfileDepthMap"><span class="pre">ProfileDepthMap</span></a> <span class="sig-name descname"><span class="pre">Clone</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileDepthMap.Clone" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileDepthMap.Clear">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_depth_map_1a06d77de2751663e31647bd74f9f4055e"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">Clear</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileDepthMap.Clear" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileDepthMap.Flip">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_depth_map_1a0b7eb1bf98bfa8c80567600c506266b9"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">Flip</span></span> <span class="sig-paren">(</span><span class="pre">bool</span> <em><span class="pre">flipX</span></em>, <span class="pre">bool</span> <em><span class="pre">flipY</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileDepthMap.Flip" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileDepthMap.ToBitmap">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_depth_map_1a7b303218d39c9811d9ebd281cc9acc76"></span><span class="pre">SKBitmap</span> <span class="sig-name descname"><span class="pre">ToBitmap</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileDepthMap.ToBitmap" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileDepthMap.Save">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_depth_map_1a854a94c5f2e722ed26c25d5ce3f8c340"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">Save</span></span> <span class="sig-paren">(</span><span class="pre">string</span> <em><span class="pre">fileName</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileDepthMap.Save" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="cs property">
+<dt class="sig sig-object cs">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_depth_map_1a55c5b8050d45a41f5e7d9431af08eec8"></span><span class="sig-name descname"><span class="pre">float</span> <span class="pre">this[ulong</span> <span class="pre">index]</span> <span class="pre">{get;set;}</span></span></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.ProfileUntexturedPointCloud">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_untextured_point_cloud"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.ProfileUntexturedPointCloud</span></span><a class="headerlink" href="#class-MMind.Eye.ProfileUntexturedPointCloud" title="Link to this definition"></a></dt>
+<dd><p>Untextured point cloud for profiler. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileUntexturedPointCloud.ProfileUntexturedPointCloud">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_untextured_point_cloud_1aa14b1ffcc5673be2c7b385b49a2d50a1"></span><span class="sig-name descname"><span class="pre">ProfileUntexturedPointCloud</span></span> <span class="sig-paren">(</span><span class="pre">ulong</span> <em><span class="pre">width</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileUntexturedPointCloud.ProfileUntexturedPointCloud" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileUntexturedPointCloud.Width">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_untextured_point_cloud_1a998a1817326180009bec927601a12ff3"></span><span class="pre">ulong</span> <span class="sig-name descname"><span class="pre">Width</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileUntexturedPointCloud.Width" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileUntexturedPointCloud.Height">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_untextured_point_cloud_1a66d953f9ce36f1157453b984da8b457b"></span><span class="pre">ulong</span> <span class="sig-name descname"><span class="pre">Height</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileUntexturedPointCloud.Height" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileUntexturedPointCloud.Capacity">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_untextured_point_cloud_1a6be26f36d904c516c77cad89d795197f"></span><span class="pre">ulong</span> <span class="sig-name descname"><span class="pre">Capacity</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileUntexturedPointCloud.Capacity" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileUntexturedPointCloud.IsEmpty">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_untextured_point_cloud_1a5d8a9197a03835859e243be9a569ea94"></span><span class="pre">bool</span> <span class="sig-name descname"><span class="pre">IsEmpty</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileUntexturedPointCloud.IsEmpty" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileUntexturedPointCloud.Reserve">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_untextured_point_cloud_1aa70388113c0306baf5c8eda7eb36aebc"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">Reserve</span></span> <span class="sig-paren">(</span><span class="pre">ulong</span> <em><span class="pre">height</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileUntexturedPointCloud.Reserve" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileUntexturedPointCloud.Append">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_untextured_point_cloud_1a80b26dae708c021ddb07747b168f7c94"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">Append</span></span> <span class="sig-paren">(</span><a class="reference internal" href="#class-MMind.Eye.ProfileUntexturedPointCloud" title="C# class: MMind.Eye.ProfileUntexturedPointCloud"><span class="pre">ProfileUntexturedPointCloud</span></a> <em><span class="pre">other</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileUntexturedPointCloud.Append" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileUntexturedPointCloud.Data">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_untextured_point_cloud_1a7ba83ca2b391f7e278efddf17a383d1f"></span><span class="pre">IntPtr</span> <span class="sig-name descname"><span class="pre">Data</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileUntexturedPointCloud.Data" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileUntexturedPointCloud.At">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_untextured_point_cloud_1a66f97531561a0354bd613100e5748746"></span><a class="reference internal" href="../area_scan_3d_camera/frame_3d.html#struct-MMind.Eye.PointXYZ" title="C# struct: MMind.Eye.PointXYZ"><span class="pre">PointXYZ</span></a> <span class="sig-name descname"><span class="pre">At</span></span> <span class="sig-paren">(</span><span class="pre">ulong</span> <em><span class="pre">row</span></em>, <span class="pre">ulong</span> <em><span class="pre">col</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileUntexturedPointCloud.At" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileUntexturedPointCloud.SetHeight">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_untextured_point_cloud_1aae00e776352f30e7c63c361b18a4f384"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">SetHeight</span></span> <span class="sig-paren">(</span><span class="pre">ulong</span> <em><span class="pre">height</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileUntexturedPointCloud.SetHeight" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileUntexturedPointCloud.Clone">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_untextured_point_cloud_1a9fa02c7134ed118f20a7d1e0e5982800"></span><a class="reference internal" href="#class-MMind.Eye.ProfileUntexturedPointCloud" title="C# class: MMind.Eye.ProfileUntexturedPointCloud"><span class="pre">ProfileUntexturedPointCloud</span></a> <span class="sig-name descname"><span class="pre">Clone</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileUntexturedPointCloud.Clone" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileUntexturedPointCloud.Clear">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_untextured_point_cloud_1a296cdba843b01411165ed8b227381c48"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">Clear</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileUntexturedPointCloud.Clear" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileUntexturedPointCloud.Flip">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_untextured_point_cloud_1a8643fd9697cbd14f77efd0a5e0dc70f9"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">Flip</span></span> <span class="sig-paren">(</span><span class="pre">bool</span> <em><span class="pre">flipX</span></em>, <span class="pre">bool</span> <em><span class="pre">flipY</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileUntexturedPointCloud.Flip" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="cs property">
+<dt class="sig sig-object cs">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_untextured_point_cloud_1a9537a1b2dab8dded3bb4d00d7f5e81a1"></span><span class="sig-name descname"><span class="pre">PointXYZ</span> <span class="pre">this[ulong</span> <span class="pre">index]</span> <span class="pre">{get;set;}</span></span></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.ProfileTexturedPointCloud">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_textured_point_cloud"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.ProfileTexturedPointCloud</span></span><a class="headerlink" href="#class-MMind.Eye.ProfileTexturedPointCloud" title="Link to this definition"></a></dt>
+<dd><p>Textured point cloud for profiler. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileTexturedPointCloud.ProfileTexturedPointCloud">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_textured_point_cloud_1a5ef50a3fd38ee48d04cd77e2ef107e97"></span><span class="sig-name descname"><span class="pre">ProfileTexturedPointCloud</span></span> <span class="sig-paren">(</span><span class="pre">ulong</span> <em><span class="pre">width</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileTexturedPointCloud.ProfileTexturedPointCloud" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileTexturedPointCloud.Width">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_textured_point_cloud_1a4d7cd3c6c7a63b25c261931ee68675f2"></span><span class="pre">ulong</span> <span class="sig-name descname"><span class="pre">Width</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileTexturedPointCloud.Width" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileTexturedPointCloud.Height">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_textured_point_cloud_1a848c0fa7ddd24a3caa5726d922c16a33"></span><span class="pre">ulong</span> <span class="sig-name descname"><span class="pre">Height</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileTexturedPointCloud.Height" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileTexturedPointCloud.Capacity">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_textured_point_cloud_1a41a0a6654e8af10e08cfcd901223783b"></span><span class="pre">ulong</span> <span class="sig-name descname"><span class="pre">Capacity</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileTexturedPointCloud.Capacity" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileTexturedPointCloud.IsEmpty">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_textured_point_cloud_1a246554202afd1a73a3c86786bca2bf30"></span><span class="pre">bool</span> <span class="sig-name descname"><span class="pre">IsEmpty</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileTexturedPointCloud.IsEmpty" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileTexturedPointCloud.Reserve">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_textured_point_cloud_1acc2c448a6249fb0bed58355fee43b1a4"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">Reserve</span></span> <span class="sig-paren">(</span><span class="pre">ulong</span> <em><span class="pre">height</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileTexturedPointCloud.Reserve" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileTexturedPointCloud.Append">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_textured_point_cloud_1a855f3c4ebc15dc2e13255fab7a84c511"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">Append</span></span> <span class="sig-paren">(</span><a class="reference internal" href="#class-MMind.Eye.ProfileTexturedPointCloud" title="C# class: MMind.Eye.ProfileTexturedPointCloud"><span class="pre">ProfileTexturedPointCloud</span></a> <em><span class="pre">other</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileTexturedPointCloud.Append" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileTexturedPointCloud.Data">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_textured_point_cloud_1a415cb8e71fcdc8a540ca28fd3d14c18a"></span><span class="pre">IntPtr</span> <span class="sig-name descname"><span class="pre">Data</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileTexturedPointCloud.Data" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileTexturedPointCloud.At">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_textured_point_cloud_1a3944cec5a0db53e725f6a649f14acc42"></span><span class="pre">PointXYZI</span> <span class="sig-name descname"><span class="pre">At</span></span> <span class="sig-paren">(</span><span class="pre">ulong</span> <em><span class="pre">row</span></em>, <span class="pre">ulong</span> <em><span class="pre">col</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileTexturedPointCloud.At" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileTexturedPointCloud.SetHeight">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_textured_point_cloud_1a11629eb3111fc9cf0c76cca57356c805"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">SetHeight</span></span> <span class="sig-paren">(</span><span class="pre">ulong</span> <em><span class="pre">height</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileTexturedPointCloud.SetHeight" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileTexturedPointCloud.Clone">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_textured_point_cloud_1a4c705c905297b7ab826bffd09c512b9e"></span><a class="reference internal" href="#class-MMind.Eye.ProfileTexturedPointCloud" title="C# class: MMind.Eye.ProfileTexturedPointCloud"><span class="pre">ProfileTexturedPointCloud</span></a> <span class="sig-name descname"><span class="pre">Clone</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileTexturedPointCloud.Clone" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileTexturedPointCloud.Clear">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_textured_point_cloud_1a67cee09a817f3f80811cd1916cecfe99"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">Clear</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileTexturedPointCloud.Clear" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileTexturedPointCloud.Flip">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_textured_point_cloud_1a241aa1ff059f186b0bb29b195b16800d"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">Flip</span></span> <span class="sig-paren">(</span><span class="pre">bool</span> <em><span class="pre">flipX</span></em>, <span class="pre">bool</span> <em><span class="pre">flipY</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileTexturedPointCloud.Flip" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="cs property">
+<dt class="sig sig-object cs">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_textured_point_cloud_1a02a83277804e251051f997c57cfdc76d"></span><span class="sig-name descname"><span class="pre">PointXYZI</span> <span class="pre">this[ulong</span> <span class="pre">index]</span> <span class="pre">{get;set;}</span></span></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="profile_data.html" class="btn btn-neutral float-left" title="Profile Data" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="point_cloud_transformation.html" class="btn btn-neutral float-right" title="PointCloudTransformation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,695 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profiler &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Virtual Profiler" href="virtual_profiler.html" />
+    <link rel="prev" title="3D Laser Profiler" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../cpp/index.html">C++ Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">C# Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../area_scan_3d_camera/index.html">Industrial 3D Camera</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">3D Laser Profiler</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Profiler</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#enum-MMind.Eye.OutputLineGPIO"><code class="docutils literal notranslate"><span class="pre">OutputLineGPIO</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#enumerator-MMind.Eye.OutputLineGPIO.GPIO_OUT1"><code class="docutils literal notranslate"><span class="pre">GPIO_OUT1</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#enumerator-MMind.Eye.OutputLineGPIO.GPIO_OUT2"><code class="docutils literal notranslate"><span class="pre">GPIO_OUT2</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#enumerator-MMind.Eye.OutputLineGPIO.GPIO_OUT3"><code class="docutils literal notranslate"><span class="pre">GPIO_OUT3</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#enumerator-MMind.Eye.OutputLineGPIO.GPIO_OUT4"><code class="docutils literal notranslate"><span class="pre">GPIO_OUT4</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#enumerator-MMind.Eye.OutputLineGPIO.GPIO_OUT5"><code class="docutils literal notranslate"><span class="pre">GPIO_OUT5</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#enumerator-MMind.Eye.OutputLineGPIO.GPIO_OUT6"><code class="docutils literal notranslate"><span class="pre">GPIO_OUT6</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#enumerator-MMind.Eye.OutputLineGPIO.GPIO_OUT7"><code class="docutils literal notranslate"><span class="pre">GPIO_OUT7</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#enumerator-MMind.Eye.OutputLineGPIO.GPIO_OUT8"><code class="docutils literal notranslate"><span class="pre">GPIO_OUT8</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#enum-MMind.Eye.OutputLevel"><code class="docutils literal notranslate"><span class="pre">OutputLevel</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#enumerator-MMind.Eye.OutputLevel.Low"><code class="docutils literal notranslate"><span class="pre">Low</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#enumerator-MMind.Eye.OutputLevel.High"><code class="docutils literal notranslate"><span class="pre">High</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#enum-MMind.Eye.AcquisitionStatus"><code class="docutils literal notranslate"><span class="pre">AcquisitionStatus</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#enumerator-MMind.Eye.AcquisitionStatus.AcquisitionTriggerWait"><code class="docutils literal notranslate"><span class="pre">AcquisitionTriggerWait</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#enumerator-MMind.Eye.AcquisitionStatus.AcquisitionActive"><code class="docutils literal notranslate"><span class="pre">AcquisitionActive</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#enumerator-MMind.Eye.AcquisitionStatus.FrameTriggerWait"><code class="docutils literal notranslate"><span class="pre">FrameTriggerWait</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#enumerator-MMind.Eye.AcquisitionStatus.FrameActive"><code class="docutils literal notranslate"><span class="pre">FrameActive</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#struct-MMind.Eye.ProfilerTemperature"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::ProfilerTemperature</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#var-MMind.Eye.ProfilerTemperature.ControllerCpuTemperature"><code class="docutils literal notranslate"><span class="pre">ControllerCpuTemperature</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#var-MMind.Eye.ProfilerTemperature.SensorCpuTemperature"><code class="docutils literal notranslate"><span class="pre">SensorCpuTemperature</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#struct-MMind.Eye.ProfilerStatus"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::ProfilerStatus</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#var-MMind.Eye.ProfilerStatus.Temperature"><code class="docutils literal notranslate"><span class="pre">Temperature</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#class-MMind.Eye.Profiler"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::Profiler</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Profiler.Profiler"><code class="docutils literal notranslate"><span class="pre">Profiler()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Profiler.Connect"><code class="docutils literal notranslate"><span class="pre">Connect()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Profiler.SaveVirtualDeviceFile"><code class="docutils literal notranslate"><span class="pre">SaveVirtualDeviceFile()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Profiler.Disconnect"><code class="docutils literal notranslate"><span class="pre">Disconnect()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Profiler.SetHeartbeatInterval"><code class="docutils literal notranslate"><span class="pre">SetHeartbeatInterval()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Profiler.GetProfilerInfo"><code class="docutils literal notranslate"><span class="pre">GetProfilerInfo()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Profiler.GetProfilerStatus"><code class="docutils literal notranslate"><span class="pre">GetProfilerStatus()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Profiler.UserSetManager"><code class="docutils literal notranslate"><span class="pre">UserSetManager()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Profiler.CurrentUserSet"><code class="docutils literal notranslate"><span class="pre">CurrentUserSet()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Profiler.RetrieveBatchData"><code class="docutils literal notranslate"><span class="pre">RetrieveBatchData()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Profiler.AcquisitionCallback"><code class="docutils literal notranslate"><span class="pre">AcquisitionCallback()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Profiler.RegisterAcquisitionCallback"><code class="docutils literal notranslate"><span class="pre">RegisterAcquisitionCallback()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Profiler.TriggerSoftware"><code class="docutils literal notranslate"><span class="pre">TriggerSoftware()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Profiler.StartAcquisition"><code class="docutils literal notranslate"><span class="pre">StartAcquisition()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Profiler.StopAcquisition"><code class="docutils literal notranslate"><span class="pre">StopAcquisition()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Profiler.SetOutputForGPIO"><code class="docutils literal notranslate"><span class="pre">SetOutputForGPIO()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Profiler.GetAcquisitionStatus"><code class="docutils literal notranslate"><span class="pre">GetAcquisitionStatus()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Profiler.DiscoverProfilers"><code class="docutils literal notranslate"><span class="pre">DiscoverProfilers()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="virtual_profiler.html">Virtual Profiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="profiler_event.html">Profiler Event</a></li>
+<li class="toctree-l3"><a class="reference internal" href="profiler_info.html">Profiler Info</a></li>
+<li class="toctree-l3"><a class="reference internal" href="profile_data.html">Profile Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="batch_array.html">Batch Array</a></li>
+<li class="toctree-l3"><a class="reference internal" href="point_cloud_transformation.html">PointCloudTransformation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parameters/index.html">3D Laser Profiler Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/README.html">Mech-Eye API C# Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">C# Documentation</a></li>
+          <li class="breadcrumb-item"><a href="index.html">3D Laser Profiler</a></li>
+      <li class="breadcrumb-item active">Profiler</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="profiler">
+<h1>Profiler<a class="headerlink" href="#profiler" title="Link to this heading"></a></h1>
+<dl class="cs enum">
+<dt class="sig sig-object cs" id="enum-MMind.Eye.OutputLineGPIO">
+<span class="target" id="namespace_m_mind_1_1_eye_1afea12c6f74a614e28f9693ac0a22d350"></span><em class="property"><span class="pre">enum</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.OutputLineGPIO</span></span><a class="headerlink" href="#enum-MMind.Eye.OutputLineGPIO" title="Link to this definition"></a></dt>
+<dd><p>Describes the types of output lines of GPIO. </p>
+<p><em>Values:</em></p>
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.OutputLineGPIO.GPIO_OUT1">
+<span class="target" id="namespace_m_mind_1_1_eye_1afea12c6f74a614e28f9693ac0a22d350ad8d91088255d06eb65c75200df2e1968"></span><span class="sig-name descname"><span class="pre">GPIO_OUT1</span></span><a class="headerlink" href="#enumerator-MMind.Eye.OutputLineGPIO.GPIO_OUT1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.OutputLineGPIO.GPIO_OUT2">
+<span class="target" id="namespace_m_mind_1_1_eye_1afea12c6f74a614e28f9693ac0a22d350aa5349ddff835483b2466cd64717de75a"></span><span class="sig-name descname"><span class="pre">GPIO_OUT2</span></span><a class="headerlink" href="#enumerator-MMind.Eye.OutputLineGPIO.GPIO_OUT2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.OutputLineGPIO.GPIO_OUT3">
+<span class="target" id="namespace_m_mind_1_1_eye_1afea12c6f74a614e28f9693ac0a22d350a8bfbe8140dde60ad4fc71ec1868211cc"></span><span class="sig-name descname"><span class="pre">GPIO_OUT3</span></span><a class="headerlink" href="#enumerator-MMind.Eye.OutputLineGPIO.GPIO_OUT3" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.OutputLineGPIO.GPIO_OUT4">
+<span class="target" id="namespace_m_mind_1_1_eye_1afea12c6f74a614e28f9693ac0a22d350a50e696866a5feb7d65b10619404d271c"></span><span class="sig-name descname"><span class="pre">GPIO_OUT4</span></span><a class="headerlink" href="#enumerator-MMind.Eye.OutputLineGPIO.GPIO_OUT4" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.OutputLineGPIO.GPIO_OUT5">
+<span class="target" id="namespace_m_mind_1_1_eye_1afea12c6f74a614e28f9693ac0a22d350ae7c5a8389df5c6b0b319fca8f5ae9dc9"></span><span class="sig-name descname"><span class="pre">GPIO_OUT5</span></span><a class="headerlink" href="#enumerator-MMind.Eye.OutputLineGPIO.GPIO_OUT5" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.OutputLineGPIO.GPIO_OUT6">
+<span class="target" id="namespace_m_mind_1_1_eye_1afea12c6f74a614e28f9693ac0a22d350ac11167305ef9bf3551d123a504ec4f42"></span><span class="sig-name descname"><span class="pre">GPIO_OUT6</span></span><a class="headerlink" href="#enumerator-MMind.Eye.OutputLineGPIO.GPIO_OUT6" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.OutputLineGPIO.GPIO_OUT7">
+<span class="target" id="namespace_m_mind_1_1_eye_1afea12c6f74a614e28f9693ac0a22d350a1821d7a3b97366707a1631da659398d0"></span><span class="sig-name descname"><span class="pre">GPIO_OUT7</span></span><a class="headerlink" href="#enumerator-MMind.Eye.OutputLineGPIO.GPIO_OUT7" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.OutputLineGPIO.GPIO_OUT8">
+<span class="target" id="namespace_m_mind_1_1_eye_1afea12c6f74a614e28f9693ac0a22d350a8bf05edd493cf42eb7fba45cf51b5bf4"></span><span class="sig-name descname"><span class="pre">GPIO_OUT8</span></span><a class="headerlink" href="#enumerator-MMind.Eye.OutputLineGPIO.GPIO_OUT8" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="cs enum">
+<dt class="sig sig-object cs" id="enum-MMind.Eye.OutputLevel">
+<span class="target" id="namespace_m_mind_1_1_eye_1af4e5c00968280d1dafb2380a5d58e459"></span><em class="property"><span class="pre">enum</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.OutputLevel</span></span><a class="headerlink" href="#enum-MMind.Eye.OutputLevel" title="Link to this definition"></a></dt>
+<dd><p>Describes the types of output levels of GPIO. </p>
+<p><em>Values:</em></p>
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.OutputLevel.Low">
+<span class="target" id="namespace_m_mind_1_1_eye_1af4e5c00968280d1dafb2380a5d58e459a28d0edd045e05cf5af64e35ae0c4c6ef"></span><span class="sig-name descname"><span class="pre">Low</span></span><a class="headerlink" href="#enumerator-MMind.Eye.OutputLevel.Low" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.OutputLevel.High">
+<span class="target" id="namespace_m_mind_1_1_eye_1af4e5c00968280d1dafb2380a5d58e459a655d20c1ca69519ca647684edbb2db35"></span><span class="sig-name descname"><span class="pre">High</span></span><a class="headerlink" href="#enumerator-MMind.Eye.OutputLevel.High" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="cs enum">
+<dt class="sig sig-object cs" id="enum-MMind.Eye.AcquisitionStatus">
+<span class="target" id="namespace_m_mind_1_1_eye_1a1ac5606a31d3eebbc9fd609b59940269"></span><em class="property"><span class="pre">enum</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.AcquisitionStatus</span></span><a class="headerlink" href="#enum-MMind.Eye.AcquisitionStatus" title="Link to this definition"></a></dt>
+<dd><p>Describes the types of acquisition status. </p>
+<p><em>Values:</em></p>
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.AcquisitionStatus.AcquisitionTriggerWait">
+<span class="target" id="namespace_m_mind_1_1_eye_1a1ac5606a31d3eebbc9fd609b59940269acb941e24e35843fd3ccd4b082487a7c1"></span><span class="sig-name descname"><span class="pre">AcquisitionTriggerWait</span></span><a class="headerlink" href="#enumerator-MMind.Eye.AcquisitionStatus.AcquisitionTriggerWait" title="Link to this definition"></a></dt>
+<dd><p><a class="reference internal" href="#class_m_mind_1_1_eye_1_1_profiler_1aab413664721f8fb46e80a289e10208b2"><span class="std std-ref">MMind.Eye.Profiler.StartAcquisition</span></a> not called yet </p>
+</dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.AcquisitionStatus.AcquisitionActive">
+<span class="target" id="namespace_m_mind_1_1_eye_1a1ac5606a31d3eebbc9fd609b59940269a0c8751197e3548f13344064b44f3a932"></span><span class="sig-name descname"><span class="pre">AcquisitionActive</span></span><a class="headerlink" href="#enumerator-MMind.Eye.AcquisitionStatus.AcquisitionActive" title="Link to this definition"></a></dt>
+<dd><p><a class="reference internal" href="#class_m_mind_1_1_eye_1_1_profiler_1aab413664721f8fb46e80a289e10208b2"><span class="std std-ref">MMind.Eye.Profiler.StartAcquisition</span></a> called </p>
+</dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.AcquisitionStatus.FrameTriggerWait">
+<span class="target" id="namespace_m_mind_1_1_eye_1a1ac5606a31d3eebbc9fd609b59940269a1ea2de85b0164c78462a6c1a1b21b4f5"></span><span class="sig-name descname"><span class="pre">FrameTriggerWait</span></span><a class="headerlink" href="#enumerator-MMind.Eye.AcquisitionStatus.FrameTriggerWait" title="Link to this definition"></a></dt>
+<dd><p><a class="reference internal" href="#class_m_mind_1_1_eye_1_1_profiler_1a29d568546b5d43f77219850831ea5c68"><span class="std std-ref">MMind.Eye.Profiler.TriggerSoftware</span></a> not called or GPIO input frame start signal not received. </p>
+</dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.AcquisitionStatus.FrameActive">
+<span class="target" id="namespace_m_mind_1_1_eye_1a1ac5606a31d3eebbc9fd609b59940269adae47b2e0ad793f9e25f0fe46bd180d5"></span><span class="sig-name descname"><span class="pre">FrameActive</span></span><a class="headerlink" href="#enumerator-MMind.Eye.AcquisitionStatus.FrameActive" title="Link to this definition"></a></dt>
+<dd><p><a class="reference internal" href="#class_m_mind_1_1_eye_1_1_profiler_1a29d568546b5d43f77219850831ea5c68"><span class="std std-ref">MMind.Eye.Profiler.TriggerSoftware</span></a> called or GPIO input frame start signal received. </p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="cs struct">
+<dt class="sig sig-object cs" id="struct-MMind.Eye.ProfilerTemperature">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_profiler_temperature"></span><em class="property"><span class="pre">struct</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.ProfilerTemperature</span></span><a class="headerlink" href="#struct-MMind.Eye.ProfilerTemperature" title="Link to this definition"></a></dt>
+<dd><p>Describes the laser profiler temperatures. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfilerTemperature.ControllerCpuTemperature">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_profiler_temperature_1af868d86f902fcf1db84320f5df878f80"></span><span class="pre">float</span> <span class="sig-name descname"><span class="pre">ControllerCpuTemperature</span></span><a class="headerlink" href="#var-MMind.Eye.ProfilerTemperature.ControllerCpuTemperature" title="Link to this definition"></a></dt>
+<dd><p>The temperature (in °C) of the controller CPU. </p>
+</dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfilerTemperature.SensorCpuTemperature">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_profiler_temperature_1a5314998608207f493d1afa617fffcdd1"></span><span class="pre">float</span> <span class="sig-name descname"><span class="pre">SensorCpuTemperature</span></span><a class="headerlink" href="#var-MMind.Eye.ProfilerTemperature.SensorCpuTemperature" title="Link to this definition"></a></dt>
+<dd><p>The temperature (in °C) of the sensor CPU. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs struct">
+<dt class="sig sig-object cs" id="struct-MMind.Eye.ProfilerStatus">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_profiler_status"></span><em class="property"><span class="pre">struct</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.ProfilerStatus</span></span><a class="headerlink" href="#struct-MMind.Eye.ProfilerStatus" title="Link to this definition"></a></dt>
+<dd><p>Describes the laser profiler’s statuses. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfilerStatus.Temperature">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_profiler_status_1a08a9eecb4323f9b1d3fd02935bd4776b"></span><a class="reference internal" href="#struct-MMind.Eye.ProfilerTemperature" title="C# struct: MMind.Eye.ProfilerTemperature"><span class="pre">ProfilerTemperature</span></a> <span class="sig-name descname"><span class="pre">Temperature</span></span><a class="headerlink" href="#var-MMind.Eye.ProfilerStatus.Temperature" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.Profiler">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.Profiler</span></span><a class="headerlink" href="#class-MMind.Eye.Profiler" title="Link to this definition"></a></dt>
+<dd><p>Operates the laser profiler. Use <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_profiler_1aad9d48552d3a2ee6df9058e6ab795bbc"><span class="std std-ref">MMind.Eye.Profiler.Connect(MMind.Eye.ProfilerInfo, int)</span></a> or <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_profiler_1a831041f0a9ec535e048826913be746ce"><span class="std std-ref">MMind.Eye.Profiler.Connect(string, int)</span></a> to connect to an available laser profiler, retrieve profile data, configure parameters and so on. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Profiler.Profiler">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_1a911045a69865c75ba6d5ddef81d767be"></span><span class="sig-name descname"><span class="pre">Profiler</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Profiler.Profiler" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_1a9912bdcdd2781ba210b1f302d733a4a2"></span><span class="sig-name descname"><span class="pre">Profiler</span></span> <span class="sig-paren">(</span><a class="reference internal" href="#class-MMind.Eye.Profiler" title="C# class: MMind.Eye.Profiler"><span class="pre">Profiler</span></a> <em><span class="pre">other</span></em><span class="sig-paren">)</span></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Profiler.Connect">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_1aad9d48552d3a2ee6df9058e6ab795bbc"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">Connect</span></span> <span class="sig-paren">(</span><a class="reference internal" href="profiler_info.html#class-MMind.Eye.ProfilerInfo" title="C# class: MMind.Eye.ProfilerInfo"><span class="pre">ProfilerInfo</span></a> <em><span class="pre">info</span></em>, <span class="pre">int</span> <em><span class="pre">timeoutMs</span></em><em> <span class="pre">=</span> <span class="pre">5000</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Profiler.Connect" title="Link to this definition"></a></dt>
+<dd><p>Connects to a laser profiler via <a class="reference internal" href="profiler_info.html#class_m_mind_1_1_eye_1_1_profiler_info"><span class="std std-ref">MMind.Eye.ProfilerInfo</span></a>. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param info<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Laser profiler information. Use <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_profiler_1abedbc3d5f3d2a81d7b7c44be5dec3346"><span class="std std-ref">MMind.Eye.Profiler.DiscoverProfilers</span></a> to find all available laser profilers.</p>
+</dd>
+<dt class="field-even">Param timeoutMs<span class="colon">:</span></dt>
+<dd class="field-even"><p>The timeout for connecting a laser profiler(ms). If the execution time of the connecting process is greater than the timeout, the function will immediately return <a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a>.</p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a0761564fe69e3b7ddcb8497d1a4f9ecd"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_INPUT_ERROR</span></a> IP address format error.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a> IP address not corresponding to an available device.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ac23ed915f3307154e20b36347f087216"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_NO_SUPPORT_ERROR</span></a> Laser profiler model or firmware version not supported.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_1a831041f0a9ec535e048826913be746ce"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">Connect</span></span> <span class="sig-paren">(</span><span class="pre">string</span> <em><span class="pre">ipAddress</span></em>, <span class="pre">int</span> <em><span class="pre">timeoutMs</span></em><em> <span class="pre">=</span> <span class="pre">5000</span></em><span class="sig-paren">)</span></dt>
+<dd><p>Connects to a laser profiler via IP address. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param ipAddress<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Valid IP address of the laser profiler, e.g. in “100.100.1.1” format.</p>
+</dd>
+<dt class="field-even">Param timeoutMs<span class="colon">:</span></dt>
+<dd class="field-even"><p>The timeout for connecting a laser profiler(ms). If the execution time of the connecting process is greater than the timeout, the function will immediately return <a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a>.</p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a0761564fe69e3b7ddcb8497d1a4f9ecd"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_INPUT_ERROR</span></a> IP address format error.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a> IP address not corresponding to an available device.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ac23ed915f3307154e20b36347f087216"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_NO_SUPPORT_ERROR</span></a> Laser profiler model or firmware version not supported.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Profiler.SaveVirtualDeviceFile">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_1a9b2ec83c31d2b91078ffc7717bff018c"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">SaveVirtualDeviceFile</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="profile_data.html#class-MMind.Eye.ProfileBatch" title="C# class: MMind.Eye.ProfileBatch"><span class="pre">ProfileBatch</span></a> <em><span class="pre">batch</span></em>, <span class="pre">string</span> <em><span class="pre">fileName</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Profiler.SaveVirtualDeviceFile" title="Link to this definition"></a></dt>
+<dd><p>Saves the acquired <a class="reference internal" href="profile_data.html#class_m_mind_1_1_eye_1_1_profile_batch"><span class="std std-ref">MMind.Eye.ProfileBatch</span></a> data collected, <a class="reference internal" href="../general/parameter.html#class_m_mind_1_1_eye_1_1_parameter"><span class="std std-ref">MMind.Eye.Parameter</span></a> s, and <a class="reference internal" href="profiler_info.html#class_m_mind_1_1_eye_1_1_profiler_info"><span class="std std-ref">MMind.Eye.ProfilerInfo</span></a> in an MRAW format file that can be loaded as a <a class="reference internal" href="virtual_profiler.html#class_m_mind_1_1_eye_1_1_virtual_profiler"><span class="std std-ref">MMind.Eye.VirtualProfiler</span></a>. </p>
+<p> </p>
+<p>Depending on the parameter settings and amount of data to be saved, it may take up to a few minutes to save the virtual device file. Please ensure that the file name is encoded in UTF-8 format. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param batch<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The acquired <a class="reference internal" href="profile_data.html#class_m_mind_1_1_eye_1_1_profile_batch"><span class="std std-ref">MMind.Eye.ProfileBatch</span></a> data to be saved.</p>
+</dd>
+<dt class="field-even">Param fileName<span class="colon">:</span></dt>
+<dd class="field-even"><p>The name of the MRAW file to be saved. You can add a path before the name to specify the path for saving the file.</p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a> Invalid laser profiler handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a4859108f8d287e65a4d73a4a563d03f1"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Parse response error.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ae4b42c37d8482274ee235adb31a228b2"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_REPLY_WITH_ERROR</span></a> There are errors in the reply.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a> Laser profiler disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a4d8441d3beffc755327867afee80fc94"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_FILE_IO_ERROR</span></a> Failed to create the virtual device file.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Profiler.Disconnect">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_1a7a8d4bea355aaa03277c42df0a87259e"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">Disconnect</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Profiler.Disconnect" title="Link to this definition"></a></dt>
+<dd><p>Disconnects from the current laser profiler and releases the associated resources. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a> Invalid laser profiler handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a4859108f8d287e65a4d73a4a563d03f1"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Parse response error.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ae4b42c37d8482274ee235adb31a228b2"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_REPLY_WITH_ERROR</span></a> There are errors in the reply.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a> Laser profiler disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Profiler.SetHeartbeatInterval">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_1ab3667ea3c26e8de66ca72e32e84f73f4"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">SetHeartbeatInterval</span></span> <span class="sig-paren">(</span><span class="pre">uint</span> <em><span class="pre">timeIntervalMs</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Profiler.SetHeartbeatInterval" title="Link to this definition"></a></dt>
+<dd><p>Sets the time interval at which the client sends periodic heartbeat messages to the profiler side. The default time interval is 10s. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param timeIntervalMs<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The time interval for periodic sending heartbeat messages in milliseconds. The valid setting range is from 1s to 3600s.</p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a> Invalid laser profiler handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a> Laser profiler disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aea3209b3bdc49c159e2535dd008fe36b"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_OUT_OF_RANGE_ERROR</span></a> Input out of range.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Profiler.GetProfilerInfo">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_1a27f03dddf99bcbc8e3b6f1a65b89e66f"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetProfilerInfo</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="profiler_info.html#class-MMind.Eye.ProfilerInfo" title="C# class: MMind.Eye.ProfilerInfo"><span class="pre">ProfilerInfo</span></a> <em><span class="pre">info</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Profiler.GetProfilerInfo" title="Link to this definition"></a></dt>
+<dd><p>Gets the basic information of the laser profiler, such as model, serial number, firmware version, and IP setting, etc. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param info<span class="colon">:</span></dt>
+<dd class="field-odd"><p>See <a class="reference internal" href="profiler_info.html#class_m_mind_1_1_eye_1_1_profiler_info"><span class="std std-ref">MMind.Eye.ProfilerInfo</span></a> for details.</p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a> Invalid laser profiler handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a> Laser profiler disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Profiler.GetProfilerStatus">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_1aa0ba69c536486a9abd016e2fd0a43f4e"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetProfilerStatus</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="#struct-MMind.Eye.ProfilerStatus" title="C# struct: MMind.Eye.ProfilerStatus"><span class="pre">ProfilerStatus</span></a> <em><span class="pre">profilerStatus</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Profiler.GetProfilerStatus" title="Link to this definition"></a></dt>
+<dd><p>Gets various statuses of the laser profiler. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param profilerStatus<span class="colon">:</span></dt>
+<dd class="field-odd"><p>See <a class="reference internal" href="#struct_m_mind_1_1_eye_1_1_profiler_status"><span class="std std-ref">MMind.Eye.ProfilerStatus</span></a> for details.</p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a>: Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a>: Invalid laser profiler handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a>: Laser profiler disconnected.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Profiler.UserSetManager">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_1adf016e95b580940fe55ef6c13724d5fc"></span><a class="reference internal" href="../general/user_set_manager.html#class-MMind.Eye.UserSetManager" title="C# class: MMind.Eye.UserSetManager"><span class="pre">UserSetManager</span></a> <span class="sig-name descname"><span class="pre">UserSetManager</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Profiler.UserSetManager" title="Link to this definition"></a></dt>
+<dd><p>Gets the <a class="reference internal" href="../general/user_set_manager.html#class_m_mind_1_1_eye_1_1_user_set_manager"><span class="std std-ref">MMind.Eye.UserSetManager</span></a> of the laser profiler. <a class="reference internal" href="../general/user_set_manager.html#class_m_mind_1_1_eye_1_1_user_set_manager"><span class="std std-ref">MMind.Eye.UserSetManager</span></a> provides various operations to manage all user set saved in the laser profiler, including adding and deleting the user set and selecting the user set currently in effect. It is also available to save all user set details to a json file and read a json file to load user set details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p>See <a class="reference internal" href="../general/user_set_manager.html#class_m_mind_1_1_eye_1_1_user_set_manager"><span class="std std-ref">MMind.Eye.UserSetManager</span></a> for details.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Profiler.CurrentUserSet">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_1a526b9942ac33e3e475a7f3e67cfe2b4d"></span><a class="reference internal" href="../general/user_set.html#class-MMind.Eye.UserSet" title="C# class: MMind.Eye.UserSet"><span class="pre">UserSet</span></a> <span class="sig-name descname"><span class="pre">CurrentUserSet</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Profiler.CurrentUserSet" title="Link to this definition"></a></dt>
+<dd><p>Gets the <a class="reference internal" href="../general/user_set.html#class_m_mind_1_1_eye_1_1_user_set"><span class="std std-ref">MMind.Eye.UserSet</span></a> currently in effect of the laser profiler. <a class="reference internal" href="../general/user_set.html#class_m_mind_1_1_eye_1_1_user_set"><span class="std std-ref">MMind.Eye.UserSet</span></a> can access all available parameters of the laser profiler related to profile data acquisition. <a class="reference internal" href="../general/user_set.html#class_m_mind_1_1_eye_1_1_user_set"><span class="std std-ref">MMind.Eye.UserSet</span></a> can also directly set and get parameters instead of using <a class="reference internal" href="../general/parameter.html#class_m_mind_1_1_eye_1_1_parameter"><span class="std std-ref">MMind.Eye.Parameter</span></a> interface. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p>See <a class="reference internal" href="../general/user_set.html#class_m_mind_1_1_eye_1_1_user_set"><span class="std std-ref">MMind.Eye.UserSet</span></a> for details.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Profiler.RetrieveBatchData">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_1a1498d043a7f9444af6fb81df1b6e3eca"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">RetrieveBatchData</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="profile_data.html#class-MMind.Eye.ProfileBatch" title="C# class: MMind.Eye.ProfileBatch"><span class="pre">ProfileBatch</span></a> <em><span class="pre">batch</span></em>, <span class="pre">int</span> <em><span class="pre">timeoutMs</span></em><em> <span class="pre">=</span> <span class="pre">4000</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Profiler.RetrieveBatchData" title="Link to this definition"></a></dt>
+<dd><p>Retrieves a batch of the profiles. There are two ways to retrieve profile data, by polling or callback. This method is only used with the polling method. The number of profiles contained in a batch varies depending on the scan rate and the rate at which this method is called. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param batch<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The retrieving result, it contains information including profile index, encoder value intensity image, and depth data. See <a class="reference internal" href="profile_data.html#class_m_mind_1_1_eye_1_1_profile_batch"><span class="std std-ref">MMind.Eye.ProfileBatch</span></a> for details.</p>
+</dd>
+<dt class="field-even">Param timeoutMs<span class="colon">:</span></dt>
+<dd class="field-even"><p>The timeout for capturing in milliseconds. If the execution time of the capturing process is greater than the timeout, the function will immediately return <a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a>.</p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a> Invalid laser profiler handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a> Laser profiler disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aa65484c0792e8b56f919766d5e6272ed"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_NO_DATA_ERROR</span></a> No profile data obtained. Some error may have occurred on the laser profiler.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aadeabc94dd2d60dccb2db893164de047"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_ACQUISITION_TRIGGER_WAIT</span></a> Acquisition not started or stopped.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Profiler.AcquisitionCallback">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_1a45d059e14b5b5008adef6c1a4eba2a15"></span><em class="property"><span class="pre">delegate</span></em> <span class="pre">void</span> <span class="sig-name descname"><span class="pre">AcquisitionCallback</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="profile_data.html#class-MMind.Eye.ProfileBatch" title="C# class: MMind.Eye.ProfileBatch"><span class="pre">ProfileBatch</span></a> <em><span class="pre">batch</span></em>, <span class="pre">IntPtr</span> <em><span class="pre">pUser</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Profiler.AcquisitionCallback" title="Link to this definition"></a></dt>
+<dd><p>The type of callback function. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param batch<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The retrieved data of multiple profiles. See <a class="reference internal" href="profile_data.html#class_m_mind_1_1_eye_1_1_profile_batch"><span class="std std-ref">MMind.Eye.ProfileBatch</span></a> for details.</p>
+</dd>
+<dt class="field-even">Param pUser<span class="colon">:</span></dt>
+<dd class="field-even"><p>The user data pointer.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Profiler.RegisterAcquisitionCallback">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_1a332ee693bc828e2e00e731e1f5ac0df7"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">RegisterAcquisitionCallback</span></span> <span class="sig-paren">(</span><span class="pre">AcquisitionCallback</span> <em><span class="pre">func</span></em>, <span class="pre">IntPtr</span> <em><span class="pre">pUser</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Profiler.RegisterAcquisitionCallback" title="Link to this definition"></a></dt>
+<dd><p>Registers the callback function for data acquisition. There are two ways to retrieve profile data, by polling or callback. This method is only used with the callback method. This method must be called after <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_profiler_1aad9d48552d3a2ee6df9058e6ab795bbc"><span class="std std-ref">MMind.Eye.Profiler.Connect(MMind.Eye.ProfilerInfo, int)</span></a> or <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_profiler_1a831041f0a9ec535e048826913be746ce"><span class="std std-ref">MMind.Eye.Profiler.Connect(string, int)</span></a> and before <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_profiler_1aab413664721f8fb46e80a289e10208b2"><span class="std std-ref">MMind.Eye.Profiler.StartAcquisition()</span></a>. If the laser profiler is in acquisition ready status, <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_profiler_1a3d2b7cbdb26c639cf11a1799f1e0d7b3"><span class="std std-ref">MMind.Eye.Profiler.StopAcquisition</span></a> should be called before registering a different callback function. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param func<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The callback function to be registered. When the number of retrieved profiles equals to the set value of <a class="reference internal" href="parameters/scan_parameters/scan_settings.html#class_m_mind_1_1_eye_1_1_scan_settings_1_1_scan_line_count"><span class="std std-ref">MMind.Eye.ScanSettings.ScanLineCount</span></a>, the callback function will be executed. See <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_profiler_1a45d059e14b5b5008adef6c1a4eba2a15"><span class="std std-ref">MMind.Eye.Profiler.AcquisitionCallback</span></a> for details.</p>
+</dd>
+<dt class="field-even">Param pUser<span class="colon">:</span></dt>
+<dd class="field-even"><p>The user data pointer.</p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a> Invalid laser profiler handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aad5f3daf1e8be5a986d872c875d6ef7a"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_CALLBACKFUNC</span></a> Invalid callback function.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aa47442699bd9a210cd6f49159a58a842"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_BUSY</span></a> The callback function registration is executed again before data acquisition is stopped.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Profiler.TriggerSoftware">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_1a29d568546b5d43f77219850831ea5c68"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">TriggerSoftware</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Profiler.TriggerSoftware" title="Link to this definition"></a></dt>
+<dd><p>Sends a software signal to trigger data acquisition. This method is used when no external signals are input to trigger data acquisition and must be called after <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_profiler_1aab413664721f8fb46e80a289e10208b2"><span class="std std-ref">MMind.Eye.Profiler.StartAcquisition</span></a>. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a> Invalid laser profiler handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a4859108f8d287e65a4d73a4a563d03f1"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Parse response error.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ae4b42c37d8482274ee235adb31a228b2"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_REPLY_WITH_ERROR</span></a> There are errors in the reply.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a> Laser profiler disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Profiler.StartAcquisition">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_1aab413664721f8fb46e80a289e10208b2"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">StartAcquisition</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Profiler.StartAcquisition" title="Link to this definition"></a></dt>
+<dd><p>Enters the laser profiler into the acquisition ready status, where it can accept trigger signals for scanning. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a> Invalid laser profiler handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a4859108f8d287e65a4d73a4a563d03f1"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Parse response error.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ae4b42c37d8482274ee235adb31a228b2"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_REPLY_WITH_ERROR</span></a> There are errors in the reply.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a> Laser profiler disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Profiler.StopAcquisition">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_1a3d2b7cbdb26c639cf11a1799f1e0d7b3"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">StopAcquisition</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Profiler.StopAcquisition" title="Link to this definition"></a></dt>
+<dd><p>Exits the laser profiler from the acquisition ready status to avoid accidental triggering of scanning. If a callback function is being executed when this method is called, this method is not executed until the execution of the callback function is finished. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a> Invalid laser profiler handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a4859108f8d287e65a4d73a4a563d03f1"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Parse response error.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ae4b42c37d8482274ee235adb31a228b2"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_REPLY_WITH_ERROR</span></a> There are errors in the reply.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a> Laser profiler disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Profiler.SetOutputForGPIO">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_1af8a0d812105036b23213d943f39a859c"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">SetOutputForGPIO</span></span> <span class="sig-paren">(</span><a class="reference internal" href="#enum-MMind.Eye.OutputLineGPIO" title="C# enum: MMind.Eye.OutputLineGPIO"><span class="pre">OutputLineGPIO</span></a> <em><span class="pre">outputLine</span></em>, <a class="reference internal" href="#enum-MMind.Eye.OutputLevel" title="C# enum: MMind.Eye.OutputLevel"><span class="pre">OutputLevel</span></a> <em><span class="pre">value</span></em>, <span class="pre">int</span> <em><span class="pre">holdTimeMs</span></em><em> <span class="pre">=</span> <span class="pre">-1</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Profiler.SetOutputForGPIO" title="Link to this definition"></a></dt>
+<dd><p>Sets controller GPIO output value. </p>
+<p><p>When setting holdTimeMs for several times, the last setting will be valid.</p>
+<p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param outputLine<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The GPIO output line to set.</p>
+</dd>
+<dt class="field-even">Param value<span class="colon">:</span></dt>
+<dd class="field-even"><p>The output level to set.</p>
+</dd>
+<dt class="field-odd">Param holdTimeMs<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Use this parameter to pull down the GPO after certain amount of time when setting <a class="reference internal" href="#namespace_m_mind_1_1_eye_1af4e5c00968280d1dafb2380a5d58e459"><span class="std std-ref">OutputLevel</span></a> to High. -1 means do not pull down. This parameter is only available on profilers with firmware version &gt;= 2.5.0</p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a> Invalid laser profiler handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ac23ed915f3307154e20b36347f087216"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_NO_SUPPORT_ERROR</span></a> <a class="reference internal" href="../general/parameter.html#class_m_mind_1_1_eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> holdTimeMs is not supported.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a4859108f8d287e65a4d73a4a563d03f1"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Parse response error.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ae4b42c37d8482274ee235adb31a228b2"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_REPLY_WITH_ERROR</span></a> There are errors in the reply.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a> Laser profiler disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Profiler.GetAcquisitionStatus">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_1af21f74e9c9bc3e27c796b881723b53e7"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetAcquisitionStatus</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="#enum-MMind.Eye.AcquisitionStatus" title="C# enum: MMind.Eye.AcquisitionStatus"><span class="pre">AcquisitionStatus</span></a> <em><span class="pre">status</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Profiler.GetAcquisitionStatus" title="Link to this definition"></a></dt>
+<dd><p>Gets the acquisition status. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param status<span class="colon">:</span></dt>
+<dd class="field-odd"><p>See <a class="reference internal" href="#namespace_m_mind_1_1_eye_1a1ac5606a31d3eebbc9fd609b59940269"><span class="std std-ref">MMind.Eye.AcquisitionStatus</span></a> for details.</p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a> Invalid laser profiler handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a4859108f8d287e65a4d73a4a563d03f1"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Parse response error.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ae4b42c37d8482274ee235adb31a228b2"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_REPLY_WITH_ERROR</span></a> There are errors in the reply.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a> Laser profiler disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Profiler.DiscoverProfilers">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_1abedbc3d5f3d2a81d7b7c44be5dec3346"></span><a class="reference external" href="https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.List-1" title="C# type: msdn ~&gt; System.Collections.Generic.List"><span class="pre">List</span></a><span class="pre">&lt;</span><a class="reference internal" href="profiler_info.html#class-MMind.Eye.ProfilerInfo" title="C# class: MMind.Eye.ProfilerInfo"><span class="pre">ProfilerInfo</span></a><span class="pre">&gt;</span> <span class="sig-name descname"><span class="pre">DiscoverProfilers</span></span> <span class="sig-paren">(</span><span class="pre">uint</span> <em><span class="pre">timeoutMs</span></em><em> <span class="pre">=</span> <span class="pre">5000</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Profiler.DiscoverProfilers" title="Link to this definition"></a></dt>
+<dd><p>Discovers all available laser profilers and returns the list of information of all available laser profilers. If a laser profiler is not successfully discovered, please check the network connection and indicator lights on the laser profiler. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param timeoutMs<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The timeout period (in ms) for discovering laser profilers. If no laser profilers are discovered after the timeout period has passed, this method returns an empty list.</p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p>The list of information of all available laser profilers.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="3D Laser Profiler" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="virtual_profiler.html" class="btn btn-neutral float-right" title="Virtual Profiler" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

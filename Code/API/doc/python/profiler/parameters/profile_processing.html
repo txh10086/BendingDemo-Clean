@@ -1,0 +1,729 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile Processing Parameters &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/favicon.ico"/>
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Shared Contents" href="../../general/index.html" />
+    <link rel="prev" title="Profile Extraction Parameters" href="profile_extraction.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../cpp/index.html">C++ Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../csharp/index.html">C# Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">Python Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../area_scan_3d_camera/index.html">Industrial 3D Camera</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">3D Laser Profiler</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../profiler.html">Profiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../virtual_profiler.html">Virtual Profiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../profiler_event.html">Profiler Event</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../profiler_info.html">Profiler Info</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../profile_data.html">Profile Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../point_cloud_transformation.html">PointCloudTransformation</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="index.html">3D Laser Profiler Parameters</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="scan_parameters/index.html">Scan Parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="raw_image_parameters/index.html">Raw Image Parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="profile_extraction.html">Profile Extraction Parameters</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Profile Processing Parameters</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#init__"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#thisown"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#name"><code class="docutils literal notranslate"><span class="pre">name</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#description"><code class="docutils literal notranslate"><span class="pre">description</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#type"><code class="docutils literal notranslate"><span class="pre">type</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#Value__None"><code class="docutils literal notranslate"><span class="pre">Value__None</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#Value_Mean"><code class="docutils literal notranslate"><span class="pre">Value_Mean</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#Value_Median"><code class="docutils literal notranslate"><span class="pre">Value_Median</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id4"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id0"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id1"><code class="docutils literal notranslate"><span class="pre">name</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id2"><code class="docutils literal notranslate"><span class="pre">description</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id3"><code class="docutils literal notranslate"><span class="pre">type</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#Value_WindowSize_2"><code class="docutils literal notranslate"><span class="pre">Value_WindowSize_2</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#Value_WindowSize_4"><code class="docutils literal notranslate"><span class="pre">Value_WindowSize_4</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#Value_WindowSize_8"><code class="docutils literal notranslate"><span class="pre">Value_WindowSize_8</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#Value_WindowSize_16"><code class="docutils literal notranslate"><span class="pre">Value_WindowSize_16</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#Value_WindowSize_32"><code class="docutils literal notranslate"><span class="pre">Value_WindowSize_32</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id9"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id5"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id6"><code class="docutils literal notranslate"><span class="pre">name</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id7"><code class="docutils literal notranslate"><span class="pre">description</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id8"><code class="docutils literal notranslate"><span class="pre">type</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#Value_WindowSize_3"><code class="docutils literal notranslate"><span class="pre">Value_WindowSize_3</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#Value_WindowSize_5"><code class="docutils literal notranslate"><span class="pre">Value_WindowSize_5</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#Value_WindowSize_7"><code class="docutils literal notranslate"><span class="pre">Value_WindowSize_7</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#Value_WindowSize_9"><code class="docutils literal notranslate"><span class="pre">Value_WindowSize_9</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id14"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id10"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id11"><code class="docutils literal notranslate"><span class="pre">name</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id12"><code class="docutils literal notranslate"><span class="pre">description</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id13"><code class="docutils literal notranslate"><span class="pre">type</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id19"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id15"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id16"><code class="docutils literal notranslate"><span class="pre">name</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id17"><code class="docutils literal notranslate"><span class="pre">description</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id18"><code class="docutils literal notranslate"><span class="pre">type</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id24"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id20"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id21"><code class="docutils literal notranslate"><span class="pre">name</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id22"><code class="docutils literal notranslate"><span class="pre">description</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id23"><code class="docutils literal notranslate"><span class="pre">type</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id29"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id25"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id26"><code class="docutils literal notranslate"><span class="pre">name</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id27"><code class="docutils literal notranslate"><span class="pre">description</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id28"><code class="docutils literal notranslate"><span class="pre">type</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id34"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id30"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id31"><code class="docutils literal notranslate"><span class="pre">name</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id32"><code class="docutils literal notranslate"><span class="pre">description</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id33"><code class="docutils literal notranslate"><span class="pre">type</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id39"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id35"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id36"><code class="docutils literal notranslate"><span class="pre">name</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id37"><code class="docutils literal notranslate"><span class="pre">description</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id38"><code class="docutils literal notranslate"><span class="pre">type</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id44"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id40"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id41"><code class="docutils literal notranslate"><span class="pre">name</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id42"><code class="docutils literal notranslate"><span class="pre">description</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id43"><code class="docutils literal notranslate"><span class="pre">type</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#Value_Low"><code class="docutils literal notranslate"><span class="pre">Value_Low</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#Value_Medium"><code class="docutils literal notranslate"><span class="pre">Value_Medium</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#Value_High"><code class="docutils literal notranslate"><span class="pre">Value_High</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../samples/README.html">Mech-Eye API Python Samples</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Python Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">3D Laser Profiler</a></li>
+          <li class="breadcrumb-item"><a href="index.html">3D Laser Profiler Parameters</a></li>
+      <li class="breadcrumb-item active">Profile Processing Parameters</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="profile-processing-parameters">
+<h1>Profile Processing Parameters<a class="headerlink" href="#profile-processing-parameters" title="Link to this heading"></a></h1>
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="target" id="classmecheye_1_1profiler_1_1_filter"></span><span class="sig-name descname"><span class="pre">mecheye.profiler.Filter</span> <span class="pre">:</span> <span class="pre">public</span> <span class="pre">object</span></span></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Proxy</span> <span class="n">of</span> <span class="n">C</span><span class="o">++</span> <span class="n">mmind</span><span class="p">::</span><span class="n">eye</span><span class="p">::</span><span class="n">profile_processing</span><span class="p">::</span><span class="n">Filter</span> <span class="n">class</span><span class="o">.</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="init__">
+<span class="target" id="classmecheye_1_1profiler_1_1_filter_1ac11c332ab1e0e81f8cb116de393ae2ff"></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#init__" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="fm">__init__</span><span class="p">(</span><span class="n">Filter</span> <span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Filter</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="thisown">
+<span class="target" id="classmecheye_1_1profiler_1_1_filter_1afe7347291f374827c5eab093fdcfb4cf"></span><span class="sig-name descname"><span class="pre">thisown</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(lambda</span> <span class="pre">x:</span> <span class="pre">x.this.own(),</span> <span class="pre">lambda</span> <span class="pre">x,</span> <span class="pre">v:</span> <span class="pre">x.this.own(v),</span> <span class="pre">doc=&quot;The</span> <span class="pre">membership</span> <span class="pre">flag&quot;)</span></em><a class="headerlink" href="#thisown" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="name">
+<span class="target" id="classmecheye_1_1profiler_1_1_filter_1ade54cc1c67c998ba53d212302841958e"></span><span class="sig-name descname"><span class="pre">name</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.Filter_name</span></em><a class="headerlink" href="#name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="description">
+<span class="target" id="classmecheye_1_1profiler_1_1_filter_1aa85255b723766b71a5fda083485e3bb8"></span><span class="sig-name descname"><span class="pre">description</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.Filter_description</span></em><a class="headerlink" href="#description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="type">
+<span class="target" id="classmecheye_1_1profiler_1_1_filter_1a7eff8eca9d255a38a7f567d662a920f3"></span><span class="sig-name descname"><span class="pre">type</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.Filter_type</span></em><a class="headerlink" href="#type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Value__None">
+<span class="target" id="classmecheye_1_1profiler_1_1_filter_1a890320408e5d1c0a4a961c187aaf055e"></span><span class="sig-name descname"><span class="pre">Value__None</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.Filter_Value__None</span></em><a class="headerlink" href="#Value__None" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Value_Mean">
+<span class="target" id="classmecheye_1_1profiler_1_1_filter_1a920e065b8cbeca388c0e5d640a33a866"></span><span class="sig-name descname"><span class="pre">Value_Mean</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.Filter_Value_Mean</span></em><a class="headerlink" href="#Value_Mean" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Value_Median">
+<span class="target" id="classmecheye_1_1profiler_1_1_filter_1ad5b210aec1439a50123775e71ebecc58"></span><span class="sig-name descname"><span class="pre">Value_Median</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.Filter_Value_Median</span></em><a class="headerlink" href="#Value_Median" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="target" id="classmecheye_1_1profiler_1_1_mean_filter_window_size"></span><span class="sig-name descname"><span class="pre">mecheye.profiler.MeanFilterWindowSize</span> <span class="pre">:</span> <span class="pre">public</span> <span class="pre">object</span></span></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Proxy</span> <span class="n">of</span> <span class="n">C</span><span class="o">++</span> <span class="n">mmind</span><span class="p">::</span><span class="n">eye</span><span class="p">::</span><span class="n">profile_processing</span><span class="p">::</span><span class="n">MeanFilterWindowSize</span> <span class="n">class</span><span class="o">.</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="id4">
+<span class="target" id="classmecheye_1_1profiler_1_1_mean_filter_window_size_1a781eb8f831496f2fa91419c74a23428c"></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id4" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="fm">__init__</span><span class="p">(</span><span class="n">MeanFilterWindowSize</span> <span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MeanFilterWindowSize</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="id0">
+<span class="target" id="classmecheye_1_1profiler_1_1_mean_filter_window_size_1a611d67dabefaea56e78d0d10a1fea95e"></span><span class="sig-name descname"><span class="pre">thisown</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(lambda</span> <span class="pre">x:</span> <span class="pre">x.this.own(),</span> <span class="pre">lambda</span> <span class="pre">x,</span> <span class="pre">v:</span> <span class="pre">x.this.own(v),</span> <span class="pre">doc=&quot;The</span> <span class="pre">membership</span> <span class="pre">flag&quot;)</span></em><a class="headerlink" href="#id0" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id1">
+<span class="target" id="classmecheye_1_1profiler_1_1_mean_filter_window_size_1a4efaa97afd9b60a8b2aea9b8894daa09"></span><span class="sig-name descname"><span class="pre">name</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.MeanFilterWindowSize_name</span></em><a class="headerlink" href="#id1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id2">
+<span class="target" id="classmecheye_1_1profiler_1_1_mean_filter_window_size_1a82ce144280b8f7d6a3f9272ed00d2526"></span><span class="sig-name descname"><span class="pre">description</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.MeanFilterWindowSize_description</span></em><a class="headerlink" href="#id2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id3">
+<span class="target" id="classmecheye_1_1profiler_1_1_mean_filter_window_size_1a0b84369175b1ad5354b5e246a722135d"></span><span class="sig-name descname"><span class="pre">type</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.MeanFilterWindowSize_type</span></em><a class="headerlink" href="#id3" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Value_WindowSize_2">
+<span class="target" id="classmecheye_1_1profiler_1_1_mean_filter_window_size_1a5a0c57174481ebeb21832e4addc270a4"></span><span class="sig-name descname"><span class="pre">Value_WindowSize_2</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.MeanFilterWindowSize_Value_WindowSize_2</span></em><a class="headerlink" href="#Value_WindowSize_2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Value_WindowSize_4">
+<span class="target" id="classmecheye_1_1profiler_1_1_mean_filter_window_size_1a74e93865d203e5cd6f088075f6c70970"></span><span class="sig-name descname"><span class="pre">Value_WindowSize_4</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.MeanFilterWindowSize_Value_WindowSize_4</span></em><a class="headerlink" href="#Value_WindowSize_4" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Value_WindowSize_8">
+<span class="target" id="classmecheye_1_1profiler_1_1_mean_filter_window_size_1a2b8aa1f8f0cbae04fe2412c8443c120e"></span><span class="sig-name descname"><span class="pre">Value_WindowSize_8</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.MeanFilterWindowSize_Value_WindowSize_8</span></em><a class="headerlink" href="#Value_WindowSize_8" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Value_WindowSize_16">
+<span class="target" id="classmecheye_1_1profiler_1_1_mean_filter_window_size_1a2c0498b0eb4f7cb721f485621470d327"></span><span class="sig-name descname"><span class="pre">Value_WindowSize_16</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.MeanFilterWindowSize_Value_WindowSize_16</span></em><a class="headerlink" href="#Value_WindowSize_16" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Value_WindowSize_32">
+<span class="target" id="classmecheye_1_1profiler_1_1_mean_filter_window_size_1a6ece8b904b796c61c827f03a1ab0b8cd"></span><span class="sig-name descname"><span class="pre">Value_WindowSize_32</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.MeanFilterWindowSize_Value_WindowSize_32</span></em><a class="headerlink" href="#Value_WindowSize_32" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="target" id="classmecheye_1_1profiler_1_1_median_filter_window_size"></span><span class="sig-name descname"><span class="pre">mecheye.profiler.MedianFilterWindowSize</span> <span class="pre">:</span> <span class="pre">public</span> <span class="pre">object</span></span></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Proxy</span> <span class="n">of</span> <span class="n">C</span><span class="o">++</span> <span class="n">mmind</span><span class="p">::</span><span class="n">eye</span><span class="p">::</span><span class="n">profile_processing</span><span class="p">::</span><span class="n">MedianFilterWindowSize</span> <span class="n">class</span><span class="o">.</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="id9">
+<span class="target" id="classmecheye_1_1profiler_1_1_median_filter_window_size_1a9814a714510b5d16eccacb9b8d4c88bc"></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id9" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="fm">__init__</span><span class="p">(</span><span class="n">MedianFilterWindowSize</span> <span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MedianFilterWindowSize</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="id5">
+<span class="target" id="classmecheye_1_1profiler_1_1_median_filter_window_size_1aca1ea81f169a27662081ffef7a47b07b"></span><span class="sig-name descname"><span class="pre">thisown</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(lambda</span> <span class="pre">x:</span> <span class="pre">x.this.own(),</span> <span class="pre">lambda</span> <span class="pre">x,</span> <span class="pre">v:</span> <span class="pre">x.this.own(v),</span> <span class="pre">doc=&quot;The</span> <span class="pre">membership</span> <span class="pre">flag&quot;)</span></em><a class="headerlink" href="#id5" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id6">
+<span class="target" id="classmecheye_1_1profiler_1_1_median_filter_window_size_1a1e247ed6ac6006462f195f5194f99743"></span><span class="sig-name descname"><span class="pre">name</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.MedianFilterWindowSize_name</span></em><a class="headerlink" href="#id6" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id7">
+<span class="target" id="classmecheye_1_1profiler_1_1_median_filter_window_size_1a2f3a6167fe17d17c9c71ab2de4574715"></span><span class="sig-name descname"><span class="pre">description</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.MedianFilterWindowSize_description</span></em><a class="headerlink" href="#id7" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id8">
+<span class="target" id="classmecheye_1_1profiler_1_1_median_filter_window_size_1a0c8577d354ef57853adc39e8c82a7fb2"></span><span class="sig-name descname"><span class="pre">type</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.MedianFilterWindowSize_type</span></em><a class="headerlink" href="#id8" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Value_WindowSize_3">
+<span class="target" id="classmecheye_1_1profiler_1_1_median_filter_window_size_1ae3bfe1416a867df1aea67fb28d4ed000"></span><span class="sig-name descname"><span class="pre">Value_WindowSize_3</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.MedianFilterWindowSize_Value_WindowSize_3</span></em><a class="headerlink" href="#Value_WindowSize_3" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Value_WindowSize_5">
+<span class="target" id="classmecheye_1_1profiler_1_1_median_filter_window_size_1ae47894ae980d65a76f9bede8d91a3e99"></span><span class="sig-name descname"><span class="pre">Value_WindowSize_5</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.MedianFilterWindowSize_Value_WindowSize_5</span></em><a class="headerlink" href="#Value_WindowSize_5" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Value_WindowSize_7">
+<span class="target" id="classmecheye_1_1profiler_1_1_median_filter_window_size_1af92f2c91e119a8a60232a74c31288a91"></span><span class="sig-name descname"><span class="pre">Value_WindowSize_7</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.MedianFilterWindowSize_Value_WindowSize_7</span></em><a class="headerlink" href="#Value_WindowSize_7" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Value_WindowSize_9">
+<span class="target" id="classmecheye_1_1profiler_1_1_median_filter_window_size_1ae91175e0918724b2faa5cd2d833843ce"></span><span class="sig-name descname"><span class="pre">Value_WindowSize_9</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.MedianFilterWindowSize_Value_WindowSize_9</span></em><a class="headerlink" href="#Value_WindowSize_9" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="target" id="classmecheye_1_1profiler_1_1_gap_filling"></span><span class="sig-name descname"><span class="pre">mecheye.profiler.GapFilling</span> <span class="pre">:</span> <span class="pre">public</span> <span class="pre">object</span></span></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Proxy</span> <span class="n">of</span> <span class="n">C</span><span class="o">++</span> <span class="n">mmind</span><span class="p">::</span><span class="n">eye</span><span class="p">::</span><span class="n">profile_processing</span><span class="p">::</span><span class="n">GapFilling</span> <span class="n">class</span><span class="o">.</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="id14">
+<span class="target" id="classmecheye_1_1profiler_1_1_gap_filling_1ae9d88ff7e96899ecd99b0e923e2e0e60"></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id14" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="fm">__init__</span><span class="p">(</span><span class="n">GapFilling</span> <span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">GapFilling</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="id10">
+<span class="target" id="classmecheye_1_1profiler_1_1_gap_filling_1a605f25bd7dc6a85fe863c38f1f65c29f"></span><span class="sig-name descname"><span class="pre">thisown</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(lambda</span> <span class="pre">x:</span> <span class="pre">x.this.own(),</span> <span class="pre">lambda</span> <span class="pre">x,</span> <span class="pre">v:</span> <span class="pre">x.this.own(v),</span> <span class="pre">doc=&quot;The</span> <span class="pre">membership</span> <span class="pre">flag&quot;)</span></em><a class="headerlink" href="#id10" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id11">
+<span class="target" id="classmecheye_1_1profiler_1_1_gap_filling_1ad6c267466988a1859df197083d8a48af"></span><span class="sig-name descname"><span class="pre">name</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.GapFilling_name</span></em><a class="headerlink" href="#id11" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id12">
+<span class="target" id="classmecheye_1_1profiler_1_1_gap_filling_1accd862e4a25bca0c8b33ce1beab6e943"></span><span class="sig-name descname"><span class="pre">description</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.GapFilling_description</span></em><a class="headerlink" href="#id12" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id13">
+<span class="target" id="classmecheye_1_1profiler_1_1_gap_filling_1a0d65a90705619d4b1e01a157b31282f2"></span><span class="sig-name descname"><span class="pre">type</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.GapFilling_type</span></em><a class="headerlink" href="#id13" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="target" id="classmecheye_1_1profiler_1_1_gap_filling_edge_preservation"></span><span class="sig-name descname"><span class="pre">mecheye.profiler.GapFillingEdgePreservation</span> <span class="pre">:</span> <span class="pre">public</span> <span class="pre">object</span></span></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Proxy</span> <span class="n">of</span> <span class="n">C</span><span class="o">++</span> <span class="n">mmind</span><span class="p">::</span><span class="n">eye</span><span class="p">::</span><span class="n">profile_processing</span><span class="p">::</span><span class="n">GapFillingEdgePreservation</span> <span class="n">class</span><span class="o">.</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="id19">
+<span class="target" id="classmecheye_1_1profiler_1_1_gap_filling_edge_preservation_1a46ea3b831adca4dc874dad52ece524a5"></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id19" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="fm">__init__</span><span class="p">(</span><span class="n">GapFillingEdgePreservation</span> <span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">GapFillingEdgePreservation</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="id15">
+<span class="target" id="classmecheye_1_1profiler_1_1_gap_filling_edge_preservation_1aaad1b9460a2bd150c3c6a537dfe1db40"></span><span class="sig-name descname"><span class="pre">thisown</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(lambda</span> <span class="pre">x:</span> <span class="pre">x.this.own(),</span> <span class="pre">lambda</span> <span class="pre">x,</span> <span class="pre">v:</span> <span class="pre">x.this.own(v),</span> <span class="pre">doc=&quot;The</span> <span class="pre">membership</span> <span class="pre">flag&quot;)</span></em><a class="headerlink" href="#id15" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id16">
+<span class="target" id="classmecheye_1_1profiler_1_1_gap_filling_edge_preservation_1acaddca80e3dadd5252180d63e72c99d5"></span><span class="sig-name descname"><span class="pre">name</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.GapFillingEdgePreservation_name</span></em><a class="headerlink" href="#id16" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id17">
+<span class="target" id="classmecheye_1_1profiler_1_1_gap_filling_edge_preservation_1a697b7614f1f6c47492b72538c301e815"></span><span class="sig-name descname"><span class="pre">description</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.GapFillingEdgePreservation_description</span></em><a class="headerlink" href="#id17" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id18">
+<span class="target" id="classmecheye_1_1profiler_1_1_gap_filling_edge_preservation_1a131b7672ffd072e33b118ef23085b3d2"></span><span class="sig-name descname"><span class="pre">type</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.GapFillingEdgePreservation_type</span></em><a class="headerlink" href="#id18" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="target" id="classmecheye_1_1profiler_1_1_enable_z_axis_alignment"></span><span class="sig-name descname"><span class="pre">mecheye.profiler.EnableZAxisAlignment</span> <span class="pre">:</span> <span class="pre">public</span> <span class="pre">object</span></span></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Proxy</span> <span class="n">of</span> <span class="n">C</span><span class="o">++</span> <span class="n">mmind</span><span class="p">::</span><span class="n">eye</span><span class="p">::</span><span class="n">profile_alignment</span><span class="p">::</span><span class="n">EnableZAxisAlignment</span> <span class="n">class</span><span class="o">.</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="id24">
+<span class="target" id="classmecheye_1_1profiler_1_1_enable_z_axis_alignment_1a38ba0cfaf039cd6364d506fca63033f2"></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id24" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="fm">__init__</span><span class="p">(</span><span class="n">EnableZAxisAlignment</span> <span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">EnableZAxisAlignment</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="id20">
+<span class="target" id="classmecheye_1_1profiler_1_1_enable_z_axis_alignment_1a31ecabef76be68ec3cab57e8f5193d13"></span><span class="sig-name descname"><span class="pre">thisown</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(lambda</span> <span class="pre">x:</span> <span class="pre">x.this.own(),</span> <span class="pre">lambda</span> <span class="pre">x,</span> <span class="pre">v:</span> <span class="pre">x.this.own(v),</span> <span class="pre">doc=&quot;The</span> <span class="pre">membership</span> <span class="pre">flag&quot;)</span></em><a class="headerlink" href="#id20" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id21">
+<span class="target" id="classmecheye_1_1profiler_1_1_enable_z_axis_alignment_1a34a9aabafe5d14dd02508a0a37a30550"></span><span class="sig-name descname"><span class="pre">name</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.EnableZAxisAlignment_name</span></em><a class="headerlink" href="#id21" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id22">
+<span class="target" id="classmecheye_1_1profiler_1_1_enable_z_axis_alignment_1ab30c35dcf09d8f02e57dd46c9105afc0"></span><span class="sig-name descname"><span class="pre">description</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.EnableZAxisAlignment_description</span></em><a class="headerlink" href="#id22" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id23">
+<span class="target" id="classmecheye_1_1profiler_1_1_enable_z_axis_alignment_1a8417a6d52d1d6f2e9ea08db21e9cc165"></span><span class="sig-name descname"><span class="pre">type</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.EnableZAxisAlignment_type</span></em><a class="headerlink" href="#id23" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="target" id="classmecheye_1_1profiler_1_1_enable_x_axis_alignment"></span><span class="sig-name descname"><span class="pre">mecheye.profiler.EnableXAxisAlignment</span> <span class="pre">:</span> <span class="pre">public</span> <span class="pre">object</span></span></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Proxy</span> <span class="n">of</span> <span class="n">C</span><span class="o">++</span> <span class="n">mmind</span><span class="p">::</span><span class="n">eye</span><span class="p">::</span><span class="n">profile_alignment</span><span class="p">::</span><span class="n">EnableXAxisAlignment</span> <span class="n">class</span><span class="o">.</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="id29">
+<span class="target" id="classmecheye_1_1profiler_1_1_enable_x_axis_alignment_1a6cc6128e839648f249a9e0bc055487ec"></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id29" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="fm">__init__</span><span class="p">(</span><span class="n">EnableXAxisAlignment</span> <span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">EnableXAxisAlignment</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="id25">
+<span class="target" id="classmecheye_1_1profiler_1_1_enable_x_axis_alignment_1ab1cde72f1676ca896d8d8b08082649dd"></span><span class="sig-name descname"><span class="pre">thisown</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(lambda</span> <span class="pre">x:</span> <span class="pre">x.this.own(),</span> <span class="pre">lambda</span> <span class="pre">x,</span> <span class="pre">v:</span> <span class="pre">x.this.own(v),</span> <span class="pre">doc=&quot;The</span> <span class="pre">membership</span> <span class="pre">flag&quot;)</span></em><a class="headerlink" href="#id25" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id26">
+<span class="target" id="classmecheye_1_1profiler_1_1_enable_x_axis_alignment_1a3b9a7fd9a9d910103723e6f35ace6abe"></span><span class="sig-name descname"><span class="pre">name</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.EnableXAxisAlignment_name</span></em><a class="headerlink" href="#id26" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id27">
+<span class="target" id="classmecheye_1_1profiler_1_1_enable_x_axis_alignment_1a33800d53f14501d30e6fc5a322aeddea"></span><span class="sig-name descname"><span class="pre">description</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.EnableXAxisAlignment_description</span></em><a class="headerlink" href="#id27" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id28">
+<span class="target" id="classmecheye_1_1profiler_1_1_enable_x_axis_alignment_1a4acaf0ca34a055214b32a5b9fb6fe868"></span><span class="sig-name descname"><span class="pre">type</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.EnableXAxisAlignment_type</span></em><a class="headerlink" href="#id28" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="target" id="classmecheye_1_1profiler_1_1_enable_blind_spot_filtering"></span><span class="sig-name descname"><span class="pre">mecheye.profiler.EnableBlindSpotFiltering</span> <span class="pre">:</span> <span class="pre">public</span> <span class="pre">object</span></span></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Proxy</span> <span class="n">of</span> <span class="n">C</span><span class="o">++</span> <span class="n">mmind</span><span class="p">::</span><span class="n">eye</span><span class="p">::</span><span class="n">filters</span><span class="p">::</span><span class="n">EnableBlindSpotFiltering</span> <span class="n">class</span><span class="o">.</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="id34">
+<span class="target" id="classmecheye_1_1profiler_1_1_enable_blind_spot_filtering_1a212eb1bec961a57ab04444dad6dabb40"></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id34" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="fm">__init__</span><span class="p">(</span><span class="n">EnableBlindSpotFiltering</span> <span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">EnableBlindSpotFiltering</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="id30">
+<span class="target" id="classmecheye_1_1profiler_1_1_enable_blind_spot_filtering_1a180121e22e765338b1c273ae5f1dbaca"></span><span class="sig-name descname"><span class="pre">thisown</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(lambda</span> <span class="pre">x:</span> <span class="pre">x.this.own(),</span> <span class="pre">lambda</span> <span class="pre">x,</span> <span class="pre">v:</span> <span class="pre">x.this.own(v),</span> <span class="pre">doc=&quot;The</span> <span class="pre">membership</span> <span class="pre">flag&quot;)</span></em><a class="headerlink" href="#id30" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id31">
+<span class="target" id="classmecheye_1_1profiler_1_1_enable_blind_spot_filtering_1ac5b739b50a461cb0857606f0754c8813"></span><span class="sig-name descname"><span class="pre">name</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.EnableBlindSpotFiltering_name</span></em><a class="headerlink" href="#id31" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id32">
+<span class="target" id="classmecheye_1_1profiler_1_1_enable_blind_spot_filtering_1ad861f9ebc2470af1dfc148716a4846a8"></span><span class="sig-name descname"><span class="pre">description</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.EnableBlindSpotFiltering_description</span></em><a class="headerlink" href="#id32" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id33">
+<span class="target" id="classmecheye_1_1profiler_1_1_enable_blind_spot_filtering_1af4d236a8df10935cfec4af333b7d110b"></span><span class="sig-name descname"><span class="pre">type</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.EnableBlindSpotFiltering_type</span></em><a class="headerlink" href="#id33" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="target" id="classmecheye_1_1profiler_1_1_enable_noise_removal"></span><span class="sig-name descname"><span class="pre">mecheye.profiler.EnableNoiseRemoval</span> <span class="pre">:</span> <span class="pre">public</span> <span class="pre">object</span></span></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Proxy</span> <span class="n">of</span> <span class="n">C</span><span class="o">++</span> <span class="n">mmind</span><span class="p">::</span><span class="n">eye</span><span class="p">::</span><span class="n">filters</span><span class="p">::</span><span class="n">EnableNoiseRemoval</span> <span class="n">class</span><span class="o">.</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="id39">
+<span class="target" id="classmecheye_1_1profiler_1_1_enable_noise_removal_1a28b2a3802f7a3725ced155d759ee7c1f"></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id39" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="fm">__init__</span><span class="p">(</span><span class="n">EnableNoiseRemoval</span> <span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">EnableNoiseRemoval</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="id35">
+<span class="target" id="classmecheye_1_1profiler_1_1_enable_noise_removal_1a46b9645afb0873aabd7d6745a8653ae9"></span><span class="sig-name descname"><span class="pre">thisown</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(lambda</span> <span class="pre">x:</span> <span class="pre">x.this.own(),</span> <span class="pre">lambda</span> <span class="pre">x,</span> <span class="pre">v:</span> <span class="pre">x.this.own(v),</span> <span class="pre">doc=&quot;The</span> <span class="pre">membership</span> <span class="pre">flag&quot;)</span></em><a class="headerlink" href="#id35" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id36">
+<span class="target" id="classmecheye_1_1profiler_1_1_enable_noise_removal_1a0a418503d27d3261cdd7b9ad90fd66ed"></span><span class="sig-name descname"><span class="pre">name</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.EnableNoiseRemoval_name</span></em><a class="headerlink" href="#id36" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id37">
+<span class="target" id="classmecheye_1_1profiler_1_1_enable_noise_removal_1ad5bc4e0000ac3bb5c62e03d3c76ecea2"></span><span class="sig-name descname"><span class="pre">description</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.EnableNoiseRemoval_description</span></em><a class="headerlink" href="#id37" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id38">
+<span class="target" id="classmecheye_1_1profiler_1_1_enable_noise_removal_1a47b1b293e6885386af629627145acd8c"></span><span class="sig-name descname"><span class="pre">type</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.EnableNoiseRemoval_type</span></em><a class="headerlink" href="#id38" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="target" id="classmecheye_1_1profiler_1_1_noise_removal_intensity"></span><span class="sig-name descname"><span class="pre">mecheye.profiler.NoiseRemovalIntensity</span> <span class="pre">:</span> <span class="pre">public</span> <span class="pre">object</span></span></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Proxy</span> <span class="n">of</span> <span class="n">C</span><span class="o">++</span> <span class="n">mmind</span><span class="p">::</span><span class="n">eye</span><span class="p">::</span><span class="n">filters</span><span class="p">::</span><span class="n">NoiseRemovalIntensity</span> <span class="n">class</span><span class="o">.</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="id44">
+<span class="target" id="classmecheye_1_1profiler_1_1_noise_removal_intensity_1a9035e0a79964b7e4ef942277afcdab9d"></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id44" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="fm">__init__</span><span class="p">(</span><span class="n">NoiseRemovalIntensity</span> <span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">NoiseRemovalIntensity</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="id40">
+<span class="target" id="classmecheye_1_1profiler_1_1_noise_removal_intensity_1a60cd2dd1ceab9888e4f5fa0caefb6b48"></span><span class="sig-name descname"><span class="pre">thisown</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(lambda</span> <span class="pre">x:</span> <span class="pre">x.this.own(),</span> <span class="pre">lambda</span> <span class="pre">x,</span> <span class="pre">v:</span> <span class="pre">x.this.own(v),</span> <span class="pre">doc=&quot;The</span> <span class="pre">membership</span> <span class="pre">flag&quot;)</span></em><a class="headerlink" href="#id40" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id41">
+<span class="target" id="classmecheye_1_1profiler_1_1_noise_removal_intensity_1aee1f5ae01d626b8bc79202435c9d1495"></span><span class="sig-name descname"><span class="pre">name</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.NoiseRemovalIntensity_name</span></em><a class="headerlink" href="#id41" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id42">
+<span class="target" id="classmecheye_1_1profiler_1_1_noise_removal_intensity_1a464cfd737917de775c629de232160a80"></span><span class="sig-name descname"><span class="pre">description</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.NoiseRemovalIntensity_description</span></em><a class="headerlink" href="#id42" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id43">
+<span class="target" id="classmecheye_1_1profiler_1_1_noise_removal_intensity_1ad46400363070f046c5743984256ccf98"></span><span class="sig-name descname"><span class="pre">type</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.NoiseRemovalIntensity_type</span></em><a class="headerlink" href="#id43" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Value_Low">
+<span class="target" id="classmecheye_1_1profiler_1_1_noise_removal_intensity_1a802b845515e4cefe74de8231844ab58b"></span><span class="sig-name descname"><span class="pre">Value_Low</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.NoiseRemovalIntensity_Value_Low</span></em><a class="headerlink" href="#Value_Low" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Value_Medium">
+<span class="target" id="classmecheye_1_1profiler_1_1_noise_removal_intensity_1a4d14daedd91c0aaa90e27ca71e0fa8de"></span><span class="sig-name descname"><span class="pre">Value_Medium</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.NoiseRemovalIntensity_Value_Medium</span></em><a class="headerlink" href="#Value_Medium" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Value_High">
+<span class="target" id="classmecheye_1_1profiler_1_1_noise_removal_intensity_1a439d17ba656c6c51f94ea8237f575d3a"></span><span class="sig-name descname"><span class="pre">Value_High</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.NoiseRemovalIntensity_Value_High</span></em><a class="headerlink" href="#Value_High" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="profile_extraction.html" class="btn btn-neutral float-left" title="Profile Extraction Parameters" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../../general/index.html" class="btn btn-neutral float-right" title="Shared Contents" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

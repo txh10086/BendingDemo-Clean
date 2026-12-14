@@ -1,0 +1,310 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Batch Array &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="PointCloudTransformation" href="point_cloud_transformation.html" />
+    <link rel="prev" title="Profile Data" href="profile_data.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">C++ Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../area_scan_3d_camera/index.html">Industrial 3D Camera</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">3D Laser Profiler</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="profiler.html">Profiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="virtual_profiler.html">Virtual Profiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="profiler_event.html">Profiler Event</a></li>
+<li class="toctree-l3"><a class="reference internal" href="profiler_info.html">Profiler Info</a></li>
+<li class="toctree-l3"><a class="reference internal" href="profile_data.html">Profile Data</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Batch Array</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4I0EN5mmind3eye10BatchArrayE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::BatchArray</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye10BatchArray10BatchArrayE6size_t"><code class="docutils literal notranslate"><span class="pre">BatchArray()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye10BatchArrayD0Ev"><code class="docutils literal notranslate"><span class="pre">~BatchArray()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye10BatchArray5widthEv"><code class="docutils literal notranslate"><span class="pre">width()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye10BatchArray6heightEv"><code class="docutils literal notranslate"><span class="pre">height()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye10BatchArray9setHeightE6size_t"><code class="docutils literal notranslate"><span class="pre">setHeight()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye10BatchArray8capacityEv"><code class="docutils literal notranslate"><span class="pre">capacity()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye10BatchArray7isEmptyEv"><code class="docutils literal notranslate"><span class="pre">isEmpty()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye10BatchArray7reserveE6size_t"><code class="docutils literal notranslate"><span class="pre">reserve()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye10BatchArray6appendERK10BatchArray"><code class="docutils literal notranslate"><span class="pre">append()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye10BatchArray4dataEv"><code class="docutils literal notranslate"><span class="pre">data()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye10BatchArray4dataEv"><code class="docutils literal notranslate"><span class="pre">data()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye10BatchArrayixENSt6size_tE"><code class="docutils literal notranslate"><span class="pre">operator[]()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye10BatchArrayixENSt6size_tE"><code class="docutils literal notranslate"><span class="pre">operator[]()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye10BatchArray2atE8uint32_t8uint32_t"><code class="docutils literal notranslate"><span class="pre">at()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye10BatchArray2atE6size_t6size_t"><code class="docutils literal notranslate"><span class="pre">at()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye10BatchArray5cloneEv"><code class="docutils literal notranslate"><span class="pre">clone()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye10BatchArray5clearEv"><code class="docutils literal notranslate"><span class="pre">clear()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye10BatchArray4flipEbb"><code class="docutils literal notranslate"><span class="pre">flip()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="point_cloud_transformation.html">PointCloudTransformation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parameters/index.html">3D Laser Profiler Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/README.html">Mech-Eye API C++ Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../csharp/index.html">C# Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">C++ Documentation</a></li>
+          <li class="breadcrumb-item"><a href="index.html">3D Laser Profiler</a></li>
+      <li class="breadcrumb-item active">Batch Array</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="batch-array">
+<h1>Batch Array<a class="headerlink" href="#batch-array" title="Link to this heading"></a></h1>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4I0EN5mmind3eye10BatchArrayE">
+<span id="_CPPv3I0EN5mmind3eye10BatchArrayE"></span><span id="_CPPv2I0EN5mmind3eye10BatchArrayE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ElementData</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classmmind_1_1eye_1_1_batch_array"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">BatchArray</span></span></span><a class="headerlink" href="#_CPPv4I0EN5mmind3eye10BatchArrayE" title="Link to this definition"></a><br /></dt>
+<dd><p>Represents the data struct of the profile data. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye10BatchArray10BatchArrayE6size_t">
+<span id="_CPPv3N5mmind3eye10BatchArray10BatchArrayE6size_t"></span><span id="_CPPv2N5mmind3eye10BatchArray10BatchArrayE6size_t"></span><span id="mmind::eye::BatchArray::BatchArray__s"></span><span class="target" id="classmmind_1_1eye_1_1_batch_array_1a3759d1337456d055774f163abb7e08ad"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">BatchArray</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">width</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye10BatchArray10BatchArrayE6size_t" title="Link to this definition"></a><br /></dt>
+<dd><p>Describes a constructor. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye10BatchArrayD0Ev">
+<span id="_CPPv3N5mmind3eye10BatchArrayD0Ev"></span><span id="_CPPv2N5mmind3eye10BatchArrayD0Ev"></span><span id="mmind::eye::BatchArray::~BatchArray"></span><span class="target" id="classmmind_1_1eye_1_1_batch_array_1abc4bb53d058efa83c110bed90b47f35b"></span><span class="sig-name descname"><span class="n"><span class="pre">~BatchArray</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">default</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye10BatchArrayD0Ev" title="Link to this definition"></a><br /></dt>
+<dd><p>Describes a destructor. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye10BatchArray5widthEv">
+<span id="_CPPv3NK5mmind3eye10BatchArray5widthEv"></span><span id="_CPPv2NK5mmind3eye10BatchArray5widthEv"></span><span id="mmind::eye::BatchArray::widthC"></span><span class="target" id="classmmind_1_1eye_1_1_batch_array_1a58a9126d568fb643745d50d1f01e2e91"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">width</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye10BatchArray5widthEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the width of the <a class="reference internal" href="#classmmind_1_1eye_1_1_batch_array"><span class="std std-ref">BatchArray</span></a> object. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye10BatchArray6heightEv">
+<span id="_CPPv3NK5mmind3eye10BatchArray6heightEv"></span><span id="_CPPv2NK5mmind3eye10BatchArray6heightEv"></span><span id="mmind::eye::BatchArray::heightC"></span><span class="target" id="classmmind_1_1eye_1_1_batch_array_1a45684ab04b7e4eccbd9460e316b7c15c"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">height</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye10BatchArray6heightEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the height of the <a class="reference internal" href="#classmmind_1_1eye_1_1_batch_array"><span class="std std-ref">BatchArray</span></a> object. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye10BatchArray9setHeightE6size_t">
+<span id="_CPPv3N5mmind3eye10BatchArray9setHeightE6size_t"></span><span id="_CPPv2N5mmind3eye10BatchArray9setHeightE6size_t"></span><span id="mmind::eye::BatchArray::setHeight__s"></span><span class="target" id="classmmind_1_1eye_1_1_batch_array_1acd06dac9e7877942c7d91e48ff0c8926"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setHeight</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">height</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye10BatchArray9setHeightE6size_t" title="Link to this definition"></a><br /></dt>
+<dd><p>Sets the height of the <a class="reference internal" href="#classmmind_1_1eye_1_1_batch_array"><span class="std std-ref">BatchArray</span></a> object. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye10BatchArray8capacityEv">
+<span id="_CPPv3NK5mmind3eye10BatchArray8capacityEv"></span><span id="_CPPv2NK5mmind3eye10BatchArray8capacityEv"></span><span id="mmind::eye::BatchArray::capacityC"></span><span class="target" id="classmmind_1_1eye_1_1_batch_array_1a7c324781ecf6d8dff3f706b684257eba"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">capacity</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye10BatchArray8capacityEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the size of the storage space currently allocated for the <a class="reference internal" href="#classmmind_1_1eye_1_1_batch_array"><span class="std std-ref">BatchArray</span></a> object, expressed in number of lines. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye10BatchArray7isEmptyEv">
+<span id="_CPPv3NK5mmind3eye10BatchArray7isEmptyEv"></span><span id="_CPPv2NK5mmind3eye10BatchArray7isEmptyEv"></span><span id="mmind::eye::BatchArray::isEmptyC"></span><span class="target" id="classmmind_1_1eye_1_1_batch_array_1a4920a9fee7586154a49334c546b6133a"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">isEmpty</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye10BatchArray7isEmptyEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns true if the <a class="reference internal" href="#classmmind_1_1eye_1_1_batch_array"><span class="std std-ref">BatchArray</span></a> object has no elements. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye10BatchArray7reserveE6size_t">
+<span id="_CPPv3N5mmind3eye10BatchArray7reserveE6size_t"></span><span id="_CPPv2N5mmind3eye10BatchArray7reserveE6size_t"></span><span id="mmind::eye::BatchArray::reserve__s"></span><span class="target" id="classmmind_1_1eye_1_1_batch_array_1a7510cabefc1b1eb33dd1719cbf4b305f"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">reserve</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">height</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye10BatchArray7reserveE6size_t" title="Link to this definition"></a><br /></dt>
+<dd><p>Requests for enough capacity of the <a class="reference internal" href="#classmmind_1_1eye_1_1_batch_array"><span class="std std-ref">BatchArray</span></a> object to contain the number of lines corresponding to the height. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye10BatchArray6appendERK10BatchArray">
+<span id="_CPPv3N5mmind3eye10BatchArray6appendERK10BatchArray"></span><span id="_CPPv2N5mmind3eye10BatchArray6appendERK10BatchArray"></span><span id="mmind::eye::BatchArray::append__BatchArrayCR"></span><span class="target" id="classmmind_1_1eye_1_1_batch_array_1a5c06a13f58d14ff3b19e322e2701f4b8"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">append</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0EN5mmind3eye10BatchArrayE" title="mmind::eye::BatchArray"><span class="n"><span class="pre">BatchArray</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">data</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye10BatchArray6appendERK10BatchArray" title="Link to this definition"></a><br /></dt>
+<dd><p>Appends the data variable onto the end of this <a class="reference internal" href="#classmmind_1_1eye_1_1_batch_array"><span class="std std-ref">BatchArray</span></a> object. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye10BatchArray4dataEv">
+<span id="_CPPv3NK5mmind3eye10BatchArray4dataEv"></span><span id="_CPPv2NK5mmind3eye10BatchArray4dataEv"></span><span id="mmind::eye::BatchArray::dataC"></span><span class="target" id="classmmind_1_1eye_1_1_batch_array_1a3e86c1a8f821087669d056178fbfb296"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0EN5mmind3eye10BatchArrayE" title="mmind::eye::BatchArray::ElementData"><span class="n"><span class="pre">ElementData</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">data</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye10BatchArray4dataEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the pointer to the element data. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye10BatchArray4dataEv">
+<span id="_CPPv3N5mmind3eye10BatchArray4dataEv"></span><span id="_CPPv2N5mmind3eye10BatchArray4dataEv"></span><span id="mmind::eye::BatchArray::data"></span><span class="target" id="classmmind_1_1eye_1_1_batch_array_1a39dbe8089b0ab0a352d10a766ece3927"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0EN5mmind3eye10BatchArrayE" title="mmind::eye::BatchArray::ElementData"><span class="n"><span class="pre">ElementData</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">data</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye10BatchArray4dataEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the pointer to the element data. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye10BatchArrayixENSt6size_tE">
+<span id="_CPPv3NK5mmind3eye10BatchArrayixENSt6size_tE"></span><span id="_CPPv2NK5mmind3eye10BatchArrayixENSt6size_tE"></span><span id="mmind::eye::BatchArray::subscript-operator__std::sC"></span><span class="target" id="classmmind_1_1eye_1_1_batch_array_1aa8bf769b9d232b1518410a8ef6d88798"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0EN5mmind3eye10BatchArrayE" title="mmind::eye::BatchArray::ElementData"><span class="n"><span class="pre">ElementData</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">[]</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">n</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye10BatchArrayixENSt6size_tE" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns a const element reference to the specified index in the <a class="reference internal" href="#classmmind_1_1eye_1_1_batch_array"><span class="std std-ref">BatchArray</span></a> object using the operator []. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>n</strong> – Index of an element. An exception is thrown if the input n is greater than <a class="reference internal" href="#classmmind_1_1eye_1_1_batch_array_1a58a9126d568fb643745d50d1f01e2e91"><span class="std std-ref">width</span></a> * <a class="reference internal" href="#classmmind_1_1eye_1_1_batch_array_1a45684ab04b7e4eccbd9460e316b7c15c"><span class="std std-ref">height</span></a>. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye10BatchArrayixENSt6size_tE">
+<span id="_CPPv3N5mmind3eye10BatchArrayixENSt6size_tE"></span><span id="_CPPv2N5mmind3eye10BatchArrayixENSt6size_tE"></span><span id="mmind::eye::BatchArray::subscript-operator__std::s"></span><span class="target" id="classmmind_1_1eye_1_1_batch_array_1a1392d92954d7391670ffafe0ae4b9468"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0EN5mmind3eye10BatchArrayE" title="mmind::eye::BatchArray::ElementData"><span class="n"><span class="pre">ElementData</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">[]</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye10BatchArrayixENSt6size_tE" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns an element reference to the specified index in the <a class="reference internal" href="#classmmind_1_1eye_1_1_batch_array"><span class="std std-ref">BatchArray</span></a> object using the operator []. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>n</strong> – Index of an element. An exception is thrown if the input n is greater than <a class="reference internal" href="#classmmind_1_1eye_1_1_batch_array_1a58a9126d568fb643745d50d1f01e2e91"><span class="std std-ref">width</span></a> * <a class="reference internal" href="#classmmind_1_1eye_1_1_batch_array_1a45684ab04b7e4eccbd9460e316b7c15c"><span class="std std-ref">height</span></a>. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye10BatchArray2atE8uint32_t8uint32_t">
+<span id="_CPPv3NK5mmind3eye10BatchArray2atE8uint32_t8uint32_t"></span><span id="_CPPv2NK5mmind3eye10BatchArray2atE8uint32_t8uint32_t"></span><span id="mmind::eye::BatchArray::at__uint32_t.uint32_tC"></span><span class="target" id="classmmind_1_1eye_1_1_batch_array_1a00571669c11543ea18f94c4aae660698"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0EN5mmind3eye10BatchArrayE" title="mmind::eye::BatchArray::ElementData"><span class="n"><span class="pre">ElementData</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">at</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">row</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">col</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye10BatchArray2atE8uint32_t8uint32_t" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns a const element reference to the specified row and column index in the <a class="reference internal" href="#classmmind_1_1eye_1_1_batch_array"><span class="std std-ref">BatchArray</span></a> object. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>row</strong> – Index along the height dimension. An exception is thrown if the input row is greater than <a class="reference internal" href="#classmmind_1_1eye_1_1_batch_array_1a58a9126d568fb643745d50d1f01e2e91"><span class="std std-ref">width</span></a>. </p></li>
+<li><p><strong>col</strong> – Index along the width dimension. An exception is thrown if the input col is greater than <a class="reference internal" href="#classmmind_1_1eye_1_1_batch_array_1a45684ab04b7e4eccbd9460e316b7c15c"><span class="std std-ref">height</span></a>. </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye10BatchArray2atE6size_t6size_t">
+<span id="_CPPv3N5mmind3eye10BatchArray2atE6size_t6size_t"></span><span id="_CPPv2N5mmind3eye10BatchArray2atE6size_t6size_t"></span><span id="mmind::eye::BatchArray::at__s.s"></span><span class="target" id="classmmind_1_1eye_1_1_batch_array_1a94c660eb870bb77b050018c823c5e14e"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0EN5mmind3eye10BatchArrayE" title="mmind::eye::BatchArray::ElementData"><span class="n"><span class="pre">ElementData</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">at</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">row</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">col</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye10BatchArray2atE6size_t6size_t" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns an element reference to the specified row and column index in the <a class="reference internal" href="#classmmind_1_1eye_1_1_batch_array"><span class="std std-ref">BatchArray</span></a> object. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>row</strong> – Index along the height dimension. An exception is thrown if the input row is greater than <a class="reference internal" href="#classmmind_1_1eye_1_1_batch_array_1a58a9126d568fb643745d50d1f01e2e91"><span class="std std-ref">width</span></a>. </p></li>
+<li><p><strong>col</strong> – Index along the width dimension. An exception is thrown if the input col is greater than <a class="reference internal" href="#classmmind_1_1eye_1_1_batch_array_1a45684ab04b7e4eccbd9460e316b7c15c"><span class="std std-ref">height</span></a>. </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye10BatchArray5cloneEv">
+<span id="_CPPv3NK5mmind3eye10BatchArray5cloneEv"></span><span id="_CPPv2NK5mmind3eye10BatchArray5cloneEv"></span><span id="mmind::eye::BatchArray::cloneC"></span><span class="target" id="classmmind_1_1eye_1_1_batch_array_1a665c34c41557a422f5ce5f692cc0f41e"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0EN5mmind3eye10BatchArrayE" title="mmind::eye::BatchArray"><span class="n"><span class="pre">BatchArray</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0EN5mmind3eye10BatchArrayE" title="mmind::eye::BatchArray::ElementData"><span class="n"><span class="pre">ElementData</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clone</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye10BatchArray5cloneEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Creates a deep copy of the <a class="reference internal" href="#classmmind_1_1eye_1_1_batch_array"><span class="std std-ref">BatchArray</span></a> object. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye10BatchArray5clearEv">
+<span id="_CPPv3N5mmind3eye10BatchArray5clearEv"></span><span id="_CPPv2N5mmind3eye10BatchArray5clearEv"></span><span id="mmind::eye::BatchArray::clear"></span><span class="target" id="classmmind_1_1eye_1_1_batch_array_1a16a5c92ac033dab391080489114969ec"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye10BatchArray5clearEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Clears the data of the <a class="reference internal" href="#classmmind_1_1eye_1_1_batch_array"><span class="std std-ref">BatchArray</span></a> object. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye10BatchArray4flipEbb">
+<span id="_CPPv3N5mmind3eye10BatchArray4flipEbb"></span><span id="_CPPv2N5mmind3eye10BatchArray4flipEbb"></span><span id="mmind::eye::BatchArray::flip__b.b"></span><span class="target" id="classmmind_1_1eye_1_1_batch_array_1a97549a7bd2f16d18923964c3a500df07"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">flip</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">flipX</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">flipY</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye10BatchArray4flipEbb" title="Link to this definition"></a><br /></dt>
+<dd><p>Flips the <a class="reference internal" href="#classmmind_1_1eye_1_1_batch_array"><span class="std std-ref">BatchArray</span></a> object. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>flipX</strong> – Whether to flip the <a class="reference internal" href="#classmmind_1_1eye_1_1_batch_array"><span class="std std-ref">BatchArray</span></a> object around the X-axis </p></li>
+<li><p><strong>flipY</strong> – Whether to flip the <a class="reference internal" href="#classmmind_1_1eye_1_1_batch_array"><span class="std std-ref">BatchArray</span></a> object around the Y-axis. </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="profile_data.html" class="btn btn-neutral float-left" title="Profile Data" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="point_cloud_transformation.html" class="btn btn-neutral float-right" title="PointCloudTransformation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

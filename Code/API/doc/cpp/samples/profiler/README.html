@@ -1,0 +1,403 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C++ Samples for Mech-Eye 3D Laser Profiler &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/favicon.ico"/>
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Advanced Samples" href="Advanced/index.html" />
+    <link rel="prev" title="SetScanningParameters Sample" href="../area_scan_3d_camera/Util/SetScanningParameters/README.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">C++ Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../area_scan_3d_camera/index.html">Industrial 3D Camera</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../profiler/index.html">3D Laser Profiler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../README.html">Mech-Eye API C++ Samples</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../area_scan_3d_camera/README.html">C++ Samples for Mech-Eye Industrial 3D Camera</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">C++ Samples for Mech-Eye 3D Laser Profiler</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="Advanced/index.html">Advanced Samples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Basic/index.html">Basic Samples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Calibration/index.html">Calibration Samples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Pcl/index.html">PCL Samples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Util/index.html">Util Samples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#sample-list">Sample List</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#build-the-samples">Build the Samples</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#windows">Windows</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#ubuntu">Ubuntu</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#license">License</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../csharp/index.html">C# Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">C++ Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../README.html">Mech-Eye API C++ Samples</a></li>
+      <li class="breadcrumb-item active">C++ Samples for Mech-Eye 3D Laser Profiler</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="c-samples-for-mech-eye-3d-laser-profiler">
+<h1>C++ Samples for Mech-Eye 3D Laser Profiler<a class="headerlink" href="#c-samples-for-mech-eye-3d-laser-profiler" title="Link to this heading"></a></h1>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="Advanced/index.html">Advanced Samples</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Advanced/BlindSpotFiltering/README.html">BlindSpotFiltering Sample</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Advanced/NoiseRemoval/README.html">NoiseRemoval Sample</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Advanced/ProfileAlignment/README.html">ProfileAlignment Sample</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Advanced/RegisterProfilerEvent/README.html">RegisterProfilerEvent Sample</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Advanced/TransformPointCloud/README.html">TransformPointCloud Sample</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Advanced/TriggerMultipleProfilersSimultaneously/README.html">TriggerMultipleProfilersSimultaneously Sample</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Advanced/UseVirtualDevice/README.html">UseVirtualDevice Sample</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Advanced/WarmUp/README.html">WarmUp Sample</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Basic/index.html">Basic Samples</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Basic/TriggerNonStopAcquisition/README.html">TriggerNonStopAcquisition Sample</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Basic/TriggerWithExternalDeviceAndEncoder/README.html">TriggerWithExternalDeviceAndEncoder Sample</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Basic/TriggerWithExternalDeviceAndFixedRate/README.html">TriggerWithExternalDeviceAndFixedRate Sample</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Basic/TriggerWithSoftwareAndEncoder/README.html">TriggerWithSoftwareAndEncoder Sample</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Basic/TriggerWithSoftwareAndFixedRate/README.html">TriggerWithSoftwareAndFixedRate Sample</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Calibration/index.html">Calibration Samples</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Calibration/MoveDirVecCalibration/README.html">MoveDirVecCalibration Sample</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Calibration/MultipleProfilersCalibration/README.html">MultipleProfilersCalibration Sample</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Calibration/WidthExpansionCalibration/README.html">WidthExpansionCalibration Sample</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Pcl/index.html">PCL Samples</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Pcl/ConvertPointCloudToPcl/README.html">ConvertPointCloudToPcl Sample</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Util/index.html">Util Samples</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Util/HandleNanAndNegativeInDepth/README.html">HandleNanAndNegativeInDepth Sample</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Util/ManageUserSets/README.html">ManageUserSets Sample</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Util/PrintProfilerStatus/README.html">PrintProfilerStatus Sample</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Util/RenderDepthMap/README.html">RenderDepthMap Sample</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<p>This documentation provides descriptions of Mech-Eye API C++ samples for Mech-Eye 3D Laser Profiler and instructions for building all the samples at once.</p>
+<p>If you have any questions or have anything to share, feel free to post on the <a class="reference external" href="https://community.mech-mind.com/">Mech-Mind Online Community</a>. The community also contains a <a class="reference external" href="https://community.mech-mind.com/c/mech-eye-sdk-development/19">specific category for development with Mech-Eye SDK</a>.</p>
+<section id="sample-list">
+<h2>Sample List<a class="headerlink" href="#sample-list" title="Link to this heading"></a></h2>
+<p>Samples are divided into the following categories: <strong>Basic</strong>, <strong>Advanced</strong>, <strong>Util</strong>, <strong>Calibration</strong>, and <strong>Pcl</strong>.</p>
+<ul class="simple">
+<li><p><strong>Basic</strong> samples: Connect to the profiler and acquire data.</p></li>
+<li><p><strong>Advanced</strong> samples: Acquire data in more complicated manners and set model-specific parameters.</p></li>
+<li><p><strong>Util</strong> samples: Obtain profiler information and set common parameters.</p></li>
+<li><p><strong>Calibration</strong> samples: perform multi profiler calibration.</p></li>
+<li><p><strong>Pcl</strong> samples: Use the PCL library to convert data structure.</p></li>
+</ul>
+<p>The samples marked with <code class="docutils literal notranslate"><span class="pre">(OpenCV)</span></code> require <a class="reference external" href="https://opencv.org/releases/">OpenCV</a> to be installed.<span class="raw-html-m2r"><br></span>
+The samples marked with <code class="docutils literal notranslate"><span class="pre">(PCL)</span></code> require <a class="reference external" href="https://github.com/PointCloudLibrary/pcl/releases">PCL</a> to be installed.</p>
+<ul class="simple">
+<li><p><strong>Basic</strong></p>
+<ul>
+<li><p><a class="reference external" href="https://github.com/MechMindRobotics/mecheye_cpp_samples/tree/master/profiler/Basic/TriggerWithSoftwareAndFixedRate">TriggerWithSoftwareAndFixedRate</a> <code class="docutils literal notranslate"><span class="pre">(OpenCV)</span></code><span class="raw-html-m2r"><br></span>
+Trigger data acquisition with the software + fixed rate method, and then retrieve and save the acquired data.</p></li>
+<li><p><a class="reference external" href="https://github.com/MechMindRobotics/mecheye_cpp_samples/tree/master/profiler/Basic/TriggerWithExternalDeviceAndFixedRate">TriggerWithExternalDeviceAndFixedRate</a> <code class="docutils literal notranslate"><span class="pre">(OpenCV)</span></code><span class="raw-html-m2r"><br></span>
+Trigger data acquisition with the external + fixed rate method, and then retrieve and save the acquired data.</p></li>
+<li><p><a class="reference external" href="https://github.com/MechMindRobotics/mecheye_cpp_samples/tree/master/profiler/Basic/TriggerWithSoftwareAndEncoder">TriggerWithSoftwareAndEncoder</a> <code class="docutils literal notranslate"><span class="pre">(OpenCV)</span></code><span class="raw-html-m2r"><br></span>
+Trigger data acquisition with the software + encoder method, and then retrieve and save the acquired data.</p></li>
+<li><p><a class="reference external" href="https://github.com/MechMindRobotics/mecheye_cpp_samples/tree/master/profiler/Basic/TriggerWithExternalDeviceAndEncoder">TriggerWithExternalDeviceAndEncoder</a> <code class="docutils literal notranslate"><span class="pre">(OpenCV)</span></code><span class="raw-html-m2r"><br></span>
+Trigger data acquisition with the external + encoder method, and then retrieve and save the acquired data.</p></li>
+<li><p><a class="reference external" href="https://github.com/MechMindRobotics/mecheye_cpp_samples/tree/master/profiler/Basic/TriggerNonStopAcquisition">TriggerNonStopAcquisition</a> <code class="docutils literal notranslate"><span class="pre">(OpenCV)</span></code><span class="raw-html-m2r"><br></span>
+Trigger a continuous scan of the target object, and then retrieve and save the acquired data.</p></li>
+</ul>
+</li>
+<li><p><strong>Advanced</strong></p>
+<ul>
+<li><p><a class="reference external" href="https://github.com/MechMindRobotics/mecheye_cpp_samples/tree/master/profiler/Advanced/TriggerMultipleProfilersSimultaneously">TriggerMultipleProfilersSimultaneously</a> <code class="docutils literal notranslate"><span class="pre">(OpenCV)</span></code><span class="raw-html-m2r"><br></span>
+Trigger multiple laser profilers to acquire data asynchronously, and then retrieve and save the acquired data.</p></li>
+<li><p><a class="reference external" href="https://github.com/MechMindRobotics/mecheye_cpp_samples/tree/master/profiler/Advanced/BlindSpotFiltering">BlindSpotFiltering</a> <code class="docutils literal notranslate"><span class="pre">(OpenCV)</span></code><span class="raw-html-m2r"><br></span>
+Detect and remove the false data caused by blind spots and obtain the filtered profile data.</p></li>
+<li><p><a class="reference external" href="https://github.com/MechMindRobotics/mecheye_cpp_samples/tree/master/profiler/Advanced/NoiseRemoval">NoiseRemoval</a> <code class="docutils literal notranslate"><span class="pre">(OpenCV)</span></code><span class="raw-html-m2r"><br></span>
+Remove the noise in the depth data and obtain the filtered profile data.</p></li>
+<li><p><a class="reference external" href="https://github.com/MechMindRobotics/mecheye_cpp_samples/tree/master/profiler/Advanced/ProfileAlignment">ProfileAlignment</a> <code class="docutils literal notranslate"><span class="pre">(OpenCV)</span></code><span class="raw-html-m2r"><br></span>
+Correct the X-axis and Z-axis vibrations in the profiles (aligning the profiles) and obtain the corrected profile data.</p></li>
+<li><p><a class="reference external" href="https://github.com/MechMindRobotics/mecheye_cpp_samples/tree/master/profiler/Advanced/RegisterProfilerEvent">RegisterProfilerEvent</a><span class="raw-html-m2r"><br></span>
+Define and register the callback function for monitoring laser profiler events.</p></li>
+<li><p><a class="reference external" href="https://github.com/MechMindRobotics/mecheye_cpp_samples/tree/master/profiler/Advanced/TransformPointCloud">TransformPointCloud</a><span class="raw-html-m2r"><br></span>
+Obtain and save the point clouds in the custom reference frame.</p></li>
+<li><p><a class="reference external" href="https://github.com/MechMindRobotics/mecheye_cpp_samples/tree/master/profiler/Advanced/UseVirtualDevice">UseVirtualDevice</a> <code class="docutils literal notranslate"><span class="pre">(OpenCV)</span></code><span class="raw-html-m2r"><br></span>
+Acquire the profile data stored in a virtual device, generate the intensity image and depth map, and save the images.</p></li>
+<li><p><a class="reference external" href="https://github.com/MechMindRobotics/mecheye_cpp_samples/tree/master/profiler/Advanced/WarmUp">WarmUp</a> <code class="docutils literal notranslate"><span class="pre">(OpenCV)</span></code><span class="raw-html-m2r"><br></span>
+Warm up the device.</p></li>
+</ul>
+</li>
+<li><p><strong>Util</strong></p>
+<ul>
+<li><p><a class="reference external" href="https://github.com/MechMindRobotics/mecheye_cpp_samples/tree/master/profiler/Util/RenderDepthMap">RenderDepthMap</a> <code class="docutils literal notranslate"><span class="pre">(OpenCV)</span></code><span class="raw-html-m2r"><br></span>
+Obtain and save the depth map rendered with the jet color scheme.</p></li>
+<li><p><a class="reference external" href="https://github.com/MechMindRobotics/mecheye_cpp_samples/tree/master/profiler/Util/ManageUserSets">ManageUserSets</a><span class="raw-html-m2r"><br></span>
+Manage parameter groups, such as obtaining the names of all parameter groups, adding a parameter group, switching the parameter group, and saving parameter settings to the parameter group.</p></li>
+<li><p><a class="reference external" href="https://github.com/MechMindRobotics/mecheye_cpp_samples/tree/master/profiler/Util/PrintProfilerStatus">PrintProfilerStatus</a><span class="raw-html-m2r"><br></span>
+Obtain and print the laser profiler’s information, such as model, serial number, firmware version, and temperatures.</p></li>
+<li><p><a class="reference external" href="https://github.com/MechMindRobotics/mecheye_cpp_samples/tree/master/profiler/Util/HandleNanAndNegativeInDepth">HandleNanAndNegativeInDepth</a> <code class="docutils literal notranslate"><span class="pre">(OpenCV)</span></code><span class="raw-html-m2r"><br></span>
+Trigger data acquisition and handle NaN and negative values in depth data.</p></li>
+</ul>
+</li>
+<li><p><strong>Calibration</strong></p>
+<ul>
+<li><p><a class="reference external" href="https://github.com/MechMindRobotics/mecheye_cpp_samples/tree/master/profiler/Calibration/MoveDirVecCalibration">MoveDirVecCalibration</a> <code class="docutils literal notranslate"><span class="pre">(OpenCV)</span></code><span class="raw-html-m2r"><br></span>
+Calibrate the movement direction vector for a single laser profiler, and output calibration results and alignment parameters for subsequent stitching.</p></li>
+<li><p><a class="reference external" href="https://github.com/MechMindRobotics/mecheye_cpp_samples/tree/master/profiler/Calibration/MultipleProfilersCalibration">MultipleProfilersCalibration</a> <code class="docutils literal notranslate"><span class="pre">(OpenCV)</span></code><span class="raw-html-m2r"><br></span>
+Calibrate multiple laser profilers that simultaneously scan the same target object, and output the calibration results and errors, stitching results, as well as the stitched depth map and point cloud.</p></li>
+<li><p><a class="reference external" href="https://github.com/MechMindRobotics/mecheye_cpp_samples/tree/master/profiler/Calibration/WidthExpansionCalibration">WidthExpansionCalibration</a> <code class="docutils literal notranslate"><span class="pre">(OpenCV)</span></code><span class="raw-html-m2r"><br></span>
+Perform width-expansion calibration and stitching for a single laser profiler, and output corrected calibration parameters and stitching results.</p></li>
+</ul>
+</li>
+<li><p><strong>Pcl</strong></p>
+<ul>
+<li><p><a class="reference external" href="https://github.com/MechMindRobotics/mecheye_cpp_samples/tree/master/profiler/Pcl/ConvertPointCloudToPcl">ConvertPointCloudToPcl</a> <code class="docutils literal notranslate"><span class="pre">(PCL)</span></code><span class="raw-html-m2r"><br></span>
+Obtain the point cloud data from the profiler and convert it to the PCL data structure.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="build-the-samples">
+<h2>Build the Samples<a class="headerlink" href="#build-the-samples" title="Link to this heading"></a></h2>
+<p>The instructions provided here allow you to build all the samples at once.</p>
+<section id="windows">
+<h3>Windows<a class="headerlink" href="#windows" title="Link to this heading"></a></h3>
+<section id="prerequisites">
+<h4>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h4>
+<p>Please download and install the required software listed below.</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://downloads.mech-mind.com/?tab=tab-sdk">Mech-Eye SDK (latest version)</a></p></li>
+<li><p><a class="reference external" href="https://visualstudio.microsoft.com/vs/community/">Visual Studio (version 2017 or above)</a></p></li>
+<li><p><a class="reference external" href="https://cmake.org/download/">CMake (version 3.2 or above)</a></p></li>
+</ul>
+<p>Optional software: If you need to build the samples dependent on third-party software (refer to the Sample List above), please install the corresponding software.</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://opencv.org/releases/">OpenCV (version 3.4.5 or above)</a></p></li>
+</ul>
+</section>
+<section id="instructions">
+<h4>Instructions<a class="headerlink" href="#instructions" title="Link to this heading"></a></h4>
+<ol class="arabic">
+<li><p>Make sure that the samples are stored in a location with read and write permissions.</p></li>
+<li><p>If OpenCV is installed, add the following directories to the <strong>Path</strong> environment variable:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">xxx/opencv/build/x64/vc14/bin</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">xxx/opencv/build/x64/vc14/lib</span></code></p></li>
+</ul>
+</li>
+<li><p>(Optional) Disable unneeded samples: if OpenCV is installed, this step must be performed.</p>
+<p>Open the CMakeLists file in <code class="docutils literal notranslate"><span class="pre">xxx/profiler</span></code>, and change <strong>ON</strong> to <strong>OFF</strong> in the line that starts with <code class="docutils literal notranslate"><span class="pre">option(USE_OPENCV</span></code>.</p>
+</li>
+<li><p>Run Cmake and set the source and build paths:</p></li>
+</ol>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Path</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Where is the source code</p></td>
+<td><p>xxx/profiler</p></td>
+</tr>
+<tr class="row-odd"><td><p>Where to build the binaries</p></td>
+<td><p>xxx/profiler/build</p></td>
+</tr>
+</tbody>
+</table>
+<ol class="arabic simple">
+<li><p>Click the <strong>Configure</strong> button. In the pop-up window, set the generator and platform according to the actual situation, and then click the <strong>Finish</strong> button.</p></li>
+<li><p>When the log displays <strong>Configuring done</strong>, click the <strong>Generate</strong> button. When the log displays <strong>Generating done</strong>, click the <strong>Open Project</strong> button.</p></li>
+<li><p>In Visual Studio toolbar, change the solution configuration from <strong>Debug</strong> to <strong>Release</strong>.</p></li>
+<li><p>In the menu bar, select <strong>Build</strong> &gt; <strong>Build Solution</strong>. An EXE format executable file is generated for each sample. The executable files are saved to the <code class="docutils literal notranslate"><span class="pre">Release</span></code> folder, located in the <strong>Where to build the binaries</strong> directory.</p></li>
+<li><p>In the <strong>Solution Explorer</strong> panel, right-click a sample, and select <strong>Set as Startup Project</strong>.</p></li>
+<li><p>Click the <strong>Local Windows Debugger</strong> button in the toolbar to run the sample.</p></li>
+<li><p>Enter the index of the laser profiler to which you want to connect, and press the Enter key. The obtained files are saved to the <code class="docutils literal notranslate"><span class="pre">Release</span></code> folder.</p></li>
+</ol>
+</section>
+</section>
+<section id="ubuntu">
+<h3>Ubuntu<a class="headerlink" href="#ubuntu" title="Link to this heading"></a></h3>
+<p>Ubuntu 18 or above is required.</p>
+<section id="id1">
+<h4>Prerequisites<a class="headerlink" href="#id1" title="Link to this heading"></a></h4>
+<ul>
+<li><p>Update the software source list.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt-get<span class="w"> </span>update
+</pre></div>
+</div>
+</li>
+<li><p>Install required tools.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>build-essential<span class="w"> </span>pkg-config<span class="w"> </span>cmake
+</pre></div>
+</div>
+</li>
+<li><p>Install <a class="reference external" href="https://downloads.mech-mind.com/?tab=tab-sdk">Mech-Eye SDK (latest version)</a>.</p>
+<blockquote>
+<div><p>Note: If you have installed Mech-Eye SDK before, please uninstall it first with the following command:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>dpkg<span class="w"> </span>-P<span class="w"> </span>MechEyeApi
+</pre></div>
+</div>
+</div></blockquote>
+<ul>
+<li><p>If the system architecture is AMD64, execute the following command:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>dpkg<span class="w"> </span>-i<span class="w"> </span><span class="s1">&#39;Mech-Eye_API_x.x.x_amd64.deb&#39;</span>
+</pre></div>
+</div>
+</li>
+<li><p>If the system architecture is ARM64, execute the following command:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>dpkg<span class="w"> </span>-i<span class="w"> </span><span class="s1">&#39;Mech-Eye_API_x.x.x_arm64.deb&#39;</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p>Install optional third-party libraries: If you need to build the samples dependent on third-party software (refer to the Sample List above), please install the corresponding software.</p>
+<ul>
+<li><p>Install OpenCV (latest version):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>unzip
+wget<span class="w"> </span>-O<span class="w"> </span>opencv.zip<span class="w"> </span>https://github.com/opencv/opencv/archive/4.x.zip
+unzip<span class="w"> </span>opencv.zip
+mkdir<span class="w"> </span>build<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>build
+cmake<span class="w"> </span>../opencv-4.x
+cmake<span class="w"> </span>--build<span class="w"> </span>.
+sudo<span class="w"> </span>make<span class="w"> </span>install
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="id3">
+<h4>Instructions<a class="headerlink" href="#id3" title="Link to this heading"></a></h4>
+<ol class="arabic">
+<li><p>Navigate to the directory of the sample.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>xxx/profiler/
+</pre></div>
+</div>
+</li>
+<li><p>(Optional) Disable unneeded samples: if any of the optional software is not installed, this step must be performed.</p>
+<p>Open the CMakeLists file in <code class="docutils literal notranslate"><span class="pre">xxx/profiler/</span></code>, and change <strong>ON</strong> to <strong>OFF</strong> in the options of the unneeded samples.</p>
+</li>
+<li><p>Configure and build the samples.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>mkdir<span class="w"> </span>build<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>build
+sudo<span class="w"> </span>cmake<span class="w"> </span>..
+sudo<span class="w"> </span>make
+</pre></div>
+</div>
+</li>
+<li><p>Run a sample. Replace <code class="docutils literal notranslate"><span class="pre">SampleName</span></code> with the name of the sample that you want to run.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>./SampleName
+</pre></div>
+</div>
+</li>
+<li><p>Enter the index of the laser profiler to which you want to connect, and press the Enter key. The obtained files are saved to <code class="docutils literal notranslate"><span class="pre">xxx/profiler/build</span></code>.</p></li>
+</ol>
+</section>
+</section>
+</section>
+<section id="license">
+<h2>License<a class="headerlink" href="#license" title="Link to this heading"></a></h2>
+<p>Mech-Eye Samples are distributed under the <a class="reference external" href="https://github.com/MechMindRobotics/mecheye_cpp_samples/blob/master/LICENSE">BSD license</a>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../area_scan_3d_camera/Util/SetScanningParameters/README.html" class="btn btn-neutral float-left" title="SetScanningParameters Sample" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Advanced/index.html" class="btn btn-neutral float-right" title="Advanced Samples" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

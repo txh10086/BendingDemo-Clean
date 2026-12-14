@@ -1,0 +1,465 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frame2DAnd3D &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Hand-Eye Calibration" href="hand_eye_calibration.html" />
+    <link rel="prev" title="Frame3D" href="frame_3d.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">C++ Documentation</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Industrial 3D Camera</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="camera.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="camera_event.html">Camera Event</a></li>
+<li class="toctree-l3"><a class="reference internal" href="camera_properties.html">Camera Properties</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_2d.html">Frame2D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_3d.html">Frame3D</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Frame2DAnd3D</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5mmind3eye11PointXYZBGRE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::PointXYZBGR</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye11PointXYZBGR11PointXYZBGREv"><code class="docutils literal notranslate"><span class="pre">PointXYZBGR()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye11PointXYZBGR11PointXYZBGREfff"><code class="docutils literal notranslate"><span class="pre">PointXYZBGR()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye11PointXYZBGR11PointXYZBGRE7uint8_t7uint8_t7uint8_t7uint8_t"><code class="docutils literal notranslate"><span class="pre">PointXYZBGR()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye11PointXYZBGR11PointXYZBGREfff7uint8_t7uint8_t7uint8_t7uint8_t"><code class="docutils literal notranslate"><span class="pre">PointXYZBGR()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye11PointXYZBGR11PointXYZBGRERK11PointXYZBGR"><code class="docutils literal notranslate"><span class="pre">PointXYZBGR()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye11PointXYZBGR1xE"><code class="docutils literal notranslate"><span class="pre">x</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye11PointXYZBGR1yE"><code class="docutils literal notranslate"><span class="pre">y</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye11PointXYZBGR1zE"><code class="docutils literal notranslate"><span class="pre">z</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye11PointXYZBGR1bE"><code class="docutils literal notranslate"><span class="pre">b</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye11PointXYZBGR1gE"><code class="docutils literal notranslate"><span class="pre">g</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye11PointXYZBGR1rE"><code class="docutils literal notranslate"><span class="pre">r</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye11PointXYZBGR1aE"><code class="docutils literal notranslate"><span class="pre">a</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye11PointXYZBGR3rgbE"><code class="docutils literal notranslate"><span class="pre">rgb</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5mmind3eye22PointXYZBGRWithNormalsE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::PointXYZBGRWithNormals</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye22PointXYZBGRWithNormals10colorPointE"><code class="docutils literal notranslate"><span class="pre">colorPoint</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye22PointXYZBGRWithNormals6normalE"><code class="docutils literal notranslate"><span class="pre">normal</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5mmind3eye18TexturedPointCloudE"><code class="docutils literal notranslate"><span class="pre">TexturedPointCloud</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5mmind3eye29TexturedPointCloudWithNormalsE"><code class="docutils literal notranslate"><span class="pre">TexturedPointCloudWithNormals</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5mmind3eye12Frame2DAnd3DE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::Frame2DAnd3D</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye12Frame2DAnd3D12Frame2DAnd3DEv"><code class="docutils literal notranslate"><span class="pre">Frame2DAnd3D()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye12Frame2DAnd3DD0Ev"><code class="docutils literal notranslate"><span class="pre">~Frame2DAnd3D()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye12Frame2DAnd3D12Frame2DAnd3DERK12Frame2DAnd3D"><code class="docutils literal notranslate"><span class="pre">Frame2DAnd3D()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye12Frame2DAnd3DaSERK12Frame2DAnd3D"><code class="docutils literal notranslate"><span class="pre">operator=()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye12Frame2DAnd3D7frame2DEv"><code class="docutils literal notranslate"><span class="pre">frame2D()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye12Frame2DAnd3D7frame3DEv"><code class="docutils literal notranslate"><span class="pre">frame3D()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye12Frame2DAnd3D5clearEv"><code class="docutils literal notranslate"><span class="pre">clear()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye12Frame2DAnd3D21getTexturedPointCloudEv"><code class="docutils literal notranslate"><span class="pre">getTexturedPointCloud()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye12Frame2DAnd3D32getTexturedPointCloudWithNormalsEv"><code class="docutils literal notranslate"><span class="pre">getTexturedPointCloudWithNormals()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye12Frame2DAnd3D22saveTexturedPointCloudE10FileFormatRKNSt6stringEb"><code class="docutils literal notranslate"><span class="pre">saveTexturedPointCloud()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye12Frame2DAnd3D33saveTexturedPointCloudWithNormalsE10FileFormatRKNSt6stringEb"><code class="docutils literal notranslate"><span class="pre">saveTexturedPointCloudWithNormals()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye12Frame2DAnd3D14savePointCloudERK18TexturedPointCloud10FileFormatRKNSt6stringEb14CoordinateUnit"><code class="docutils literal notranslate"><span class="pre">savePointCloud()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye12Frame2DAnd3D25savePointCloudWithNormalsERK29TexturedPointCloudWithNormals10FileFormatRKNSt6stringEb14CoordinateUnit"><code class="docutils literal notranslate"><span class="pre">savePointCloudWithNormals()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="hand_eye_calibration.html">Hand-Eye Calibration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mapping_2d_to_depth.html">Mapping2DToDepth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="point_cloud_transformation.html">PointCloudTransformation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parameters/index.html">Industrial 3D Camera Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../profiler/index.html">3D Laser Profiler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/README.html">Mech-Eye API C++ Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../csharp/index.html">C# Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">C++ Documentation</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Industrial 3D Camera</a></li>
+      <li class="breadcrumb-item active">Frame2DAnd3D</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="frame2dand3d">
+<h1>Frame2DAnd3D<a class="headerlink" href="#frame2dand3d" title="Link to this heading"></a></h1>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11PointXYZBGRE">
+<span id="_CPPv3N5mmind3eye11PointXYZBGRE"></span><span id="_CPPv2N5mmind3eye11PointXYZBGRE"></span><span id="mmind::eye::PointXYZBGR"></span><span class="target" id="structmmind_1_1eye_1_1_point_x_y_z_b_g_r"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PointXYZBGR</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11PointXYZBGRE" title="Link to this definition"></a><br /></dt>
+<dd><p>Represents a point in <a class="reference internal" href="#namespacemmind_1_1eye_1a430a2df09955d4d573807f51d366c2c7"><span class="std std-ref">TexturedPointCloud</span></a> with the coordinate (x, y, z) and texture (blue, green, red, and transparency) information. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11PointXYZBGR11PointXYZBGREv">
+<span id="_CPPv3N5mmind3eye11PointXYZBGR11PointXYZBGREv"></span><span id="_CPPv2N5mmind3eye11PointXYZBGR11PointXYZBGREv"></span><span id="mmind::eye::PointXYZBGR::PointXYZBGR"></span><span class="target" id="structmmind_1_1eye_1_1_point_x_y_z_b_g_r_1ad18e2f1edb6be6167bc6d5415e6eef79"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PointXYZBGR</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye11PointXYZBGR11PointXYZBGREv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11PointXYZBGR11PointXYZBGREfff">
+<span id="_CPPv3N5mmind3eye11PointXYZBGR11PointXYZBGREfff"></span><span id="_CPPv2N5mmind3eye11PointXYZBGR11PointXYZBGREfff"></span><span id="mmind::eye::PointXYZBGR::PointXYZBGR__float.float.float"></span><span class="target" id="structmmind_1_1eye_1_1_point_x_y_z_b_g_r_1a24c74451a929a836bff2d09c3dc24b81"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PointXYZBGR</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">x</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">y</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">z</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye11PointXYZBGR11PointXYZBGREfff" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11PointXYZBGR11PointXYZBGRE7uint8_t7uint8_t7uint8_t7uint8_t">
+<span id="_CPPv3N5mmind3eye11PointXYZBGR11PointXYZBGRE7uint8_t7uint8_t7uint8_t7uint8_t"></span><span id="_CPPv2N5mmind3eye11PointXYZBGR11PointXYZBGRE7uint8_t7uint8_t7uint8_t7uint8_t"></span><span id="mmind::eye::PointXYZBGR::PointXYZBGR__uint8_t.uint8_t.uint8_t.uint8_t"></span><span class="target" id="structmmind_1_1eye_1_1_point_x_y_z_b_g_r_1af28e65fff01d257fa2a0810c4741c278"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PointXYZBGR</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">b</span></span>, <span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">g</span></span>, <span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">r</span></span>, <span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">a</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye11PointXYZBGR11PointXYZBGRE7uint8_t7uint8_t7uint8_t7uint8_t" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11PointXYZBGR11PointXYZBGREfff7uint8_t7uint8_t7uint8_t7uint8_t">
+<span id="_CPPv3N5mmind3eye11PointXYZBGR11PointXYZBGREfff7uint8_t7uint8_t7uint8_t7uint8_t"></span><span id="_CPPv2N5mmind3eye11PointXYZBGR11PointXYZBGREfff7uint8_t7uint8_t7uint8_t7uint8_t"></span><span id="mmind::eye::PointXYZBGR::PointXYZBGR__float.float.float.uint8_t.uint8_t.uint8_t.uint8_t"></span><span class="target" id="structmmind_1_1eye_1_1_point_x_y_z_b_g_r_1a9b985c0d339f58492ec243ddc0ed9757"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PointXYZBGR</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">x</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">y</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">z</span></span>, <span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">b</span></span>, <span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">g</span></span>, <span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">r</span></span>, <span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">a</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">255</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye11PointXYZBGR11PointXYZBGREfff7uint8_t7uint8_t7uint8_t7uint8_t" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11PointXYZBGR11PointXYZBGRERK11PointXYZBGR">
+<span id="_CPPv3N5mmind3eye11PointXYZBGR11PointXYZBGRERK11PointXYZBGR"></span><span id="_CPPv2N5mmind3eye11PointXYZBGR11PointXYZBGRERK11PointXYZBGR"></span><span id="mmind::eye::PointXYZBGR::PointXYZBGR__PointXYZBGRCR"></span><span class="target" id="structmmind_1_1eye_1_1_point_x_y_z_b_g_r_1a1ce115a59a696cff934b3dce5f2d7d44"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PointXYZBGR</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N5mmind3eye11PointXYZBGR11PointXYZBGRERK11PointXYZBGR" title="mmind::eye::PointXYZBGR::PointXYZBGR"><span class="n"><span class="pre">PointXYZBGR</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye11PointXYZBGR11PointXYZBGRERK11PointXYZBGR" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11PointXYZBGR1xE">
+<span id="_CPPv3N5mmind3eye11PointXYZBGR1xE"></span><span id="_CPPv2N5mmind3eye11PointXYZBGR1xE"></span><span id="mmind::eye::PointXYZBGR::x__float"></span><span class="target" id="structmmind_1_1eye_1_1_point_x_y_z_b_g_r_1afee9c860fc6c8234e786436c080d14d9"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">x</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11PointXYZBGR1xE" title="Link to this definition"></a><br /></dt>
+<dd><p>X channel, default unit: mm, invalid data: nan. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11PointXYZBGR1yE">
+<span id="_CPPv3N5mmind3eye11PointXYZBGR1yE"></span><span id="_CPPv2N5mmind3eye11PointXYZBGR1yE"></span><span id="mmind::eye::PointXYZBGR::y__float"></span><span class="target" id="structmmind_1_1eye_1_1_point_x_y_z_b_g_r_1a76b66d41effa896b56a646f769b1a5d8"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">y</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11PointXYZBGR1yE" title="Link to this definition"></a><br /></dt>
+<dd><p>Y channel, default unit: mm, invalid data: nan. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11PointXYZBGR1zE">
+<span id="_CPPv3N5mmind3eye11PointXYZBGR1zE"></span><span id="_CPPv2N5mmind3eye11PointXYZBGR1zE"></span><span id="mmind::eye::PointXYZBGR::z__float"></span><span class="target" id="structmmind_1_1eye_1_1_point_x_y_z_b_g_r_1a67d472a252a6f825a00d2b57f246101a"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">z</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11PointXYZBGR1zE" title="Link to this definition"></a><br /></dt>
+<dd><p>Z channel, default unit: mm, invalid data: nan. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11PointXYZBGR1bE">
+<span id="_CPPv3N5mmind3eye11PointXYZBGR1bE"></span><span id="_CPPv2N5mmind3eye11PointXYZBGR1bE"></span><span id="mmind::eye::PointXYZBGR::b__uint8_t"></span><span class="target" id="structmmind_1_1eye_1_1_point_x_y_z_b_g_r_1a961ee5c278f6cf8c27953ed537f36a6c"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">b</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11PointXYZBGR1bE" title="Link to this definition"></a><br /></dt>
+<dd><p>Blue channel. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11PointXYZBGR1gE">
+<span id="_CPPv3N5mmind3eye11PointXYZBGR1gE"></span><span id="_CPPv2N5mmind3eye11PointXYZBGR1gE"></span><span id="mmind::eye::PointXYZBGR::g__uint8_t"></span><span class="target" id="structmmind_1_1eye_1_1_point_x_y_z_b_g_r_1acd8c05792c3f301b8da7ef2877b0ddf0"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">g</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11PointXYZBGR1gE" title="Link to this definition"></a><br /></dt>
+<dd><p>Green channel. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11PointXYZBGR1rE">
+<span id="_CPPv3N5mmind3eye11PointXYZBGR1rE"></span><span id="_CPPv2N5mmind3eye11PointXYZBGR1rE"></span><span id="mmind::eye::PointXYZBGR::r__uint8_t"></span><span class="target" id="structmmind_1_1eye_1_1_point_x_y_z_b_g_r_1a8459399aaf5f2b76feb38043b2dc6893"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">r</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11PointXYZBGR1rE" title="Link to this definition"></a><br /></dt>
+<dd><p>Red channel. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11PointXYZBGR1aE">
+<span id="_CPPv3N5mmind3eye11PointXYZBGR1aE"></span><span id="_CPPv2N5mmind3eye11PointXYZBGR1aE"></span><span id="mmind::eye::PointXYZBGR::a__uint8_t"></span><span class="target" id="structmmind_1_1eye_1_1_point_x_y_z_b_g_r_1ab7c368d24ce39c53647be70f86986587"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">a</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11PointXYZBGR1aE" title="Link to this definition"></a><br /></dt>
+<dd><p>Transparency channel. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11PointXYZBGR3rgbE">
+<span id="_CPPv3N5mmind3eye11PointXYZBGR3rgbE"></span><span id="_CPPv2N5mmind3eye11PointXYZBGR3rgbE"></span><span id="mmind::eye::PointXYZBGR::rgb__float"></span><span class="target" id="structmmind_1_1eye_1_1_point_x_y_z_b_g_r_1acfc28aa498e37055b81b1f32abb5e97b"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">rgb</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11PointXYZBGR3rgbE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp">
+<span class="target" id="structmmind_1_1eye_1_1_point_x_y_z_b_g_r_1ad87b8e1bb9365129a58edb7498e9b904"></span><span class="sig-name descname"><span class="pre">union</span> <span class="pre">mmind::eye::PointXYZBGR</span></span></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye22PointXYZBGRWithNormalsE">
+<span id="_CPPv3N5mmind3eye22PointXYZBGRWithNormalsE"></span><span id="_CPPv2N5mmind3eye22PointXYZBGRWithNormalsE"></span><span id="mmind::eye::PointXYZBGRWithNormals"></span><span class="target" id="structmmind_1_1eye_1_1_point_x_y_z_b_g_r_with_normals"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PointXYZBGRWithNormals</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye22PointXYZBGRWithNormalsE" title="Link to this definition"></a><br /></dt>
+<dd><p>The pixel element struct in <a class="reference internal" href="#namespacemmind_1_1eye_1aadca87d0e9bcc96ec576857e5a9005d6"><span class="std std-ref">TexturedPointCloudWithNormals</span></a> with the coordinate (x, y, z), texture (blue, green, red and transparency), and normal vector coordinate (x, y, z and curvature) information. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye22PointXYZBGRWithNormals10colorPointE">
+<span id="_CPPv3N5mmind3eye22PointXYZBGRWithNormals10colorPointE"></span><span id="_CPPv2N5mmind3eye22PointXYZBGRWithNormals10colorPointE"></span><span id="mmind::eye::PointXYZBGRWithNormals::colorPoint__PointXYZBGR"></span><span class="target" id="structmmind_1_1eye_1_1_point_x_y_z_b_g_r_with_normals_1ad3a54f9418491ebd50a2a0b99e64584e"></span><a class="reference internal" href="#_CPPv4N5mmind3eye11PointXYZBGRE" title="mmind::eye::PointXYZBGR"><span class="n"><span class="pre">PointXYZBGR</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">colorPoint</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye22PointXYZBGRWithNormals10colorPointE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye22PointXYZBGRWithNormals6normalE">
+<span id="_CPPv3N5mmind3eye22PointXYZBGRWithNormals6normalE"></span><span id="_CPPv2N5mmind3eye22PointXYZBGRWithNormals6normalE"></span><span id="mmind::eye::PointXYZBGRWithNormals::normal__NormalVector"></span><span class="target" id="structmmind_1_1eye_1_1_point_x_y_z_b_g_r_with_normals_1a6851adf2cdaf1662964df402f9048904"></span><a class="reference internal" href="frame_3d.html#_CPPv4N5mmind3eye12NormalVectorE" title="mmind::eye::NormalVector"><span class="n"><span class="pre">NormalVector</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">normal</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye22PointXYZBGRWithNormals6normalE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18TexturedPointCloudE">
+<span id="_CPPv3N5mmind3eye18TexturedPointCloudE"></span><span id="_CPPv2N5mmind3eye18TexturedPointCloudE"></span><span class="target" id="namespacemmind_1_1eye_1a430a2df09955d4d573807f51d366c2c7"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">mmind</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">eye</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">TexturedPointCloud</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../general/array2d.html#_CPPv4I0EN5mmind3eye7Array2DE" title="mmind::eye::Array2D"><span class="n"><span class="pre">Array2D</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N5mmind3eye11PointXYZBGRE" title="mmind::eye::PointXYZBGR"><span class="n"><span class="pre">PointXYZBGR</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18TexturedPointCloudE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye29TexturedPointCloudWithNormalsE">
+<span id="_CPPv3N5mmind3eye29TexturedPointCloudWithNormalsE"></span><span id="_CPPv2N5mmind3eye29TexturedPointCloudWithNormalsE"></span><span class="target" id="namespacemmind_1_1eye_1aadca87d0e9bcc96ec576857e5a9005d6"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">mmind</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">eye</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">TexturedPointCloudWithNormals</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../general/array2d.html#_CPPv4I0EN5mmind3eye7Array2DE" title="mmind::eye::Array2D"><span class="n"><span class="pre">Array2D</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N5mmind3eye22PointXYZBGRWithNormalsE" title="mmind::eye::PointXYZBGRWithNormals"><span class="n"><span class="pre">PointXYZBGRWithNormals</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye29TexturedPointCloudWithNormalsE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye12Frame2DAnd3DE">
+<span id="_CPPv3N5mmind3eye12Frame2DAnd3DE"></span><span id="_CPPv2N5mmind3eye12Frame2DAnd3DE"></span><span id="mmind::eye::Frame2DAnd3D"></span><span class="target" id="classmmind_1_1eye_1_1_frame2_d_and3_d"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Frame2DAnd3D</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye12Frame2DAnd3DE" title="Link to this definition"></a><br /></dt>
+<dd><p>Represents the 2D and 3D capture results, which can be obtained by calling <a class="reference internal" href="camera.html#classmmind_1_1eye_1_1_camera_1a51a890f3b80d739192f97a39bf122cf3"><span class="std std-ref">Camera::capture2DAnd3D</span></a>. The 3D data can be in the form of <a class="reference internal" href="frame_3d.html#structmmind_1_1eye_1_1_point_z"><span class="std std-ref">PointZ</span></a> or <a class="reference internal" href="frame_3d.html#structmmind_1_1eye_1_1_point_x_y_z"><span class="std std-ref">PointXYZ</span></a> and is stored in a 2D array, with each element in the array representing a point. The class also provides methods for saving the point cloud data to a local file. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye12Frame2DAnd3D12Frame2DAnd3DEv">
+<span id="_CPPv3N5mmind3eye12Frame2DAnd3D12Frame2DAnd3DEv"></span><span id="_CPPv2N5mmind3eye12Frame2DAnd3D12Frame2DAnd3DEv"></span><span id="mmind::eye::Frame2DAnd3D::Frame2DAnd3D"></span><span class="target" id="classmmind_1_1eye_1_1_frame2_d_and3_d_1aae3d39ce12b7924440308689fa12766b"></span><span class="sig-name descname"><span class="n"><span class="pre">Frame2DAnd3D</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye12Frame2DAnd3D12Frame2DAnd3DEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Constructor. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye12Frame2DAnd3DD0Ev">
+<span id="_CPPv3N5mmind3eye12Frame2DAnd3DD0Ev"></span><span id="_CPPv2N5mmind3eye12Frame2DAnd3DD0Ev"></span><span id="mmind::eye::Frame2DAnd3D::~Frame2DAnd3D"></span><span class="target" id="classmmind_1_1eye_1_1_frame2_d_and3_d_1a3071974835bf491415936daadf502429"></span><span class="sig-name descname"><span class="n"><span class="pre">~Frame2DAnd3D</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye12Frame2DAnd3DD0Ev" title="Link to this definition"></a><br /></dt>
+<dd><p>Destructor. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye12Frame2DAnd3D12Frame2DAnd3DERK12Frame2DAnd3D">
+<span id="_CPPv3N5mmind3eye12Frame2DAnd3D12Frame2DAnd3DERK12Frame2DAnd3D"></span><span id="_CPPv2N5mmind3eye12Frame2DAnd3D12Frame2DAnd3DERK12Frame2DAnd3D"></span><span id="mmind::eye::Frame2DAnd3D::Frame2DAnd3D__Frame2DAnd3DCR"></span><span class="target" id="classmmind_1_1eye_1_1_frame2_d_and3_d_1ab39800a369dbe77d5a7cf8dc652f8ecc"></span><span class="sig-name descname"><span class="n"><span class="pre">Frame2DAnd3D</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N5mmind3eye12Frame2DAnd3D12Frame2DAnd3DERK12Frame2DAnd3D" title="mmind::eye::Frame2DAnd3D::Frame2DAnd3D"><span class="n"><span class="pre">Frame2DAnd3D</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">other</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye12Frame2DAnd3D12Frame2DAnd3DERK12Frame2DAnd3D" title="Link to this definition"></a><br /></dt>
+<dd><p>Copy constructor. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye12Frame2DAnd3DaSERK12Frame2DAnd3D">
+<span id="_CPPv3N5mmind3eye12Frame2DAnd3DaSERK12Frame2DAnd3D"></span><span id="_CPPv2N5mmind3eye12Frame2DAnd3DaSERK12Frame2DAnd3D"></span><span id="mmind::eye::Frame2DAnd3D::assign-operator__Frame2DAnd3DCR"></span><span class="target" id="classmmind_1_1eye_1_1_frame2_d_and3_d_1ad99f8af546e9323dbf94e43eb6ae334e"></span><a class="reference internal" href="#_CPPv4N5mmind3eye12Frame2DAnd3DE" title="mmind::eye::Frame2DAnd3D"><span class="n"><span class="pre">Frame2DAnd3D</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">=</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N5mmind3eye12Frame2DAnd3DE" title="mmind::eye::Frame2DAnd3D"><span class="n"><span class="pre">Frame2DAnd3D</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">other</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye12Frame2DAnd3DaSERK12Frame2DAnd3D" title="Link to this definition"></a><br /></dt>
+<dd><p>Copy assignment. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye12Frame2DAnd3D7frame2DEv">
+<span id="_CPPv3NK5mmind3eye12Frame2DAnd3D7frame2DEv"></span><span id="_CPPv2NK5mmind3eye12Frame2DAnd3D7frame2DEv"></span><span id="mmind::eye::Frame2DAnd3D::frame2DC"></span><span class="target" id="classmmind_1_1eye_1_1_frame2_d_and3_d_1a7926691149141c05a0e15884810b7697"></span><a class="reference internal" href="frame_2d.html#_CPPv4N5mmind3eye7Frame2DE" title="mmind::eye::Frame2D"><span class="n"><span class="pre">Frame2D</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">frame2D</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye12Frame2DAnd3D7frame2DEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the <a class="reference internal" href="frame_2d.html#classmmind_1_1eye_1_1_frame2_d"><span class="std std-ref">Frame2D</span></a> data part. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye12Frame2DAnd3D7frame3DEv">
+<span id="_CPPv3NK5mmind3eye12Frame2DAnd3D7frame3DEv"></span><span id="_CPPv2NK5mmind3eye12Frame2DAnd3D7frame3DEv"></span><span id="mmind::eye::Frame2DAnd3D::frame3DC"></span><span class="target" id="classmmind_1_1eye_1_1_frame2_d_and3_d_1adeda3eb75881657aa538758e45f27c3b"></span><a class="reference internal" href="frame_3d.html#_CPPv4N5mmind3eye7Frame3DE" title="mmind::eye::Frame3D"><span class="n"><span class="pre">Frame3D</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">frame3D</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye12Frame2DAnd3D7frame3DEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the <a class="reference internal" href="frame_3d.html#classmmind_1_1eye_1_1_frame3_d"><span class="std std-ref">Frame3D</span></a> data part. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye12Frame2DAnd3D5clearEv">
+<span id="_CPPv3N5mmind3eye12Frame2DAnd3D5clearEv"></span><span id="_CPPv2N5mmind3eye12Frame2DAnd3D5clearEv"></span><span id="mmind::eye::Frame2DAnd3D::clear"></span><span class="target" id="classmmind_1_1eye_1_1_frame2_d_and3_d_1af33b78ccbb83a66a64fb5958496e4421"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye12Frame2DAnd3D5clearEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Clears the data in <a class="reference internal" href="#classmmind_1_1eye_1_1_frame2_d_and3_d"><span class="std std-ref">Frame2DAnd3D</span></a> and releases the associated resources. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye12Frame2DAnd3D21getTexturedPointCloudEv">
+<span id="_CPPv3NK5mmind3eye12Frame2DAnd3D21getTexturedPointCloudEv"></span><span id="_CPPv2NK5mmind3eye12Frame2DAnd3D21getTexturedPointCloudEv"></span><span id="mmind::eye::Frame2DAnd3D::getTexturedPointCloudC"></span><span class="target" id="classmmind_1_1eye_1_1_frame2_d_and3_d_1ae94c7de4c68b8202e396dd669a00d58e"></span><a class="reference internal" href="#_CPPv4N5mmind3eye18TexturedPointCloudE" title="mmind::eye::TexturedPointCloud"><span class="n"><span class="pre">TexturedPointCloud</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getTexturedPointCloud</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye12Frame2DAnd3D21getTexturedPointCloudEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the 2D and 3D data aligned pixel-to-pixel with the <a class="reference internal" href="#structmmind_1_1eye_1_1_point_x_y_z_b_g_r"><span class="std std-ref">PointXYZBGR</span></a> data format. Each point in <a class="reference internal" href="#namespacemmind_1_1eye_1a430a2df09955d4d573807f51d366c2c7"><span class="std std-ref">TexturedPointCloud</span></a> contains the coordinate data in the camera reference frame and texture information. The default unit of the coordinates is millimeter (You can change the unit by calling <a class="reference internal" href="camera.html#classmmind_1_1eye_1_1_camera_1af8f7ccdbf35982a8f60c4997bd524a88"><span class="std std-ref">Camera::setPointCloudUnit</span></a> before calling <a class="reference internal" href="camera.html#classmmind_1_1eye_1_1_camera_1a51a890f3b80d739192f97a39bf122cf3"><span class="std std-ref">Camera::capture2DAnd3D</span></a>), and the invalid data is represented by “nan”. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>See <a class="reference internal" href="#namespacemmind_1_1eye_1a430a2df09955d4d573807f51d366c2c7"><span class="std std-ref">TexturedPointCloud</span></a> for details. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye12Frame2DAnd3D32getTexturedPointCloudWithNormalsEv">
+<span id="_CPPv3NK5mmind3eye12Frame2DAnd3D32getTexturedPointCloudWithNormalsEv"></span><span id="_CPPv2NK5mmind3eye12Frame2DAnd3D32getTexturedPointCloudWithNormalsEv"></span><span id="mmind::eye::Frame2DAnd3D::getTexturedPointCloudWithNormalsC"></span><span class="target" id="classmmind_1_1eye_1_1_frame2_d_and3_d_1a2a3866e17059d7739c9fcc8e05287b46"></span><a class="reference internal" href="#_CPPv4N5mmind3eye29TexturedPointCloudWithNormalsE" title="mmind::eye::TexturedPointCloudWithNormals"><span class="n"><span class="pre">TexturedPointCloudWithNormals</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getTexturedPointCloudWithNormals</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye12Frame2DAnd3D32getTexturedPointCloudWithNormalsEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the pixel-aligned 2D and 3D data with the <a class="reference internal" href="#structmmind_1_1eye_1_1_point_x_y_z_b_g_r_with_normals"><span class="std std-ref">PointXYZBGRWithNormals</span></a> pixel data format. Each point in <a class="reference internal" href="#namespacemmind_1_1eye_1aadca87d0e9bcc96ec576857e5a9005d6"><span class="std std-ref">TexturedPointCloudWithNormals</span></a> contains the X, Y, and Z data represented in the camera coordinate system and the texture information. X, Y, and Z data default unit is in mm (You can change the unit by calling <a class="reference internal" href="camera.html#classmmind_1_1eye_1_1_camera_1af8f7ccdbf35982a8f60c4997bd524a88"><span class="std std-ref">Camera::setPointCloudUnit</span></a> before calling <a class="reference internal" href="camera.html#classmmind_1_1eye_1_1_camera_1a51a890f3b80d739192f97a39bf122cf3"><span class="std std-ref">Camera::capture2DAnd3D</span></a>), and invalid data is in nan. Normal vectors are computed for each point. If the <a class="reference internal" href="#classmmind_1_1eye_1_1_frame2_d_and3_d"><span class="std std-ref">Frame2DAnd3D</span></a> is obtained by <a class="reference internal" href="camera.html#classmmind_1_1eye_1_1_camera_1a426f3a31fb2a374de3b7ceaf1851d3d2"><span class="std std-ref">Camera::capture2DAnd3DWithNormal</span></a>, the normal vectors are computed at the camera side. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>See <a class="reference internal" href="#namespacemmind_1_1eye_1aadca87d0e9bcc96ec576857e5a9005d6"><span class="std std-ref">TexturedPointCloudWithNormals</span></a> for details. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye12Frame2DAnd3D22saveTexturedPointCloudE10FileFormatRKNSt6stringEb">
+<span id="_CPPv3NK5mmind3eye12Frame2DAnd3D22saveTexturedPointCloudE10FileFormatRKNSt6stringEb"></span><span id="_CPPv2NK5mmind3eye12Frame2DAnd3D22saveTexturedPointCloudE10FileFormatRKNSt6stringEb"></span><span id="mmind::eye::Frame2DAnd3D::saveTexturedPointCloud__FileFormat.ssCR.bC"></span><span class="target" id="classmmind_1_1eye_1_1_frame2_d_and3_d_1a8d0f3dcb4ce4221054a743c42a93f521"></span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">saveTexturedPointCloud</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="frame_3d.html#_CPPv4N5mmind3eye10FileFormatE" title="mmind::eye::FileFormat"><span class="n"><span class="pre">FileFormat</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">fileFormat</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">fileName</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">isOrganized</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">false</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye12Frame2DAnd3D22saveTexturedPointCloudE10FileFormatRKNSt6stringEb" title="Link to this definition"></a><br /></dt>
+<dd><p>Saves the textured point cloud to a file of the input file format and filename. Each point contains x, y, z, blue, green, and red fields. The default unit of the coordinate data is millimeter (You can change the unit by calling <a class="reference internal" href="camera.html#classmmind_1_1eye_1_1_camera_1af8f7ccdbf35982a8f60c4997bd524a88"><span class="std std-ref">Camera::setPointCloudUnit</span></a> before calling <a class="reference internal" href="camera.html#classmmind_1_1eye_1_1_camera_1a51a890f3b80d739192f97a39bf122cf3"><span class="std std-ref">Camera::capture2DAnd3D</span></a>). Point cloud can be saved in organized or unorganized structure with ACSII mode. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>fileFormat</strong> – <strong>[in]</strong> The format of the point cloud file. Possible values include PLY, PCD, and CSV. See <a class="reference internal" href="frame_3d.html#namespacemmind_1_1eye_1a00cfc64727c0eb762927fa398a7eb2bc"><span class="std std-ref">FileFormat</span></a> for details. </p></li>
+<li><p><strong>fileName</strong> – <strong>[in]</strong> The filename of the point cloud file. </p></li>
+<li><p><strong>isOrganized</strong> – <strong>[in]</strong> Whether the point cloud is organized. An organized point cloud saves all points in order, with invalid data as nan, and an unorganized point cloud saves only valid points. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a14548954a2a181ab4eda63eb2a391b5e"><span class="std std-ref">ErrorStatus::MMIND_STATUS_NO_DATA_ERROR</span></a> <a class="reference internal" href="#classmmind_1_1eye_1_1_frame2_d_and3_d"><span class="std std-ref">Frame2DAnd3D</span></a> is empty.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aee40cd0aac054dd2f9d22b58f00091ee"><span class="std std-ref">ErrorStatus::MMIND_STATUS_FILE_IO_ERROR</span></a> Error occurred while writing the point cloud file.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye12Frame2DAnd3D33saveTexturedPointCloudWithNormalsE10FileFormatRKNSt6stringEb">
+<span id="_CPPv3NK5mmind3eye12Frame2DAnd3D33saveTexturedPointCloudWithNormalsE10FileFormatRKNSt6stringEb"></span><span id="_CPPv2NK5mmind3eye12Frame2DAnd3D33saveTexturedPointCloudWithNormalsE10FileFormatRKNSt6stringEb"></span><span id="mmind::eye::Frame2DAnd3D::saveTexturedPointCloudWithNormals__FileFormat.ssCR.bC"></span><span class="target" id="classmmind_1_1eye_1_1_frame2_d_and3_d_1a307f0d30717adc8852ffba029d7d5d0d"></span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">saveTexturedPointCloudWithNormals</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="frame_3d.html#_CPPv4N5mmind3eye10FileFormatE" title="mmind::eye::FileFormat"><span class="n"><span class="pre">FileFormat</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">fileFormat</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">fileName</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">isOrganized</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">false</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye12Frame2DAnd3D33saveTexturedPointCloudWithNormalsE10FileFormatRKNSt6stringEb" title="Link to this definition"></a><br /></dt>
+<dd><p>Saves the textured point cloud to a file of the input file format and filename. Each point contains x, y, z, blue, green, red, normalX, normalY, and normalZ fields. The default unit of the coordinate is millimeter (You can change the unit by calling <a class="reference internal" href="camera.html#classmmind_1_1eye_1_1_camera_1af8f7ccdbf35982a8f60c4997bd524a88"><span class="std std-ref">Camera::setPointCloudUnit</span></a> before calling <a class="reference internal" href="camera.html#classmmind_1_1eye_1_1_camera_1a51a890f3b80d739192f97a39bf122cf3"><span class="std std-ref">Camera::capture2DAnd3D</span></a>). Point cloud can be saved in organized or unorganized structure with ACSII mode. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>fileFormat</strong> – <strong>[in]</strong> The format of the point cloud file. Possible values include PLY, PCD, and CSV. See <a class="reference internal" href="frame_3d.html#namespacemmind_1_1eye_1a00cfc64727c0eb762927fa398a7eb2bc"><span class="std std-ref">FileFormat</span></a> for details. </p></li>
+<li><p><strong>fileName</strong> – <strong>[in]</strong> The filename of the point cloud file. </p></li>
+<li><p><strong>isOrganized</strong> – <strong>[in]</strong> Whether the point cloud is organized. An organized point cloud saves all points in order, with invalid data as nan, and an unorganized point cloud saves only valid points. <a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a14548954a2a181ab4eda63eb2a391b5e"><span class="std std-ref">ErrorStatus::MMIND_STATUS_NO_DATA_ERROR</span></a> <a class="reference internal" href="#classmmind_1_1eye_1_1_frame2_d_and3_d"><span class="std std-ref">Frame2DAnd3D</span></a> is empty.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aee40cd0aac054dd2f9d22b58f00091ee"><span class="std std-ref">ErrorStatus::MMIND_STATUS_FILE_IO_ERROR</span></a> Error occurred while writing the point cloud file.<p> </p>
+</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye12Frame2DAnd3D14savePointCloudERK18TexturedPointCloud10FileFormatRKNSt6stringEb14CoordinateUnit">
+<span id="_CPPv3N5mmind3eye12Frame2DAnd3D14savePointCloudERK18TexturedPointCloud10FileFormatRKNSt6stringEb14CoordinateUnit"></span><span id="_CPPv2N5mmind3eye12Frame2DAnd3D14savePointCloudERK18TexturedPointCloud10FileFormatRKNSt6stringEb14CoordinateUnit"></span><span id="mmind::eye::Frame2DAnd3D::savePointCloud__TexturedPointCloudCR.FileFormat.ssCR.b.CoordinateUnit"></span><span class="target" id="classmmind_1_1eye_1_1_frame2_d_and3_d_1a972b129db0c09472f886b1a7f2f17627"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">savePointCloud</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N5mmind3eye18TexturedPointCloudE" title="mmind::eye::TexturedPointCloud"><span class="n"><span class="pre">TexturedPointCloud</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">pointCloud</span></span>, <a class="reference internal" href="frame_3d.html#_CPPv4N5mmind3eye10FileFormatE" title="mmind::eye::FileFormat"><span class="n"><span class="pre">FileFormat</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">fileFormat</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">fileName</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">isOrganized</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">false</span></span>, <span class="n"><span class="pre">CoordinateUnit</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">pointCloudUnit</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">CoordinateUnit</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Millimeter</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye12Frame2DAnd3D14savePointCloudERK18TexturedPointCloud10FileFormatRKNSt6stringEb14CoordinateUnit" title="Link to this definition"></a><br /></dt>
+<dd><p>Saves the textured point cloud to a file of the input file format and filename. Each point contains x, y, z, blue, green, and red fields. The default unit of the coordinate data is millimeter. Point cloud can be saved in organized or unorganized structure with ACSII mode. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>pointCloud</strong> – <strong>[in]</strong> The point cloud data to be saved. See <a class="reference internal" href="#namespacemmind_1_1eye_1a430a2df09955d4d573807f51d366c2c7"><span class="std std-ref">TexturedPointCloud</span></a> for details. </p></li>
+<li><p><strong>fileFormat</strong> – <strong>[in]</strong> The format of the point cloud file. Possible values include PLY, PCD, and CSV. </p></li>
+<li><p><strong>fileName</strong> – <strong>[in]</strong> The filename of the point cloud file. </p></li>
+<li><p><strong>isOrganized</strong> – <strong>[in]</strong> Whether the point cloud is organized. An organized point cloud saves all points in order, with invalid data as nan, and an unorganized point cloud saves only valid points. </p></li>
+<li><p><strong>pointCloudUnit</strong> – <strong>[in]</strong> The unit of the coordinate data. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a14548954a2a181ab4eda63eb2a391b5e"><span class="std std-ref">ErrorStatus::MMIND_STATUS_NO_DATA_ERROR</span></a> <a class="reference internal" href="#classmmind_1_1eye_1_1_frame2_d_and3_d"><span class="std std-ref">Frame2DAnd3D</span></a> is empty.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aee40cd0aac054dd2f9d22b58f00091ee"><span class="std std-ref">ErrorStatus::MMIND_STATUS_FILE_IO_ERROR</span></a> Error occurred while writing the point cloud file.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye12Frame2DAnd3D25savePointCloudWithNormalsERK29TexturedPointCloudWithNormals10FileFormatRKNSt6stringEb14CoordinateUnit">
+<span id="_CPPv3N5mmind3eye12Frame2DAnd3D25savePointCloudWithNormalsERK29TexturedPointCloudWithNormals10FileFormatRKNSt6stringEb14CoordinateUnit"></span><span id="_CPPv2N5mmind3eye12Frame2DAnd3D25savePointCloudWithNormalsERK29TexturedPointCloudWithNormals10FileFormatRKNSt6stringEb14CoordinateUnit"></span><span id="mmind::eye::Frame2DAnd3D::savePointCloudWithNormals__TexturedPointCloudWithNormalsCR.FileFormat.ssCR.b.CoordinateUnit"></span><span class="target" id="classmmind_1_1eye_1_1_frame2_d_and3_d_1ac4d86600bd2f09b6e05aba34f8abfd30"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">savePointCloudWithNormals</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N5mmind3eye29TexturedPointCloudWithNormalsE" title="mmind::eye::TexturedPointCloudWithNormals"><span class="n"><span class="pre">TexturedPointCloudWithNormals</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">pointCloud</span></span>, <a class="reference internal" href="frame_3d.html#_CPPv4N5mmind3eye10FileFormatE" title="mmind::eye::FileFormat"><span class="n"><span class="pre">FileFormat</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">fileFormat</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">fileName</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">isOrganized</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">false</span></span>, <span class="n"><span class="pre">CoordinateUnit</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">pointCloudUnit</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">CoordinateUnit</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Millimeter</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye12Frame2DAnd3D25savePointCloudWithNormalsERK29TexturedPointCloudWithNormals10FileFormatRKNSt6stringEb14CoordinateUnit" title="Link to this definition"></a><br /></dt>
+<dd><p>Saves the textured point cloud to a file of the input file format and filename. Each point contains x, y, z, blue, green, red, normalX, normalY, and normalZ fields. The default unit of the coordinate data is millimeter. Point cloud can be saved in organized or unorganized structure with ACSII mode. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>pointCloud</strong> – <strong>[in]</strong> The point cloud data to be saved. See <a class="reference internal" href="#namespacemmind_1_1eye_1aadca87d0e9bcc96ec576857e5a9005d6"><span class="std std-ref">TexturedPointCloudWithNormals</span></a> for details. </p></li>
+<li><p><strong>fileFormat</strong> – <strong>[in]</strong> The format of the point cloud file. Possible values include PLY, PCD, and CSV. </p></li>
+<li><p><strong>fileName</strong> – <strong>[in]</strong> The filename of the point cloud file. </p></li>
+<li><p><strong>isOrganized</strong> – <strong>[in]</strong> Whether the point cloud is organized. An organized point cloud saves all points in order, with invalid data as nan, and an unorganized point cloud saves only valid points. </p></li>
+<li><p><strong>pointCloudUnit</strong> – <strong>[in]</strong> The unit of the coordinate data. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a14548954a2a181ab4eda63eb2a391b5e"><span class="std std-ref">ErrorStatus::MMIND_STATUS_NO_DATA_ERROR</span></a> <a class="reference internal" href="#classmmind_1_1eye_1_1_frame2_d_and3_d"><span class="std std-ref">Frame2DAnd3D</span></a> is empty.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aee40cd0aac054dd2f9d22b58f00091ee"><span class="std std-ref">ErrorStatus::MMIND_STATUS_FILE_IO_ERROR</span></a> Error occurred while writing the point cloud file.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="frame_3d.html" class="btn btn-neutral float-left" title="Frame3D" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="hand_eye_calibration.html" class="btn btn-neutral float-right" title="Hand-Eye Calibration" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

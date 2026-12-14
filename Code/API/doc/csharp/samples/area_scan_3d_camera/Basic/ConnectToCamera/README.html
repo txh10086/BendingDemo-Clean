@@ -1,0 +1,206 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ConnectToCamera Sample &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../../../../_static/favicon.ico"/>
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" />
+    <link rel="next" title="SaveVirtualDevice Sample" href="../SaveVirtualDevice/README.html" />
+    <link rel="prev" title="ConnectAndCaptureImages Sample" href="../ConnectAndCaptureImages/README.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../../../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../../../cpp/index.html">C++ Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../../index.html">C# Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../../area_scan_3d_camera/index.html">Industrial 3D Camera</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../profiler/index.html">3D Laser Profiler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../../README.html">Mech-Eye API C# Samples</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../../README.html">C# Samples for Mech-Eye Industrial 3D Camera</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../../Advanced/index.html">Advanced Samples</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="../index.html">Basic Samples</a><ul class="current">
+<li class="toctree-l5"><a class="reference internal" href="../Capture2DImage/README.html">Capture2DImage Sample</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../CaptureDepthMap/README.html">CaptureDepthMap Sample</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../CapturePointCloud/README.html">CapturePointCloud Sample</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../CapturePointCloudHDR/README.html">CapturePointCloudHDR Sample</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../CapturePointCloudWithNormals/README.html">CapturePointCloudWithNormals Sample</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../ConnectAndCaptureImages/README.html">ConnectAndCaptureImages Sample</a></li>
+<li class="toctree-l5 current"><a class="current reference internal" href="#">ConnectToCamera Sample</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../SaveVirtualDevice/README.html">SaveVirtualDevice Sample</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="../../Calibration/index.html">Calibration Samples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../Util/index.html">Util Samples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../README.html#sample-list">Sample List</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../README.html#build-the-samples">Build the Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../profiler/README.html">C# Samples for Mech-Eye 3D Laser Profiler</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">C# Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../../../README.html">Mech-Eye API C# Samples</a></li>
+          <li class="breadcrumb-item"><a href="../../README.html">C# Samples for Mech-Eye Industrial 3D Camera</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Basic Samples</a></li>
+      <li class="breadcrumb-item active">ConnectToCamera Sample</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="connecttocamera-sample">
+<h1>ConnectToCamera Sample<a class="headerlink" href="#connecttocamera-sample" title="Link to this heading"></a></h1>
+<p>With this sample, you can connect to a camera.</p>
+<p>If you have any questions or have anything to share, feel free to post on the <a class="reference external" href="https://community.mech-mind.com/">Mech-Mind Online Community</a>. The community also contains a <a class="reference external" href="https://community.mech-mind.com/c/mech-eye-sdk-development/19">specific category for development with Mech-Eye SDK</a>.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">/*</span>
+<span class="n">With</span> <span class="n">this</span> <span class="n">sample</span><span class="p">,</span> <span class="n">you</span> <span class="n">can</span> <span class="n">connect</span> <span class="n">to</span> <span class="n">a</span> <span class="n">camera</span><span class="o">.</span>
+<span class="o">*/</span>
+
+<span class="n">using</span> <span class="n">System</span><span class="p">;</span>
+<span class="n">using</span> <span class="n">MMind</span><span class="o">.</span><span class="n">Eye</span><span class="p">;</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">ConnectToCamera</span>
+<span class="p">{</span>
+    <span class="n">static</span> <span class="nb">int</span> <span class="n">Main</span><span class="p">()</span>
+    <span class="p">{</span>
+        <span class="n">Console</span><span class="o">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s2">&quot;Find Mech-Eye devices...&quot;</span><span class="p">);</span>
+        <span class="n">var</span> <span class="n">cameraInfoList</span> <span class="o">=</span> <span class="n">Camera</span><span class="o">.</span><span class="n">DiscoverCameras</span><span class="p">();</span>
+
+        <span class="k">if</span> <span class="p">(</span><span class="n">cameraInfoList</span><span class="o">.</span><span class="n">Count</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="p">{</span>
+            <span class="n">Console</span><span class="o">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s2">&quot;No Mech-Eye camera found.&quot;</span><span class="p">);</span>
+            <span class="k">return</span> <span class="o">-</span><span class="mi">1</span><span class="p">;</span>
+        <span class="p">}</span>
+
+        <span class="o">//</span> <span class="n">Display</span> <span class="n">the</span> <span class="n">information</span> <span class="n">of</span> <span class="nb">all</span> <span class="n">available</span> <span class="n">cameras</span><span class="o">.</span>
+        <span class="k">for</span> <span class="p">(</span><span class="nb">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">cameraInfoList</span><span class="o">.</span><span class="n">Count</span><span class="p">;</span> <span class="o">++</span><span class="n">i</span><span class="p">)</span>
+        <span class="p">{</span>
+            <span class="n">Console</span><span class="o">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s2">&quot;Mech-Eye camera index : </span><span class="si">{0}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">i</span><span class="p">);</span>
+            <span class="n">Utils</span><span class="o">.</span><span class="n">PrintCameraInfo</span><span class="p">(</span><span class="n">cameraInfoList</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span>
+        <span class="p">}</span>
+
+        <span class="n">Console</span><span class="o">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s2">&quot;Please enter the camera index you want to connect: &quot;</span><span class="p">);</span>
+        <span class="nb">int</span> <span class="n">inputIndex</span><span class="p">;</span>
+
+        <span class="o">//</span> <span class="n">Enter</span> <span class="n">the</span> <span class="n">index</span> <span class="n">of</span> <span class="n">the</span> <span class="n">camera</span> <span class="n">to</span> <span class="n">be</span> <span class="n">connected</span> <span class="ow">and</span> <span class="n">check</span> <span class="k">if</span> <span class="n">the</span> <span class="n">index</span> <span class="ow">is</span> <span class="n">valid</span><span class="o">.</span>
+        <span class="k">while</span> <span class="p">(</span><span class="n">true</span><span class="p">)</span>
+        <span class="p">{</span>
+            <span class="n">string</span> <span class="nb">input</span> <span class="o">=</span> <span class="n">Console</span><span class="o">.</span><span class="n">ReadLine</span><span class="p">();</span>
+            <span class="k">if</span> <span class="p">(</span><span class="nb">int</span><span class="o">.</span><span class="n">TryParse</span><span class="p">(</span><span class="nb">input</span><span class="p">,</span> <span class="n">out</span> <span class="n">inputIndex</span><span class="p">)</span> <span class="o">&amp;&amp;</span> <span class="n">inputIndex</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="o">&amp;&amp;</span> <span class="n">inputIndex</span> <span class="o">&lt;</span> <span class="n">cameraInfoList</span><span class="o">.</span><span class="n">Count</span><span class="p">)</span>
+                <span class="k">break</span><span class="p">;</span>
+            <span class="n">Console</span><span class="o">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s2">&quot;Input invalid! Please enter the camera index you want to connect: &quot;</span><span class="p">);</span>
+        <span class="p">}</span>
+
+        <span class="n">var</span> <span class="n">camera</span> <span class="o">=</span> <span class="n">new</span> <span class="n">Camera</span><span class="p">();</span>
+        <span class="n">var</span> <span class="n">status</span> <span class="o">=</span> <span class="n">camera</span><span class="o">.</span><span class="n">Connect</span><span class="p">(</span><span class="n">cameraInfoList</span><span class="p">[</span><span class="n">inputIndex</span><span class="p">],</span> <span class="mi">10000</span><span class="p">);</span>
+
+        <span class="k">if</span> <span class="p">(</span><span class="n">status</span><span class="o">.</span><span class="n">ErrorCode</span> <span class="o">!=</span> <span class="p">(</span><span class="nb">int</span><span class="p">)</span><span class="n">ErrorCode</span><span class="o">.</span><span class="n">MMIND_STATUS_SUCCESS</span><span class="p">)</span>
+        <span class="p">{</span>
+            <span class="n">Utils</span><span class="o">.</span><span class="n">ShowError</span><span class="p">(</span><span class="n">status</span><span class="p">);</span>
+            <span class="k">return</span> <span class="o">-</span><span class="mi">1</span><span class="p">;</span>
+        <span class="p">}</span>
+
+        <span class="n">Console</span><span class="o">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s2">&quot;Connected to the camera successfully.&quot;</span><span class="p">);</span>
+
+        <span class="n">camera</span><span class="o">.</span><span class="n">Disconnect</span><span class="p">();</span>
+        <span class="n">Console</span><span class="o">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s2">&quot;Disconnected from the camera successfully.&quot;</span><span class="p">);</span>
+        <span class="n">Console</span><span class="o">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s2">&quot;Press any key to exit ...&quot;</span><span class="p">);</span>
+        <span class="n">Console</span><span class="o">.</span><span class="n">ReadKey</span><span class="p">();</span>
+        <span class="k">return</span> <span class="mi">0</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../ConnectAndCaptureImages/README.html" class="btn btn-neutral float-left" title="ConnectAndCaptureImages Sample" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../SaveVirtualDevice/README.html" class="btn btn-neutral float-right" title="SaveVirtualDevice Sample" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

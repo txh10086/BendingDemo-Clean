@@ -1,0 +1,464 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Industrial 3D Camera &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Camera" href="camera.html" />
+    <link rel="prev" title="Python Documentation" href="../index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../cpp/index.html">C++ Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../csharp/index.html">C# Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Python Documentation</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Industrial 3D Camera</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="camera.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="camera_event.html">Camera Event</a></li>
+<li class="toctree-l3"><a class="reference internal" href="camera_properties.html">Camera Properties</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_2d.html">Frame2D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_3d.html">Frame3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_2d_and_3d.html">Frame2DAnd3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hand_eye_calibration.html">Hand-Eye Calibration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="point_cloud_transformation.html">PointCloudTransformation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parameters/index.html">Industrial 3D Camera Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../profiler/index.html">3D Laser Profiler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/README.html">Mech-Eye API Python Samples</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Python Documentation</a></li>
+      <li class="breadcrumb-item active">Industrial 3D Camera</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="industrial-3d-camera">
+<h1>Industrial 3D Camera<a class="headerlink" href="#industrial-3d-camera" title="Link to this heading"></a></h1>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="camera.html">Camera</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="camera.html#init__"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera.html#connect"><code class="docutils literal notranslate"><span class="pre">connect()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera.html#disconnect"><code class="docutils literal notranslate"><span class="pre">disconnect()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera.html#set_heartbeat_interval"><code class="docutils literal notranslate"><span class="pre">set_heartbeat_interval()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera.html#get_camera_info"><code class="docutils literal notranslate"><span class="pre">get_camera_info()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera.html#get_camera_status"><code class="docutils literal notranslate"><span class="pre">get_camera_status()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera.html#get_camera_resolutions"><code class="docutils literal notranslate"><span class="pre">get_camera_resolutions()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera.html#current_user_set"><code class="docutils literal notranslate"><span class="pre">current_user_set()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera.html#user_set_manager"><code class="docutils literal notranslate"><span class="pre">user_set_manager()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera.html#capture_3d"><code class="docutils literal notranslate"><span class="pre">capture_3d()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera.html#capture_3d_with_normal"><code class="docutils literal notranslate"><span class="pre">capture_3d_with_normal()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera.html#capture_2d"><code class="docutils literal notranslate"><span class="pre">capture_2d()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera.html#capture_2d_and_3d"><code class="docutils literal notranslate"><span class="pre">capture_2d_and_3d()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera.html#capture_2d_and_3d_with_normal"><code class="docutils literal notranslate"><span class="pre">capture_2d_and_3d_with_normal()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera.html#capture_stereo_2d"><code class="docutils literal notranslate"><span class="pre">capture_stereo_2d()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera.html#set_point_cloud_unit"><code class="docutils literal notranslate"><span class="pre">set_point_cloud_unit()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera.html#save_virtual_device_file"><code class="docutils literal notranslate"><span class="pre">save_virtual_device_file()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera.html#get_camera_intrinsics"><code class="docutils literal notranslate"><span class="pre">get_camera_intrinsics()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera.html#get_point_cloud_unit"><code class="docutils literal notranslate"><span class="pre">get_point_cloud_unit()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera.html#thisown"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera.html#discover_cameras"><code class="docutils literal notranslate"><span class="pre">discover_cameras()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="camera_event.html">Camera Event</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="camera_event.html#init__"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_event.html#thisown"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_event.html#event_id"><code class="docutils literal notranslate"><span class="pre">event_id</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_event.html#event_name"><code class="docutils literal notranslate"><span class="pre">event_name</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_event.html#timestamp"><code class="docutils literal notranslate"><span class="pre">timestamp</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_event.html#frame_id"><code class="docutils literal notranslate"><span class="pre">frame_id</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_event.html#id3"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_event.html#id0"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_event.html#id1"><code class="docutils literal notranslate"><span class="pre">event_name</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_event.html#id2"><code class="docutils literal notranslate"><span class="pre">event_id</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_event.html#id5"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_event.html#id4"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_event.html#name"><code class="docutils literal notranslate"><span class="pre">name</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_event.html#type"><code class="docutils literal notranslate"><span class="pre">type</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_event.html#value"><code class="docutils literal notranslate"><span class="pre">value</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_event.html#Type__UInt32"><code class="docutils literal notranslate"><span class="pre">Type__UInt32</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_event.html#Type__Int32"><code class="docutils literal notranslate"><span class="pre">Type__Int32</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_event.html#Type__Int64"><code class="docutils literal notranslate"><span class="pre">Type__Int64</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_event.html#Type__Float"><code class="docutils literal notranslate"><span class="pre">Type__Float</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_event.html#Type__Double"><code class="docutils literal notranslate"><span class="pre">Type__Double</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_event.html#Type__Bool"><code class="docutils literal notranslate"><span class="pre">Type__Bool</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_event.html#Type__String"><code class="docutils literal notranslate"><span class="pre">Type__String</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_event.html#run"><code class="docutils literal notranslate"><span class="pre">run()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_event.html#process_event"><code class="docutils literal notranslate"><span class="pre">process_event()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_event.html#process_event_with_payload"><code class="docutils literal notranslate"><span class="pre">process_event_with_payload()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_event.html#id7"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_event.html#disown__"><code class="docutils literal notranslate"><span class="pre">__disown__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_event.html#id6"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_event.html#register_camera_event_callback"><code class="docutils literal notranslate"><span class="pre">register_camera_event_callback()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_event.html#unregister_camera_event_callback"><code class="docutils literal notranslate"><span class="pre">unregister_camera_event_callback()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_event.html#id9"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_event.html#id8"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_event.html#get_supported_events"><code class="docutils literal notranslate"><span class="pre">get_supported_events()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_event.html#CAMERA_EVENT_NONE"><code class="docutils literal notranslate"><span class="pre">CAMERA_EVENT_NONE</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_event.html#CAMERA_EVENT_DISCONNECTED"><code class="docutils literal notranslate"><span class="pre">CAMERA_EVENT_DISCONNECTED</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_event.html#CAMERA_EVENT_EXPOSURE_END"><code class="docutils literal notranslate"><span class="pre">CAMERA_EVENT_EXPOSURE_END</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_event.html#CAMERA_EVENT_ALL"><code class="docutils literal notranslate"><span class="pre">CAMERA_EVENT_ALL</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="camera_properties.html">Camera Properties</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#init__"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#thisown"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#model"><code class="docutils literal notranslate"><span class="pre">model</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#device_name"><code class="docutils literal notranslate"><span class="pre">device_name</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#serial_number"><code class="docutils literal notranslate"><span class="pre">serial_number</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#platform"><code class="docutils literal notranslate"><span class="pre">platform</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#hardware_version"><code class="docutils literal notranslate"><span class="pre">hardware_version</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#firmware_version"><code class="docutils literal notranslate"><span class="pre">firmware_version</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#ip_address"><code class="docutils literal notranslate"><span class="pre">ip_address</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#subnet_mask"><code class="docutils literal notranslate"><span class="pre">subnet_mask</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#ip_assignment_method"><code class="docutils literal notranslate"><span class="pre">ip_assignment_method</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#port"><code class="docutils literal notranslate"><span class="pre">port</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#supported"><code class="docutils literal notranslate"><span class="pre">supported</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#last_supported_version"><code class="docutils literal notranslate"><span class="pre">last_supported_version</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#id1"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#id0"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#k1"><code class="docutils literal notranslate"><span class="pre">k1</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#k2"><code class="docutils literal notranslate"><span class="pre">k2</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#p1"><code class="docutils literal notranslate"><span class="pre">p1</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#p2"><code class="docutils literal notranslate"><span class="pre">p2</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#k3"><code class="docutils literal notranslate"><span class="pre">k3</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#id3"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#id2"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#fx"><code class="docutils literal notranslate"><span class="pre">fx</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#fy"><code class="docutils literal notranslate"><span class="pre">fy</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#cx"><code class="docutils literal notranslate"><span class="pre">cx</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#cy"><code class="docutils literal notranslate"><span class="pre">cy</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#id5"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#id4"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#camera_distortion"><code class="docutils literal notranslate"><span class="pre">camera_distortion</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#camera_matrix"><code class="docutils literal notranslate"><span class="pre">camera_matrix</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#id7"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#id6"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#rotation"><code class="docutils literal notranslate"><span class="pre">rotation</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#translation"><code class="docutils literal notranslate"><span class="pre">translation</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#id9"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#id8"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#cpu_temperature"><code class="docutils literal notranslate"><span class="pre">cpu_temperature</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#projector_temperature"><code class="docutils literal notranslate"><span class="pre">projector_temperature</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#id11"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#id10"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#temperature"><code class="docutils literal notranslate"><span class="pre">temperature</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#id13"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#id12"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#texture"><code class="docutils literal notranslate"><span class="pre">texture</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#depth"><code class="docutils literal notranslate"><span class="pre">depth</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#depth_to_texture"><code class="docutils literal notranslate"><span class="pre">depth_to_texture</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#id17"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#id14"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#id15"><code class="docutils literal notranslate"><span class="pre">texture</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#id16"><code class="docutils literal notranslate"><span class="pre">depth</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#mecheye.area_scan_3d_camera.ColorTypeOf2DCamera_Monochrome"><code class="docutils literal notranslate"><span class="pre">ColorTypeOf2DCamera_Monochrome</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#mecheye.area_scan_3d_camera.ColorTypeOf2DCamera_Color"><code class="docutils literal notranslate"><span class="pre">ColorTypeOf2DCamera_Color</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="camera_properties.html#mecheye.area_scan_3d_camera.ColorTypeOf2DCamera_Undefined"><code class="docutils literal notranslate"><span class="pre">ColorTypeOf2DCamera_Undefined</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="frame_2d.html">Frame2D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d.html#init__"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d.html#thisown"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d.html#gray"><code class="docutils literal notranslate"><span class="pre">gray</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d.html#id1"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d.html#id0"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d.html#b"><code class="docutils literal notranslate"><span class="pre">b</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d.html#g"><code class="docutils literal notranslate"><span class="pre">g</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d.html#r"><code class="docutils literal notranslate"><span class="pre">r</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d.html#id3"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d.html#width"><code class="docutils literal notranslate"><span class="pre">width()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d.html#height"><code class="docutils literal notranslate"><span class="pre">height()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d.html#is_empty"><code class="docutils literal notranslate"><span class="pre">is_empty()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d.html#data"><code class="docutils literal notranslate"><span class="pre">data()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d.html#at"><code class="docutils literal notranslate"><span class="pre">at()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d.html#clone"><code class="docutils literal notranslate"><span class="pre">clone()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d.html#resize"><code class="docutils literal notranslate"><span class="pre">resize()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d.html#release"><code class="docutils literal notranslate"><span class="pre">release()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d.html#getitem__"><code class="docutils literal notranslate"><span class="pre">__getitem__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d.html#id2"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d.html#id5"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d.html#id6"><code class="docutils literal notranslate"><span class="pre">width()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d.html#id7"><code class="docutils literal notranslate"><span class="pre">height()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d.html#id8"><code class="docutils literal notranslate"><span class="pre">is_empty()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d.html#id9"><code class="docutils literal notranslate"><span class="pre">data()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d.html#id10"><code class="docutils literal notranslate"><span class="pre">at()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d.html#id11"><code class="docutils literal notranslate"><span class="pre">clone()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d.html#id12"><code class="docutils literal notranslate"><span class="pre">resize()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d.html#id13"><code class="docutils literal notranslate"><span class="pre">release()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d.html#id14"><code class="docutils literal notranslate"><span class="pre">__getitem__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d.html#id4"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d.html#id16"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d.html#image_size"><code class="docutils literal notranslate"><span class="pre">image_size()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d.html#id17"><code class="docutils literal notranslate"><span class="pre">is_empty()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d.html#color_type"><code class="docutils literal notranslate"><span class="pre">color_type()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d.html#frame_id"><code class="docutils literal notranslate"><span class="pre">frame_id()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d.html#clear"><code class="docutils literal notranslate"><span class="pre">clear()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d.html#get_gray_scale_image"><code class="docutils literal notranslate"><span class="pre">get_gray_scale_image()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d.html#get_color_image"><code class="docutils literal notranslate"><span class="pre">get_color_image()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d.html#id15"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="frame_3d.html">Frame3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#init__"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#thisown"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#z"><code class="docutils literal notranslate"><span class="pre">z</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#id2"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#id0"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#x"><code class="docutils literal notranslate"><span class="pre">x</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#y"><code class="docutils literal notranslate"><span class="pre">y</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#id1"><code class="docutils literal notranslate"><span class="pre">z</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#curvature"><code class="docutils literal notranslate"><span class="pre">curvature</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#id4"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#id3"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#point"><code class="docutils literal notranslate"><span class="pre">point</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#normal"><code class="docutils literal notranslate"><span class="pre">normal</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#id6"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#width"><code class="docutils literal notranslate"><span class="pre">width()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#height"><code class="docutils literal notranslate"><span class="pre">height()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#is_empty"><code class="docutils literal notranslate"><span class="pre">is_empty()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#data"><code class="docutils literal notranslate"><span class="pre">data()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#at"><code class="docutils literal notranslate"><span class="pre">at()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#clone"><code class="docutils literal notranslate"><span class="pre">clone()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#resize"><code class="docutils literal notranslate"><span class="pre">resize()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#release"><code class="docutils literal notranslate"><span class="pre">release()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#getitem__"><code class="docutils literal notranslate"><span class="pre">__getitem__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#id5"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#id8"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#id9"><code class="docutils literal notranslate"><span class="pre">width()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#id10"><code class="docutils literal notranslate"><span class="pre">height()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#id11"><code class="docutils literal notranslate"><span class="pre">is_empty()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#id12"><code class="docutils literal notranslate"><span class="pre">data()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#id13"><code class="docutils literal notranslate"><span class="pre">at()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#id14"><code class="docutils literal notranslate"><span class="pre">clone()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#id15"><code class="docutils literal notranslate"><span class="pre">resize()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#id16"><code class="docutils literal notranslate"><span class="pre">release()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#id17"><code class="docutils literal notranslate"><span class="pre">__getitem__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#id7"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#id19"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#id20"><code class="docutils literal notranslate"><span class="pre">width()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#id21"><code class="docutils literal notranslate"><span class="pre">height()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#id22"><code class="docutils literal notranslate"><span class="pre">is_empty()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#id23"><code class="docutils literal notranslate"><span class="pre">data()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#id24"><code class="docutils literal notranslate"><span class="pre">at()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#id25"><code class="docutils literal notranslate"><span class="pre">clone()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#id26"><code class="docutils literal notranslate"><span class="pre">resize()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#id27"><code class="docutils literal notranslate"><span class="pre">release()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#id28"><code class="docutils literal notranslate"><span class="pre">__getitem__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#id18"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#id30"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#image_size"><code class="docutils literal notranslate"><span class="pre">image_size()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#frame_id"><code class="docutils literal notranslate"><span class="pre">frame_id()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#id31"><code class="docutils literal notranslate"><span class="pre">is_empty()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#clear"><code class="docutils literal notranslate"><span class="pre">clear()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#get_untextured_point_cloud"><code class="docutils literal notranslate"><span class="pre">get_untextured_point_cloud()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#get_untextured_point_cloud_with_normals"><code class="docutils literal notranslate"><span class="pre">get_untextured_point_cloud_with_normals()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#get_depth_map"><code class="docutils literal notranslate"><span class="pre">get_depth_map()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#get_orthogonal_depth_map"><code class="docutils literal notranslate"><span class="pre">get_orthogonal_depth_map()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#save_untextured_point_cloud"><code class="docutils literal notranslate"><span class="pre">save_untextured_point_cloud()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#save_untextured_point_cloud_with_normals"><code class="docutils literal notranslate"><span class="pre">save_untextured_point_cloud_with_normals()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#id29"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#save_point_cloud"><code class="docutils literal notranslate"><span class="pre">save_point_cloud()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_3d.html#save_point_cloud_with_normals"><code class="docutils literal notranslate"><span class="pre">save_point_cloud_with_normals()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="frame_2d_and_3d.html">Frame2DAnd3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d_and_3d.html#init__"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d_and_3d.html#thisown"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d_and_3d.html#x"><code class="docutils literal notranslate"><span class="pre">x</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d_and_3d.html#y"><code class="docutils literal notranslate"><span class="pre">y</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d_and_3d.html#z"><code class="docutils literal notranslate"><span class="pre">z</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d_and_3d.html#b"><code class="docutils literal notranslate"><span class="pre">b</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d_and_3d.html#g"><code class="docutils literal notranslate"><span class="pre">g</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d_and_3d.html#r"><code class="docutils literal notranslate"><span class="pre">r</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d_and_3d.html#a"><code class="docutils literal notranslate"><span class="pre">a</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d_and_3d.html#rgb"><code class="docutils literal notranslate"><span class="pre">rgb</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d_and_3d.html#id1"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d_and_3d.html#id0"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d_and_3d.html#color_point"><code class="docutils literal notranslate"><span class="pre">color_point</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d_and_3d.html#normal"><code class="docutils literal notranslate"><span class="pre">normal</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d_and_3d.html#id3"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d_and_3d.html#width"><code class="docutils literal notranslate"><span class="pre">width()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d_and_3d.html#height"><code class="docutils literal notranslate"><span class="pre">height()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d_and_3d.html#is_empty"><code class="docutils literal notranslate"><span class="pre">is_empty()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d_and_3d.html#vertices"><code class="docutils literal notranslate"><span class="pre">vertices()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d_and_3d.html#colors"><code class="docutils literal notranslate"><span class="pre">colors()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d_and_3d.html#at"><code class="docutils literal notranslate"><span class="pre">at()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d_and_3d.html#clone"><code class="docutils literal notranslate"><span class="pre">clone()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d_and_3d.html#resize"><code class="docutils literal notranslate"><span class="pre">resize()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d_and_3d.html#release"><code class="docutils literal notranslate"><span class="pre">release()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d_and_3d.html#getitem__"><code class="docutils literal notranslate"><span class="pre">__getitem__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d_and_3d.html#id2"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d_and_3d.html#id5"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d_and_3d.html#id6"><code class="docutils literal notranslate"><span class="pre">width()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d_and_3d.html#id7"><code class="docutils literal notranslate"><span class="pre">height()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d_and_3d.html#id8"><code class="docutils literal notranslate"><span class="pre">is_empty()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d_and_3d.html#id9"><code class="docutils literal notranslate"><span class="pre">vertices()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d_and_3d.html#id10"><code class="docutils literal notranslate"><span class="pre">colors()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d_and_3d.html#normals"><code class="docutils literal notranslate"><span class="pre">normals()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d_and_3d.html#id11"><code class="docutils literal notranslate"><span class="pre">at()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d_and_3d.html#id12"><code class="docutils literal notranslate"><span class="pre">clone()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d_and_3d.html#id13"><code class="docutils literal notranslate"><span class="pre">resize()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d_and_3d.html#id14"><code class="docutils literal notranslate"><span class="pre">release()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d_and_3d.html#id15"><code class="docutils literal notranslate"><span class="pre">__getitem__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d_and_3d.html#id4"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d_and_3d.html#id17"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d_and_3d.html#frame_2d"><code class="docutils literal notranslate"><span class="pre">frame_2d()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d_and_3d.html#frame_3d"><code class="docutils literal notranslate"><span class="pre">frame_3d()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d_and_3d.html#clear"><code class="docutils literal notranslate"><span class="pre">clear()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d_and_3d.html#get_textured_point_cloud"><code class="docutils literal notranslate"><span class="pre">get_textured_point_cloud()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d_and_3d.html#get_textured_point_cloud_with_normals"><code class="docutils literal notranslate"><span class="pre">get_textured_point_cloud_with_normals()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d_and_3d.html#save_textured_point_cloud"><code class="docutils literal notranslate"><span class="pre">save_textured_point_cloud()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d_and_3d.html#save_textured_point_cloud_with_normals"><code class="docutils literal notranslate"><span class="pre">save_textured_point_cloud_with_normals()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d_and_3d.html#id16"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d_and_3d.html#save_point_cloud"><code class="docutils literal notranslate"><span class="pre">save_point_cloud()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="frame_2d_and_3d.html#save_point_cloud_with_normals"><code class="docutils literal notranslate"><span class="pre">save_point_cloud_with_normals()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="hand_eye_calibration.html">Hand-Eye Calibration</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="hand_eye_calibration.html#init__"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="hand_eye_calibration.html#to_string"><code class="docutils literal notranslate"><span class="pre">to_string()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="hand_eye_calibration.html#thisown"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="hand_eye_calibration.html#x"><code class="docutils literal notranslate"><span class="pre">x</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="hand_eye_calibration.html#y"><code class="docutils literal notranslate"><span class="pre">y</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="hand_eye_calibration.html#z"><code class="docutils literal notranslate"><span class="pre">z</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="hand_eye_calibration.html#q_w"><code class="docutils literal notranslate"><span class="pre">q_w</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="hand_eye_calibration.html#q_x"><code class="docutils literal notranslate"><span class="pre">q_x</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="hand_eye_calibration.html#q_y"><code class="docutils literal notranslate"><span class="pre">q_y</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="hand_eye_calibration.html#q_z"><code class="docutils literal notranslate"><span class="pre">q_z</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="hand_eye_calibration.html#initialize_calibration"><code class="docutils literal notranslate"><span class="pre">initialize_calibration()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="hand_eye_calibration.html#add_pose_and_detect"><code class="docutils literal notranslate"><span class="pre">add_pose_and_detect()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="hand_eye_calibration.html#calculate_extrinsics"><code class="docutils literal notranslate"><span class="pre">calculate_extrinsics()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="hand_eye_calibration.html#test_recognition"><code class="docutils literal notranslate"><span class="pre">test_recognition()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="hand_eye_calibration.html#extract_current_image_first_corner"><code class="docutils literal notranslate"><span class="pre">extract_current_image_first_corner()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="hand_eye_calibration.html#id1"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="hand_eye_calibration.html#id0"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="hand_eye_calibration.html#CameraMountingMode_EyeInHand"><code class="docutils literal notranslate"><span class="pre">CameraMountingMode_EyeInHand</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="hand_eye_calibration.html#CameraMountingMode_EyeToHand"><code class="docutils literal notranslate"><span class="pre">CameraMountingMode_EyeToHand</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="hand_eye_calibration.html#CalibrationBoardModel_BDB_5"><code class="docutils literal notranslate"><span class="pre">CalibrationBoardModel_BDB_5</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="hand_eye_calibration.html#CalibrationBoardModel_BDB_6"><code class="docutils literal notranslate"><span class="pre">CalibrationBoardModel_BDB_6</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="hand_eye_calibration.html#CalibrationBoardModel_BDB_7"><code class="docutils literal notranslate"><span class="pre">CalibrationBoardModel_BDB_7</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="hand_eye_calibration.html#CalibrationBoardModel_OCB_5"><code class="docutils literal notranslate"><span class="pre">CalibrationBoardModel_OCB_5</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="hand_eye_calibration.html#CalibrationBoardModel_OCB_10"><code class="docutils literal notranslate"><span class="pre">CalibrationBoardModel_OCB_10</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="hand_eye_calibration.html#CalibrationBoardModel_OCB_15"><code class="docutils literal notranslate"><span class="pre">CalibrationBoardModel_OCB_15</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="hand_eye_calibration.html#CalibrationBoardModel_OCB_20"><code class="docutils literal notranslate"><span class="pre">CalibrationBoardModel_OCB_20</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="hand_eye_calibration.html#CalibrationBoardModel_CGB_20"><code class="docutils literal notranslate"><span class="pre">CalibrationBoardModel_CGB_20</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="hand_eye_calibration.html#CalibrationBoardModel_CGB_35"><code class="docutils literal notranslate"><span class="pre">CalibrationBoardModel_CGB_35</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="hand_eye_calibration.html#CalibrationBoardModel_CGB_50"><code class="docutils literal notranslate"><span class="pre">CalibrationBoardModel_CGB_50</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="point_cloud_transformation.html">PointCloudTransformation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="point_cloud_transformation.html#mecheye.area_scan_3d_camera.transform_point_cloud"><code class="docutils literal notranslate"><span class="pre">transform_point_cloud()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="point_cloud_transformation.html#mecheye.area_scan_3d_camera.transform_point_cloud_with_normals"><code class="docutils literal notranslate"><span class="pre">transform_point_cloud_with_normals()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="point_cloud_transformation.html#mecheye.area_scan_3d_camera.transform_textured_point_cloud"><code class="docutils literal notranslate"><span class="pre">transform_textured_point_cloud()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="point_cloud_transformation.html#mecheye.area_scan_3d_camera.transform_textured_point_cloud_with_normals"><code class="docutils literal notranslate"><span class="pre">transform_textured_point_cloud_with_normals()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="point_cloud_transformation.html#mecheye.area_scan_3d_camera.get_transformation_params"><code class="docutils literal notranslate"><span class="pre">get_transformation_params()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="parameters/index.html">Industrial 3D Camera Parameters</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="parameters/scanning2d.html">2D Scanning Parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameters/scanning3d.html">3D Scanning Parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameters/point_cloud_processing.html">Point Cloud Processing Parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameters/projector.html">Projector Parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameters/laser.html">Laser Parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameters/uhp.html">Parameters for UHP-140 Camera</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../index.html" class="btn btn-neutral float-left" title="Python Documentation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="camera.html" class="btn btn-neutral float-right" title="Camera" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

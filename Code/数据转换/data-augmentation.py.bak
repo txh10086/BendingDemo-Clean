@@ -1,0 +1,422 @@
+#coding:utf-8
+
+import skimage
+import io,os
+import matplotlib.pyplot as plt
+from PIL import Image,ImageEnhance,ImageChops
+import cv2
+import numpy as np
+from skimage import io,transform
+from skimage import color,data_dir,data
+from skimage import exposure,img_as_float
+import random
+
+
+#root_path为图像根目录，img_name为图像名字
+
+def move(root_path,img_name,off,off_2): #平移，平移尺度为off
+    img = Image.open(os.path.join(root_path, img_name))
+    #offset = img.offset(off,0)
+    offset = ImageChops.offset(img,off,off_2)
+
+    return offset
+
+def flip(root_path,img_name):   #翻转图像
+    img = Image.open(os.path.join(root_path, img_name))
+    filp_img = img.transpose(Image.FLIP_LEFT_RIGHT)
+    # filp_img.save(os.path.join(root_path,img_name.split('.')[0] + '_flip.jpg'))
+    return filp_img
+
+def aj_contrast(root_path,img_name): #调整对比度 两种方式 gamma/log
+    image = Image.open(os.path.join(root_path, img_name))
+    gam= Image.exposure.adjust_gamma(image, 0.5)
+    # skimage.io.imsave(os.path.join(root_path,img_name.split('.')[0] + '_gam.jpg'),gam)
+    log= Image.exposure.adjust_log(image)
+    # skimage.io.imsave(os.path.join(root_path,img_name.split('.')[0] + '_log.jpg'),log)
+    return gam,log
+def rotation(root_path, img_name , rotate = 30):
+    img = Image.open(os.path.join(root_path, img_name))
+    rotation_img = img.rotate(rotate) #旋转角度
+    # rotation_img.save(os.path.join(root_path,img_name.split('.')[0] + '_rotation.jpg'))
+    return rotation_img
+
+def randomGaussian(root_path, img_name, mean, sigma):  #高斯噪声
+    image = Image.open(os.path.join(root_path, img_name))
+    im = np.array(image)
+    #设定高斯函数的偏移
+    mean = 0
+    #设定高斯函数的标准差
+    sigma = 25
+    #r通道
+    r = im[:,:,0].flatten()
+
+    #g通道
+    g = im[:,:,1].flatten()
+
+    #b通道
+    b = im[:,:,2].flatten()
+
+    #计算新的像素值
+    for i in range(im.shape[0]*im.shape[1]):
+
+        pr = int(r[i]) + np.gauss(0,sigma)
+
+        pg = int(g[i]) + np.random.gauss(0,sigma)
+
+        pb = int(b[i]) + np.random.gauss(0,sigma)
+
+        if(pr < 0):
+            pr = 0
+        if(pr > 255):
+            pr = 255
+        if(pg < 0):
+            pg = 0
+        if(pg > 255):
+            pg = 255
+        if(pb < 0):
+            pb = 0
+        if(pb > 255):
+            pb = 255
+        r[i] = pr
+        g[i] = pg
+        b[i] = pb
+    im[:,:,0] = r.reshape([im.shape[0],im.shape[1]])
+
+    im[:,:,1] = g.reshape([im.shape[0],im.shape[1]])
+
+    im[:,:,2] = b.reshape([im.shape[0],im.shape[1]])
+    gaussian_image = Image.fromarray(np.uint8(im))
+    return gaussian_image
+
+
+
+def randomColor(root_path, img_name): #随机颜色
+    """
+    对图像进行颜色抖动
+    :param image: PIL的图像image
+    :return: 有颜色色差的图像image
+    """
+    image = Image.open(os.path.join(root_path, img_name))
+    random_factor = np.random.randint(0, 31) / 10.  # 随机因子
+    color_image = ImageEnhance.Color(image).enhance(random_factor)  # 调整图像的饱和度
+    random_factor = np.random.randint(10, 21) / 10.  # 随机因子
+    brightness_image = ImageEnhance.Brightness(color_image).enhance(random_factor)  # 调整图像的亮度
+    random_factor = np.random.randint(10, 21) / 10.  # 随机因子
+    contrast_image = ImageEnhance.Contrast(brightness_image).enhance(random_factor)  # 调整图像对比度
+    random_factor = np.random.randint(0, 31) / 10.  # 随机因子
+    return ImageEnhance.Sharpness(contrast_image).enhance(random_factor)  # 调整图像锐度
+
+
+# # noise 随机加噪
+
+# def noise(root_path,img_name,noise_number = 1000):
+#     img = io.imread(root_path+img_name)
+#     height, weight, channel = img.shape
+#
+#     # 随机生成5000个椒盐噪声
+#     for i in range(noise_number):
+#         x = np.random.randint(0, height)
+#         y = np.random.randint(0, weight)
+#         img[x, y, :] = 255
+#
+#
+#
+#     return img
+
+
+def signal_augmentation_for_img(root_path,img_name,number):
+    '''
+    对该文件夹的图像进行所有扩增方法进行扩增
+
+    '''
+
+    #生成新的文件夹区分
+    augm_root_path = root_path+'/' + '_$add$_augm';
+    #如果不存在则创建
+    if not os.path.exists(augm_root_path):
+        os.makedirs(augm_root_path)
+
+    for i in range(number):
+	rand  = random.randint(0,3)
+	left  = random.randint(-20,20)
+	right  = random.randint(-20,20)
+        namerand = random.randint(0,number)
+	if(rand==0):
+	    img_move = move(root_path, img_name, left,right)
+	    #将原文件进行切割
+            name_temp = img_name.split('.')	    
+            img_move.save(os.path.join(augm_root_path, name_temp[0] +str(left)+'_'+str(right)+ '_'+str(namerand)+'_move_'+'.'+name_temp[1]))
+	elif(rand==1):
+	    img_flip = flip(root_path, img_name)
+	     #将原文件进行切割
+            name_temp = img_name.split('.')	    
+            img_flip.save(os.path.join(augm_root_path, name_temp[0] +str(left)+'_'+str(right)+ '_'+str(namerand)+'_flip_'+'.'+name_temp[1]))
+
+	elif(rand==2):
+	    img_rotation = rotation(root_path, img_name,left)
+	    name_temp = img_name.split('.')	    
+            img_rotation.save(os.path.join(augm_root_path, name_temp[0] +str(left)+'_'+str(right)+ '_'+str(namerand)+'_rotation_'+'.'+name_temp[1]))
+
+	elif(rand==3):
+	    img_randomColor = randomColor(root_path, img_name)
+	    name_temp = img_name.split('.')
+            img_randomColor.save(os.path.join(augm_root_path, name_temp[0] +str(left)+'_'+str(right)+ '_'+str(namerand)+'_randomColor_'+'.'+name_temp[1]))
+
+
+    #对图像进行所有扩增操作
+    #将图像进行上下左右的偏移工作
+
+#    img_move_l20 = move(root_path, img_name, 20,0)
+#    img_move_r20 = move(root_path, img_name, -20,0)
+#    img_move_u20 = move(root_path, img_name, 0, 20)
+#    img_move_d20 = move(root_path, img_name, 0, -20)
+#    img_move_lu20 = move(root_path, img_name, 20, 20)
+#    img_move_ld20 = move(root_path, img_name, 20, -20)
+#    img_move_ru20 = move(root_path, img_name, -20, 20)
+#    img_move_rd20 = move(root_path, img_name, -20, -20)
+
+#    img_flip = flip(root_path, img_name)
+    #img_gam,img_log = aj_contrast(root_path, img_name)
+
+    #img_noise = noise(root_path,img_name,1000)
+#    img_rotation_left30 = rotation(root_path, img_name,30)
+#    img_rotation_right30 = rotation(root_path, img_name, -30)
+#    img_rotation_left20 = rotation(root_path, img_name, 20)
+#    img_rotation_right20 = rotation(root_path, img_name, -20)
+#    img_rotation_left10 = rotation(root_path, img_name, 10)
+#    img_rotation_right10 = rotation(root_path, img_name, -10)
+    #img_randomGaussian = randomGaussian(root_path, img_name, 0, 25)
+#    img_randomColor_1 = randomColor(root_path, img_name)
+#    img_randomColor_2 = randomColor(root_path, img_name)
+#    img_randomColor_3 = randomColor(root_path, img_name)
+#    img_randomColor_4 = randomColor(root_path, img_name)
+    #生成新的文件夹区分
+ #   augm_root_path = root_path+'/' + '_$add$_augm';
+    #如果不存在则创建
+ #   if not os.path.exists(augm_root_path):
+ #       os.makedirs(augm_root_path)
+
+    #将原文件进行切割
+#    name_temp = img_name.split('.')
+    #重新拼装
+
+    #保存
+#    img_move_l20.save(os.path.join(augm_root_path, name_temp[0] + '_move_l20.'+name_temp[1]))
+#    img_move_r20.save(os.path.join(augm_root_path, name_temp[0] + '_move_r20.' + name_temp[1]))
+#    img_move_u20.save(os.path.join(augm_root_path, name_temp[0] + '_move_u20.' + name_temp[1]))
+#    img_move_d20.save(os.path.join(augm_root_path, name_temp[0] + '_move_d20.' + name_temp[1]))
+#    img_move_lu20.save(os.path.join(augm_root_path, name_temp[0] + '_move_lu20.' + name_temp[1]))
+#    img_move_ld20.save(os.path.join(augm_root_path, name_temp[0] + '_move_ld20.' + name_temp[1]))
+#    img_move_ru20.save(os.path.join(augm_root_path, name_temp[0] + '_move_ru20.' + name_temp[1]))
+#    img_move_rd20.save(os.path.join(augm_root_path, name_temp[0] + '_move_rd20.' + name_temp[1]))
+
+ #   img_flip.save(os.path.join(augm_root_path, name_temp[0] + '_flip.' + name_temp[1]))
+    #img_noise.save(os.path.join(augm_root_path, name_temp[0] + '_noise.' + name_temp[1]))
+    #img_gam.save(os.path.join(augm_root_path, name_temp[0] + '_gam.' + name_temp[1]))
+    #img_log.save(os.path.join(augm_root_path, name_temp[0] + '_log.' + name_temp[1]))
+#    img_rotation_left30.save(os.path.join(augm_root_path, name_temp[0] + '_left30.' + name_temp[1]))
+#    img_rotation_right30.save(os.path.join(augm_root_path, name_temp[0] + '_right30.' + name_temp[1]))
+#    img_rotation_left20.save(os.path.join(augm_root_path, name_temp[0] + '_left20.' + name_temp[1]))
+#    img_rotation_right20.save(os.path.join(augm_root_path, name_temp[0] + '_right20.' + name_temp[1]))
+#    img_rotation_left10.save(os.path.join(augm_root_path, name_temp[0] + '_left10.' + name_temp[1]))
+#    img_rotation_right10.save(os.path.join(augm_root_path, name_temp[0] + '_right10.' + name_temp[1]))
+    #img_randomGaussian.save(os.path.join(augm_root_path, name_temp[0] + '_rangauss.' + name_temp[1]))
+#    img_randomColor_1.save(os.path.join(augm_root_path, name_temp[0] + '_randomColor_1.' + name_temp[1]))
+#    img_randomColor_2.save(os.path.join(augm_root_path, name_temp[0] + '_randomColor_2.' + name_temp[1]))
+#    img_randomColor_3.save(os.path.join(augm_root_path, name_temp[0] + '_randomColor_3.' + name_temp[1]))
+#    img_randomColor_4.save(os.path.join(augm_root_path, name_temp[0] + '_randomColor_4.' + name_temp[1]))
+
+
+
+
+
+# img  = '00-IPC-20171113104639306-入口通道-01-VZ-云AQ9Z61_label.jpg'
+# signal_augmentation_for_img(path_root,img)
+
+
+def augmentation_for_all_img(img_root_path,threshold=200):
+    '''
+    图像扩增方法 遍历所有类别，如果遮盖类别数量小于threshold张且不是负类的话，就对这个类别进行扩增
+    :param img_root_path: img data 的总路径
+    '''
+    #获取文件列表
+    filelist = os.listdir(img_root_path)
+
+    #遍历每一个文件
+    for f in filelist:
+        #如果不是负类或者其他类的时候
+        if(f=='0' ):
+            continue
+
+        filelist_ = []
+        num = traverse_image_fir(0,img_root_path,f,threshold,filelist_)
+        print num
+	length = len(filelist_)
+        augmNum = int((threshold-num)/length)
+        if(augmNum==0):
+	    augmNum =1
+        count = (threshold-num)
+        if not num==-1:
+            for li in  filelist_:
+		count-=augmNum
+                root_path = li['root']
+                img_path = li['filename']
+                signal_augmentation_for_img(root_path,img_path,augmNum)
+		if(count<=0):
+		    break
+
+
+def traverse_image_fir(count,file_root,fname,threshold,filelist_):
+    '''
+    augmentation_for_all_img 的辅助方法
+    目的旨在递归遍历总data 文件夹下的所有文件数量，如果小于threshold张的话，便保存图片文件的全路径在filelist中
+    :param count:记录数量数 如果中途大于 直接return
+    :param file_root: 该文件的根路径
+    :param fname: 文件名
+    :param threshold: 多大的阈值
+    :param filelist_: 将遍历的文件全部存在里面
+    :return: 如果不满足，则返回 -1 ,且将filelist_  置为空
+    '''
+
+    #拼接文件全路径
+    file_path = file_root+'/' + fname
+
+    if os.path.isdir(file_path):
+        filelist = os.listdir(file_path)
+        for f in filelist:
+            if_add =0;
+            #如果存在_$add$_标识的说明存在则跳过
+            name_temp = f.split('_$add$_')
+            for sub  in name_temp:
+                if sub == 'augm':
+                    if_add =1;
+                    break;
+            if if_add==1:
+                continue
+
+
+            file_new_path = os.path.join(file_path, f)
+            #print file_new_path
+
+            #如果是文件
+            if not os.path.isdir(file_new_path):
+                count+=1
+                if(count>=threshold):
+                    print 'if(count>=threshold):'
+                    filelist_ = []
+                    return -1
+                sub_dic = {}
+                sub_dic['root'] = file_path
+                #print '----'+file_path
+                #print '-----'+f
+                sub_dic['filename'] = f
+                filelist_.append(sub_dic)
+            #否则继续递归遍历
+            elif os.path.isdir(file_new_path):
+                num = traverse_image_fir(count, file_path,f, threshold, filelist_)
+		if(num>count and not num==-1):
+		    return num
+                if(num==-1):
+                    filelist_ = []
+                    return -1
+	return count
+
+    else:
+        print file_path
+        print "含有未归类文件！！！"
+
+    return 1
+
+
+
+
+def delete_argument(img_root_path):
+    '''
+    删除扩增内容
+    :param img_root_path: img data 的总路径
+    '''
+    #获取文件列表
+    filelist = os.listdir(img_root_path)
+    #遍历每一个文件
+    for f in filelist:
+        #如果不是负类或者其他类的时候
+        if(f=='0' ):
+            continue
+
+        delete_image_fir(img_root_path,f,"_$add$_","augm")
+
+
+
+
+
+
+
+def delete_image_fir(file_root,fname,delete_tag,delete_name):
+    '''
+    delete_argument 的辅助方法
+    删除 对应文件下的  delete_name 文件夹的所有文件
+
+    :param file_root: 该文件的根路径
+    :param fname: 文件名
+    :param delete_name: 将要删除的文件夹
+    :return: 成功返回0 否则返回-1
+    '''
+
+    #拼接文件全路径
+    file_path = file_root+'/' + fname
+
+    if os.path.isdir(file_path):
+        filelist = os.listdir(file_path)
+        for f in filelist:
+            if_add =0;
+            #如果存在_$add$_标识的说明存在则直接删除
+            name_temp = f.split(delete_tag)
+            for sub  in name_temp:
+                if sub == delete_name:
+                    if_add =1;
+                    break;
+            if if_add==1:
+		file_new_path = os.path.join(file_path, f)
+                del_file(file_new_path)
+
+
+
+
+
+def del_file(path):
+    '''
+    递归删除该路径下的文件
+    path  全路径
+    '''
+    ls = os.listdir(path)
+    for i in ls:
+	c_path = os.path.join(path,i)
+	if(os.path.isdir(c_path)):
+	    del_file(c_path)
+	else:
+	    os.remove(c_path)
+
+
+
+
+
+#数据扩增
+path_root ='E:\Code\DataSet'
+#path_root = '/home/yanggang/桌面/test_'
+augmentation_for_all_img(path_root,500)
+
+
+#删除扩增
+#path_root ='/home/yanggang/longlongaaago/work/task/chebiao_model_train/Data/20180822/20180822_final_data'
+#path_root = '/home/yanggang/桌面/test_'
+#delete_argument(path_root)
+
+
+
+
+
+
+
+
+
+

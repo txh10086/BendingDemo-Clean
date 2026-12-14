@@ -1,0 +1,486 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brightness Parameters &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../../../_static/favicon.ico"/>
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="Z Direction ROI Parameters" href="z_direction_roi.html" />
+    <link rel="prev" title="Raw Image Parameters" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../../cpp/index.html">C++ Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../index.html">C# Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../area_scan_3d_camera/index.html">Industrial 3D Camera</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../index.html">3D Laser Profiler</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../../profiler.html">Profiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../virtual_profiler.html">Virtual Profiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../profiler_event.html">Profiler Event</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../profiler_info.html">Profiler Info</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../profile_data.html">Profile Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../batch_array.html">Batch Array</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../point_cloud_transformation.html">PointCloudTransformation</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../index.html">3D Laser Profiler Parameters</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../scan_parameters/index.html">Scan Parameters</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="index.html">Raw Image Parameters</a><ul class="current">
+<li class="toctree-l5 current"><a class="current reference internal" href="#">Brightness Parameters</a></li>
+<li class="toctree-l5"><a class="reference internal" href="z_direction_roi.html">Z Direction ROI Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="../profile_extraction.html">Profile Extraction Parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../profile_processing.html">Profile Processing Parameters</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../samples/README.html">Mech-Eye API C# Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">C# Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">3D Laser Profiler</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">3D Laser Profiler Parameters</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Raw Image Parameters</a></li>
+      <li class="breadcrumb-item active">Brightness Parameters</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="brightness-parameters">
+<h1>Brightness Parameters<a class="headerlink" href="#brightness-parameters" title="Link to this heading"></a></h1>
+<dl class="cs namespace">
+<dt class="sig sig-object cs" id="namespace-MMind.Eye.BrightnessSettings">
+<span class="target" id="namespace_m_mind_1_1_eye_1_1_brightness_settings"></span><em class="property"><span class="pre">namespace</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.BrightnessSettings</span></span><a class="headerlink" href="#namespace-MMind.Eye.BrightnessSettings" title="Link to this definition"></a></dt>
+<dd><dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.BrightnessSettings.AnalogGain">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_analog_gain"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">AnalogGain</span></span><a class="headerlink" href="#class-MMind.Eye.BrightnessSettings.AnalogGain" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cs enum">
+<dt class="sig sig-object cs" id="enum-MMind.Eye.BrightnessSettings.AnalogGain.Value">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_analog_gain_1a699e1e067be166c8d7b537925aad0d23"></span><em class="property"><span class="pre">enum</span> </em><span class="sig-name descname"><span class="pre">Value</span></span><a class="headerlink" href="#enum-MMind.Eye.BrightnessSettings.AnalogGain.Value" title="Link to this definition"></a></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.BrightnessSettings.AnalogGain.Value.Gain_1">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_analog_gain_1a699e1e067be166c8d7b537925aad0d23afd72e494a7fa59e7c2db52cef8461325"></span><span class="sig-name descname"><span class="pre">Gain_1</span></span><a class="headerlink" href="#enumerator-MMind.Eye.BrightnessSettings.AnalogGain.Value.Gain_1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.BrightnessSettings.AnalogGain.Value.Gain_2">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_analog_gain_1a699e1e067be166c8d7b537925aad0d23a6e24964ce4fe4a39039cf31b6252d64c"></span><span class="sig-name descname"><span class="pre">Gain_2</span></span><a class="headerlink" href="#enumerator-MMind.Eye.BrightnessSettings.AnalogGain.Value.Gain_2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.BrightnessSettings.AnalogGain.Value.Gain_3">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_analog_gain_1a699e1e067be166c8d7b537925aad0d23ad0b5f8964f6ff1d5f8c3ffdc1e8426a1"></span><span class="sig-name descname"><span class="pre">Gain_3</span></span><a class="headerlink" href="#enumerator-MMind.Eye.BrightnessSettings.AnalogGain.Value.Gain_3" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.BrightnessSettings.AnalogGain.Value.Gain_4">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_analog_gain_1a699e1e067be166c8d7b537925aad0d23a7d1479418f4c18c060558be84b412c34"></span><span class="sig-name descname"><span class="pre">Gain_4</span></span><a class="headerlink" href="#enumerator-MMind.Eye.BrightnessSettings.AnalogGain.Value.Gain_4" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.BrightnessSettings.AnalogGain.Value.Gain_5">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_analog_gain_1a699e1e067be166c8d7b537925aad0d23afd43819cc95d3233ff3ff9dc03920754"></span><span class="sig-name descname"><span class="pre">Gain_5</span></span><a class="headerlink" href="#enumerator-MMind.Eye.BrightnessSettings.AnalogGain.Value.Gain_5" title="Link to this definition"></a></dt>
+<dd><p>LNX-8300, LNX-8080, LNX-75300, and LNX-7580 only. </p>
+</dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.BrightnessSettings.AnalogGain.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_analog_gain_1af3bd50b8954fe40d709fdcc275beab1f"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“AnalogGain”</span><a class="headerlink" href="#var-MMind.Eye.BrightnessSettings.AnalogGain.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.BrightnessSettings.AnalogGain.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_analog_gain_1afd0a9feaa3bbd8f64afaed1970d690f0"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Increasing</span> <span class="pre">this</span> <span class="pre">parameter</span> <span class="pre">can</span> <span class="pre">enhance</span> <span class="pre">the</span> <span class="pre">brightness</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">raw</span> <span class="pre">image.</span> <span class="pre">However,</span> <span class="pre">noise</span> <span class="pre">will</span> <span class="pre">also</span> <span class="pre">be</span> <span class="pre">introduced.\nIf</span> <span class="pre">the</span> <span class="pre">laser</span> <span class="pre">lines</span> <span class="pre">are</span> <span class="pre">dark,</span> <span class="pre">but</span> <span class="pre">a</span> <span class="pre">high</span> <span class="pre">&quot;MaxScanRate&quot;</span> <span class="pre">is</span> <span class="pre">needed,</span> <span class="pre">you</span> <span class="pre">can</span> <span class="pre">increase</span> <span class="pre">this</span> <span class="pre">parameter</span> <span class="pre">and</span> <span class="pre">decrease</span> <span class="pre">&quot;ExposureTime&quot;.\nIf</span> <span class="pre">&quot;ExposureTime&quot;</span> <span class="pre">has</span> <span class="pre">reached</span> <span class="pre">its</span> <span class="pre">maximum</span> <span class="pre">value,</span> <span class="pre">but</span> <span class="pre">the</span> <span class="pre">laser</span> <span class="pre">lines</span> <span class="pre">are</span> <span class="pre">still</span> <span class="pre">too</span> <span class="pre">dark,</span> <span class="pre">you</span> <span class="pre">can</span> <span class="pre">increase</span> <span class="pre">this</span> <span class="pre">parameter.\nIf</span> <span class="pre">this</span> <span class="pre">parameter</span> <span class="pre">has</span> <span class="pre">reached</span> <span class="pre">its</span> <span class="pre">maximum</span> <span class="pre">value,</span> <span class="pre">but</span> <span class="pre">the</span> <span class="pre">laser</span> <span class="pre">lines</span> <span class="pre">are</span> <span class="pre">still</span> <span class="pre">too</span> <span class="pre">dark,</span> <span class="pre">increase</span> <span class="pre">&quot;DigitalGain&quot;</span> <span class="pre">or</span> <span class="pre">&quot;LaserPower&quot;.\nNote:</span> <span class="pre">A</span> <span class="pre">large</span> <span class="pre">value</span> <span class="pre">of</span> <span class="pre">this</span> <span class="pre">parameter</span> <span class="pre">weakens</span> <span class="pre">the</span> <span class="pre">effect</span> <span class="pre">of</span> <span class="pre">HDR.”</span><a class="headerlink" href="#var-MMind.Eye.BrightnessSettings.AnalogGain.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.BrightnessSettings.AnalogGain.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_analog_gain_1aed91662bc27c15d66be9b41e9cf22152"></span><a class="reference internal" href="../../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Enum</span><a class="headerlink" href="#var-MMind.Eye.BrightnessSettings.AnalogGain.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.BrightnessSettings.AnalogGainFor8030">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_analog_gain_for8030"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">AnalogGainFor8030</span></span><a class="headerlink" href="#class-MMind.Eye.BrightnessSettings.AnalogGainFor8030" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cs enum">
+<dt class="sig sig-object cs" id="enum-MMind.Eye.BrightnessSettings.AnalogGainFor8030.Value">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_analog_gain_for8030_1aa359f23659869c103cef8293c929ce2a"></span><em class="property"><span class="pre">enum</span> </em><span class="sig-name descname"><span class="pre">Value</span></span><a class="headerlink" href="#enum-MMind.Eye.BrightnessSettings.AnalogGainFor8030.Value" title="Link to this definition"></a></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.BrightnessSettings.AnalogGainFor8030.Value.Gain_1_0">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_analog_gain_for8030_1aa359f23659869c103cef8293c929ce2aa6ad011f68e13fc99c5ca471542441b43"></span><span class="sig-name descname"><span class="pre">Gain_1_0</span></span><a class="headerlink" href="#enumerator-MMind.Eye.BrightnessSettings.AnalogGainFor8030.Value.Gain_1_0" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.BrightnessSettings.AnalogGainFor8030.Value.Gain_1_3">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_analog_gain_for8030_1aa359f23659869c103cef8293c929ce2aad9bcb61406391aeeeecd976dc2b8583c"></span><span class="sig-name descname"><span class="pre">Gain_1_3</span></span><a class="headerlink" href="#enumerator-MMind.Eye.BrightnessSettings.AnalogGainFor8030.Value.Gain_1_3" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.BrightnessSettings.AnalogGainFor8030.Value.Gain_2_0">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_analog_gain_for8030_1aa359f23659869c103cef8293c929ce2aa31f0932640e9bae46e9af0df3727dd58"></span><span class="sig-name descname"><span class="pre">Gain_2_0</span></span><a class="headerlink" href="#enumerator-MMind.Eye.BrightnessSettings.AnalogGainFor8030.Value.Gain_2_0" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.BrightnessSettings.AnalogGainFor8030.Value.Gain_3_0">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_analog_gain_for8030_1aa359f23659869c103cef8293c929ce2aa390558aa86ef08d4984c2795a5a39afa"></span><span class="sig-name descname"><span class="pre">Gain_3_0</span></span><a class="headerlink" href="#enumerator-MMind.Eye.BrightnessSettings.AnalogGainFor8030.Value.Gain_3_0" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.BrightnessSettings.AnalogGainFor8030.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_analog_gain_for8030_1ac4236fbd1809421c662ca007723bbc51"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“AnalogGainFor8030”</span><a class="headerlink" href="#var-MMind.Eye.BrightnessSettings.AnalogGainFor8030.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.BrightnessSettings.AnalogGainFor8030.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_analog_gain_for8030_1ab1dc2f21c36fce2c4d533da9747d1f96"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Increasing</span> <span class="pre">this</span> <span class="pre">parameter</span> <span class="pre">can</span> <span class="pre">enhance</span> <span class="pre">the</span> <span class="pre">brightness</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">raw</span> <span class="pre">image.</span> <span class="pre">However,</span> <span class="pre">noise</span> <span class="pre">will</span> <span class="pre">also</span> <span class="pre">be</span> <span class="pre">introduced.\nIf</span> <span class="pre">the</span> <span class="pre">laser</span> <span class="pre">lines</span> <span class="pre">are</span> <span class="pre">dark,</span> <span class="pre">but</span> <span class="pre">a</span> <span class="pre">high</span> <span class="pre">&quot;MaxScanRate&quot;</span> <span class="pre">is</span> <span class="pre">needed,</span> <span class="pre">you</span> <span class="pre">can</span> <span class="pre">increase</span> <span class="pre">this</span> <span class="pre">parameter</span> <span class="pre">and</span> <span class="pre">decrease</span> <span class="pre">&quot;ExposureTime&quot;.\nIf</span> <span class="pre">&quot;ExposureTime&quot;</span> <span class="pre">has</span> <span class="pre">reached</span> <span class="pre">its</span> <span class="pre">maximum</span> <span class="pre">value,</span> <span class="pre">but</span> <span class="pre">the</span> <span class="pre">laser</span> <span class="pre">lines</span> <span class="pre">are</span> <span class="pre">still</span> <span class="pre">too</span> <span class="pre">dark,</span> <span class="pre">you</span> <span class="pre">can</span> <span class="pre">increase</span> <span class="pre">this</span> <span class="pre">parameter.\nIf</span> <span class="pre">this</span> <span class="pre">parameter</span> <span class="pre">has</span> <span class="pre">reached</span> <span class="pre">its</span> <span class="pre">maximum</span> <span class="pre">value,</span> <span class="pre">but</span> <span class="pre">the</span> <span class="pre">laser</span> <span class="pre">lines</span> <span class="pre">are</span> <span class="pre">still</span> <span class="pre">too</span> <span class="pre">dark,</span> <span class="pre">increase</span> <span class="pre">&quot;DigitalGain&quot;</span> <span class="pre">or</span> <span class="pre">&quot;LaserPower&quot;.\nNote:</span> <span class="pre">A</span> <span class="pre">large</span> <span class="pre">value</span> <span class="pre">of</span> <span class="pre">this</span> <span class="pre">parameter</span> <span class="pre">weakens</span> <span class="pre">the</span> <span class="pre">effect</span> <span class="pre">of</span> <span class="pre">HDR.\n\n*</span> <span class="pre">Note:</span> <span class="pre">this</span> <span class="pre">parameter</span> <span class="pre">is</span> <span class="pre">deprecated</span> <span class="pre">since</span> <span class="pre">V2.3.0.</span> <span class="pre">If</span> <span class="pre">your</span> <span class="pre">profiler</span> <span class="pre">has</span> <span class="pre">firmware</span> <span class="pre">version</span> <span class="pre">&gt;=</span> <span class="pre">V2.3.0,</span> <span class="pre">please</span> <span class="pre">use</span> <span class="pre">&quot;AnalogGain&quot;</span> <span class="pre">instead.”</span><a class="headerlink" href="#var-MMind.Eye.BrightnessSettings.AnalogGainFor8030.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.BrightnessSettings.AnalogGainFor8030.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_analog_gain_for8030_1a0ea5b427a711a652deac54c76efe406a"></span><a class="reference internal" href="../../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Enum</span><a class="headerlink" href="#var-MMind.Eye.BrightnessSettings.AnalogGainFor8030.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.BrightnessSettings.DigitalGain">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_digital_gain"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">DigitalGain</span></span><a class="headerlink" href="#class-MMind.Eye.BrightnessSettings.DigitalGain" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.BrightnessSettings.DigitalGain.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_digital_gain_1a6da04ea3edf995fe822e56d8f2de4a0e"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“DigitalGain”</span><a class="headerlink" href="#var-MMind.Eye.BrightnessSettings.DigitalGain.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.BrightnessSettings.DigitalGain.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_digital_gain_1a04e172ef2e622bae743cc81a87c8e2f2"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Increasing</span> <span class="pre">this</span> <span class="pre">parameter</span> <span class="pre">can</span> <span class="pre">enhance</span> <span class="pre">the</span> <span class="pre">brightness</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">raw</span> <span class="pre">image.</span> <span class="pre">However,</span> <span class="pre">a</span> <span class="pre">relatively</span> <span class="pre">large</span> <span class="pre">amount</span> <span class="pre">of</span> <span class="pre">noise</span> <span class="pre">will</span> <span class="pre">also</span> <span class="pre">be</span> <span class="pre">introduced.\nIf</span> <span class="pre">&quot;AnalogGain&quot;</span> <span class="pre">has</span> <span class="pre">reached</span> <span class="pre">its</span> <span class="pre">maximum</span> <span class="pre">value,</span> <span class="pre">but</span> <span class="pre">the</span> <span class="pre">laser</span> <span class="pre">lines</span> <span class="pre">are</span> <span class="pre">still</span> <span class="pre">too</span> <span class="pre">dark,</span> <span class="pre">you</span> <span class="pre">can</span> <span class="pre">increase</span> <span class="pre">&quot;Digital</span> <span class="pre">Gain&quot;.</span> <span class="pre">\n\nNote:</span> <span class="pre">&quot;Digital</span> <span class="pre">Gain&quot;</span> <span class="pre">affects</span> <span class="pre">the</span> <span class="pre">minimum</span> <span class="pre">value</span> <span class="pre">of</span> <span class="pre">&quot;Min</span> <span class="pre">Grayscale</span> <span class="pre">Value&quot;.”</span><a class="headerlink" href="#var-MMind.Eye.BrightnessSettings.DigitalGain.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.BrightnessSettings.DigitalGain.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_digital_gain_1a420ad6bf4b96a3dee22208c9c549aaed"></span><a class="reference internal" href="../../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Int</span><a class="headerlink" href="#var-MMind.Eye.BrightnessSettings.DigitalGain.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.BrightnessSettings.ExposureMode">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_exposure_mode"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">ExposureMode</span></span><a class="headerlink" href="#class-MMind.Eye.BrightnessSettings.ExposureMode" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cs enum">
+<dt class="sig sig-object cs" id="enum-MMind.Eye.BrightnessSettings.ExposureMode.Value">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_exposure_mode_1a0887e88c255aacd9ae8a16cb46fc6b22"></span><em class="property"><span class="pre">enum</span> </em><span class="sig-name descname"><span class="pre">Value</span></span><a class="headerlink" href="#enum-MMind.Eye.BrightnessSettings.ExposureMode.Value" title="Link to this definition"></a></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.BrightnessSettings.ExposureMode.Value.HDR">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_exposure_mode_1a0887e88c255aacd9ae8a16cb46fc6b22a6cad826248cd3f4e93da71e7b49928e3"></span><span class="sig-name descname"><span class="pre">HDR</span></span><a class="headerlink" href="#enumerator-MMind.Eye.BrightnessSettings.ExposureMode.Value.HDR" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.BrightnessSettings.ExposureMode.Value.Timed">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_exposure_mode_1a0887e88c255aacd9ae8a16cb46fc6b22a984c52a196b00be4b98ba32c5ca70bfc"></span><span class="sig-name descname"><span class="pre">Timed</span></span><a class="headerlink" href="#enumerator-MMind.Eye.BrightnessSettings.ExposureMode.Value.Timed" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.BrightnessSettings.ExposureMode.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_exposure_mode_1a822ef7a567324a23b556b7f5097ac476"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“ExposureMode”</span><a class="headerlink" href="#var-MMind.Eye.BrightnessSettings.ExposureMode.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.BrightnessSettings.ExposureMode.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_exposure_mode_1aee9a5432af55ccd172d3328691f5f02a"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Select</span> <span class="pre">the</span> <span class="pre">exposure</span> <span class="pre">mode</span> <span class="pre">for</span> <span class="pre">acquiring</span> <span class="pre">the</span> <span class="pre">raw</span> <span class="pre">image</span> <span class="pre">based</span> <span class="pre">on</span> <span class="pre">the</span> <span class="pre">texture</span> <span class="pre">and</span> <span class="pre">color</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">target</span> <span class="pre">object.\nTimed:</span> <span class="pre">suitable</span> <span class="pre">for</span> <span class="pre">target</span> <span class="pre">objects</span> <span class="pre">of</span> <span class="pre">a</span> <span class="pre">single</span> <span class="pre">texture</span> <span class="pre">or</span> <span class="pre">color.</span> <span class="pre">\nHDR:</span> <span class="pre">suitable</span> <span class="pre">for</span> <span class="pre">target</span> <span class="pre">objects</span> <span class="pre">with</span> <span class="pre">various</span> <span class="pre">textures</span> <span class="pre">or</span> <span class="pre">colors.”</span><a class="headerlink" href="#var-MMind.Eye.BrightnessSettings.ExposureMode.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.BrightnessSettings.ExposureMode.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_exposure_mode_1a7e30b8a5b2b2c3d4e5e67c1ae2f7021a"></span><a class="reference internal" href="../../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Enum</span><a class="headerlink" href="#var-MMind.Eye.BrightnessSettings.ExposureMode.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.BrightnessSettings.ExposureTime">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_exposure_time"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">ExposureTime</span></span><a class="headerlink" href="#class-MMind.Eye.BrightnessSettings.ExposureTime" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.BrightnessSettings.ExposureTime.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_exposure_time_1ae4e940e59a7e9b2d03ddefef6ebbddeb"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“ExposureTime”</span><a class="headerlink" href="#var-MMind.Eye.BrightnessSettings.ExposureTime.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.BrightnessSettings.ExposureTime.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_exposure_time_1adc7e05b1bae3c64c49f3d7b52b26bb3c"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“The</span> <span class="pre">function</span> <span class="pre">of</span> <span class="pre">this</span> <span class="pre">parameter</span> <span class="pre">depends</span> <span class="pre">on</span> <span class="pre">the</span> <span class="pre">the</span> <span class="pre">value</span> <span class="pre">of</span> <span class="pre">&quot;ExposureMode&quot;.\n\nIf</span> <span class="pre">&quot;ExposureMode&quot;</span> <span class="pre">is</span> <span class="pre">set</span> <span class="pre">to</span> <span class="pre">&quot;Timed&quot;:</span> <span class="pre">Set</span> <span class="pre">the</span> <span class="pre">exposure</span> <span class="pre">time</span> <span class="pre">for</span> <span class="pre">acquiring</span> <span class="pre">the</span> <span class="pre">raw</span> <span class="pre">image</span> <span class="pre">in</span> <span class="pre">this</span> <span class="pre">parameter.</span> <span class="pre">Exposure</span> <span class="pre">time</span> <span class="pre">affects</span> <span class="pre">the</span> <span class="pre">brightness</span> <span class="pre">and</span> <span class="pre">width</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">laser</span> <span class="pre">lines</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">raw</span> <span class="pre">image,</span> <span class="pre">as</span> <span class="pre">well</span> <span class="pre">as</span> <span class="pre">the</span> <span class="pre">&quot;MaxScanRate&quot;</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">laser</span> <span class="pre">profiler.\nLonger</span> <span class="pre">exposure</span> <span class="pre">time</span> <span class="pre">results</span> <span class="pre">in</span> <span class="pre">brighter</span> <span class="pre">and</span> <span class="pre">wider</span> <span class="pre">laser</span> <span class="pre">lines</span> <span class="pre">and</span> <span class="pre">lower</span> <span class="pre">&quot;MaxScanRate&quot;.</span> <span class="pre">Shorter</span> <span class="pre">exposure</span> <span class="pre">time</span> <span class="pre">results</span> <span class="pre">in</span> <span class="pre">darker</span> <span class="pre">and</span> <span class="pre">narrower</span> <span class="pre">laser</span> <span class="pre">lines</span> <span class="pre">and</span> <span class="pre">higher</span> <span class="pre">&quot;MaxScanRate&quot;.\n\nIf</span> <span class="pre">&quot;ExposureMode&quot;</span> <span class="pre">is</span> <span class="pre">set</span> <span class="pre">to</span> <span class="pre">&quot;HDR&quot;:</span> <span class="pre">Set</span> <span class="pre">the</span> <span class="pre">total</span> <span class="pre">time</span> <span class="pre">for</span> <span class="pre">three</span> <span class="pre">exposures</span> <span class="pre">in</span> <span class="pre">this</span> <span class="pre">parameter.</span> <span class="pre">Then,</span> <span class="pre">adjust</span> <span class="pre">&quot;HdrExposureTimeProportion1&quot;</span> <span class="pre">and</span> <span class="pre">&quot;HdrExposureTimeProportion2&quot;</span> <span class="pre">to</span> <span class="pre">change</span> <span class="pre">the</span> <span class="pre">lengths</span> <span class="pre">of</span> <span class="pre">each</span> <span class="pre">exposure.\n\nTo</span> <span class="pre">enhance</span> <span class="pre">the</span> <span class="pre">&quot;MaxScanRate&quot;,</span> <span class="pre">decrease</span> <span class="pre">this</span> <span class="pre">parameter</span> <span class="pre">and</span> <span class="pre">increase</span> <span class="pre">&quot;AnalogGain&quot;.\nIf</span> <span class="pre">this</span> <span class="pre">parameter</span> <span class="pre">has</span> <span class="pre">reached</span> <span class="pre">its</span> <span class="pre">maximum</span> <span class="pre">value,</span> <span class="pre">but</span> <span class="pre">the</span> <span class="pre">laser</span> <span class="pre">lines</span> <span class="pre">are</span> <span class="pre">still</span> <span class="pre">too</span> <span class="pre">dark,</span> <span class="pre">increase</span> <span class="pre">&quot;AnalogGain&quot;.\nIf</span> <span class="pre">this</span> <span class="pre">parameter</span> <span class="pre">has</span> <span class="pre">reached</span> <span class="pre">its</span> <span class="pre">minimum</span> <span class="pre">value,</span> <span class="pre">but</span> <span class="pre">the</span> <span class="pre">laser</span> <span class="pre">lines</span> <span class="pre">are</span> <span class="pre">still</span> <span class="pre">too</span> <span class="pre">bright,</span> <span class="pre">decrease</span> <span class="pre">&quot;LaserPower&quot;.”</span><a class="headerlink" href="#var-MMind.Eye.BrightnessSettings.ExposureTime.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.BrightnessSettings.ExposureTime.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_exposure_time_1add2961e2a65e0378c30620e99978572c"></span><a class="reference internal" href="../../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Int</span><a class="headerlink" href="#var-MMind.Eye.BrightnessSettings.ExposureTime.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.BrightnessSettings.ExposureTime.Unit">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_exposure_time_1a633aa0a24caf8c591f82b0f501e69446"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Unit</span></span> <span class="pre">=</span> <span class="pre">“us”</span><a class="headerlink" href="#var-MMind.Eye.BrightnessSettings.ExposureTime.Unit" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.BrightnessSettings.HdrExposureTimeProportion1">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_hdr_exposure_time_proportion1"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">HdrExposureTimeProportion1</span></span><a class="headerlink" href="#class-MMind.Eye.BrightnessSettings.HdrExposureTimeProportion1" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.BrightnessSettings.HdrExposureTimeProportion1.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_hdr_exposure_time_proportion1_1acc18bc396d17a84ca1ba1a2d2deb094c"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“HdrExposureTimeProportion1”</span><a class="headerlink" href="#var-MMind.Eye.BrightnessSettings.HdrExposureTimeProportion1.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.BrightnessSettings.HdrExposureTimeProportion1.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_hdr_exposure_time_proportion1_1a3dd7f097ed597c7167d346b91dbcd99b"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Adjust</span> <span class="pre">the</span> <span class="pre">proportion</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">first</span> <span class="pre">exposure</span> <span class="pre">time</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">total</span> <span class="pre">exposure</span> <span class="pre">time</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">HDR</span> <span class="pre">exposure</span> <span class="pre">mode.</span> <span class="pre">The</span> <span class="pre">value</span> <span class="pre">of</span> <span class="pre">this</span> <span class="pre">parameter</span> <span class="pre">is</span> <span class="pre">usually</span> <span class="pre">greater</span> <span class="pre">than</span> <span class="pre">the</span> <span class="pre">value</span> <span class="pre">of</span> <span class="pre">&quot;HdrExposureTimeProportion2&quot;.”</span><a class="headerlink" href="#var-MMind.Eye.BrightnessSettings.HdrExposureTimeProportion1.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.BrightnessSettings.HdrExposureTimeProportion1.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_hdr_exposure_time_proportion1_1a0cc3256e1ed92c384a16e6edbc271bbd"></span><a class="reference internal" href="../../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Float</span><a class="headerlink" href="#var-MMind.Eye.BrightnessSettings.HdrExposureTimeProportion1.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.BrightnessSettings.HdrExposureTimeProportion1.Unit">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_hdr_exposure_time_proportion1_1ab8a99f50a0eca00222e360fee4a73916"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Unit</span></span> <span class="pre">=</span> <span class="pre">“%”</span><a class="headerlink" href="#var-MMind.Eye.BrightnessSettings.HdrExposureTimeProportion1.Unit" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.BrightnessSettings.HdrExposureTimeProportion2">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_hdr_exposure_time_proportion2"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">HdrExposureTimeProportion2</span></span><a class="headerlink" href="#class-MMind.Eye.BrightnessSettings.HdrExposureTimeProportion2" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.BrightnessSettings.HdrExposureTimeProportion2.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_hdr_exposure_time_proportion2_1a844bab3f298a7a1567c00e2ec6971e61"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“HdrExposureTimeProportion2”</span><a class="headerlink" href="#var-MMind.Eye.BrightnessSettings.HdrExposureTimeProportion2.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.BrightnessSettings.HdrExposureTimeProportion2.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_hdr_exposure_time_proportion2_1a13369915e99c52d7878712678bbb2037"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Adjust</span> <span class="pre">the</span> <span class="pre">proportion</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">second</span> <span class="pre">exposure</span> <span class="pre">time</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">total</span> <span class="pre">exposure</span> <span class="pre">time</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">HDR</span> <span class="pre">exposure</span> <span class="pre">mode.</span> <span class="pre">The</span> <span class="pre">value</span> <span class="pre">of</span> <span class="pre">this</span> <span class="pre">parameter</span> <span class="pre">is</span> <span class="pre">usually</span> <span class="pre">smaller</span> <span class="pre">than</span> <span class="pre">the</span> <span class="pre">value</span> <span class="pre">of</span> <span class="pre">&quot;HdrExposureTimeProportion1&quot;</span> <span class="pre">but</span> <span class="pre">greater</span> <span class="pre">than</span> <span class="pre">(1-&quot;HdrExposureTimeProportion1&quot;-&quot;HdrExposureTimeProportion2&quot;).”</span><a class="headerlink" href="#var-MMind.Eye.BrightnessSettings.HdrExposureTimeProportion2.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.BrightnessSettings.HdrExposureTimeProportion2.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_hdr_exposure_time_proportion2_1ad9dd0de24fb584df1d1340f52850693e"></span><a class="reference internal" href="../../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Float</span><a class="headerlink" href="#var-MMind.Eye.BrightnessSettings.HdrExposureTimeProportion2.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.BrightnessSettings.HdrExposureTimeProportion2.Unit">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_hdr_exposure_time_proportion2_1a5ab77e90aecdae3d9e6632276ed0a9e0"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Unit</span></span> <span class="pre">=</span> <span class="pre">“%”</span><a class="headerlink" href="#var-MMind.Eye.BrightnessSettings.HdrExposureTimeProportion2.Unit" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.BrightnessSettings.HdrFirstThreshold">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_hdr_first_threshold"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">HdrFirstThreshold</span></span><a class="headerlink" href="#class-MMind.Eye.BrightnessSettings.HdrFirstThreshold" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.BrightnessSettings.HdrFirstThreshold.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_hdr_first_threshold_1a5b61efc0a0e14a8fabf99a0ed6e0211b"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“HdrFirstThreshold”</span><a class="headerlink" href="#var-MMind.Eye.BrightnessSettings.HdrFirstThreshold.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.BrightnessSettings.HdrFirstThreshold.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_hdr_first_threshold_1ae36dcce049492464ed2559b784a7b62e"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Set</span> <span class="pre">the</span> <span class="pre">maximum</span> <span class="pre">reachable</span> <span class="pre">grayscale</span> <span class="pre">value</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">first</span> <span class="pre">exposure</span> <span class="pre">time</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">HDR</span> <span class="pre">exposure</span> <span class="pre">mode.</span> <span class="pre">This</span> <span class="pre">is</span> <span class="pre">a</span> <span class="pre">percentage</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">largest</span> <span class="pre">grayscale</span> <span class="pre">value</span> <span class="pre">255.”</span><a class="headerlink" href="#var-MMind.Eye.BrightnessSettings.HdrFirstThreshold.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.BrightnessSettings.HdrFirstThreshold.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_hdr_first_threshold_1a6a6306014ce73bd92bce960c916089a8"></span><a class="reference internal" href="../../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Float</span><a class="headerlink" href="#var-MMind.Eye.BrightnessSettings.HdrFirstThreshold.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.BrightnessSettings.HdrFirstThreshold.Unit">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_hdr_first_threshold_1a894c6ad7b81c161dcea936e742325470"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Unit</span></span> <span class="pre">=</span> <span class="pre">“%”</span><a class="headerlink" href="#var-MMind.Eye.BrightnessSettings.HdrFirstThreshold.Unit" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.BrightnessSettings.HdrSecondThreshold">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_hdr_second_threshold"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">HdrSecondThreshold</span></span><a class="headerlink" href="#class-MMind.Eye.BrightnessSettings.HdrSecondThreshold" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.BrightnessSettings.HdrSecondThreshold.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_hdr_second_threshold_1a0f46575931ff34d28a3504eb50111779"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“HdrSecondThreshold”</span><a class="headerlink" href="#var-MMind.Eye.BrightnessSettings.HdrSecondThreshold.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.BrightnessSettings.HdrSecondThreshold.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_hdr_second_threshold_1a124d8a4db86fa4c9cdddad742fe13338"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Set</span> <span class="pre">the</span> <span class="pre">maximum</span> <span class="pre">reachable</span> <span class="pre">grayscale</span> <span class="pre">value</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">second</span> <span class="pre">exposure</span> <span class="pre">time</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">HDR</span> <span class="pre">exposure</span> <span class="pre">mode.</span> <span class="pre">This</span> <span class="pre">is</span> <span class="pre">a</span> <span class="pre">percentage</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">largest</span> <span class="pre">grayscale</span> <span class="pre">value</span> <span class="pre">255.”</span><a class="headerlink" href="#var-MMind.Eye.BrightnessSettings.HdrSecondThreshold.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.BrightnessSettings.HdrSecondThreshold.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_hdr_second_threshold_1ad1f89396b7fb961c11bae02a86efa563"></span><a class="reference internal" href="../../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Float</span><a class="headerlink" href="#var-MMind.Eye.BrightnessSettings.HdrSecondThreshold.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.BrightnessSettings.HdrSecondThreshold.Unit">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_hdr_second_threshold_1a0bee934ec78fc896c809916ddfbcf392"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Unit</span></span> <span class="pre">=</span> <span class="pre">“%”</span><a class="headerlink" href="#var-MMind.Eye.BrightnessSettings.HdrSecondThreshold.Unit" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.BrightnessSettings.LaserPower">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_laser_power"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">LaserPower</span></span><a class="headerlink" href="#class-MMind.Eye.BrightnessSettings.LaserPower" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.BrightnessSettings.LaserPower.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_laser_power_1aec0a08e86c2982c2fdbb9c52e12e9d6c"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“LaserPower”</span><a class="headerlink" href="#var-MMind.Eye.BrightnessSettings.LaserPower.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.BrightnessSettings.LaserPower.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_laser_power_1a2cad5c11ae985b155aa1bbdfa08d1315"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Set</span> <span class="pre">the</span> <span class="pre">power</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">emitted</span> <span class="pre">laser,</span> <span class="pre">which</span> <span class="pre">affects</span> <span class="pre">the</span> <span class="pre">brightness</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">laser</span> <span class="pre">lines</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">raw</span> <span class="pre">image.\nIf</span> <span class="pre">the</span> <span class="pre">object</span> <span class="pre">is</span> <span class="pre">reflective</span> <span class="pre">or</span> <span class="pre">light-colored,</span> <span class="pre">you</span> <span class="pre">can</span> <span class="pre">decrease</span> <span class="pre">this</span> <span class="pre">parameter</span> <span class="pre">to</span> <span class="pre">reduce</span> <span class="pre">the</span> <span class="pre">brightness</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">laser</span> <span class="pre">lines.</span> <span class="pre">If</span> <span class="pre">the</span> <span class="pre">object</span> <span class="pre">is</span> <span class="pre">unreflective</span> <span class="pre">or</span> <span class="pre">dark-colored,</span> <span class="pre">you</span> <span class="pre">can</span> <span class="pre">increase</span> <span class="pre">this</span> <span class="pre">parameter</span> <span class="pre">to</span> <span class="pre">enhance</span> <span class="pre">the</span> <span class="pre">brightness</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">laser</span> <span class="pre">lines.\nNote:</span> <span class="pre">Even</span> <span class="pre">at</span> <span class="pre">the</span> <span class="pre">same</span> <span class="pre">power</span> <span class="pre">level,</span> <span class="pre">the</span> <span class="pre">brightness</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">laser</span> <span class="pre">emitted</span> <span class="pre">by</span> <span class="pre">each</span> <span class="pre">device</span> <span class="pre">differs.</span> <span class="pre">Please</span> <span class="pre">adjust</span> <span class="pre">this</span> <span class="pre">parameter</span> <span class="pre">based</span> <span class="pre">on</span> <span class="pre">the</span> <span class="pre">actual</span> <span class="pre">condition</span> <span class="pre">of</span> <span class="pre">each</span> <span class="pre">device.”</span><a class="headerlink" href="#var-MMind.Eye.BrightnessSettings.LaserPower.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.BrightnessSettings.LaserPower.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_brightness_settings_1_1_laser_power_1a42fb05a10c359963b0a5e6cf9d1ce8b5"></span><a class="reference internal" href="../../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Int</span><a class="headerlink" href="#var-MMind.Eye.BrightnessSettings.LaserPower.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Raw Image Parameters" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="z_direction_roi.html" class="btn btn-neutral float-right" title="Z Direction ROI Parameters" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

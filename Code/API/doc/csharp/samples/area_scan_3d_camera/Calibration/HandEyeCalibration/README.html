@@ -1,0 +1,581 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HandEyeCalibration Sample &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../../../../_static/favicon.ico"/>
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" />
+    <link rel="next" title="Util Samples" href="../../Util/index.html" />
+    <link rel="prev" title="Calibration Samples" href="../index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../../../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../../../cpp/index.html">C++ Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../../index.html">C# Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../../area_scan_3d_camera/index.html">Industrial 3D Camera</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../profiler/index.html">3D Laser Profiler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../../README.html">Mech-Eye API C# Samples</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../../README.html">C# Samples for Mech-Eye Industrial 3D Camera</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../../Advanced/index.html">Advanced Samples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../Basic/index.html">Basic Samples</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="../index.html">Calibration Samples</a><ul class="current">
+<li class="toctree-l5 current"><a class="current reference internal" href="#">HandEyeCalibration Sample</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="../../Util/index.html">Util Samples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../README.html#sample-list">Sample List</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../README.html#build-the-samples">Build the Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../profiler/README.html">C# Samples for Mech-Eye 3D Laser Profiler</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">C# Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../../../README.html">Mech-Eye API C# Samples</a></li>
+          <li class="breadcrumb-item"><a href="../../README.html">C# Samples for Mech-Eye Industrial 3D Camera</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Calibration Samples</a></li>
+      <li class="breadcrumb-item active">HandEyeCalibration Sample</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="handeyecalibration-sample">
+<h1>HandEyeCalibration Sample<a class="headerlink" href="#handeyecalibration-sample" title="Link to this heading"></a></h1>
+<p>With this sample, you can perform hand-eye calibration and obtain the extrinsic parameters.</p>
+<p>This document contains instructions for building the sample and using the sample to complete hand-eye calibration.</p>
+<blockquote>
+<div><p>Note:</p>
+<ul class="simple">
+<li><p>Currently, the samples only support hand-eye calibration of 6-axis robots.</p></li>
+<li><p>For UHP series, to perform the hand-eye calibration, the <strong>Capture Mode</strong> parameter must be set to <strong>Camera1</strong>.</p></li>
+</ul>
+</div></blockquote>
+<p>If you have any questions or have anything to share, feel free to post on the <a class="reference external" href="https://community.mech-mind.com/">Mech-Mind Online Community</a>. The community also contains a <a class="reference external" href="https://community.mech-mind.com/c/mech-eye-sdk-development/19">specific category for development with Mech-Eye SDK</a>.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>/*
+With this sample, you can perform hand-eye calibration and obtain the extrinsic parameters.
+This document contains instructions for building the sample program and using the sample program to
+complete hand-eye calibration.
+*/
+
+using System;
+using System.IO;
+using System.Globalization;
+using Emgu.CV;
+using Emgu.CV.CvEnum;
+using MMind.Eye;
+
+
+public class HandEyeCalibrationSample
+{
+    private Camera camera = new Camera();
+    private HandEyeCalibration calibration = new HandEyeCalibration();
+    private HandEyeCalibration.CameraMountingMode mountingMode;
+    private HandEyeCalibration.CalibrationBoardModel boardModel;
+    private int eulerTypeCode;
+    private int poseIndex;
+    private double poseX, poseY, poseZ, poseR1, poseR2, poseR3;
+
+    static int Main()
+    {
+        var sample = new HandEyeCalibrationSample();
+        if (!Utils.FindAndConnect(ref sample.camera))
+        {
+            Console.WriteLine(&quot;Failed to connect to the camera.&quot;);
+            Console.WriteLine(&quot;Press any key to exit ...&quot;);
+            Console.ReadKey();
+            return -1;
+        }
+
+        sample.InputCalibType();
+        sample.InputBoardType();
+
+        var errorStatus = sample.calibration.InitializeCalibration(ref sample.camera, sample.mountingMode, sample.boardModel);
+        Utils.ShowError(errorStatus);
+
+        if (!errorStatus.IsOK())
+        {
+            Console.WriteLine(&quot;Failed to initialize calibration.&quot;);
+            Console.WriteLine(&quot;Press any key to exit ...&quot;);
+            Console.ReadKey();
+            return -1;
+        }
+
+        sample.InputEulerType();
+        sample.Calibrate();
+        sample.camera.Disconnect();
+        Console.WriteLine(&quot;Disconnected from the camera successfully.&quot;);
+        Console.WriteLine(&quot;Press any key to exit ...&quot;);
+        Console.ReadKey();
+        return 0;
+    }
+
+    private void InputCalibType()
+    {
+        Console.WriteLine(&quot;\nEnter the number that represents the camera mounting method:&quot;);
+        Console.WriteLine(&quot;1: Eye-in-hand&quot;);
+        Console.WriteLine(&quot;2: Eye-to-hand&quot;);
+        int input = GetInputInt(1, 2, &quot;Invalid input. Please enter 1 or 2.&quot;);
+
+        mountingMode = (HandEyeCalibration.CameraMountingMode)(input - 1);
+    }
+
+    private void InputBoardType()
+    {
+        Console.WriteLine(&quot;\nEnter the number that represent the model of your calibration board (the model is labeled on the calibration board)&quot;);
+        Console.WriteLine(&quot;1: BDB-5\n2:BDB-6\n3:BDB-7&quot;);
+        Console.WriteLine(&quot;4: CGB-020\n5: CGB-035\n6: CGB-050&quot;);
+        Console.WriteLine(&quot;7: OCB-005\n8: OCB-010\n9: OCB-015\n10: OCB-020&quot;);
+        int input = GetInputInt(1, 10, &quot;Invalid input. Please enter a number between 1 and 10.&quot;);
+        switch (input)
+        {
+            case 1:
+                boardModel = HandEyeCalibration.CalibrationBoardModel.BDB_5;
+                break;
+            case 2:
+                boardModel = HandEyeCalibration.CalibrationBoardModel.BDB_6;
+                break;
+            case 3:
+                boardModel = HandEyeCalibration.CalibrationBoardModel.BDB_7;
+                break;
+            case 4:
+                boardModel = HandEyeCalibration.CalibrationBoardModel.CGB_20;
+                break;
+            case 5:
+                boardModel = HandEyeCalibration.CalibrationBoardModel.CGB_35;
+                break;
+            case 6:
+                boardModel = HandEyeCalibration.CalibrationBoardModel.CGB_50;
+                break;
+            case 7:
+                boardModel = HandEyeCalibration.CalibrationBoardModel.OCB_5;
+                break;
+            case 8:
+                boardModel = HandEyeCalibration.CalibrationBoardModel.OCB_10;
+                break;
+            case 9:
+                boardModel = HandEyeCalibration.CalibrationBoardModel.OCB_15;
+                break;
+            case 10:
+                boardModel = HandEyeCalibration.CalibrationBoardModel.OCB_20;
+                break;
+        }
+    }
+
+    private void InputEulerType()
+    {
+        Console.WriteLine(&quot;\nEnter the Euler angle convention of your robot:&quot;);
+        Console.WriteLine(&quot;1: Z-Y&#39;-X&#39;&#39; (intrinsic rotations)&quot;);
+        Console.WriteLine(&quot;2: Z-Y&#39;-Z&#39;&#39;&quot;);
+        Console.WriteLine(&quot;3: X-Y&#39;-Z&#39;&#39;&quot;);
+        Console.WriteLine(&quot;4: Z-X&#39;-Z&#39;&#39;&quot;);
+        Console.WriteLine(&quot;5: X-Y-Z (extrinsic rotations)&quot;);
+        eulerTypeCode = GetInputInt(1, 5, &quot;Invalid input. Please enter a number between 1 and 5.&quot;);
+    }
+
+    private int GetInputInt(int min, int max, string warningMessage)
+    {
+        while (true)
+        {
+            string input = Console.ReadLine();
+            if (int.TryParse(input, out int value) &amp;&amp; value &gt;= min &amp;&amp; value &lt;= max)
+                return value;
+
+            Console.WriteLine(warningMessage);
+        }
+    }
+
+    private double GetInputDouble(string prompt)
+    {
+        while (true)
+        {
+            Console.WriteLine(prompt);
+            string input = Console.ReadLine();
+            if (double.TryParse(input, NumberStyles.Float, CultureInfo.InvariantCulture, out double value))
+                return value;
+
+            Console.WriteLine(&quot;Invalid input. Please enter a valid number.&quot;);
+        }
+    }
+
+    private void ShowAndSaveImage(Color2DImage colorImage, string fileName, string windowName)
+    {
+        if (colorImage.IsEmpty())
+            return;
+        var colorMat = new Mat(unchecked((int)colorImage.Height()), unchecked((int)colorImage.Width()), DepthType.Cv8U, 3, colorImage.Data(), unchecked((int)colorImage.Width()) * 3);
+        //CvInvoke.NamedWindow(windowName);
+        //CvInvoke.Imshow(windowName, colorMat);
+        //Console.WriteLine(&quot;Press any key to close the image&quot;);
+        //CvInvoke.WaitKey();
+        //CvInvoke.DestroyAllWindows();
+        CvInvoke.Imwrite(fileName, colorMat);
+    }
+
+    private void ShowAndSaveImage(DepthMap depthMap, string fileName, string windowName)
+    {
+        if (depthMap.IsEmpty())
+            return;
+        var depthMat = new Mat(unchecked((int)depthMap.Height()), unchecked((int)depthMap.Width()), DepthType.Cv32F, 1, depthMap.Data(), unchecked((int)depthMap.Width()) * 4);
+        //CvInvoke.NamedWindow(windowName);
+        //CvInvoke.Imshow(windowName, depthMat);
+        //Console.WriteLine(&quot;Press any key to close the image&quot;);
+        //CvInvoke.WaitKey();
+        //CvInvoke.DestroyAllWindows();
+        CvInvoke.Imwrite(fileName, depthMat);
+    }
+
+    private void Calibrate()
+    {
+        Console.WriteLine(&quot;\nExtrinsic parameter calculation requires at least 15 robot poses.&quot;);
+        Console.WriteLine(&quot;Ensure you enter sufficient robot poses during calibration.&quot;);
+        poseIndex = 1;
+        bool calibrate = false;
+
+        while (!calibrate)
+        {
+            string command = InputCommand();
+            switch (command.ToUpper())
+            {
+                case &quot;P&quot;:
+                    var frame2D = new Frame2D();
+                    Utils.ShowError(camera.Capture2D(ref frame2D));
+                    ShowAndSaveImage(frame2D.GetColorImage(), &quot;Original2DImage_&quot; + poseIndex + &quot;.png&quot;, &quot;Original 2D Image&quot;);
+                    break;
+                case &quot;T&quot;:
+                    var frame3D = new Frame3D();
+                    Utils.ShowError(camera.Capture3D(ref frame3D));
+                    ShowAndSaveImage(frame3D.GetDepthMap(), &quot;DepthMap_&quot; + poseIndex + &quot;.tiff&quot;, &quot;Depth&quot;);
+                    var testImage = new Color2DImage();
+                    Utils.ShowError(calibration.TestRecognition(ref camera, ref testImage));
+                    ShowAndSaveImage(testImage, &quot;FeatureRecognitionResultForTest_&quot; + poseIndex + &quot;.png&quot;, &quot;Feature Recognition Result For Test&quot;);
+                    break;
+                case &quot;A&quot;:
+                    var robotPose = InputRobotPose();
+                    var colorImage = new Color2DImage();
+                    var errorStatus = calibration.AddPoseAndDetect(ref camera, in robotPose, ref colorImage);
+                    Utils.ShowError(errorStatus);
+                    ShowAndSaveImage(colorImage, &quot;FeatureRecognitionResult_&quot; + poseIndex + &quot;.png&quot;, &quot;Feature Recognition Result&quot;);
+                    if (errorStatus.IsOK())
+                        poseIndex++;
+                    break;
+                case &quot;C&quot;:
+                    calibrate = true;
+                    var cameraToBase = new HandEyeCalibration.Transformation();
+                    var calibrationStatus = calibration.CalculateExtrinsics(ref camera, ref cameraToBase);
+                    Utils.ShowError(calibrationStatus);
+
+                    if (calibrationStatus.IsOK())
+                    {
+                        Console.WriteLine(&quot;The extrinsic parameters are:&quot;);
+                        Console.WriteLine(cameraToBase.ToString());
+                        SaveExtrinsicParameters(cameraToBase.ToString());
+                    }
+                    break;
+                case &quot;F&quot;:
+                    var corner = new PointXYZ();
+                    var status = calibration.ExtractCurrentImageFirstCorner(ref camera, ref corner);
+                    Utils.ShowError(status);
+
+                    if (status.IsOK())
+                        Console.WriteLine(&quot;The first corner is: {0}, {1}, {2}&quot;, corner.X, corner.Y, corner.Z);
+                    break;
+                default:
+                    Console.WriteLine(&quot;Unknown command.&quot;);
+                    break;
+            }
+        }
+    }
+
+    private string InputCommand()
+    {
+        Console.WriteLine(&quot;\nEnter the action you want to perform:&quot;);
+        Console.WriteLine(&quot;P: Obtain the original 2D image&quot;);
+        Console.WriteLine(&quot;T: Obtain the 2D image with feature recognition result&quot;);
+        Console.WriteLine(&quot;A: Enter the current robot pose&quot;);
+        Console.WriteLine(&quot;C: Calculate extrinsic parameters&quot;);
+        Console.WriteLine(&quot;F: Obtain the first corner of current image&quot;);
+        return Console.ReadLine();
+    }
+
+    private HandEyeCalibration.Transformation InputRobotPose()
+    {
+        Console.WriteLine(&quot;\nEnter the robot pose in the following format:&quot;);
+        while (true)
+        {
+            poseX = GetInputDouble(&quot;X translational component (in mm): &quot;);
+            poseY = GetInputDouble(&quot;Y translational component (in mm): &quot;);
+            poseZ = GetInputDouble(&quot;Z translational component (in mm): &quot;);
+            poseR1 = GetInputDouble(&quot;Rotation component 1 (in degrees): &quot;);
+            poseR2 = GetInputDouble(&quot;Rotation component 2 (in degrees): &quot;);
+            poseR3 = GetInputDouble(&quot;Rotation component 3 (in degrees): &quot;);
+
+            var robotPose = EulerToQuaternion();
+            Console.WriteLine(&quot;The current pose index is {0}&quot;, poseIndex);
+            Console.WriteLine(&quot;If the above pose is correct, enter y; otherwise, press any key to enter the pose again.&quot;);
+            var userInput = Console.ReadLine();
+            if (userInput == &quot;y&quot; || userInput == &quot;Y&quot;)
+                return robotPose;
+            else
+                Console.WriteLine(&quot;Enter the pose again.&quot;);
+        }
+    }
+
+    private HandEyeCalibration.Transformation EulerToQuaternion()
+    {
+        const double PI = Math.PI;
+
+        double a1 = poseR1 * PI / 180 / 2;
+        double a2 = poseR2 * PI / 180 / 2;
+        double a3 = poseR3 * PI / 180 / 2;
+
+        double quadW = 0, quadX = 0, quadY = 0, quadZ = 0;
+
+        switch (eulerTypeCode)
+        {
+            case 1: // Z-Y&#39;-X&#39;&#39;
+                quadW = Math.Sin(a1) * Math.Sin(a2) * Math.Sin(a3) + Math.Cos(a1) * Math.Cos(a2) * Math.Cos(a3);
+                quadX = -Math.Sin(a1) * Math.Sin(a2) * Math.Cos(a3) + Math.Sin(a3) * Math.Cos(a1) * Math.Cos(a2);
+                quadY = Math.Sin(a1) * Math.Sin(a3) * Math.Cos(a2) + Math.Sin(a2) * Math.Cos(a1) * Math.Cos(a3);
+                quadZ = Math.Sin(a1) * Math.Cos(a2) * Math.Cos(a3) - Math.Sin(a2) * Math.Sin(a3) * Math.Cos(a1);
+                break;
+            case 2: // Z-Y&#39;-Z&#39;&#39;
+                quadW = Math.Cos(a2) * Math.Cos(a1 + a3);
+                quadX = -Math.Sin(a2) * Math.Sin(a1 - a3);
+                quadY = Math.Sin(a2) * Math.Cos(a1 - a3);
+                quadZ = Math.Cos(a2) * Math.Sin(a1 + a3);
+                break;
+            case 3: // X-Y&#39;-Z&#39;&#39;
+                quadW = -Math.Sin(a1) * Math.Sin(a2) * Math.Sin(a3) + Math.Cos(a1) * Math.Cos(a2) * Math.Cos(a3);
+                quadX = Math.Sin(a1) * Math.Cos(a2) * Math.Cos(a3) + Math.Sin(a2) * Math.Sin(a3) * Math.Cos(a1);
+                quadY = -Math.Sin(a1) * Math.Sin(a3) * Math.Cos(a2) + Math.Sin(a2) * Math.Cos(a1) * Math.Cos(a3);
+                quadZ = Math.Sin(a1) * Math.Sin(a2) * Math.Cos(a3) + Math.Sin(a3) * Math.Cos(a1) * Math.Cos(a2);
+                break;
+            case 4: // Z-X&#39;-Z&#39;&#39;
+                quadW = Math.Cos(a2) * Math.Cos(a1 + a3);
+                quadX = Math.Sin(a2) * Math.Cos(a1 - a3);
+                quadY = Math.Sin(a2) * Math.Sin(a1 - a3);
+                quadZ = Math.Cos(a2) * Math.Sin(a1 + a3);
+                break;
+            case 5: // X-Y-Z
+                a1 = poseR3 * PI / 180 / 2;
+                a3 = poseR1 * PI / 180 / 2;
+                quadW = Math.Sin(a1) * Math.Sin(a2) * Math.Sin(a3) + Math.Cos(a1) * Math.Cos(a2) * Math.Cos(a3);
+                quadX = -Math.Sin(a1) * Math.Sin(a2) * Math.Cos(a3) + Math.Sin(a3) * Math.Cos(a1) * Math.Cos(a2);
+                quadY = Math.Sin(a1) * Math.Sin(a3) * Math.Cos(a2) + Math.Sin(a2) * Math.Cos(a1) * Math.Cos(a3);
+                quadZ = Math.Sin(a1) * Math.Cos(a2) * Math.Cos(a3) - Math.Sin(a2) * Math.Sin(a3) * Math.Cos(a1);
+                break;
+            default:
+                throw new ArgumentException(&quot;Invalid Euler type code.&quot;);
+        }
+
+        Console.WriteLine(&quot;\nThe entered pose is:&quot;);
+        Console.WriteLine($&quot;{poseX}, {poseY}, {poseZ}, {poseR1}, {poseR2}, {poseR3}&quot;);
+        Console.WriteLine(&quot;The converted pose (Euler angles --&gt; quaternions) is:&quot;);
+        Console.WriteLine($&quot;{poseX}, {poseY}, {poseZ}, {quadW}, {quadX}, {quadY}, {quadZ}&quot;);
+
+        return new HandEyeCalibration.Transformation(poseX, poseY, poseZ, quadW, quadX, quadY, quadZ);
+    }
+
+    private void SaveExtrinsicParameters(string parameters)
+    {
+        string fileName = $&quot;ExtrinsicParameters_{DateTime.Now:yyyyMMdd_HHmmss}.txt&quot;;
+        File.WriteAllText(fileName, parameters);
+        Console.WriteLine($&quot;Parameters saved to {fileName}&quot;);
+    }
+}
+</pre></div>
+</div>
+<section id="prerequisites-for-performing-hand-eye-calibration">
+<h2>Prerequisites for Performing Hand-Eye Calibration<a class="headerlink" href="#prerequisites-for-performing-hand-eye-calibration" title="Link to this heading"></a></h2>
+<p>Before performing the hand-eye calibration, the following prerequisites must be met.</p>
+<ul class="simple">
+<li><p>The accuracy of the robot is good enough.</p></li>
+<li><p>The calibration board that came with the camera is correctly placed/attached.</p>
+<ul>
+<li><p>For EIH mode: the calibration board should be placed inside the camera FOV.</p></li>
+<li><p>For ETH mode: the calibration board should be attached to the robot flange.</p></li>
+</ul>
+</li>
+<li><p>The 2D image is not overexposed or underexposed (circles on the calibration board are clearly visible).</p></li>
+<li><p>No parts of the calibration board are missing from the depth map.</p></li>
+<li><p>The camera intrinsic parameters are accurate (you can check the camera intrinsic parameters with Mech-Eye Viewer).</p></li>
+</ul>
+</section>
+<section id="perform-hand-eye-calibration">
+<h2>Perform Hand-Eye Calibration<a class="headerlink" href="#perform-hand-eye-calibration" title="Link to this heading"></a></h2>
+<p>During Hand-Eye Calibration, you need to collect the images of the calibration board in <strong>at least 15 different robot poses</strong>.</p>
+<p>The images should satisfy the following requirements:</p>
+<ul class="simple">
+<li><p>The entire calibration board is visible.</p></li>
+<li><p>The pose of the calibration board should vary enough among the images:</p>
+<ul>
+<li><p>The images should capture the calibration board at different heights.</p></li>
+<li><p>The images should capture the calibration board tilted in different directions.</p></li>
+<li><p>The images should capture the calibration board at different tilting angles.</p></li>
+</ul>
+</li>
+</ul>
+<ol class="arabic simple">
+<li><p>Enter the index of the camera to which you want to connect, and press the Enter key.</p></li>
+<li><p>Set the model of the calibration board: enter the number that corresponds to the model labeled on the calibration board.</p></li>
+<li><p>Set camera mounting mode: enter <code class="docutils literal notranslate"><span class="pre">1</span></code> if the camera is mounted in EIH mode; enter <code class="docutils literal notranslate"><span class="pre">2</span></code> if the camera is mounted in ETH mode.</p></li>
+<li><p>Set the Euler angle convention: enter the number that corresponds to the Euler angle convention of your robot.</p></li>
+<li><p>Move the robot to a candidate calibration pose.</p></li>
+<li><p>Capture 2D image: enter <code class="docutils literal notranslate"><span class="pre">P</span></code> to capture the 2D image of the calibration board. Check if the entire calibration board is visible and if the 2D image is overexposed/underexposed.</p>
+<ul class="simple">
+<li><p>If the calibration board is not entirely visible, and/or if the 2D image is overexposed/underexposed, close the image window, move your robot, and capture the 2D image again.</p></li>
+<li><p>If the entire calibration board is visible, and the exposure of the 2D image is good, close the image window and proceed to the next step.</p></li>
+</ul>
+</li>
+<li><p>Recognize feature points: enter <code class="docutils literal notranslate"><span class="pre">T</span></code> to obtain the 2D image with feature point recognition results.</p>
+<ul class="simple">
+<li><p>If the recognition fails, repeat steps 5 to 7 until the returned image contains recognition results.</p></li>
+<li><p>If the returned image contains recognition results, the recognition succeeded. Close the image window and proceed to the next step.</p></li>
+</ul>
+</li>
+<li><p>Enter robot pose: enter <code class="docutils literal notranslate"><span class="pre">A</span></code> to input the current robot pose. Five Euler angle conventions are currently supported. Please refer to the table at the end of this file.</p></li>
+<li><p>The entered pose (XYZ + Euler angle) and converted pose (XYZ + quaternions) will be displayed.</p>
+<ul class="simple">
+<li><p>If the displayed poses are incorrect, press any key to re-enter the current robot pose.</p></li>
+<li><p>If the displayed poses are correct, enter <code class="docutils literal notranslate"><span class="pre">y</span></code> to proceed.</p></li>
+</ul>
+</li>
+<li><p>Repeat steps 5 to 9 until you have collected images at 15 different robot poses or more.</p></li>
+<li><p>Calculate extrinsic parameters: enter <code class="docutils literal notranslate"><span class="pre">C</span></code> to calculate the extrinsic parameters. The result will be displayed in the command prompt window and saved to a TXT file named <code class="docutils literal notranslate"><span class="pre">ExtrinsicParameters</span></code>.</p></li>
+</ol>
+<section id="supported-euler-angle-conventions">
+<h3>Supported Euler Angle Conventions<a class="headerlink" href="#supported-euler-angle-conventions" title="Link to this heading"></a></h3>
+<p>The conversion from the following Euler angle conventions to quaternions is already supported in the sample.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Angle input order</p></th>
+<th class="head"><p>Euler angle convention</p></th>
+<th class="head"><p>Robot brand</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Z-Y’-Z’’</p></td>
+<td><p>rzyz</p></td>
+<td><p>Kawasaki</p></td>
+</tr>
+<tr class="row-odd"><td><p>Z-Y’-X’’</p></td>
+<td><p>rzyx</p></td>
+<td><p>ABB, KUKA</p></td>
+</tr>
+<tr class="row-even"><td><p>X-Y-Z</p></td>
+<td><p>sxyz</p></td>
+<td><p>FANUC, YASKAWA, ROKAE, UR</p></td>
+</tr>
+<tr class="row-odd"><td><p>X-Y’-Z’’</p></td>
+<td><p>rxyz</p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-even"><td><p>Z-X’-Z’’</p></td>
+<td><p>rzxz</p></td>
+<td><p>–</p></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<div><p>Note:</p>
+<ul class="simple">
+<li><p>Even using the same Euler angle convention, different robot brands might display the Euler angles in different orders. Please input the Euler angles in the order specified in the above table.</p></li>
+<li><p>If the Euler angle convention used by your robot is not listed in the above table, you need to add the conversion from this Euler angle convention to quaternions in the header file.</p></li>
+</ul>
+</div></blockquote>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../index.html" class="btn btn-neutral float-left" title="Calibration Samples" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../../Util/index.html" class="btn btn-neutral float-right" title="Util Samples" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

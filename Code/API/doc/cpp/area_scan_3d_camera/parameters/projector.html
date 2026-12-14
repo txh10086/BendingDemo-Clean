@@ -1,0 +1,389 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projector Parameters &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/favicon.ico"/>
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Laser Parameters" href="laser.html" />
+    <link rel="prev" title="Point Cloud Processing Parameters" href="point_cloud_processing.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">C++ Documentation</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">Industrial 3D Camera</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../camera.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../camera_event.html">Camera Event</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../camera_properties.html">Camera Properties</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../frame_2d.html">Frame2D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../frame_3d.html">Frame3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../frame_2d_and_3d.html">Frame2DAnd3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hand_eye_calibration.html">Hand-Eye Calibration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../mapping_2d_to_depth.html">Mapping2DToDepth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../point_cloud_transformation.html">PointCloudTransformation</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="index.html">Industrial 3D Camera Parameters</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="scanning2d.html">2D Scanning Parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scanning3d.html">3D Scanning Parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="point_cloud_processing.html">Point Cloud Processing Parameters</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Projector Parameters</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye17projector_settingE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::projector_setting</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="laser.html">Laser Parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="uhp.html">Parameters for UHP-140 Camera</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../profiler/index.html">3D Laser Profiler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../samples/README.html">Mech-Eye API C++ Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../csharp/index.html">C# Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">C++ Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Industrial 3D Camera</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Industrial 3D Camera Parameters</a></li>
+      <li class="breadcrumb-item active">Projector Parameters</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="projector-parameters">
+<h1>Projector Parameters<a class="headerlink" href="#projector-parameters" title="Link to this heading"></a></h1>
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye17projector_settingE">
+<span id="_CPPv3N5mmind3eye17projector_settingE"></span><span id="_CPPv2N5mmind3eye17projector_settingE"></span><span id="mmind::eye::projector_setting"></span><span class="target" id="namespacemmind_1_1eye_1_1projector__setting"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">projector_setting</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye17projector_settingE" title="Link to this definition"></a><br /></dt>
+<dd><dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye17projector_setting15AntiFlickerModeE">
+<span id="_CPPv3N5mmind3eye17projector_setting15AntiFlickerModeE"></span><span id="_CPPv2N5mmind3eye17projector_setting15AntiFlickerModeE"></span><span id="mmind::eye::projector_setting::AntiFlickerMode"></span><span class="target" id="classmmind_1_1eye_1_1projector__setting_1_1_anti_flicker_mode"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">AntiFlickerMode</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye17projector_setting15AntiFlickerModeE" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;Projector.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cpp enum-class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye17projector_setting15AntiFlickerMode5ValueE">
+<span id="_CPPv3N5mmind3eye17projector_setting15AntiFlickerMode5ValueE"></span><span id="_CPPv2N5mmind3eye17projector_setting15AntiFlickerMode5ValueE"></span><span class="target" id="classmmind_1_1eye_1_1projector__setting_1_1_anti_flicker_mode_1a3862fb3e1df75d3feed0973fc4362b86"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Value</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye17projector_setting15AntiFlickerMode5ValueE" title="Link to this definition"></a><br /></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye17projector_setting15AntiFlickerMode5Value3OffE">
+<span id="_CPPv3N5mmind3eye17projector_setting15AntiFlickerMode5Value3OffE"></span><span id="_CPPv2N5mmind3eye17projector_setting15AntiFlickerMode5Value3OffE"></span><span class="target" id="classmmind_1_1eye_1_1projector__setting_1_1_anti_flicker_mode_1a3862fb3e1df75d3feed0973fc4362b86ad15305d7a4e34e02489c74a5ef542f36"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Off</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye17projector_setting15AntiFlickerMode5Value3OffE" title="Link to this definition"></a><br /></dt>
+<dd><p>No processing for anti-flicker. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye17projector_setting15AntiFlickerMode5Value6AC50HzE">
+<span id="_CPPv3N5mmind3eye17projector_setting15AntiFlickerMode5Value6AC50HzE"></span><span id="_CPPv2N5mmind3eye17projector_setting15AntiFlickerMode5Value6AC50HzE"></span><span class="target" id="classmmind_1_1eye_1_1projector__setting_1_1_anti_flicker_mode_1a3862fb3e1df75d3feed0973fc4362b86a3458d0446116e60e6dad53de992e84b5"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">AC50Hz</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye17projector_setting15AntiFlickerMode5Value6AC50HzE" title="Link to this definition"></a><br /></dt>
+<dd><p>The AC frequency is 50Hz in most countries. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye17projector_setting15AntiFlickerMode5Value6AC60HzE">
+<span id="_CPPv3N5mmind3eye17projector_setting15AntiFlickerMode5Value6AC60HzE"></span><span id="_CPPv2N5mmind3eye17projector_setting15AntiFlickerMode5Value6AC60HzE"></span><span class="target" id="classmmind_1_1eye_1_1projector__setting_1_1_anti_flicker_mode_1a3862fb3e1df75d3feed0973fc4362b86af1f096bfbb32f1039875c9113c3d25e7"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">AC60Hz</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye17projector_setting15AntiFlickerMode5Value6AC60HzE" title="Link to this definition"></a><br /></dt>
+<dd><p>The AC frequency in the U.S. and some Asian countries is 60Hz. </p>
+</dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye17projector_setting15AntiFlickerMode4nameE">
+<span id="_CPPv3N5mmind3eye17projector_setting15AntiFlickerMode4nameE"></span><span id="_CPPv2N5mmind3eye17projector_setting15AntiFlickerMode4nameE"></span><span id="mmind::eye::projector_setting::AntiFlickerMode::name__cCP"></span><span class="target" id="classmmind_1_1eye_1_1projector__setting_1_1_anti_flicker_mode_1a6e37805558941cf6b251c571be8bade5"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;AntiFlickerMode&quot;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye17projector_setting15AntiFlickerMode4nameE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye17projector_setting15AntiFlickerMode11descriptionE">
+<span id="_CPPv3N5mmind3eye17projector_setting15AntiFlickerMode11descriptionE"></span><span id="_CPPv2N5mmind3eye17projector_setting15AntiFlickerMode11descriptionE"></span><span id="mmind::eye::projector_setting::AntiFlickerMode::description__cCP"></span><span class="target" id="classmmind_1_1eye_1_1projector__setting_1_1_anti_flicker_mode_1a9cedad3f498e7e201d1cc988a0ef206c"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">description</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye17projector_setting15AntiFlickerMode11descriptionE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye17projector_setting15AntiFlickerMode4typeE">
+<span id="_CPPv3N5mmind3eye17projector_setting15AntiFlickerMode4typeE"></span><span id="_CPPv2N5mmind3eye17projector_setting15AntiFlickerMode4typeE"></span><span id="mmind::eye::projector_setting::AntiFlickerMode::type__Parameter::Type"></span><span class="target" id="classmmind_1_1eye_1_1projector__setting_1_1_anti_flicker_mode_1aad73d03b335788607e3a5bba325f72a7"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">type</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4Type5_EnumE" title="mmind::eye::Parameter::Type::_Enum"><span class="n"><span class="pre">_Enum</span></span></a><a class="headerlink" href="#_CPPv4N5mmind3eye17projector_setting15AntiFlickerMode4typeE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye17projector_setting16FringeCodingModeE">
+<span id="_CPPv3N5mmind3eye17projector_setting16FringeCodingModeE"></span><span id="_CPPv2N5mmind3eye17projector_setting16FringeCodingModeE"></span><span id="mmind::eye::projector_setting::FringeCodingMode"></span><span class="target" id="classmmind_1_1eye_1_1projector__setting_1_1_fringe_coding_mode"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">FringeCodingMode</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye17projector_setting16FringeCodingModeE" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;Projector.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cpp enum-class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye17projector_setting16FringeCodingMode5ValueE">
+<span id="_CPPv3N5mmind3eye17projector_setting16FringeCodingMode5ValueE"></span><span id="_CPPv2N5mmind3eye17projector_setting16FringeCodingMode5ValueE"></span><span class="target" id="classmmind_1_1eye_1_1projector__setting_1_1_fringe_coding_mode_1abd9d8a51cc53cc827a8330c8fe82b2c5"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Value</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye17projector_setting16FringeCodingMode5ValueE" title="Link to this definition"></a><br /></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye17projector_setting16FringeCodingMode5Value4FastE">
+<span id="_CPPv3N5mmind3eye17projector_setting16FringeCodingMode5Value4FastE"></span><span id="_CPPv2N5mmind3eye17projector_setting16FringeCodingMode5Value4FastE"></span><span class="target" id="classmmind_1_1eye_1_1projector__setting_1_1_fringe_coding_mode_1abd9d8a51cc53cc827a8330c8fe82b2c5ae16b5b7f26f54214445cbe38d72c2828"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Fast</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye17projector_setting16FringeCodingMode5Value4FastE" title="Link to this definition"></a><br /></dt>
+<dd><p>Suitable for opaque objects, provides fast acquisition speed, but the depth data quality is lower. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye17projector_setting16FringeCodingMode5Value8AccurateE">
+<span id="_CPPv3N5mmind3eye17projector_setting16FringeCodingMode5Value8AccurateE"></span><span id="_CPPv2N5mmind3eye17projector_setting16FringeCodingMode5Value8AccurateE"></span><span class="target" id="classmmind_1_1eye_1_1projector__setting_1_1_fringe_coding_mode_1abd9d8a51cc53cc827a8330c8fe82b2c5a2b1a4a18d200231b2e6c79dbb486f6a5"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Accurate</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye17projector_setting16FringeCodingMode5Value8AccurateE" title="Link to this definition"></a><br /></dt>
+<dd><p>Suitable for opaque objects, provides high-quality depth data, but the acquisition speed is slower. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye17projector_setting16FringeCodingMode5Value11TranslucentE">
+<span id="_CPPv3N5mmind3eye17projector_setting16FringeCodingMode5Value11TranslucentE"></span><span id="_CPPv2N5mmind3eye17projector_setting16FringeCodingMode5Value11TranslucentE"></span><span class="target" id="classmmind_1_1eye_1_1projector__setting_1_1_fringe_coding_mode_1abd9d8a51cc53cc827a8330c8fe82b2c5a2269b737e3d398b6f1058401f3c89e58"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Translucent</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye17projector_setting16FringeCodingMode5Value11TranslucentE" title="Link to this definition"></a><br /></dt>
+<dd><p>PRO S, PRO M and ULTRA M supported. Suitable for translucent objects, provides high-quality depth data, but the acquisition speed is slower. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye17projector_setting16FringeCodingMode5Value10ReflectiveE">
+<span id="_CPPv3N5mmind3eye17projector_setting16FringeCodingMode5Value10ReflectiveE"></span><span id="_CPPv2N5mmind3eye17projector_setting16FringeCodingMode5Value10ReflectiveE"></span><span class="target" id="classmmind_1_1eye_1_1projector__setting_1_1_fringe_coding_mode_1abd9d8a51cc53cc827a8330c8fe82b2c5a3889e081f93c67991c06d95705cee7e6"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Reflective</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye17projector_setting16FringeCodingMode5Value10ReflectiveE" title="Link to this definition"></a><br /></dt>
+<dd><p>PRO S, PRO M, NANO ULTRA and ULTRA M supported. Suitable for reflective objects, provides high-quality depth data, but the acquisition speed is slower. </p>
+</dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye17projector_setting16FringeCodingMode4nameE">
+<span id="_CPPv3N5mmind3eye17projector_setting16FringeCodingMode4nameE"></span><span id="_CPPv2N5mmind3eye17projector_setting16FringeCodingMode4nameE"></span><span id="mmind::eye::projector_setting::FringeCodingMode::name__cCP"></span><span class="target" id="classmmind_1_1eye_1_1projector__setting_1_1_fringe_coding_mode_1ab2573bfec8afcb8d5334c59361aad2fa"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;ProjectorFringeCodingMode&quot;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye17projector_setting16FringeCodingMode4nameE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye17projector_setting16FringeCodingMode11descriptionE">
+<span id="_CPPv3N5mmind3eye17projector_setting16FringeCodingMode11descriptionE"></span><span id="_CPPv2N5mmind3eye17projector_setting16FringeCodingMode11descriptionE"></span><span id="mmind::eye::projector_setting::FringeCodingMode::description__cCP"></span><span class="target" id="classmmind_1_1eye_1_1projector__setting_1_1_fringe_coding_mode_1a410b92726e766b2fd38f5074a7d5dc35"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">description</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye17projector_setting16FringeCodingMode11descriptionE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye17projector_setting16FringeCodingMode4typeE">
+<span id="_CPPv3N5mmind3eye17projector_setting16FringeCodingMode4typeE"></span><span id="_CPPv2N5mmind3eye17projector_setting16FringeCodingMode4typeE"></span><span id="mmind::eye::projector_setting::FringeCodingMode::type__Parameter::Type"></span><span class="target" id="classmmind_1_1eye_1_1projector__setting_1_1_fringe_coding_mode_1ad1ed4dace17594eb2cba95eacd7df2cc"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">type</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4Type5_EnumE" title="mmind::eye::Parameter::Type::_Enum"><span class="n"><span class="pre">_Enum</span></span></a><a class="headerlink" href="#_CPPv4N5mmind3eye17projector_setting16FringeCodingMode4typeE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye17projector_setting23InterferenceSuppressionE">
+<span id="_CPPv3N5mmind3eye17projector_setting23InterferenceSuppressionE"></span><span id="_CPPv2N5mmind3eye17projector_setting23InterferenceSuppressionE"></span><span id="mmind::eye::projector_setting::InterferenceSuppression"></span><span class="target" id="classmmind_1_1eye_1_1projector__setting_1_1_interference_suppression"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">InterferenceSuppression</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye17projector_setting23InterferenceSuppressionE" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;Projector.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye17projector_setting23InterferenceSuppression4nameE">
+<span id="_CPPv3N5mmind3eye17projector_setting23InterferenceSuppression4nameE"></span><span id="_CPPv2N5mmind3eye17projector_setting23InterferenceSuppression4nameE"></span><span id="mmind::eye::projector_setting::InterferenceSuppression::name__cCP"></span><span class="target" id="classmmind_1_1eye_1_1projector__setting_1_1_interference_suppression_1ab4f88a2602dfb7d1605724048bb6957d"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;InterferenceSuppression&quot;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye17projector_setting23InterferenceSuppression4nameE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp">
+<span class="target" id="classmmind_1_1eye_1_1projector__setting_1_1_interference_suppression_1ac682f42e01a3f037d0411a8e28ee8143"></span><span class="sig-name descname"><span class="pre">static</span> <span class="pre">const</span> <span class="pre">char</span> <span class="pre">*</span> <span class="pre">description</span>&#160; <span class="pre">=</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;When</span> <span class="pre">enabled,</span> <span class="pre">suppresses</span> <span class="pre">the</span> <span class="pre">impact</span> <span class="pre">of</span> <span class="pre">short-duration,</span> <span class="pre">low-frequency,</span> <span class="pre">rapid,</span> <span class="pre">and</span> <span class="pre">&quot;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;sudden</span> <span class="pre">pulse-like</span> <span class="pre">flicker</span> <span class="pre">on</span> <span class="pre">data</span> <span class="pre">acquisition,</span> <span class="pre">improving</span> <span class="pre">acquisition</span> <span class="pre">stability.&quot;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;\n\nNote:</span> <span class="pre">\&quot;InterferenceSuppression\&quot;</span> <span class="pre">is</span> <span class="pre">unavailable</span> <span class="pre">when</span> <span class="pre">&quot;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;\&quot;FringeCodingMode\&quot;</span> <span class="pre">is</span> <span class="pre">set</span> <span class="pre">to</span> <span class="pre">\&quot;Accurate\&quot;.&quot;</span></span></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye17projector_setting23InterferenceSuppression4typeE">
+<span id="_CPPv3N5mmind3eye17projector_setting23InterferenceSuppression4typeE"></span><span id="_CPPv2N5mmind3eye17projector_setting23InterferenceSuppression4typeE"></span><span id="mmind::eye::projector_setting::InterferenceSuppression::type__Parameter::Type"></span><span class="target" id="classmmind_1_1eye_1_1projector__setting_1_1_interference_suppression_1a1a8bc65f53ca5a1bad3f691bd6f3624e"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">type</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4Type5_BoolE" title="mmind::eye::Parameter::Type::_Bool"><span class="n"><span class="pre">_Bool</span></span></a><a class="headerlink" href="#_CPPv4N5mmind3eye17projector_setting23InterferenceSuppression4typeE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye17projector_setting10PowerLevelE">
+<span id="_CPPv3N5mmind3eye17projector_setting10PowerLevelE"></span><span id="_CPPv2N5mmind3eye17projector_setting10PowerLevelE"></span><span id="mmind::eye::projector_setting::PowerLevel"></span><span class="target" id="classmmind_1_1eye_1_1projector__setting_1_1_power_level"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PowerLevel</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye17projector_setting10PowerLevelE" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;Projector.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cpp enum-class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye17projector_setting10PowerLevel5ValueE">
+<span id="_CPPv3N5mmind3eye17projector_setting10PowerLevel5ValueE"></span><span id="_CPPv2N5mmind3eye17projector_setting10PowerLevel5ValueE"></span><span class="target" id="classmmind_1_1eye_1_1projector__setting_1_1_power_level_1a6d3f7b193977ed3c176ab78f698277bd"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Value</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye17projector_setting10PowerLevel5ValueE" title="Link to this definition"></a><br /></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye17projector_setting10PowerLevel5Value4HighE">
+<span id="_CPPv3N5mmind3eye17projector_setting10PowerLevel5Value4HighE"></span><span id="_CPPv2N5mmind3eye17projector_setting10PowerLevel5Value4HighE"></span><span class="target" id="classmmind_1_1eye_1_1projector__setting_1_1_power_level_1a6d3f7b193977ed3c176ab78f698277bda655d20c1ca69519ca647684edbb2db35"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">High</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye17projector_setting10PowerLevel5Value4HighE" title="Link to this definition"></a><br /></dt>
+<dd><p>High level is often used for scanning dark objects. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye17projector_setting10PowerLevel5Value6NormalE">
+<span id="_CPPv3N5mmind3eye17projector_setting10PowerLevel5Value6NormalE"></span><span id="_CPPv2N5mmind3eye17projector_setting10PowerLevel5Value6NormalE"></span><span class="target" id="classmmind_1_1eye_1_1projector__setting_1_1_power_level_1a6d3f7b193977ed3c176ab78f698277bda960b44c579bc2f6818d2daaf9e4c16f0"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Normal</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye17projector_setting10PowerLevel5Value6NormalE" title="Link to this definition"></a><br /></dt>
+<dd><p>Normal level is mostly used. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye17projector_setting10PowerLevel5Value3LowE">
+<span id="_CPPv3N5mmind3eye17projector_setting10PowerLevel5Value3LowE"></span><span id="_CPPv2N5mmind3eye17projector_setting10PowerLevel5Value3LowE"></span><span class="target" id="classmmind_1_1eye_1_1projector__setting_1_1_power_level_1a6d3f7b193977ed3c176ab78f698277bda28d0edd045e05cf5af64e35ae0c4c6ef"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Low</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye17projector_setting10PowerLevel5Value3LowE" title="Link to this definition"></a><br /></dt>
+<dd><p>Low level is used for scanning reflective objects. </p>
+</dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye17projector_setting10PowerLevel4nameE">
+<span id="_CPPv3N5mmind3eye17projector_setting10PowerLevel4nameE"></span><span id="_CPPv2N5mmind3eye17projector_setting10PowerLevel4nameE"></span><span id="mmind::eye::projector_setting::PowerLevel::name__cCP"></span><span class="target" id="classmmind_1_1eye_1_1projector__setting_1_1_power_level_1a9f7dab90a6f05e21d1ff15a191827806"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;ProjectorPowerLevel&quot;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye17projector_setting10PowerLevel4nameE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye17projector_setting10PowerLevel11descriptionE">
+<span id="_CPPv3N5mmind3eye17projector_setting10PowerLevel11descriptionE"></span><span id="_CPPv2N5mmind3eye17projector_setting10PowerLevel11descriptionE"></span><span id="mmind::eye::projector_setting::PowerLevel::description__cCP"></span><span class="target" id="classmmind_1_1eye_1_1projector__setting_1_1_power_level_1ae406acd29921068cd83306fb1fc9b87f"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">description</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;Set</span> <span class="pre">the</span> <span class="pre">brightness</span> <span class="pre">level</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">projector.&quot;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye17projector_setting10PowerLevel11descriptionE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye17projector_setting10PowerLevel4typeE">
+<span id="_CPPv3N5mmind3eye17projector_setting10PowerLevel4typeE"></span><span id="_CPPv2N5mmind3eye17projector_setting10PowerLevel4typeE"></span><span id="mmind::eye::projector_setting::PowerLevel::type__Parameter::Type"></span><span class="target" id="classmmind_1_1eye_1_1projector__setting_1_1_power_level_1a684c76177cf1b9966314a75b7f7db53b"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">type</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4Type5_EnumE" title="mmind::eye::Parameter::Type::_Enum"><span class="n"><span class="pre">_Enum</span></span></a><a class="headerlink" href="#_CPPv4N5mmind3eye17projector_setting10PowerLevel4typeE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye17projector_setting14ProcessingModeE">
+<span id="_CPPv3N5mmind3eye17projector_setting14ProcessingModeE"></span><span id="_CPPv2N5mmind3eye17projector_setting14ProcessingModeE"></span><span id="mmind::eye::projector_setting::ProcessingMode"></span><span class="target" id="classmmind_1_1eye_1_1projector__setting_1_1_processing_mode"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ProcessingMode</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye17projector_setting14ProcessingModeE" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;Projector.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cpp enum-class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye17projector_setting14ProcessingMode5ValueE">
+<span id="_CPPv3N5mmind3eye17projector_setting14ProcessingMode5ValueE"></span><span id="_CPPv2N5mmind3eye17projector_setting14ProcessingMode5ValueE"></span><span class="target" id="classmmind_1_1eye_1_1projector__setting_1_1_processing_mode_1ab6558ae40f75b063b04996f34eb225d6"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Value</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye17projector_setting14ProcessingMode5ValueE" title="Link to this definition"></a><br /></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye17projector_setting14ProcessingMode5Value6FasterE">
+<span id="_CPPv3N5mmind3eye17projector_setting14ProcessingMode5Value6FasterE"></span><span id="_CPPv2N5mmind3eye17projector_setting14ProcessingMode5Value6FasterE"></span><span class="target" id="classmmind_1_1eye_1_1projector__setting_1_1_processing_mode_1ab6558ae40f75b063b04996f34eb225d6a7d53af1a02a4db5533a4a6e07a7b438d"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Faster</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye17projector_setting14ProcessingMode5Value6FasterE" title="Link to this definition"></a><br /></dt>
+<dd><p>Provides faster processing speed, but the depth data might have missing points. Suitable for scenarios with relatively simple reflective conditions. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye17projector_setting14ProcessingMode5Value12MoreCompleteE">
+<span id="_CPPv3N5mmind3eye17projector_setting14ProcessingMode5Value12MoreCompleteE"></span><span id="_CPPv2N5mmind3eye17projector_setting14ProcessingMode5Value12MoreCompleteE"></span><span class="target" id="classmmind_1_1eye_1_1projector__setting_1_1_processing_mode_1ab6558ae40f75b063b04996f34eb225d6a9f57253c5a4d355cb6f69afd451efb95"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MoreComplete</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye17projector_setting14ProcessingMode5Value12MoreCompleteE" title="Link to this definition"></a><br /></dt>
+<dd><p>Provides more complete depth data, but the processing speed is slower. Suitable for scenarios with complex reflective conditions, such as a bin whose walls often cause interreflection. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye17projector_setting14ProcessingMode5Value10MetalPlateE">
+<span id="_CPPv3N5mmind3eye17projector_setting14ProcessingMode5Value10MetalPlateE"></span><span id="_CPPv2N5mmind3eye17projector_setting14ProcessingMode5Value10MetalPlateE"></span><span class="target" id="classmmind_1_1eye_1_1projector__setting_1_1_processing_mode_1ab6558ae40f75b063b04996f34eb225d6ab0c4ee7a87a2052a5b4b50312e3a38de"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MetalPlate</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye17projector_setting14ProcessingMode5Value10MetalPlateE" title="Link to this definition"></a><br /></dt>
+<dd><p>Thin edge enhancement. Optimized for thin or sharp-edged workpieces. Improves depth completeness on thin edges and high specular reflection, but the processing speed is slower than Faster mode. </p>
+</dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye17projector_setting14ProcessingMode4nameE">
+<span id="_CPPv3N5mmind3eye17projector_setting14ProcessingMode4nameE"></span><span id="_CPPv2N5mmind3eye17projector_setting14ProcessingMode4nameE"></span><span id="mmind::eye::projector_setting::ProcessingMode::name__cCP"></span><span class="target" id="classmmind_1_1eye_1_1projector__setting_1_1_processing_mode_1ab9b9db64ec2bb67cf113a19ac1c0505b"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;ProjectorProcessingMode&quot;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye17projector_setting14ProcessingMode4nameE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye17projector_setting14ProcessingMode11descriptionE">
+<span id="_CPPv3N5mmind3eye17projector_setting14ProcessingMode11descriptionE"></span><span id="_CPPv2N5mmind3eye17projector_setting14ProcessingMode11descriptionE"></span><span id="mmind::eye::projector_setting::ProcessingMode::description__cCP"></span><span class="target" id="classmmind_1_1eye_1_1projector__setting_1_1_processing_mode_1ad364d6791c83aab00e4fcb2ca3afa42f"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">description</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye17projector_setting14ProcessingMode11descriptionE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye17projector_setting14ProcessingMode4typeE">
+<span id="_CPPv3N5mmind3eye17projector_setting14ProcessingMode4typeE"></span><span id="_CPPv2N5mmind3eye17projector_setting14ProcessingMode4typeE"></span><span id="mmind::eye::projector_setting::ProcessingMode::type__Parameter::Type"></span><span class="target" id="classmmind_1_1eye_1_1projector__setting_1_1_processing_mode_1a8ef96a5bcec67ea14324a1f6db497f1e"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">type</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4Type5_EnumE" title="mmind::eye::Parameter::Type::_Enum"><span class="n"><span class="pre">_Enum</span></span></a><a class="headerlink" href="#_CPPv4N5mmind3eye17projector_setting14ProcessingMode4typeE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="point_cloud_processing.html" class="btn btn-neutral float-left" title="Point Cloud Processing Parameters" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="laser.html" class="btn btn-neutral float-right" title="Laser Parameters" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,555 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trigger Parameters &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../../../_static/favicon.ico"/>
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="Scan Parameters" href="scan_settings.html" />
+    <link rel="prev" title="Scan Parameters" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../../index.html">C++ Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../area_scan_3d_camera/index.html">Industrial 3D Camera</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../index.html">3D Laser Profiler</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../../profiler.html">Profiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../virtual_profiler.html">Virtual Profiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../profiler_event.html">Profiler Event</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../profiler_info.html">Profiler Info</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../profile_data.html">Profile Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../batch_array.html">Batch Array</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../point_cloud_transformation.html">PointCloudTransformation</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../index.html">3D Laser Profiler Parameters</a><ul class="current">
+<li class="toctree-l4 current"><a class="reference internal" href="index.html">Scan Parameters</a><ul class="current">
+<li class="toctree-l5 current"><a class="current reference internal" href="#">Trigger Parameters</a></li>
+<li class="toctree-l5"><a class="reference internal" href="scan_settings.html">Scan Parameters</a></li>
+<li class="toctree-l5"><a class="reference internal" href="point_cloud_resolutions.html">Point Cloud Resolution Parameters</a></li>
+<li class="toctree-l5"><a class="reference internal" href="correction.html">Correction Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="../raw_image_parameters/index.html">Raw Image Parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../profile_extraction.html">Profile Extraction Parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../profile_processing.html">Profile Processing Parameters</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../samples/README.html">Mech-Eye API C++ Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../csharp/index.html">C# Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">C++ Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">3D Laser Profiler</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">3D Laser Profiler Parameters</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Scan Parameters</a></li>
+      <li class="breadcrumb-item active">Trigger Parameters</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="trigger-parameters">
+<h1>Trigger Parameters<a class="headerlink" href="#trigger-parameters" title="Link to this heading"></a></h1>
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settingsE">
+<span id="_CPPv3N5mmind3eye16trigger_settingsE"></span><span id="_CPPv2N5mmind3eye16trigger_settingsE"></span><span id="mmind::eye::trigger_settings"></span><span class="target" id="namespacemmind_1_1eye_1_1trigger__settings"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">trigger_settings</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settingsE" title="Link to this definition"></a><br /></dt>
+<dd><dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings21DataAcquisitionMethodE">
+<span id="_CPPv3N5mmind3eye16trigger_settings21DataAcquisitionMethodE"></span><span id="_CPPv2N5mmind3eye16trigger_settings21DataAcquisitionMethodE"></span><span id="mmind::eye::trigger_settings::DataAcquisitionMethod"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_data_acquisition_method"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DataAcquisitionMethod</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings21DataAcquisitionMethodE" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;ScanParameters.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cpp enum-class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings21DataAcquisitionMethod5ValueE">
+<span id="_CPPv3N5mmind3eye16trigger_settings21DataAcquisitionMethod5ValueE"></span><span id="_CPPv2N5mmind3eye16trigger_settings21DataAcquisitionMethod5ValueE"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_data_acquisition_method_1a2f03760ef1386ce07a79708cdc984a25"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Value</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings21DataAcquisitionMethod5ValueE" title="Link to this definition"></a><br /></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings21DataAcquisitionMethod5Value11Frame_BasedE">
+<span id="_CPPv3N5mmind3eye16trigger_settings21DataAcquisitionMethod5Value11Frame_BasedE"></span><span id="_CPPv2N5mmind3eye16trigger_settings21DataAcquisitionMethod5Value11Frame_BasedE"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_data_acquisition_method_1a2f03760ef1386ce07a79708cdc984a25ae3cead9cb085c122be7f895420024e9d"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Frame_Based</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings21DataAcquisitionMethod5Value11Frame_BasedE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings21DataAcquisitionMethod5Value7NonstopE">
+<span id="_CPPv3N5mmind3eye16trigger_settings21DataAcquisitionMethod5Value7NonstopE"></span><span id="_CPPv2N5mmind3eye16trigger_settings21DataAcquisitionMethod5Value7NonstopE"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_data_acquisition_method_1a2f03760ef1386ce07a79708cdc984a25aa5c5fbb2a296e10759c0a759d7110434"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Nonstop</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings21DataAcquisitionMethod5Value7NonstopE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings21DataAcquisitionMethod4nameE">
+<span id="_CPPv3N5mmind3eye16trigger_settings21DataAcquisitionMethod4nameE"></span><span id="_CPPv2N5mmind3eye16trigger_settings21DataAcquisitionMethod4nameE"></span><span id="mmind::eye::trigger_settings::DataAcquisitionMethod::name__cCP"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_data_acquisition_method_1a75c8e6a0cddfba58cf6df774ccaffde9"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;DataAcquisitionMethod&quot;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings21DataAcquisitionMethod4nameE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings21DataAcquisitionMethod11descriptionE">
+<span id="_CPPv3N5mmind3eye16trigger_settings21DataAcquisitionMethod11descriptionE"></span><span id="_CPPv2N5mmind3eye16trigger_settings21DataAcquisitionMethod11descriptionE"></span><span id="mmind::eye::trigger_settings::DataAcquisitionMethod::description__cCP"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_data_acquisition_method_1a24c914e13b051e2a13a75415459e8b5d"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">description</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings21DataAcquisitionMethod11descriptionE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings21DataAcquisitionMethod4typeE">
+<span id="_CPPv3N5mmind3eye16trigger_settings21DataAcquisitionMethod4typeE"></span><span id="_CPPv2N5mmind3eye16trigger_settings21DataAcquisitionMethod4typeE"></span><span id="mmind::eye::trigger_settings::DataAcquisitionMethod::type__Parameter::Type"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_data_acquisition_method_1a37ad20313b5abf5a93501e361be7cb75"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">type</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4Type5_EnumE" title="mmind::eye::Parameter::Type::_Enum"><span class="n"><span class="pre">_Enum</span></span></a><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings21DataAcquisitionMethod4typeE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings28DataAcquisitionTriggerSourceE">
+<span id="_CPPv3N5mmind3eye16trigger_settings28DataAcquisitionTriggerSourceE"></span><span id="_CPPv2N5mmind3eye16trigger_settings28DataAcquisitionTriggerSourceE"></span><span id="mmind::eye::trigger_settings::DataAcquisitionTriggerSource"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_data_acquisition_trigger_source"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DataAcquisitionTriggerSource</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings28DataAcquisitionTriggerSourceE" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;ScanParameters.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cpp enum-class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings28DataAcquisitionTriggerSource5ValueE">
+<span id="_CPPv3N5mmind3eye16trigger_settings28DataAcquisitionTriggerSource5ValueE"></span><span id="_CPPv2N5mmind3eye16trigger_settings28DataAcquisitionTriggerSource5ValueE"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_data_acquisition_trigger_source_1a611ccd241842ccbe9cbb91d2821f0b5f"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Value</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings28DataAcquisitionTriggerSource5ValueE" title="Link to this definition"></a><br /></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings28DataAcquisitionTriggerSource5Value8SoftwareE">
+<span id="_CPPv3N5mmind3eye16trigger_settings28DataAcquisitionTriggerSource5Value8SoftwareE"></span><span id="_CPPv2N5mmind3eye16trigger_settings28DataAcquisitionTriggerSource5Value8SoftwareE"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_data_acquisition_trigger_source_1a611ccd241842ccbe9cbb91d2821f0b5fa719d067b229178f03bcfa1da4ac4dede"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Software</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings28DataAcquisitionTriggerSource5Value8SoftwareE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings28DataAcquisitionTriggerSource5Value8ExternalE">
+<span id="_CPPv3N5mmind3eye16trigger_settings28DataAcquisitionTriggerSource5Value8ExternalE"></span><span id="_CPPv2N5mmind3eye16trigger_settings28DataAcquisitionTriggerSource5Value8ExternalE"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_data_acquisition_trigger_source_1a611ccd241842ccbe9cbb91d2821f0b5fab206a1b4ea1097761f78e8876f6da779"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">External</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings28DataAcquisitionTriggerSource5Value8ExternalE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings28DataAcquisitionTriggerSource4nameE">
+<span id="_CPPv3N5mmind3eye16trigger_settings28DataAcquisitionTriggerSource4nameE"></span><span id="_CPPv2N5mmind3eye16trigger_settings28DataAcquisitionTriggerSource4nameE"></span><span id="mmind::eye::trigger_settings::DataAcquisitionTriggerSource::name__cCP"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_data_acquisition_trigger_source_1a384ee30bc8f97806a9d0360616dd858c"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;DataAcquisitionTriggerSource&quot;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings28DataAcquisitionTriggerSource4nameE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp">
+<span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_data_acquisition_trigger_source_1ace4af913e1446530cee66813ca6513d4"></span><span class="sig-name descname"><span class="pre">static</span> <span class="pre">const</span> <span class="pre">char</span> <span class="pre">*</span> <span class="pre">description</span>&#160; <span class="pre">=</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;Select</span> <span class="pre">the</span> <span class="pre">source</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">signals</span> <span class="pre">that</span> <span class="pre">trigger</span> <span class="pre">the</span> <span class="pre">scan</span> <span class="pre">of</span> <span class="pre">a</span> <span class="pre">single</span> <span class="pre">frame.\nIf</span> <span class="pre">you</span> <span class="pre">use</span> <span class="pre">&quot;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;external</span> <span class="pre">input</span> <span class="pre">signal</span> <span class="pre">to</span> <span class="pre">trigger</span> <span class="pre">scanning,</span> <span class="pre">select</span> <span class="pre">\&quot;External\&quot;.\nIf</span> <span class="pre">you</span> <span class="pre">need</span> <span class="pre">to</span> <span class="pre">trigger</span> <span class="pre">&quot;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;scanning</span> <span class="pre">with</span> <span class="pre">software,</span> <span class="pre">select</span> <span class="pre">\&quot;Software\&quot;.&quot;</span></span></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings28DataAcquisitionTriggerSource4typeE">
+<span id="_CPPv3N5mmind3eye16trigger_settings28DataAcquisitionTriggerSource4typeE"></span><span id="_CPPv2N5mmind3eye16trigger_settings28DataAcquisitionTriggerSource4typeE"></span><span id="mmind::eye::trigger_settings::DataAcquisitionTriggerSource::type__Parameter::Type"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_data_acquisition_trigger_source_1a1d5b8e5148f53a643f2c72cf78704e08"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">type</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4Type5_EnumE" title="mmind::eye::Parameter::Type::_Enum"><span class="n"><span class="pre">_Enum</span></span></a><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings28DataAcquisitionTriggerSource4typeE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings17EncoderResolutionE">
+<span id="_CPPv3N5mmind3eye16trigger_settings17EncoderResolutionE"></span><span id="_CPPv2N5mmind3eye16trigger_settings17EncoderResolutionE"></span><span id="mmind::eye::trigger_settings::EncoderResolution"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_encoder_resolution"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">EncoderResolution</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings17EncoderResolutionE" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;ScanParameters.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings17EncoderResolution4nameE">
+<span id="_CPPv3N5mmind3eye16trigger_settings17EncoderResolution4nameE"></span><span id="_CPPv2N5mmind3eye16trigger_settings17EncoderResolution4nameE"></span><span id="mmind::eye::trigger_settings::EncoderResolution::name__cCP"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_encoder_resolution_1aebdfeaa57d10c644fb7ce135b4f41161"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;EncoderResolution&quot;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings17EncoderResolution4nameE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp">
+<span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_encoder_resolution_1a26b8266f9666d2eec5340185c9963986"></span><span class="sig-name descname"><span class="pre">static</span> <span class="pre">const</span> <span class="pre">char</span> <span class="pre">*</span> <span class="pre">description</span>&#160; <span class="pre">=</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;Sets</span> <span class="pre">the</span> <span class="pre">encoder</span> <span class="pre">resolution,</span> <span class="pre">which</span> <span class="pre">is</span> <span class="pre">the</span> <span class="pre">travel</span> <span class="pre">distance</span> <span class="pre">corresponding</span> <span class="pre">to</span> <span class="pre">one</span> <span class="pre">&quot;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;quadrature</span> <span class="pre">signal.</span> <span class="pre">You</span> <span class="pre">can</span> <span class="pre">also</span> <span class="pre">use</span> <span class="pre">the</span> <span class="pre">Encoder</span> <span class="pre">Settings</span> <span class="pre">tool</span> <span class="pre">to</span> <span class="pre">calculate</span> <span class="pre">the</span> <span class="pre">encoder</span> <span class="pre">&quot;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;resolution.&quot;</span></span></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings17EncoderResolution4typeE">
+<span id="_CPPv3N5mmind3eye16trigger_settings17EncoderResolution4typeE"></span><span id="_CPPv2N5mmind3eye16trigger_settings17EncoderResolution4typeE"></span><span id="mmind::eye::trigger_settings::EncoderResolution::type__Parameter::Type"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_encoder_resolution_1a9f37273c7806eca1d1ba14c31ed1cb5f"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">type</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4Type6_FloatE" title="mmind::eye::Parameter::Type::_Float"><span class="n"><span class="pre">_Float</span></span></a><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings17EncoderResolution4typeE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings17EncoderResolution4unitE">
+<span id="_CPPv3N5mmind3eye16trigger_settings17EncoderResolution4unitE"></span><span id="_CPPv2N5mmind3eye16trigger_settings17EncoderResolution4unitE"></span><span id="mmind::eye::trigger_settings::EncoderResolution::unit__cCP"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_encoder_resolution_1acf9a926c8bd5784e9d6fdf2cd434bbb6"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">unit</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;um&quot;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings17EncoderResolution4unitE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings23EncoderTriggerDirectionE">
+<span id="_CPPv3N5mmind3eye16trigger_settings23EncoderTriggerDirectionE"></span><span id="_CPPv2N5mmind3eye16trigger_settings23EncoderTriggerDirectionE"></span><span id="mmind::eye::trigger_settings::EncoderTriggerDirection"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_encoder_trigger_direction"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">EncoderTriggerDirection</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings23EncoderTriggerDirectionE" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;ScanParameters.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cpp enum-class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings23EncoderTriggerDirection5ValueE">
+<span id="_CPPv3N5mmind3eye16trigger_settings23EncoderTriggerDirection5ValueE"></span><span id="_CPPv2N5mmind3eye16trigger_settings23EncoderTriggerDirection5ValueE"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_encoder_trigger_direction_1ad7bdf3cd362e28e168d7c1ef8da8f0f0"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Value</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings23EncoderTriggerDirection5ValueE" title="Link to this definition"></a><br /></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings23EncoderTriggerDirection5Value15ChannelALeadingE">
+<span id="_CPPv3N5mmind3eye16trigger_settings23EncoderTriggerDirection5Value15ChannelALeadingE"></span><span id="_CPPv2N5mmind3eye16trigger_settings23EncoderTriggerDirection5Value15ChannelALeadingE"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_encoder_trigger_direction_1ad7bdf3cd362e28e168d7c1ef8da8f0f0a0c1170f7270a42f333f02d89d910327e"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ChannelALeading</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings23EncoderTriggerDirection5Value15ChannelALeadingE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings23EncoderTriggerDirection5Value15ChannelBLeadingE">
+<span id="_CPPv3N5mmind3eye16trigger_settings23EncoderTriggerDirection5Value15ChannelBLeadingE"></span><span id="_CPPv2N5mmind3eye16trigger_settings23EncoderTriggerDirection5Value15ChannelBLeadingE"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_encoder_trigger_direction_1ad7bdf3cd362e28e168d7c1ef8da8f0f0a1fe44086fde9926b8832aa71cd746b85"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ChannelBLeading</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings23EncoderTriggerDirection5Value15ChannelBLeadingE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings23EncoderTriggerDirection5Value4BothE">
+<span id="_CPPv3N5mmind3eye16trigger_settings23EncoderTriggerDirection5Value4BothE"></span><span id="_CPPv2N5mmind3eye16trigger_settings23EncoderTriggerDirection5Value4BothE"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_encoder_trigger_direction_1ad7bdf3cd362e28e168d7c1ef8da8f0f0a130c5b3473c57faa76e2a1c54e26f88e"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Both</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings23EncoderTriggerDirection5Value4BothE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings23EncoderTriggerDirection4nameE">
+<span id="_CPPv3N5mmind3eye16trigger_settings23EncoderTriggerDirection4nameE"></span><span id="_CPPv2N5mmind3eye16trigger_settings23EncoderTriggerDirection4nameE"></span><span id="mmind::eye::trigger_settings::EncoderTriggerDirection::name__cCP"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_encoder_trigger_direction_1a75160410c4ed6b6b1036c1ac9217e54a"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;EncoderTriggerDirection&quot;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings23EncoderTriggerDirection4nameE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp">
+<span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_encoder_trigger_direction_1ab952077f8f041294cb5fdb11583d2ffe"></span><span class="sig-name descname"><span class="pre">static</span> <span class="pre">const</span> <span class="pre">char</span> <span class="pre">*</span> <span class="pre">description</span>&#160; <span class="pre">=</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;Select</span> <span class="pre">the</span> <span class="pre">encoder</span> <span class="pre">motion</span> <span class="pre">direction</span> <span class="pre">that</span> <span class="pre">triggers</span> <span class="pre">scanning.\nChannelALeading:</span> <span class="pre">Scanning</span> <span class="pre">&quot;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;is</span> <span class="pre">triggered</span> <span class="pre">when</span> <span class="pre">channel</span> <span class="pre">A</span> <span class="pre">is</span> <span class="pre">leading.\nChannelBLeading:</span> <span class="pre">Scanning</span> <span class="pre">is</span> <span class="pre">triggered</span> <span class="pre">when</span> <span class="pre">&quot;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;channel</span> <span class="pre">B</span> <span class="pre">is</span> <span class="pre">leading.</span> <span class="pre">\nBoth:</span> <span class="pre">Scanning</span> <span class="pre">is</span> <span class="pre">triggered</span> <span class="pre">when</span> <span class="pre">either</span> <span class="pre">channel</span> <span class="pre">A</span> <span class="pre">or</span> <span class="pre">channel</span> <span class="pre">B</span> <span class="pre">is</span> <span class="pre">&quot;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;leading.&quot;</span></span></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings23EncoderTriggerDirection4typeE">
+<span id="_CPPv3N5mmind3eye16trigger_settings23EncoderTriggerDirection4typeE"></span><span id="_CPPv2N5mmind3eye16trigger_settings23EncoderTriggerDirection4typeE"></span><span id="mmind::eye::trigger_settings::EncoderTriggerDirection::type__Parameter::Type"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_encoder_trigger_direction_1adad43b7fa1e5f38aadab619a5f1af68d"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">type</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4Type5_EnumE" title="mmind::eye::Parameter::Type::_Enum"><span class="n"><span class="pre">_Enum</span></span></a><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings23EncoderTriggerDirection4typeE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings22EncoderTriggerIntervalE">
+<span id="_CPPv3N5mmind3eye16trigger_settings22EncoderTriggerIntervalE"></span><span id="_CPPv2N5mmind3eye16trigger_settings22EncoderTriggerIntervalE"></span><span id="mmind::eye::trigger_settings::EncoderTriggerInterval"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_encoder_trigger_interval"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">EncoderTriggerInterval</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings22EncoderTriggerIntervalE" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;ScanParameters.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings22EncoderTriggerInterval4nameE">
+<span id="_CPPv3N5mmind3eye16trigger_settings22EncoderTriggerInterval4nameE"></span><span id="_CPPv2N5mmind3eye16trigger_settings22EncoderTriggerInterval4nameE"></span><span id="mmind::eye::trigger_settings::EncoderTriggerInterval::name__cCP"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_encoder_trigger_interval_1a3bc68f48832abe93930f831d47d5f016"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;EncoderTriggerInterval&quot;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings22EncoderTriggerInterval4nameE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings22EncoderTriggerInterval11descriptionE">
+<span id="_CPPv3N5mmind3eye16trigger_settings22EncoderTriggerInterval11descriptionE"></span><span id="_CPPv2N5mmind3eye16trigger_settings22EncoderTriggerInterval11descriptionE"></span><span id="mmind::eye::trigger_settings::EncoderTriggerInterval::description__cCP"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_encoder_trigger_interval_1aed00516b23e9f9ff22b3961cf8a985c5"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">description</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;Set</span> <span class="pre">the</span> <span class="pre">number</span> <span class="pre">of</span> <span class="pre">trigger</span> <span class="pre">signals</span> <span class="pre">needed</span> <span class="pre">for</span> <span class="pre">scanning</span> <span class="pre">one</span> <span class="pre">line.&quot;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings22EncoderTriggerInterval11descriptionE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings22EncoderTriggerInterval4typeE">
+<span id="_CPPv3N5mmind3eye16trigger_settings22EncoderTriggerInterval4typeE"></span><span id="_CPPv2N5mmind3eye16trigger_settings22EncoderTriggerInterval4typeE"></span><span id="mmind::eye::trigger_settings::EncoderTriggerInterval::type__Parameter::Type"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_encoder_trigger_interval_1a1e6dd93b42b259f06ed1750ebb215f0c"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">type</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4Type4_IntE" title="mmind::eye::Parameter::Type::_Int"><span class="n"><span class="pre">_Int</span></span></a><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings22EncoderTriggerInterval4typeE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings32EncoderTriggerSignalCountingModeE">
+<span id="_CPPv3N5mmind3eye16trigger_settings32EncoderTriggerSignalCountingModeE"></span><span id="_CPPv2N5mmind3eye16trigger_settings32EncoderTriggerSignalCountingModeE"></span><span id="mmind::eye::trigger_settings::EncoderTriggerSignalCountingMode"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_encoder_trigger_signal_counting_mode"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">EncoderTriggerSignalCountingMode</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings32EncoderTriggerSignalCountingModeE" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;ScanParameters.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cpp enum-class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings32EncoderTriggerSignalCountingMode5ValueE">
+<span id="_CPPv3N5mmind3eye16trigger_settings32EncoderTriggerSignalCountingMode5ValueE"></span><span id="_CPPv2N5mmind3eye16trigger_settings32EncoderTriggerSignalCountingMode5ValueE"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_encoder_trigger_signal_counting_mode_1ad07a04fbb69e8b705d669b13fe1bf5e2"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Value</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings32EncoderTriggerSignalCountingMode5ValueE" title="Link to this definition"></a><br /></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings32EncoderTriggerSignalCountingMode5Value10Multiple_1E">
+<span id="_CPPv3N5mmind3eye16trigger_settings32EncoderTriggerSignalCountingMode5Value10Multiple_1E"></span><span id="_CPPv2N5mmind3eye16trigger_settings32EncoderTriggerSignalCountingMode5Value10Multiple_1E"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_encoder_trigger_signal_counting_mode_1ad07a04fbb69e8b705d669b13fe1bf5e2ae72c8c870a9f6c8ea814c2dfd09d12c6"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Multiple_1</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings32EncoderTriggerSignalCountingMode5Value10Multiple_1E" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings32EncoderTriggerSignalCountingMode5Value10Multiple_2E">
+<span id="_CPPv3N5mmind3eye16trigger_settings32EncoderTriggerSignalCountingMode5Value10Multiple_2E"></span><span id="_CPPv2N5mmind3eye16trigger_settings32EncoderTriggerSignalCountingMode5Value10Multiple_2E"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_encoder_trigger_signal_counting_mode_1ad07a04fbb69e8b705d669b13fe1bf5e2a11a9c4fc5b6cafeacf9ce281dbedbd35"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Multiple_2</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings32EncoderTriggerSignalCountingMode5Value10Multiple_2E" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings32EncoderTriggerSignalCountingMode5Value10Multiple_4E">
+<span id="_CPPv3N5mmind3eye16trigger_settings32EncoderTriggerSignalCountingMode5Value10Multiple_4E"></span><span id="_CPPv2N5mmind3eye16trigger_settings32EncoderTriggerSignalCountingMode5Value10Multiple_4E"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_encoder_trigger_signal_counting_mode_1ad07a04fbb69e8b705d669b13fe1bf5e2a88b3c7ce0dcf8bc88a4ff3e74ddddf7a"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Multiple_4</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings32EncoderTriggerSignalCountingMode5Value10Multiple_4E" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings32EncoderTriggerSignalCountingMode4nameE">
+<span id="_CPPv3N5mmind3eye16trigger_settings32EncoderTriggerSignalCountingMode4nameE"></span><span id="_CPPv2N5mmind3eye16trigger_settings32EncoderTriggerSignalCountingMode4nameE"></span><span id="mmind::eye::trigger_settings::EncoderTriggerSignalCountingMode::name__cCP"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_encoder_trigger_signal_counting_mode_1a8a770c542eb7912b835e671f0bd0902b"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;EncoderTriggerSignalCountingMode&quot;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings32EncoderTriggerSignalCountingMode4nameE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings32EncoderTriggerSignalCountingMode11descriptionE">
+<span id="_CPPv3N5mmind3eye16trigger_settings32EncoderTriggerSignalCountingMode11descriptionE"></span><span id="_CPPv2N5mmind3eye16trigger_settings32EncoderTriggerSignalCountingMode11descriptionE"></span><span id="mmind::eye::trigger_settings::EncoderTriggerSignalCountingMode::description__cCP"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_encoder_trigger_signal_counting_mode_1acfef9c495326852aaf5e1edbcba5e14b"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">description</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings32EncoderTriggerSignalCountingMode11descriptionE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings32EncoderTriggerSignalCountingMode4typeE">
+<span id="_CPPv3N5mmind3eye16trigger_settings32EncoderTriggerSignalCountingMode4typeE"></span><span id="_CPPv2N5mmind3eye16trigger_settings32EncoderTriggerSignalCountingMode4typeE"></span><span id="mmind::eye::trigger_settings::EncoderTriggerSignalCountingMode::type__Parameter::Type"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_encoder_trigger_signal_counting_mode_1adfdac27977c70dcaa88f291e62403246"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">type</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4Type5_EnumE" title="mmind::eye::Parameter::Type::_Enum"><span class="n"><span class="pre">_Enum</span></span></a><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings32EncoderTriggerSignalCountingMode4typeE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings21LineScanTriggerSourceE">
+<span id="_CPPv3N5mmind3eye16trigger_settings21LineScanTriggerSourceE"></span><span id="_CPPv2N5mmind3eye16trigger_settings21LineScanTriggerSourceE"></span><span id="mmind::eye::trigger_settings::LineScanTriggerSource"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_line_scan_trigger_source"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LineScanTriggerSource</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings21LineScanTriggerSourceE" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;ScanParameters.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cpp enum-class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings21LineScanTriggerSource5ValueE">
+<span id="_CPPv3N5mmind3eye16trigger_settings21LineScanTriggerSource5ValueE"></span><span id="_CPPv2N5mmind3eye16trigger_settings21LineScanTriggerSource5ValueE"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_line_scan_trigger_source_1add83cf644d9332a843fa54112983cc6b"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Value</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings21LineScanTriggerSource5ValueE" title="Link to this definition"></a><br /></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings21LineScanTriggerSource5Value9FixedRateE">
+<span id="_CPPv3N5mmind3eye16trigger_settings21LineScanTriggerSource5Value9FixedRateE"></span><span id="_CPPv2N5mmind3eye16trigger_settings21LineScanTriggerSource5Value9FixedRateE"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_line_scan_trigger_source_1add83cf644d9332a843fa54112983cc6baa4cdaf233abb8cface873d120f8917b1"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">FixedRate</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings21LineScanTriggerSource5Value9FixedRateE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings21LineScanTriggerSource5Value7EncoderE">
+<span id="_CPPv3N5mmind3eye16trigger_settings21LineScanTriggerSource5Value7EncoderE"></span><span id="_CPPv2N5mmind3eye16trigger_settings21LineScanTriggerSource5Value7EncoderE"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_line_scan_trigger_source_1add83cf644d9332a843fa54112983cc6ba87d487f6f605eb96e61be67988e41e6d"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Encoder</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings21LineScanTriggerSource5Value7EncoderE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings21LineScanTriggerSource4nameE">
+<span id="_CPPv3N5mmind3eye16trigger_settings21LineScanTriggerSource4nameE"></span><span id="_CPPv2N5mmind3eye16trigger_settings21LineScanTriggerSource4nameE"></span><span id="mmind::eye::trigger_settings::LineScanTriggerSource::name__cCP"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_line_scan_trigger_source_1ae77b18364586607e4078307e63f107db"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;LineScanTriggerSource&quot;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings21LineScanTriggerSource4nameE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp">
+<span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_line_scan_trigger_source_1a9f7ce8bc2fd7afda9110e08d5790fa28"></span><span class="sig-name descname"><span class="pre">static</span> <span class="pre">const</span> <span class="pre">char</span> <span class="pre">*</span> <span class="pre">description</span>&#160; <span class="pre">=</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;Select</span> <span class="pre">the</span> <span class="pre">source</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">signals</span> <span class="pre">that</span> <span class="pre">trigger</span> <span class="pre">the</span> <span class="pre">scan</span> <span class="pre">of</span> <span class="pre">a</span> <span class="pre">single</span> <span class="pre">line.\nIf</span> <span class="pre">you</span> <span class="pre">use</span> <span class="pre">&quot;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;encoder</span> <span class="pre">to</span> <span class="pre">trigger</span> <span class="pre">scanning,</span> <span class="pre">select</span> <span class="pre">\&quot;Encoder\&quot;.\nIf</span> <span class="pre">you</span> <span class="pre">need</span> <span class="pre">to</span> <span class="pre">trigger</span> <span class="pre">scanning</span> <span class="pre">at</span> <span class="pre">a</span> <span class="pre">&quot;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;fixed</span> <span class="pre">rate,</span> <span class="pre">select</span> <span class="pre">\&quot;FixedRate\&quot;</span> <span class="pre">and</span> <span class="pre">adjust</span> <span class="pre">\&quot;SoftwareTriggerRate\&quot;.&quot;</span></span></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings21LineScanTriggerSource4typeE">
+<span id="_CPPv3N5mmind3eye16trigger_settings21LineScanTriggerSource4typeE"></span><span id="_CPPv2N5mmind3eye16trigger_settings21LineScanTriggerSource4typeE"></span><span id="mmind::eye::trigger_settings::LineScanTriggerSource::type__Parameter::Type"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_line_scan_trigger_source_1a1c061a1ac789d45e4097eed45ff02d18"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">type</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4Type5_EnumE" title="mmind::eye::Parameter::Type::_Enum"><span class="n"><span class="pre">_Enum</span></span></a><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings21LineScanTriggerSource4typeE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings11MaxScanRateE">
+<span id="_CPPv3N5mmind3eye16trigger_settings11MaxScanRateE"></span><span id="_CPPv2N5mmind3eye16trigger_settings11MaxScanRateE"></span><span id="mmind::eye::trigger_settings::MaxScanRate"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_max_scan_rate"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MaxScanRate</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings11MaxScanRateE" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;ScanParameters.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings11MaxScanRate4nameE">
+<span id="_CPPv3N5mmind3eye16trigger_settings11MaxScanRate4nameE"></span><span id="_CPPv2N5mmind3eye16trigger_settings11MaxScanRate4nameE"></span><span id="mmind::eye::trigger_settings::MaxScanRate::name__cCP"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_max_scan_rate_1a27488340a43b448f61397cc08c5d9961"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;MaxScanRate&quot;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings11MaxScanRate4nameE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp">
+<span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_max_scan_rate_1a54659fdd3719e8470d6bbedc839b2637"></span><span class="sig-name descname"><span class="pre">static</span> <span class="pre">const</span> <span class="pre">char</span> <span class="pre">*</span> <span class="pre">description</span>&#160; <span class="pre">=</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;The</span> <span class="pre">maximum</span> <span class="pre">scan</span> <span class="pre">rate</span> <span class="pre">that</span> <span class="pre">the</span> <span class="pre">laser</span> <span class="pre">profiler</span> <span class="pre">can</span> <span class="pre">reach.</span> <span class="pre">The</span> <span class="pre">maximum</span> <span class="pre">scan</span> <span class="pre">rate</span> <span class="pre">is</span> <span class="pre">&quot;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;affected</span> <span class="pre">by</span> <span class="pre">the</span> <span class="pre">following</span> <span class="pre">parameters:</span> <span class="pre">\&quot;ExposureTime\&quot;,</span> <span class="pre">\&quot;ZDirectionRoi\&quot;,</span> <span class="pre">and</span> <span class="pre">&quot;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;\&quot;TriggerDelay\&quot;&quot;</span></span></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings11MaxScanRate4typeE">
+<span id="_CPPv3N5mmind3eye16trigger_settings11MaxScanRate4typeE"></span><span id="_CPPv2N5mmind3eye16trigger_settings11MaxScanRate4typeE"></span><span id="mmind::eye::trigger_settings::MaxScanRate::type__Parameter::Type"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_max_scan_rate_1a7b7722d6aae61c1c122f6d301fbdfd1b"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">type</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4Type6_FloatE" title="mmind::eye::Parameter::Type::_Float"><span class="n"><span class="pre">_Float</span></span></a><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings11MaxScanRate4typeE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings11MaxScanRate4unitE">
+<span id="_CPPv3N5mmind3eye16trigger_settings11MaxScanRate4unitE"></span><span id="_CPPv2N5mmind3eye16trigger_settings11MaxScanRate4unitE"></span><span id="mmind::eye::trigger_settings::MaxScanRate::unit__cCP"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_max_scan_rate_1ae7e1c6b02f1a825504ed702bcc4094ac"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">unit</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;Hz&quot;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings11MaxScanRate4unitE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings19SoftwareTriggerRateE">
+<span id="_CPPv3N5mmind3eye16trigger_settings19SoftwareTriggerRateE"></span><span id="_CPPv2N5mmind3eye16trigger_settings19SoftwareTriggerRateE"></span><span id="mmind::eye::trigger_settings::SoftwareTriggerRate"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_software_trigger_rate"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">SoftwareTriggerRate</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings19SoftwareTriggerRateE" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;ScanParameters.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings19SoftwareTriggerRate4nameE">
+<span id="_CPPv3N5mmind3eye16trigger_settings19SoftwareTriggerRate4nameE"></span><span id="_CPPv2N5mmind3eye16trigger_settings19SoftwareTriggerRate4nameE"></span><span id="mmind::eye::trigger_settings::SoftwareTriggerRate::name__cCP"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_software_trigger_rate_1a1abf8131cbfbb46b4e21c825cdfa8f62"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;SoftwareTriggerRate&quot;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings19SoftwareTriggerRate4nameE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp">
+<span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_software_trigger_rate_1ae244944fb36fa6e98d8730053ea2ca0c"></span><span class="sig-name descname"><span class="pre">static</span> <span class="pre">const</span> <span class="pre">char</span> <span class="pre">*</span> <span class="pre">description</span>&#160; <span class="pre">=</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;When</span> <span class="pre">\&quot;LineScanTriggerSource\&quot;</span> <span class="pre">is</span> <span class="pre">set</span> <span class="pre">to</span> <span class="pre">\&quot;FixedRate\&quot;,</span> <span class="pre">set</span> <span class="pre">the</span> <span class="pre">fixed</span> <span class="pre">rate</span> <span class="pre">at</span> <span class="pre">which</span> <span class="pre">&quot;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;the</span> <span class="pre">laser</span> <span class="pre">profiler</span> <span class="pre">is</span> <span class="pre">triggered</span> <span class="pre">to</span> <span class="pre">scan.\n\nThe</span> <span class="pre">maximum</span> <span class="pre">value</span> <span class="pre">of</span> <span class="pre">this</span> <span class="pre">parameter</span> <span class="pre">is</span> <span class="pre">the</span> <span class="pre">&quot;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;current</span> <span class="pre">\&quot;MaxScanRate\&quot;.</span> <span class="pre">\&quot;SoftwareTriggerRate\&quot;</span> <span class="pre">is</span> <span class="pre">unavailable</span> <span class="pre">when</span> <span class="pre">&quot;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;\&quot;LineScanTriggerSource\&quot;</span> <span class="pre">is</span> <span class="pre">set</span> <span class="pre">to</span> <span class="pre">\&quot;Encoder\&quot;.&quot;</span></span></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings19SoftwareTriggerRate4typeE">
+<span id="_CPPv3N5mmind3eye16trigger_settings19SoftwareTriggerRate4typeE"></span><span id="_CPPv2N5mmind3eye16trigger_settings19SoftwareTriggerRate4typeE"></span><span id="mmind::eye::trigger_settings::SoftwareTriggerRate::type__Parameter::Type"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_software_trigger_rate_1a359d70d789fe893f79e3557a6c9614d4"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">type</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4Type6_FloatE" title="mmind::eye::Parameter::Type::_Float"><span class="n"><span class="pre">_Float</span></span></a><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings19SoftwareTriggerRate4typeE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings19SoftwareTriggerRate4unitE">
+<span id="_CPPv3N5mmind3eye16trigger_settings19SoftwareTriggerRate4unitE"></span><span id="_CPPv2N5mmind3eye16trigger_settings19SoftwareTriggerRate4unitE"></span><span id="mmind::eye::trigger_settings::SoftwareTriggerRate::unit__cCP"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_software_trigger_rate_1a600259b87f5366573b8a580ef7febab3"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">unit</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;Hz&quot;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings19SoftwareTriggerRate4unitE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings11TravelSpeedE">
+<span id="_CPPv3N5mmind3eye16trigger_settings11TravelSpeedE"></span><span id="_CPPv2N5mmind3eye16trigger_settings11TravelSpeedE"></span><span id="mmind::eye::trigger_settings::TravelSpeed"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_travel_speed"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">TravelSpeed</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings11TravelSpeedE" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;ScanParameters.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings11TravelSpeed4nameE">
+<span id="_CPPv3N5mmind3eye16trigger_settings11TravelSpeed4nameE"></span><span id="_CPPv2N5mmind3eye16trigger_settings11TravelSpeed4nameE"></span><span id="mmind::eye::trigger_settings::TravelSpeed::name__cCP"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_travel_speed_1a7c41d9195e0d26e4a905700435282532"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;TravelSpeed&quot;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings11TravelSpeed4nameE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp">
+<span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_travel_speed_1a50a871431b553a48dc166df1d5bf368c"></span><span class="sig-name descname"><span class="pre">static</span> <span class="pre">const</span> <span class="pre">char</span> <span class="pre">*</span> <span class="pre">description</span>&#160; <span class="pre">=</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;Enter</span> <span class="pre">the</span> <span class="pre">travel</span> <span class="pre">speed</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">target</span> <span class="pre">object</span> <span class="pre">relative</span> <span class="pre">to</span> <span class="pre">the</span> <span class="pre">profiler</span> <span class="pre">to</span> <span class="pre">calculate</span> <span class="pre">the</span> <span class="pre">&quot;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;Y-axis</span> <span class="pre">resolution.&quot;</span></span></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings11TravelSpeed4typeE">
+<span id="_CPPv3N5mmind3eye16trigger_settings11TravelSpeed4typeE"></span><span id="_CPPv2N5mmind3eye16trigger_settings11TravelSpeed4typeE"></span><span id="mmind::eye::trigger_settings::TravelSpeed::type__Parameter::Type"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_travel_speed_1a7955f795db3cc4b7d94227115726e7f0"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">type</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4Type6_FloatE" title="mmind::eye::Parameter::Type::_Float"><span class="n"><span class="pre">_Float</span></span></a><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings11TravelSpeed4typeE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings11TravelSpeed4unitE">
+<span id="_CPPv3N5mmind3eye16trigger_settings11TravelSpeed4unitE"></span><span id="_CPPv2N5mmind3eye16trigger_settings11TravelSpeed4unitE"></span><span id="mmind::eye::trigger_settings::TravelSpeed::unit__cCP"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_travel_speed_1a2dac044ed3fbf93ba751dadc20bd572c"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">unit</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;mm/s&quot;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings11TravelSpeed4unitE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings12TriggerDelayE">
+<span id="_CPPv3N5mmind3eye16trigger_settings12TriggerDelayE"></span><span id="_CPPv2N5mmind3eye16trigger_settings12TriggerDelayE"></span><span id="mmind::eye::trigger_settings::TriggerDelay"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_trigger_delay"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">TriggerDelay</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings12TriggerDelayE" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;ScanParameters.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings12TriggerDelay4nameE">
+<span id="_CPPv3N5mmind3eye16trigger_settings12TriggerDelay4nameE"></span><span id="_CPPv2N5mmind3eye16trigger_settings12TriggerDelay4nameE"></span><span id="mmind::eye::trigger_settings::TriggerDelay::name__cCP"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_trigger_delay_1a033e6bda963171ba1a6c7552417e7f3b"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;TriggerDelay&quot;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings12TriggerDelay4nameE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings12TriggerDelay11descriptionE">
+<span id="_CPPv3N5mmind3eye16trigger_settings12TriggerDelay11descriptionE"></span><span id="_CPPv2N5mmind3eye16trigger_settings12TriggerDelay11descriptionE"></span><span id="mmind::eye::trigger_settings::TriggerDelay::description__cCP"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_trigger_delay_1a17b1fda224a5f9529541a3e1a46e7fec"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">description</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings12TriggerDelay11descriptionE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings12TriggerDelay4typeE">
+<span id="_CPPv3N5mmind3eye16trigger_settings12TriggerDelay4typeE"></span><span id="_CPPv2N5mmind3eye16trigger_settings12TriggerDelay4typeE"></span><span id="mmind::eye::trigger_settings::TriggerDelay::type__Parameter::Type"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_trigger_delay_1ac4b0d56d45daf138760dd64d06cdca48"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">type</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4Type4_IntE" title="mmind::eye::Parameter::Type::_Int"><span class="n"><span class="pre">_Int</span></span></a><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings12TriggerDelay4typeE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye16trigger_settings12TriggerDelay4unitE">
+<span id="_CPPv3N5mmind3eye16trigger_settings12TriggerDelay4unitE"></span><span id="_CPPv2N5mmind3eye16trigger_settings12TriggerDelay4unitE"></span><span id="mmind::eye::trigger_settings::TriggerDelay::unit__cCP"></span><span class="target" id="classmmind_1_1eye_1_1trigger__settings_1_1_trigger_delay_1a93c989b2377393b8c552a96b0b59c3b5"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">unit</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;us&quot;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye16trigger_settings12TriggerDelay4unitE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Scan Parameters" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="scan_settings.html" class="btn btn-neutral float-right" title="Scan Parameters" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

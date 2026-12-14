@@ -1,0 +1,644 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WarmUp Sample &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../../../../_static/favicon.ico"/>
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" />
+    <link rel="next" title="Basic Samples" href="../../Basic/index.html" />
+    <link rel="prev" title="TransformPointCloud Sample" href="../TransformPointCloud/README.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../../../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../../../index.html">C++ Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../../area_scan_3d_camera/index.html">Industrial 3D Camera</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../profiler/index.html">3D Laser Profiler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../../README.html">Mech-Eye API C++ Samples</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../../README.html">C++ Samples for Mech-Eye Industrial 3D Camera</a><ul class="current">
+<li class="toctree-l4 current"><a class="reference internal" href="../index.html">Advanced Samples</a><ul class="current">
+<li class="toctree-l5"><a class="reference internal" href="../CaptureDepthSource2DImage/README.html">CaptureDepthSource2DImage Sample</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../CapturePeriodically/README.html">CapturePeriodically Sample</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../CaptureStereo2DImages/README.html">CaptureStereo2DImages Sample</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../ConvertDepthMapToPointCloud/README.html">ConvertDepthMapToPointCloud Sample</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../Mapping2DImageToDepthMap/README.html">Mapping2DImageToDepthMap Sample</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../MultipleCamerasCaptureSequentially/README.html">MultipleCamerasCaptureSequentially Sample</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../MultipleCamerasCaptureSimultaneously/README.html">MultipleCamerasCaptureSimultaneously Sample</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../RegisterCameraEvent/README.html">RegisterCameraEvent Sample</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../RenderDepthMap/README.html">RenderDepthMap Sample</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../SetParametersOfLaserCameras/README.html">SetParametersOfLaserCameras Sample</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../SetParametersOfUHPCameras/README.html">SetParametersOfUHPCameras Sample</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../TransformPointCloud/README.html">TransformPointCloud Sample</a></li>
+<li class="toctree-l5 current"><a class="current reference internal" href="#">WarmUp Sample</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="../../Basic/index.html">Basic Samples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../Calibration/index.html">Calibration Samples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../Halcon/index.html">Halcon Samples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../Pcl/index.html">PCL-Related Samples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../Util/index.html">Util Samples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../README.html#sample-list">Sample List</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../README.html#build-the-samples">Build the Samples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../README.html#license">License</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../profiler/README.html">C++ Samples for Mech-Eye 3D Laser Profiler</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../csharp/index.html">C# Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">C++ Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../../../README.html">Mech-Eye API C++ Samples</a></li>
+          <li class="breadcrumb-item"><a href="../../README.html">C++ Samples for Mech-Eye Industrial 3D Camera</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Advanced Samples</a></li>
+      <li class="breadcrumb-item active">WarmUp Sample</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="warmup-sample">
+<h1>WarmUp Sample<a class="headerlink" href="#warmup-sample" title="Link to this heading"></a></h1>
+<p>With this sample, you can warm up a Mech-Eye camera by periodically performing image acquisition over a specified duration to help the device reach stable operating conditions before use.</p>
+<p>If you have any questions or have anything to share, feel free to post on the <a class="reference external" href="https://community.mech-mind.com/">Mech-Mind Online Community</a>. The community also contains a <a class="reference external" href="https://community.mech-mind.com/c/mech-eye-sdk-development/19">specific category for development with Mech-Eye SDK</a>.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>/*******************************************************************************
+ *BSD 3-Clause License
+ *
+ *Copyright (c) 2016-2025, Mech-Mind Robotics Technologies Co., Ltd.
+ *All rights reserved.
+ *
+ *Redistribution and use in source and binary forms, with or without
+ *modification, are permitted provided that the following conditions are met:
+ *
+ *1. Redistributions of source code must retain the above copyright notice, this
+ *   list of conditions and the following disclaimer.
+ *
+ *2. Redistributions in binary form must reproduce the above copyright notice,
+ *   this list of conditions and the following disclaimer in the documentation
+ *   and/or other materials provided with the distribution.
+ *
+ *3. Neither the name of the copyright holder nor the names of its
+ *   contributors may be used to endorse or promote products derived from
+ *   this software without specific prior written permission.
+ *
+ *THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS &quot;AS IS&quot;
+ *AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ *IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+ *DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+ *FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+ *DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+ *SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+ *CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+ *OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+ *OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ ******************************************************************************/
+
+/*
+With this sample, you can warm up a Mech-Eye camera by periodically performing image acquisition
+over a specified duration to help the device reach stable operating conditions before use.
+*/
+#define NOMINMAX
+#include &lt;chrono&gt;
+#include &lt;thread&gt;
+#include &lt;iostream&gt;
+#include &lt;atomic&gt;
+#include &lt;future&gt;
+#include &lt;csignal&gt;
+#include &lt;iomanip&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+#include &lt;random&gt;
+#include &lt;sstream&gt;
+#include &lt;algorithm&gt;
+// #include &lt;opencv2/imgcodecs.hpp&gt;
+#include &quot;area_scan_3d_camera/Camera.h&quot;
+#include &quot;area_scan_3d_camera/api_util.h&quot;
+
+namespace {
+constexpr int kDefaultWarmupMinutesOfUhpOrLsrs = 60;
+constexpr int kDefaultWarmupMinutes = 30;
+constexpr int kDefaultIntervalSeconds = 5;
+constexpr int kDefaultIntervalSecondsOfUhp = 3;
+constexpr int kMinWarmupMinutes = 15;
+constexpr int kMaxWarmupMinutes = 90;
+constexpr int kMinIntervalSeconds = 3;
+constexpr int kMaxIntervalSeconds = 30;
+std::atomic&lt;bool&gt; kStopFlag{false};
+
+struct CommandLineArgs
+{
+    int warmupTimeMinutes = kDefaultWarmupMinutes;
+    int sampleIntervalSeconds = kDefaultIntervalSeconds;
+    bool userSetWarmupTime = false;
+    bool userSetSampleInterval = false;
+};
+
+void handleInterrupt(int)
+{
+    std::cout &lt;&lt; &quot;\n[Interrupt] Ctrl+C received. Cleaning up...&quot; &lt;&lt; std::endl;
+    kStopFlag.store(true);
+}
+
+CommandLineArgs parseArguments(int argc, char* argv[])
+{
+    CommandLineArgs args;
+    for (int i = 1; i &lt; argc; ++i) {
+        std::string arg = argv[i];
+        if ((arg == &quot;-w&quot; || arg == &quot;--warmup-time&quot;) &amp;&amp; i + 1 &lt; argc) {
+            int val = std::atoi(argv[++i]);
+            if (val &lt; kMinWarmupMinutes || val &gt; kMaxWarmupMinutes) {
+                std::cerr &lt;&lt; &quot;[Error] Warmup time must be between &quot; &lt;&lt; kMinWarmupMinutes &lt;&lt; &quot; and &quot;
+                          &lt;&lt; kMaxWarmupMinutes &lt;&lt; &quot; minutes.\n&quot;;
+                std::exit(1);
+            }
+            args.warmupTimeMinutes = val;
+            args.userSetWarmupTime = true;
+        } else if ((arg == &quot;-i&quot; || arg == &quot;--sample-interval&quot;) &amp;&amp; i + 1 &lt; argc) {
+            int val = std::atoi(argv[++i]);
+            if (val &lt; kMinIntervalSeconds || val &gt; kMaxIntervalSeconds) {
+                std::cerr &lt;&lt; &quot;[Error] Sample interval must be between &quot; &lt;&lt; kMinIntervalSeconds
+                          &lt;&lt; &quot; and &quot; &lt;&lt; kMaxIntervalSeconds &lt;&lt; &quot; seconds.\n&quot;;
+                std::exit(1);
+            }
+            args.sampleIntervalSeconds = val;
+            args.userSetSampleInterval = true;
+        } else if (arg == &quot;-h&quot; || arg == &quot;--help&quot;) {
+            std::cout &lt;&lt; &quot;Usage: &quot; &lt;&lt; argv[0] &lt;&lt; &quot; [options]\n&quot;
+                      &lt;&lt; &quot;  -h, --help            show this help message and exit\n&quot;
+                      &lt;&lt; &quot;  -w minutes, --warmup-time minutes\n&quot;
+                      &lt;&lt; &quot;                        Warmup time in minutes (&quot; &lt;&lt; kMinWarmupMinutes
+                      &lt;&lt; &quot;-&quot; &lt;&lt; kMaxWarmupMinutes &lt;&lt; &quot;), default: &quot; &lt;&lt; kDefaultWarmupMinutes
+                      &lt;&lt; &quot; (UHP and LSRS camera default: &quot; &lt;&lt; kDefaultWarmupMinutesOfUhpOrLsrs
+                      &lt;&lt; &quot;m)\n&quot;
+                      &lt;&lt; &quot;  -i seconds, --sample-interval seconds\n&quot;
+                      &lt;&lt; &quot;                        Sample interval in seconds (&quot;
+                      &lt;&lt; kMinIntervalSeconds &lt;&lt; &quot;-&quot; &lt;&lt; kMaxIntervalSeconds
+                      &lt;&lt; &quot;), default: &quot; &lt;&lt; kDefaultIntervalSeconds
+                      &lt;&lt; &quot; (UHP camera default: &quot; &lt;&lt; kDefaultIntervalSecondsOfUhp &lt;&lt; &quot;s)\n&quot;;
+            std::exit(0);
+        } else {
+            std::cerr &lt;&lt; &quot;[Error] Unknown argument: &quot; &lt;&lt; arg &lt;&lt; &quot;\n&quot;;
+            std::exit(1);
+        }
+    }
+    return args;
+}
+
+class AreaWarmUp
+{
+public:
+    AreaWarmUp(int warmupMinutes, int intervalSeconds)
+        : _warmupMinutes(warmupMinutes), _intervalSeconds(intervalSeconds)
+    {
+    }
+
+    std::string createWarmupGroupName(const std::vector&lt;std::string&gt;&amp; groupNames)
+    {
+        const std::string baseName = &quot;warmup&quot;;
+        if (std::find(groupNames.begin(), groupNames.end(), baseName) == groupNames.end()) {
+            return baseName;
+        }
+        std::random_device rd;
+        std::mt19937 gen(rd());
+        std::uniform_int_distribution&lt;&gt; dis(0, 9999);
+
+        std::string newName;
+        do {
+            int randomNum = dis(gen);
+            std::ostringstream oss;
+            oss &lt;&lt; baseName &lt;&lt; &quot;_&quot; &lt;&lt; std::setw(4) &lt;&lt; std::setfill(&#39;0&#39;) &lt;&lt; randomNum;
+            newName = oss.str();
+        } while (std::find(groupNames.begin(), groupNames.end(), newName) != groupNames.end());
+
+        return newName;
+    }
+
+    bool init()
+    {
+        if (!findAndConnect(_camera)) {
+            std::cerr &lt;&lt; &quot;[Error] Failed to connect to camera.\n&quot;;
+            return false;
+        }
+
+        if (!_camera.currentUserSet().getName(_originalUserSet).isOK()) {
+            std::cerr &lt;&lt; &quot;[Warning] Failed to get original user set name.\n&quot;;
+            return false;
+        }
+
+        std::vector&lt;std::string&gt; userSetNames;
+        if (!_camera.userSetManager().getAllUserSetNames(userSetNames).isOK()) {
+            std::cerr &lt;&lt; &quot;[Warning] Failed to get all user set names.\n&quot;;
+            return false;
+        }
+
+        _warmupUserSet = createWarmupGroupName(userSetNames);
+        if (!_camera.userSetManager().selectUserSet(&quot;calib&quot;).isOK()) {
+            std::cerr &lt;&lt; &quot;[Warning] Failed to switch to user set : calib.\n&quot;;
+            return false;
+        }
+
+        if (!_camera.userSetManager().addUserSet(_warmupUserSet).isOK()) {
+            std::cerr &lt;&lt; &quot;[Warning] Failed to add to user set :&quot; &lt;&lt; _warmupUserSet &lt;&lt; &quot;.\n&quot;;
+            return false;
+        }
+
+        if (!_camera.userSetManager().selectUserSet(_warmupUserSet).isOK()) {
+            std::cerr &lt;&lt; &quot;[Warning] Failed to switch to user set &#39;&quot; &lt;&lt; _warmupUserSet &lt;&lt; &quot;&#39;.\n&quot;;
+            return false;
+        }
+
+        mmind::eye::CameraInfo info;
+        if (_camera.getCameraInfo(info).isOK()) {
+            if (!_userSetWarmupTime) {
+                if (info.model == &quot;Mech-Eye LSR S&quot; ||
+                    info.model.find(&quot;Mech-Eye UHP&quot;) != std::string::npos) {
+                    _warmupMinutes = kDefaultWarmupMinutesOfUhpOrLsrs;
+                    std::cout &lt;&lt; &quot;[Info] Detected &quot; &lt;&lt; info.model &lt;&lt; &quot;, warmup time adjusted to &quot;
+                              &lt;&lt; _warmupMinutes &lt;&lt; &quot; minutes.\n&quot;;
+                } else {
+                    _warmupMinutes = kDefaultWarmupMinutes;
+                    std::cout &lt;&lt; &quot;[Info] Detected &quot; &lt;&lt; info.model &lt;&lt; &quot;, warmup time adjusted to &quot;
+                              &lt;&lt; _warmupMinutes &lt;&lt; &quot; minutes.\n&quot;;
+                }
+            }
+
+            if (!_userSetSampleInterval) {
+                if (info.model.find(&quot;Mech-Eye UHP&quot;) != std::string::npos) {
+                    _intervalSeconds = kDefaultIntervalSecondsOfUhp;
+                    std::cout &lt;&lt; &quot;[Info] Detected UHP camera, sample interval adjusted to &quot;
+                              &lt;&lt; _intervalSeconds &lt;&lt; &quot; seconds.\n&quot;;
+                } else {
+                    _intervalSeconds = kDefaultIntervalSeconds;
+                    std::cout &lt;&lt; &quot;[Info] Detected &quot; &lt;&lt; info.model
+                              &lt;&lt; &quot;, sample interval adjusted to &quot; &lt;&lt; _intervalSeconds
+                              &lt;&lt; &quot; seconds.\n&quot;;
+                }
+            }
+        }
+        return true;
+    }
+
+    void run()
+    {
+        std::cout &lt;&lt; &quot;[Info] Starting warmup: &quot; &lt;&lt; _warmupMinutes
+                  &lt;&lt; &quot; min, interval: &quot; &lt;&lt; _intervalSeconds &lt;&lt; &quot; sec.&quot; &lt;&lt; std::endl;
+
+        auto startTime = std::chrono::steady_clock::now();
+        auto deadline = startTime + std::chrono::minutes(_warmupMinutes);
+        auto nextTriggerTime = std::chrono::steady_clock::now();
+        int sampleCount = 0;
+
+        auto captureAndNotify = [&amp;](int count) {
+            captureAndPrintOnce(count, startTime);
+            {
+                std::lock_guard&lt;std::mutex&gt; lock(_mtx);
+                _isCapturing = false;
+            }
+            _cv.notify_one();
+        };
+
+        while (!kStopFlag.load() &amp;&amp; std::chrono::steady_clock::now() &lt; deadline) {
+            auto now = std::chrono::steady_clock::now();
+            while (now &lt; nextTriggerTime &amp;&amp; !kStopFlag.load()) {
+                auto remaining =
+                    std::chrono::duration_cast&lt;std::chrono::milliseconds&gt;(nextTriggerTime - now);
+                auto waitDuration =
+                    remaining.count() &gt; 100 ? std::chrono::milliseconds(100) : remaining;
+                std::this_thread::sleep_for(waitDuration);
+                now = std::chrono::steady_clock::now();
+            }
+
+            if (kStopFlag.load())
+                break;
+
+            if (_isCapturing) {
+                std::unique_lock&lt;std::mutex&gt; lock(_mtx);
+                if (_cv.wait_for(lock, std::chrono::seconds(_intervalSeconds),
+                                 [&amp;] { return !_isCapturing.load() || kStopFlag.load(); })) {
+                    if (kStopFlag.load())
+                        break;
+                    nextTriggerTime += std::chrono::seconds(_intervalSeconds);
+                    continue;
+                }
+            }
+
+            {
+                std::lock_guard&lt;std::mutex&gt; lock(_mtx);
+                _isCapturing = true;
+                sampleCount++;
+                _task = std::async(std::launch::async, captureAndNotify, sampleCount);
+            }
+
+            nextTriggerTime += std::chrono::seconds(_intervalSeconds);
+        }
+
+        if (_isCapturing) {
+            std::unique_lock&lt;std::mutex&gt; lock(_mtx);
+            _cv.wait(lock, [&amp;] { return !_isCapturing.load(); });
+        }
+
+        if (_task.valid())
+            _task.wait();
+        std::cout &lt;&lt; &quot;[Info] Warmup process completed.&quot; &lt;&lt; std::endl;
+    }
+
+    ~AreaWarmUp()
+    {
+        if (!_originalUserSet.empty()) {
+            _camera.userSetManager().selectUserSet(_originalUserSet);
+            std::cout &lt;&lt; &quot;[Info] User set restored to: &quot; &lt;&lt; _originalUserSet &lt;&lt; std::endl;
+        }
+
+        _camera.userSetManager().deleteUserSet(_warmupUserSet);
+        std::cout &lt;&lt; &quot;[Info] delete user set: &quot; &lt;&lt; _warmupUserSet &lt;&lt; std::endl;
+        _camera.disconnect();
+        std::cout &lt;&lt; &quot;[Info] Camera disconnected.&quot; &lt;&lt; std::endl;
+    }
+
+    void setUserSetWarmupTimeFlag(bool flag) { _userSetWarmupTime = flag; }
+    void setUserSetSampleIntervalFlag(bool flag) { _userSetSampleInterval = flag; }
+
+private:
+    void captureAndPrintOnce(int sampleCount,
+                             const std::chrono::steady_clock::time_point&amp; startTime)
+    {
+        mmind::eye::Frame2DAnd3D frame;
+        auto status = _camera.capture2DAnd3D(frame);
+        if (!status.isOK()) {
+            std::cerr &lt;&lt; &quot;[Warning] Capture failed. Status: &quot; &lt;&lt; status.errorCode &lt;&lt; std::endl;
+            return;
+        }
+
+        mmind::eye::CameraStatus cameraStatus;
+        mmind::eye::showError(_camera.getCameraStatus(cameraStatus));
+
+        int totalSeconds = _warmupMinutes * 60;
+        int elapsedSeconds = sampleCount * _intervalSeconds;
+        double progress = std::min(100.0, (double)elapsedSeconds / totalSeconds * 100.0);
+
+        if (progress &gt; 100.0)
+            progress = 100.0;
+        auto systemNow = std::chrono::system_clock::now();
+        auto systemTime = std::chrono::system_clock::to_time_t(systemNow);
+        std::lock_guard&lt;std::mutex&gt; lock(_mtx);
+        std::cout &lt;&lt; &quot;------------------------------\n&quot;
+                  &lt;&lt; &quot;[&quot; &lt;&lt; std::put_time(std::localtime(&amp;systemTime), &quot;%F %T&quot;)
+                  &lt;&lt; &quot;] Warmup capture #&quot; &lt;&lt; sampleCount &lt;&lt; &quot; (Progress: &quot; &lt;&lt; std::fixed
+                  &lt;&lt; std::setprecision(1) &lt;&lt; progress &lt;&lt; &quot;%) Completed\n&quot;;
+
+        printCameraStatus(cameraStatus);
+        std::cout &lt;&lt; &quot;------------------------------&quot; &lt;&lt; std::endl;
+    }
+
+private:
+    mmind::eye::Camera _camera;
+    std::string _originalUserSet;
+    std::string _warmupUserSet;
+    int _warmupMinutes;
+    int _intervalSeconds;
+    std::atomic&lt;bool&gt; _isCapturing{false};
+    std::mutex _mtx;
+    std::condition_variable _cv;
+    std::future&lt;void&gt; _task;
+    bool _userSetWarmupTime{false};
+    bool _userSetSampleInterval{false};
+};
+
+} // namespace
+
+int main(int argc, char** argv)
+{
+    std::signal(SIGINT, handleInterrupt);
+    CommandLineArgs args = parseArguments(argc, argv);
+    AreaWarmUp warmup(args.warmupTimeMinutes, args.sampleIntervalSeconds);
+    warmup.setUserSetWarmupTimeFlag(args.userSetWarmupTime);
+    warmup.setUserSetSampleIntervalFlag(args.userSetSampleInterval);
+    if (!warmup.init())
+        return 1;
+    warmup.run();
+    return 0;
+}
+</pre></div>
+</div>
+<section id="build-the-sample">
+<h2>Build the Sample<a class="headerlink" href="#build-the-sample" title="Link to this heading"></a></h2>
+<p>Prerequisites and instructions for building the sample on Windows and Ubuntu are provided.</p>
+<section id="windows">
+<h3>Windows<a class="headerlink" href="#windows" title="Link to this heading"></a></h3>
+<section id="prerequisites">
+<h4>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h4>
+<p>The following software are required to build this sample. Please download and install these software.</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://downloads.mech-mind.com/?tab=tab-sdk">Mech-Eye SDK (latest version)</a></p></li>
+<li><p><a class="reference external" href="https://visualstudio.microsoft.com/vs/community/">Visual Studio (version 2017 or above)</a></p></li>
+<li><p><a class="reference external" href="https://cmake.org/download/">CMake (version 3.5 or above)</a></p></li>
+<li><p><a class="reference external" href="https://opencv.org/releases/">OpenCV (version 3.4.5 or above)</a></p></li>
+</ul>
+</section>
+<section id="instructions">
+<h4>Instructions<a class="headerlink" href="#instructions" title="Link to this heading"></a></h4>
+<ol class="arabic simple">
+<li><p>Make sure that the sample is stored in a location with read and write permissions.</p></li>
+<li><p>Add the following directories to the <strong>Path</strong> environment variable:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">xxx/opencv/build/x64/vc14/bin</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">xxx/opencv/build/x64/vc14/lib</span></code></p></li>
+</ul>
+</li>
+<li><p>Run Cmake and set the source and build paths:</p></li>
+</ol>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Path</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Where is the source code</p></td>
+<td><p>xxx/WarmUp</p></td>
+</tr>
+<tr class="row-odd"><td><p>Where to build the binaries</p></td>
+<td><p>xxx/WarmUp/build</p></td>
+</tr>
+</tbody>
+</table>
+<ol class="arabic simple">
+<li><p>Click the <strong>Configure</strong> button. In the pop-up window, set the generator and platform according to the actual situation, and then click the <strong>Finish</strong> button.</p></li>
+<li><p>When the log displays <strong>Configuring done</strong>, click the <strong>Generate</strong> button. When the log displays <strong>Generating done</strong>, click the <strong>Open Project</strong> button.</p></li>
+<li><p>In Visual Studio toolbar, change the solution configuration from <strong>Debug</strong> to <strong>Release</strong>.</p></li>
+<li><p>In the <strong>Solution Explorer</strong> panel, right-click the sample, and select <strong>Set as Startup Project</strong>.</p></li>
+<li><p>Click the <strong>Local Windows Debugger</strong> button in the toolbar to run the sample.</p></li>
+<li><p>Enter the index of the camera to which you want to connect, and press the Enter key. The obtained files are saved to the <code class="docutils literal notranslate"><span class="pre">build</span></code> folder.</p></li>
+</ol>
+</section>
+</section>
+<section id="ubuntu">
+<h3>Ubuntu<a class="headerlink" href="#ubuntu" title="Link to this heading"></a></h3>
+<p>Ubuntu 18 or above is required.</p>
+<section id="id1">
+<h4>Prerequisites<a class="headerlink" href="#id1" title="Link to this heading"></a></h4>
+<ul>
+<li><p>Update the software source list.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt-get<span class="w"> </span>update
+</pre></div>
+</div>
+</li>
+<li><p>Install required tools.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>build-essential<span class="w"> </span>pkg-config<span class="w"> </span>cmake
+</pre></div>
+</div>
+</li>
+<li><p>Install <a class="reference external" href="https://downloads.mech-mind.com/?tab=tab-sdk">Mech-Eye SDK (latest version)</a>.</p>
+<blockquote>
+<div><p>Note: If you have installed Mech-Eye SDK before, please uninstall it first with the following command:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>dpkg<span class="w"> </span>-P<span class="w"> </span>MechEyeApi
+</pre></div>
+</div>
+</div></blockquote>
+<ul>
+<li><p>If the system architecture is AMD64, execute the following command:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>dpkg<span class="w"> </span>-i<span class="w"> </span><span class="s1">&#39;Mech-Eye_API_x.x.x_amd64.deb&#39;</span>
+</pre></div>
+</div>
+</li>
+<li><p>If the system architecture is ARM64, execute the following command:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>dpkg<span class="w"> </span>-i<span class="w"> </span><span class="s1">&#39;Mech-Eye_API_x.x.x_arm64.deb&#39;</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p>Install third-party libraries: OpenCV is required.</p>
+<ul>
+<li><p>Install OpenCV (latest version):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>unzip
+wget<span class="w"> </span>-O<span class="w"> </span>opencv.zip<span class="w"> </span>https://github.com/opencv/opencv/archive/4.x.zip
+unzip<span class="w"> </span>opencv.zip
+mkdir<span class="w"> </span>build<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>build
+cmake<span class="w"> </span>../opencv-4.x
+cmake<span class="w"> </span>--build<span class="w"> </span>.
+sudo<span class="w"> </span>make<span class="w"> </span>install
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="id3">
+<h4>Instructions<a class="headerlink" href="#id3" title="Link to this heading"></a></h4>
+<ol class="arabic">
+<li><p>Navigate to the directory of the sample.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>xxx/area_scan_3d_camera/Advanced/WarmUp/
+</pre></div>
+</div>
+</li>
+<li><p>Configure and build the sample.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>mkdir<span class="w"> </span>build<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>build
+sudo<span class="w"> </span>cmake<span class="w"> </span>..
+sudo<span class="w"> </span>make
+</pre></div>
+</div>
+</li>
+<li><p>Run the sample.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>./WarmUp
+</pre></div>
+</div>
+</li>
+<li><p>Enter the index of the camera to which you want to connect, and press the Enter key. The obtained files are saved to <code class="docutils literal notranslate"><span class="pre">/WarmUp/build</span></code>.</p></li>
+</ol>
+</section>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../TransformPointCloud/README.html" class="btn btn-neutral float-left" title="TransformPointCloud Sample" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../../Basic/index.html" class="btn btn-neutral float-right" title="Basic Samples" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

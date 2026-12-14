@@ -1,0 +1,313 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scan Parameters &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../../../_static/favicon.ico"/>
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="Point Cloud Resolution Parameters" href="point_cloud_resolutions.html" />
+    <link rel="prev" title="Trigger Parameters" href="trigger_settings.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../../cpp/index.html">C++ Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../index.html">C# Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../area_scan_3d_camera/index.html">Industrial 3D Camera</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../index.html">3D Laser Profiler</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../../profiler.html">Profiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../virtual_profiler.html">Virtual Profiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../profiler_event.html">Profiler Event</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../profiler_info.html">Profiler Info</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../profile_data.html">Profile Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../batch_array.html">Batch Array</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../point_cloud_transformation.html">PointCloudTransformation</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../index.html">3D Laser Profiler Parameters</a><ul class="current">
+<li class="toctree-l4 current"><a class="reference internal" href="index.html">Scan Parameters</a><ul class="current">
+<li class="toctree-l5"><a class="reference internal" href="trigger_settings.html">Trigger Parameters</a></li>
+<li class="toctree-l5 current"><a class="current reference internal" href="#">Scan Parameters</a></li>
+<li class="toctree-l5"><a class="reference internal" href="point_cloud_resolutions.html">Point Cloud Resolution Parameters</a></li>
+<li class="toctree-l5"><a class="reference internal" href="correction.html">Correction Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="../raw_image_parameters/index.html">Raw Image Parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../profile_extraction.html">Profile Extraction Parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../profile_processing.html">Profile Processing Parameters</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../samples/README.html">Mech-Eye API C# Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">C# Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">3D Laser Profiler</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">3D Laser Profiler Parameters</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Scan Parameters</a></li>
+      <li class="breadcrumb-item active">Scan Parameters</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="scan-parameters">
+<h1>Scan Parameters<a class="headerlink" href="#scan-parameters" title="Link to this heading"></a></h1>
+<dl class="cs namespace">
+<dt class="sig sig-object cs" id="namespace-MMind.Eye.ScanSettings">
+<span class="target" id="namespace_m_mind_1_1_eye_1_1_scan_settings"></span><em class="property"><span class="pre">namespace</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.ScanSettings</span></span><a class="headerlink" href="#namespace-MMind.Eye.ScanSettings" title="Link to this definition"></a></dt>
+<dd><dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.ScanSettings.BatchRetrievalTimeout">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scan_settings_1_1_batch_retrieval_timeout"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">BatchRetrievalTimeout</span></span><a class="headerlink" href="#class-MMind.Eye.ScanSettings.BatchRetrievalTimeout" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ScanSettings.BatchRetrievalTimeout.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scan_settings_1_1_batch_retrieval_timeout_1a1dcfb0226515b7be7df2713d417b7884"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“BatchRetrievalTimeout”</span><a class="headerlink" href="#var-MMind.Eye.ScanSettings.BatchRetrievalTimeout.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ScanSettings.BatchRetrievalTimeout.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scan_settings_1_1_batch_retrieval_timeout_1a262f50f799db4aa35fcc7c6a2499296a"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Set</span> <span class="pre">the</span> <span class="pre">timeout</span> <span class="pre">period</span> <span class="pre">for</span> <span class="pre">retrieving</span> <span class="pre">a</span> <span class="pre">batch</span> <span class="pre">of</span> <span class="pre">data.</span> <span class="pre">If</span> <span class="pre">no</span> <span class="pre">batches</span> <span class="pre">are</span> <span class="pre">available</span> <span class="pre">for</span> <span class="pre">retrieval</span> <span class="pre">within</span> <span class="pre">the</span> <span class="pre">set</span> <span class="pre">timeout</span> <span class="pre">period,</span> <span class="pre">the</span> <span class="pre">current</span> <span class="pre">round</span> <span class="pre">of</span> <span class="pre">data</span> <span class="pre">acquisition</span> <span class="pre">is</span> <span class="pre">automatically</span> <span class="pre">stopped.\nFor</span> <span class="pre">firmware</span> <span class="pre">version</span> <span class="pre">2.4.1</span> <span class="pre">and</span> <span class="pre">below,</span> <span class="pre">this</span> <span class="pre">timeout</span> <span class="pre">should</span> <span class="pre">be</span> <span class="pre">at</span> <span class="pre">least</span> <span class="pre">the</span> <span class="pre">time</span> <span class="pre">required</span> <span class="pre">to</span> <span class="pre">scan</span> <span class="pre">16</span> <span class="pre">lines.</span> <span class="pre">For</span> <span class="pre">firmware</span> <span class="pre">version</span> <span class="pre">2.5.0</span> <span class="pre">and</span> <span class="pre">above,</span> <span class="pre">it</span> <span class="pre">should</span> <span class="pre">be</span> <span class="pre">at</span> <span class="pre">least</span> <span class="pre">the</span> <span class="pre">time</span> <span class="pre">needed</span> <span class="pre">to</span> <span class="pre">scan</span> <span class="pre">a</span> <span class="pre">single</span> <span class="pre">line.</span> <span class="pre">If</span> <span class="pre">line</span> <span class="pre">scan</span> <span class="pre">is</span> <span class="pre">triggered</span> <span class="pre">at</span> <span class="pre">a</span> <span class="pre">slow</span> <span class="pre">rate,</span> <span class="pre">increase</span> <span class="pre">this</span> <span class="pre">parameter.”</span><a class="headerlink" href="#var-MMind.Eye.ScanSettings.BatchRetrievalTimeout.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ScanSettings.BatchRetrievalTimeout.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scan_settings_1_1_batch_retrieval_timeout_1a1eb901096caaf883ad2693535aa4dd76"></span><a class="reference internal" href="../../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Int</span><a class="headerlink" href="#var-MMind.Eye.ScanSettings.BatchRetrievalTimeout.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ScanSettings.BatchRetrievalTimeout.Unit">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scan_settings_1_1_batch_retrieval_timeout_1a7e9e675588040e81a44749b29a6742ae"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Unit</span></span> <span class="pre">=</span> <span class="pre">“ms”</span><a class="headerlink" href="#var-MMind.Eye.ScanSettings.BatchRetrievalTimeout.Unit" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.ScanSettings.CallbackRetrievalTimeout">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scan_settings_1_1_callback_retrieval_timeout"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">CallbackRetrievalTimeout</span></span><a class="headerlink" href="#class-MMind.Eye.ScanSettings.CallbackRetrievalTimeout" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ScanSettings.CallbackRetrievalTimeout.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scan_settings_1_1_callback_retrieval_timeout_1a07427d75793f01d34c7c048eab5fc1d7"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“CallbackRetrievalTimeout”</span><a class="headerlink" href="#var-MMind.Eye.ScanSettings.CallbackRetrievalTimeout.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ScanSettings.CallbackRetrievalTimeout.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scan_settings_1_1_callback_retrieval_timeout_1a6f9281f2ef86e01644b6c852a793c242"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Set</span> <span class="pre">the</span> <span class="pre">timeout</span> <span class="pre">period</span> <span class="pre">for</span> <span class="pre">retrieving</span> <span class="pre">data</span> <span class="pre">when</span> <span class="pre">using</span> <span class="pre">a</span> <span class="pre">callback</span> <span class="pre">function.</span> <span class="pre">If</span> <span class="pre">none</span> <span class="pre">or</span> <span class="pre">only</span> <span class="pre">some</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">data</span> <span class="pre">is</span> <span class="pre">retrieved</span> <span class="pre">within</span> <span class="pre">the</span> <span class="pre">set</span> <span class="pre">timeout</span> <span class="pre">period,</span> <span class="pre">the</span> <span class="pre">current</span> <span class="pre">round</span> <span class="pre">of</span> <span class="pre">data</span> <span class="pre">acquisition</span> <span class="pre">is</span> <span class="pre">automatically</span> <span class="pre">stopped.</span> <span class="pre">The</span> <span class="pre">amount</span> <span class="pre">of</span> <span class="pre">data</span> <span class="pre">to</span> <span class="pre">be</span> <span class="pre">retrieved</span> <span class="pre">is</span> <span class="pre">determined</span> <span class="pre">by</span> <span class="pre">the</span> <span class="pre">&quot;ScanLineCount&quot;</span> <span class="pre">parameter.\nA</span> <span class="pre">value</span> <span class="pre">of</span> <span class="pre">0</span> <span class="pre">or</span> <span class="pre">-1</span> <span class="pre">corresponds</span> <span class="pre">to</span> <span class="pre">an</span> <span class="pre">infinite</span> <span class="pre">timeout</span> <span class="pre">period.”</span><a class="headerlink" href="#var-MMind.Eye.ScanSettings.CallbackRetrievalTimeout.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ScanSettings.CallbackRetrievalTimeout.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scan_settings_1_1_callback_retrieval_timeout_1af5b2e2e5d6d30c6e23b80adf139cee20"></span><a class="reference internal" href="../../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Int</span><a class="headerlink" href="#var-MMind.Eye.ScanSettings.CallbackRetrievalTimeout.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ScanSettings.CallbackRetrievalTimeout.Unit">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scan_settings_1_1_callback_retrieval_timeout_1aef9fe6f90aa9c812de83fd9e03650540"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Unit</span></span> <span class="pre">=</span> <span class="pre">“ms”</span><a class="headerlink" href="#var-MMind.Eye.ScanSettings.CallbackRetrievalTimeout.Unit" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.ScanSettings.DataPointsPerProfile">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scan_settings_1_1_data_points_per_profile"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">DataPointsPerProfile</span></span><a class="headerlink" href="#class-MMind.Eye.ScanSettings.DataPointsPerProfile" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ScanSettings.DataPointsPerProfile.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scan_settings_1_1_data_points_per_profile_1af193a14e203476feefd6b91326c9f57b"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“DataPointsPerProfile”</span><a class="headerlink" href="#var-MMind.Eye.ScanSettings.DataPointsPerProfile.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ScanSettings.DataPointsPerProfile.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scan_settings_1_1_data_points_per_profile_1af862f96834ef6e411fe98e10869395d5"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“The</span> <span class="pre">number</span> <span class="pre">of</span> <span class="pre">data</span> <span class="pre">points</span> <span class="pre">in</span> <span class="pre">a</span> <span class="pre">profile.”</span><a class="headerlink" href="#var-MMind.Eye.ScanSettings.DataPointsPerProfile.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ScanSettings.DataPointsPerProfile.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scan_settings_1_1_data_points_per_profile_1a2c463de02af0373e3a98c23ffe0cca5c"></span><a class="reference internal" href="../../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Int</span><a class="headerlink" href="#var-MMind.Eye.ScanSettings.DataPointsPerProfile.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ScanSettings.DataPointsPerProfile.Unit">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scan_settings_1_1_data_points_per_profile_1ae74422da9acd687ff6faf3b1afc55df8"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Unit</span></span> <span class="pre">=</span> <span class="pre">“”</span><a class="headerlink" href="#var-MMind.Eye.ScanSettings.DataPointsPerProfile.Unit" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.ScanSettings.ExposureDelay">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scan_settings_1_1_exposure_delay"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">ExposureDelay</span></span><a class="headerlink" href="#class-MMind.Eye.ScanSettings.ExposureDelay" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ScanSettings.ExposureDelay.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scan_settings_1_1_exposure_delay_1a1fbb028314e66cc715ec4d5bb3897970"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“ExposureDelay”</span><a class="headerlink" href="#var-MMind.Eye.ScanSettings.ExposureDelay.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ScanSettings.ExposureDelay.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scan_settings_1_1_exposure_delay_1aedb6e81cd9772212ecf46eda39edb0ce"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“This</span> <span class="pre">parameter</span> <span class="pre">is</span> <span class="pre">only</span> <span class="pre">effective</span> <span class="pre">for</span> <span class="pre">firmware</span> <span class="pre">2.3.4</span> <span class="pre">and</span> <span class="pre">below.\nSet</span> <span class="pre">the</span> <span class="pre">delay</span> <span class="pre">time</span> <span class="pre">between</span> <span class="pre">laser</span> <span class="pre">emission</span> <span class="pre">and</span> <span class="pre">start</span> <span class="pre">of</span> <span class="pre">exposure.\n\nLarger</span> <span class="pre">exposure</span> <span class="pre">delay</span> <span class="pre">results</span> <span class="pre">in</span> <span class="pre">more</span> <span class="pre">stable</span> <span class="pre">brightness</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">laser</span> <span class="pre">lines</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">raw</span> <span class="pre">image,</span> <span class="pre">thus</span> <span class="pre">more</span> <span class="pre">stable</span> <span class="pre">quality</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">intensity</span> <span class="pre">image</span> <span class="pre">and</span> <span class="pre">depth</span> <span class="pre">map.</span> <span class="pre">However,</span> <span class="pre">the</span> <span class="pre">&quot;MaxScanRate&quot;</span> <span class="pre">will</span> <span class="pre">be</span> <span class="pre">reduced.”</span><a class="headerlink" href="#var-MMind.Eye.ScanSettings.ExposureDelay.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ScanSettings.ExposureDelay.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scan_settings_1_1_exposure_delay_1aa6629029a4ea694756f4a1e105ac1782"></span><a class="reference internal" href="../../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Int</span><a class="headerlink" href="#var-MMind.Eye.ScanSettings.ExposureDelay.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ScanSettings.ExposureDelay.Unit">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scan_settings_1_1_exposure_delay_1a9e9d6320cac6efac4d1179444aa3118d"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Unit</span></span> <span class="pre">=</span> <span class="pre">“us”</span><a class="headerlink" href="#var-MMind.Eye.ScanSettings.ExposureDelay.Unit" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.ScanSettings.ScanDistance">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scan_settings_1_1_scan_distance"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">ScanDistance</span></span><a class="headerlink" href="#class-MMind.Eye.ScanSettings.ScanDistance" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ScanSettings.ScanDistance.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scan_settings_1_1_scan_distance_1ad77df713603259dc811c2ea565f38dba"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“ScanDistance”</span><a class="headerlink" href="#var-MMind.Eye.ScanSettings.ScanDistance.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ScanSettings.ScanDistance.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scan_settings_1_1_scan_distance_1ac572d33c2ff0654e31792151a3dbb728"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Displays</span> <span class="pre">the</span> <span class="pre">scan</span> <span class="pre">distance.\n\nScan</span> <span class="pre">Distance</span> <span class="pre">(μm)</span> <span class="pre">=</span> <span class="pre">Scan</span> <span class="pre">Line</span> <span class="pre">Count</span> <span class="pre">×</span> <span class="pre">Y-Axis</span> <span class="pre">Resolution</span> <span class="pre">(μm)”</span><a class="headerlink" href="#var-MMind.Eye.ScanSettings.ScanDistance.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ScanSettings.ScanDistance.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scan_settings_1_1_scan_distance_1a72e09d9f45a01442afb2aa9bec3d1b54"></span><a class="reference internal" href="../../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Float</span><a class="headerlink" href="#var-MMind.Eye.ScanSettings.ScanDistance.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ScanSettings.ScanDistance.Unit">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scan_settings_1_1_scan_distance_1ad809c9686b2017fed6661b95f614d52e"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Unit</span></span> <span class="pre">=</span> <span class="pre">“μm”</span><a class="headerlink" href="#var-MMind.Eye.ScanSettings.ScanDistance.Unit" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.ScanSettings.ScanLineCount">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scan_settings_1_1_scan_line_count"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">ScanLineCount</span></span><a class="headerlink" href="#class-MMind.Eye.ScanSettings.ScanLineCount" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ScanSettings.ScanLineCount.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scan_settings_1_1_scan_line_count_1a39a0a8eb915f22c6588b13b89b70cc74"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“ScanLineCount”</span><a class="headerlink" href="#var-MMind.Eye.ScanSettings.ScanLineCount.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ScanSettings.ScanLineCount.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scan_settings_1_1_scan_line_count_1aa3b6c4fe8adf00d4da7e10eca393f0bf"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Set</span> <span class="pre">the</span> <span class="pre">number</span> <span class="pre">of</span> <span class="pre">profiles</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">acquired</span> <span class="pre">data.\n\nWhen</span> <span class="pre">the</span> <span class="pre">&quot;DataAcquisitionMethod&quot;</span> <span class="pre">parameter</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">&quot;TriggerSettings&quot;</span> <span class="pre">namespace</span> <span class="pre">is</span> <span class="pre">set</span> <span class="pre">to</span> <span class="pre">&quot;Frame_Based&quot;,</span> <span class="pre">this</span> <span class="pre">parameter</span> <span class="pre">sets</span> <span class="pre">the</span> <span class="pre">number</span> <span class="pre">of</span> <span class="pre">profiles</span> <span class="pre">needed</span> <span class="pre">to</span> <span class="pre">generate</span> <span class="pre">one</span> <span class="pre">intensity</span> <span class="pre">image/depth</span> <span class="pre">map.\nMake</span> <span class="pre">sure</span> <span class="pre">that</span> <span class="pre">the</span> <span class="pre">set</span> <span class="pre">value</span> <span class="pre">can</span> <span class="pre">cover</span> <span class="pre">one</span> <span class="pre">target</span> <span class="pre">object</span> <span class="pre">completely.\n\nWhen</span> <span class="pre">the</span> <span class="pre">&quot;DataAcquisitionMethod&quot;</span> <span class="pre">parameter</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">&quot;TriggerSettings&quot;</span> <span class="pre">namespace</span> <span class="pre">is</span> <span class="pre">set</span> <span class="pre">to</span> <span class="pre">&quot;Nonstop&quot;,</span> <span class="pre">this</span> <span class="pre">parameter</span> <span class="pre">sets</span> <span class="pre">the</span> <span class="pre">length</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">returned</span> <span class="pre">data</span> <span class="pre">segments.”</span><a class="headerlink" href="#var-MMind.Eye.ScanSettings.ScanLineCount.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ScanSettings.ScanLineCount.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scan_settings_1_1_scan_line_count_1ac738a0ae08a70b52c70753155c5ef1a0"></span><a class="reference internal" href="../../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Int</span><a class="headerlink" href="#var-MMind.Eye.ScanSettings.ScanLineCount.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="trigger_settings.html" class="btn btn-neutral float-left" title="Trigger Parameters" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="point_cloud_resolutions.html" class="btn btn-neutral float-right" title="Point Cloud Resolution Parameters" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

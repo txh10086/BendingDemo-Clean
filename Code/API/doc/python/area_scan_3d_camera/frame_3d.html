@@ -1,0 +1,886 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frame3D &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Frame2DAnd3D" href="frame_2d_and_3d.html" />
+    <link rel="prev" title="Frame2D" href="frame_2d.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../cpp/index.html">C++ Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../csharp/index.html">C# Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Python Documentation</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Industrial 3D Camera</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="camera.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="camera_event.html">Camera Event</a></li>
+<li class="toctree-l3"><a class="reference internal" href="camera_properties.html">Camera Properties</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_2d.html">Frame2D</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Frame3D</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#init__"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#thisown"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#z"><code class="docutils literal notranslate"><span class="pre">z</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id2"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id0"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#x"><code class="docutils literal notranslate"><span class="pre">x</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#y"><code class="docutils literal notranslate"><span class="pre">y</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id1"><code class="docutils literal notranslate"><span class="pre">z</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#curvature"><code class="docutils literal notranslate"><span class="pre">curvature</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id4"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id3"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#point"><code class="docutils literal notranslate"><span class="pre">point</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#normal"><code class="docutils literal notranslate"><span class="pre">normal</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id6"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#width"><code class="docutils literal notranslate"><span class="pre">width()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#height"><code class="docutils literal notranslate"><span class="pre">height()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#is_empty"><code class="docutils literal notranslate"><span class="pre">is_empty()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#data"><code class="docutils literal notranslate"><span class="pre">data()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#at"><code class="docutils literal notranslate"><span class="pre">at()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#clone"><code class="docutils literal notranslate"><span class="pre">clone()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#resize"><code class="docutils literal notranslate"><span class="pre">resize()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#release"><code class="docutils literal notranslate"><span class="pre">release()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#getitem__"><code class="docutils literal notranslate"><span class="pre">__getitem__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id5"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id8"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id9"><code class="docutils literal notranslate"><span class="pre">width()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id10"><code class="docutils literal notranslate"><span class="pre">height()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id11"><code class="docutils literal notranslate"><span class="pre">is_empty()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id12"><code class="docutils literal notranslate"><span class="pre">data()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id13"><code class="docutils literal notranslate"><span class="pre">at()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id14"><code class="docutils literal notranslate"><span class="pre">clone()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id15"><code class="docutils literal notranslate"><span class="pre">resize()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id16"><code class="docutils literal notranslate"><span class="pre">release()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id17"><code class="docutils literal notranslate"><span class="pre">__getitem__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id7"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id19"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id20"><code class="docutils literal notranslate"><span class="pre">width()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id21"><code class="docutils literal notranslate"><span class="pre">height()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id22"><code class="docutils literal notranslate"><span class="pre">is_empty()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id23"><code class="docutils literal notranslate"><span class="pre">data()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id24"><code class="docutils literal notranslate"><span class="pre">at()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id25"><code class="docutils literal notranslate"><span class="pre">clone()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id26"><code class="docutils literal notranslate"><span class="pre">resize()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id27"><code class="docutils literal notranslate"><span class="pre">release()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id28"><code class="docutils literal notranslate"><span class="pre">__getitem__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id18"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id30"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#image_size"><code class="docutils literal notranslate"><span class="pre">image_size()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#frame_id"><code class="docutils literal notranslate"><span class="pre">frame_id()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id31"><code class="docutils literal notranslate"><span class="pre">is_empty()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#clear"><code class="docutils literal notranslate"><span class="pre">clear()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#get_untextured_point_cloud"><code class="docutils literal notranslate"><span class="pre">get_untextured_point_cloud()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#get_untextured_point_cloud_with_normals"><code class="docutils literal notranslate"><span class="pre">get_untextured_point_cloud_with_normals()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#get_depth_map"><code class="docutils literal notranslate"><span class="pre">get_depth_map()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#get_orthogonal_depth_map"><code class="docutils literal notranslate"><span class="pre">get_orthogonal_depth_map()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#save_untextured_point_cloud"><code class="docutils literal notranslate"><span class="pre">save_untextured_point_cloud()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#save_untextured_point_cloud_with_normals"><code class="docutils literal notranslate"><span class="pre">save_untextured_point_cloud_with_normals()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id29"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#save_point_cloud"><code class="docutils literal notranslate"><span class="pre">save_point_cloud()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#save_point_cloud_with_normals"><code class="docutils literal notranslate"><span class="pre">save_point_cloud_with_normals()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="frame_2d_and_3d.html">Frame2DAnd3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hand_eye_calibration.html">Hand-Eye Calibration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="point_cloud_transformation.html">PointCloudTransformation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parameters/index.html">Industrial 3D Camera Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../profiler/index.html">3D Laser Profiler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/README.html">Mech-Eye API Python Samples</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Python Documentation</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Industrial 3D Camera</a></li>
+      <li class="breadcrumb-item active">Frame3D</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="frame3d">
+<h1>Frame3D<a class="headerlink" href="#frame3d" title="Link to this heading"></a></h1>
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_point_z"></span><span class="sig-name descname"><span class="pre">mecheye.area_scan_3d_camera.PointZ</span> <span class="pre">:</span> <span class="pre">public</span> <span class="pre">object</span></span></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Represents</span> <span class="n">a</span> <span class="n">point</span> <span class="ow">in</span> <span class="s1">&#39;DepthMap&#39;</span> <span class="k">with</span> <span class="n">the</span> <span class="n">depth</span> <span class="p">(</span><span class="n">z</span><span class="o">-</span><span class="n">coordinate</span><span class="p">)</span> <span class="n">information</span><span class="o">.</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="init__">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_point_z_1a128ec5943f5f7cb769964258eec1f6b4"></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#init__" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="fm">__init__</span><span class="p">(</span><span class="n">PointZ</span> <span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PointZ</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="thisown">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_point_z_1acb56a2f2162db25282a86be6842d64be"></span><span class="sig-name descname"><span class="pre">thisown</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(lambda</span> <span class="pre">x:</span> <span class="pre">x.this.own(),</span> <span class="pre">lambda</span> <span class="pre">x,</span> <span class="pre">v:</span> <span class="pre">x.this.own(v),</span> <span class="pre">doc=&quot;The</span> <span class="pre">membership</span> <span class="pre">flag&quot;)</span></em><a class="headerlink" href="#thisown" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="z">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_point_z_1a367038ce33bef7a882b6679be75bde26"></span><span class="sig-name descname"><span class="pre">z</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(_area_scan_3d_camera.PointZ_z_get,</span> <span class="pre">_area_scan_3d_camera.PointZ_z_set,</span> <span class="pre">doc=)</span></em><a class="headerlink" href="#z" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>doxygenclass: Cannot find class “mecheye::area_scan_3d_camera::PointXYZ” in doxygen xml output for project “MechEye Python Interface” from directory: ./_doxygen/python/xml</p>
+</div>
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_normal_vector"></span><span class="sig-name descname"><span class="pre">mecheye.area_scan_3d_camera.NormalVector</span> <span class="pre">:</span> <span class="pre">public</span> <span class="pre">object</span></span></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">The</span> <span class="n">pixel</span> <span class="n">element</span> <span class="n">struct</span> <span class="k">with</span> <span class="n">the</span> <span class="n">normal</span> <span class="n">vector</span> <span class="n">coordinate</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">)</span> <span class="n">information</span><span class="o">.</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="id2">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_normal_vector_1abf97f722a740c0a2851b5493dd2ad4fc"></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id2" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="fm">__init__</span><span class="p">(</span><span class="n">NormalVector</span> <span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">NormalVector</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="id0">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_normal_vector_1a8c32f7a2891305b7ddeaff6a6362d97b"></span><span class="sig-name descname"><span class="pre">thisown</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(lambda</span> <span class="pre">x:</span> <span class="pre">x.this.own(),</span> <span class="pre">lambda</span> <span class="pre">x,</span> <span class="pre">v:</span> <span class="pre">x.this.own(v),</span> <span class="pre">doc=&quot;The</span> <span class="pre">membership</span> <span class="pre">flag&quot;)</span></em><a class="headerlink" href="#id0" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="x">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_normal_vector_1a13451a5daef6cca55a558344f0d9102c"></span><span class="sig-name descname"><span class="pre">x</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(_area_scan_3d_camera.NormalVector_x_get,</span> <span class="pre">_area_scan_3d_camera.NormalVector_x_set,</span> <span class="pre">doc=)</span></em><a class="headerlink" href="#x" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="y">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_normal_vector_1aeea6487581b55d5456614ac58fa2504c"></span><span class="sig-name descname"><span class="pre">y</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(_area_scan_3d_camera.NormalVector_y_get,</span> <span class="pre">_area_scan_3d_camera.NormalVector_y_set,</span> <span class="pre">doc=)</span></em><a class="headerlink" href="#y" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="id1">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_normal_vector_1a7ce0c4efdf52767db2e1b375fdd2aea5"></span><span class="sig-name descname"><span class="pre">z</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(_area_scan_3d_camera.NormalVector_z_get,</span> <span class="pre">_area_scan_3d_camera.NormalVector_z_set,</span> <span class="pre">doc=)</span></em><a class="headerlink" href="#id1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="curvature">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_normal_vector_1a5da6c0a5644253a871508339d22d4d84"></span><span class="sig-name descname"><span class="pre">curvature</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(_area_scan_3d_camera.NormalVector_curvature_get,</span> <span class="pre">_area_scan_3d_camera.NormalVector_curvature_set,</span> <span class="pre">doc=)</span></em><a class="headerlink" href="#curvature" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_point_x_y_z_with_normals"></span><span class="sig-name descname"><span class="pre">mecheye.area_scan_3d_camera.PointXYZWithNormals</span> <span class="pre">:</span> <span class="pre">public</span> <span class="pre">object</span></span></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">The</span> <span class="n">pixel</span> <span class="n">element</span> <span class="n">struct</span> <span class="ow">in</span> <span class="s1">&#39;UntexturedPointCloudWithNormals&#39;</span> <span class="k">with</span> <span class="n">the</span> <span class="n">coordinate</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span>
+<span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">)</span> <span class="ow">and</span> <span class="n">normal</span> <span class="n">vector</span> <span class="n">coordinate</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">curvature</span><span class="p">)</span> <span class="n">information</span><span class="o">.</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="id4">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_point_x_y_z_with_normals_1ac9af8ff3fd1033496638ad31c89a833a"></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id4" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="fm">__init__</span><span class="p">(</span><span class="n">PointXYZWithNormals</span> <span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PointXYZWithNormals</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="id3">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_point_x_y_z_with_normals_1a2bdc32c48af1aa963bd78562912a9648"></span><span class="sig-name descname"><span class="pre">thisown</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(lambda</span> <span class="pre">x:</span> <span class="pre">x.this.own(),</span> <span class="pre">lambda</span> <span class="pre">x,</span> <span class="pre">v:</span> <span class="pre">x.this.own(v),</span> <span class="pre">doc=&quot;The</span> <span class="pre">membership</span> <span class="pre">flag&quot;)</span></em><a class="headerlink" href="#id3" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="point">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_point_x_y_z_with_normals_1a24216cf0b0f0a2c947a3be49230d5749"></span><span class="sig-name descname"><span class="pre">point</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(_area_scan_3d_camera.PointXYZWithNormals_point_get,</span> <span class="pre">_area_scan_3d_camera.PointXYZWithNormals_point_set,</span> <span class="pre">doc=)</span></em><a class="headerlink" href="#point" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="normal">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_point_x_y_z_with_normals_1a3c4590894306b15673567576cb9219c6"></span><span class="sig-name descname"><span class="pre">normal</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(_area_scan_3d_camera.PointXYZWithNormals_normal_get,</span> <span class="pre">_area_scan_3d_camera.PointXYZWithNormals_normal_set,</span> <span class="pre">doc=)</span></em><a class="headerlink" href="#normal" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_depth_map"></span><span class="sig-name descname"><span class="pre">mecheye.area_scan_3d_camera.DepthMap</span> <span class="pre">:</span> <span class="pre">public</span> <span class="pre">object</span></span></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Represents</span> <span class="n">a</span> <span class="mi">2</span><span class="n">D</span> <span class="n">container</span> <span class="n">of</span> <span class="n">data</span><span class="o">.</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="id6">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_depth_map_1a226fafda58caffd7c37abfef112bb43f"></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id6" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Constructor</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="width">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_depth_map_1a5362d1af6af8e269411698d95db37c29"></span><span class="sig-name descname"><span class="pre">width</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#width" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Returns</span> <span class="n">the</span> <span class="n">width</span> <span class="n">of</span> <span class="n">the</span> <span class="n">Array2D</span> <span class="nb">object</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="height">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_depth_map_1a5a84d345f0da9137449cb8a7627e7b58"></span><span class="sig-name descname"><span class="pre">height</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#height" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Returns</span> <span class="n">the</span> <span class="n">height</span> <span class="n">of</span> <span class="n">the</span> <span class="n">Array2D</span> <span class="nb">object</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="is_empty">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_depth_map_1a8cc6f6522e34419940fbadf01eae00b8"></span><span class="sig-name descname"><span class="pre">is_empty</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#is_empty" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Returns</span> <span class="n">true</span> <span class="k">if</span> <span class="n">the</span> <span class="n">Array2D</span> <span class="nb">object</span> <span class="n">has</span> <span class="n">no</span> <span class="n">elements</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="data">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_depth_map_1aaa8b6d00d9901d62e2cdd73b706f7b31"></span><span class="sig-name descname"><span class="pre">data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#data" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="at">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_depth_map_1ac25f236c1893620f7aa2c62c2b77d496"></span><span class="sig-name descname"><span class="pre">at</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">row</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">col</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#at" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="n">Returns</span> <span class="n">a</span> <span class="n">reference</span> <span class="n">to</span> <span class="n">the</span> <span class="n">element</span> <span class="n">at</span> <span class="n">the</span> <span class="n">specified</span> <span class="n">row</span> <span class="ow">and</span> <span class="n">column</span> <span class="ow">in</span> <span class="n">the</span> <span class="n">Array2D</span>
+    <span class="nb">object</span><span class="o">.</span>
+    <span class="p">:</span><span class="nb">type</span> <span class="n">row</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="p">:</span><span class="n">param</span> <span class="n">row</span><span class="p">:</span> <span class="n">The</span> <span class="n">index</span> <span class="n">along</span> <span class="n">the</span> <span class="n">height</span> <span class="n">dimension</span><span class="o">.</span> <span class="n">An</span> <span class="n">exception</span> <span class="ow">is</span> <span class="n">thrown</span> <span class="k">if</span> <span class="n">the</span> <span class="nb">input</span> <span class="n">row</span>
+        <span class="ow">is</span> <span class="n">greater</span> <span class="n">than</span> <span class="s1">&#39;width&#39;</span><span class="o">.</span>
+    <span class="p">:</span><span class="nb">type</span> <span class="n">col</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="p">:</span><span class="n">param</span> <span class="n">col</span><span class="p">:</span> <span class="n">The</span> <span class="n">index</span> <span class="n">along</span> <span class="n">the</span> <span class="n">width</span> <span class="n">dimension</span><span class="o">.</span> <span class="n">An</span> <span class="n">exception</span> <span class="ow">is</span> <span class="n">thrown</span> <span class="k">if</span> <span class="n">the</span> <span class="nb">input</span> <span class="n">col</span>
+        <span class="ow">is</span> <span class="n">greater</span> <span class="n">than</span> <span class="s1">&#39;height&#39;</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="clone">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_depth_map_1ab8e5b943d8f3ee681456c0d850fad38a"></span><span class="sig-name descname"><span class="pre">clone</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#clone" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Creates</span> <span class="n">a</span> <span class="n">deep</span> <span class="n">copy</span> <span class="n">of</span> <span class="n">the</span> <span class="n">Array2D</span> <span class="nb">object</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="resize">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_depth_map_1a208977ca73b8eb20c9fb2d1ec1434132"></span><span class="sig-name descname"><span class="pre">resize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#resize" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="n">Changes</span> <span class="n">the</span> <span class="n">size</span> <span class="n">of</span> <span class="n">the</span> <span class="n">Array2D</span> <span class="nb">object</span><span class="o">.</span> <span class="n">It</span> <span class="n">destroys</span> <span class="n">the</span> <span class="n">existing</span> <span class="n">data</span> <span class="ow">and</span> <span class="n">reallocates</span>
+    <span class="n">memory</span> <span class="n">according</span> <span class="n">to</span> <span class="n">the</span> <span class="n">new</span> <span class="n">size</span><span class="p">,</span> <span class="k">if</span> <span class="n">the</span> <span class="n">new</span> <span class="n">size</span> <span class="ow">is</span> <span class="n">different</span> <span class="kn">from</span><span class="w"> </span><span class="nn">the</span> <span class="n">old</span> <span class="n">size</span><span class="o">.</span>
+    <span class="p">:</span><span class="n">param</span> <span class="p">[</span><span class="ow">in</span><span class="p">]:</span> <span class="n">width</span> <span class="n">The</span> <span class="n">new</span> <span class="n">width</span> <span class="n">of</span> <span class="n">the</span> <span class="n">Array2D</span> <span class="nb">object</span><span class="o">.</span>
+    <span class="p">:</span><span class="n">param</span> <span class="p">[</span><span class="ow">in</span><span class="p">]:</span> <span class="n">height</span> <span class="n">The</span> <span class="n">new</span> <span class="n">height</span> <span class="n">of</span> <span class="n">the</span> <span class="n">Array2D</span> <span class="nb">object</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="release">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_depth_map_1ae0623d38c56985ed3e8bda12a66578ea"></span><span class="sig-name descname"><span class="pre">release</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#release" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Deallocates</span> <span class="n">the</span> <span class="n">data</span> <span class="ow">in</span> <span class="n">the</span> <span class="n">Array2D</span> <span class="nb">object</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="getitem__">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_depth_map_1a0f5ec079930cd6e4361f843d01a9a737"></span><span class="sig-name descname"><span class="pre">__getitem__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#getitem__" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="fm">__getitem__</span><span class="p">(</span><span class="n">DepthMap</span> <span class="bp">self</span><span class="p">,</span> <span class="n">size_t</span> <span class="n">n</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PointZ</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="id5">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_depth_map_1ace4abdacc01833c434cb77de1e196cfe"></span><span class="sig-name descname"><span class="pre">thisown</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(lambda</span> <span class="pre">x:</span> <span class="pre">x.this.own(),</span> <span class="pre">lambda</span> <span class="pre">x,</span> <span class="pre">v:</span> <span class="pre">x.this.own(v),</span> <span class="pre">doc=&quot;The</span> <span class="pre">membership</span> <span class="pre">flag&quot;)</span></em><a class="headerlink" href="#id5" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_untextured_point_cloud"></span><span class="sig-name descname"><span class="pre">mecheye.area_scan_3d_camera.UntexturedPointCloud</span> <span class="pre">:</span> <span class="pre">public</span> <span class="pre">object</span></span></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Represents</span> <span class="n">a</span> <span class="mi">2</span><span class="n">D</span> <span class="n">container</span> <span class="n">of</span> <span class="n">data</span><span class="o">.</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="id8">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_untextured_point_cloud_1a83961b2634a91fba4d40a90d9d4ca7b2"></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id8" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Constructor</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id9">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_untextured_point_cloud_1a44a9130219797e689e28cf4d07df80b1"></span><span class="sig-name descname"><span class="pre">width</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id9" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Returns</span> <span class="n">the</span> <span class="n">width</span> <span class="n">of</span> <span class="n">the</span> <span class="n">Array2D</span> <span class="nb">object</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id10">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_untextured_point_cloud_1a3c399917d7af5a6d4a5ea79e2b1c7a4f"></span><span class="sig-name descname"><span class="pre">height</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id10" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Returns</span> <span class="n">the</span> <span class="n">height</span> <span class="n">of</span> <span class="n">the</span> <span class="n">Array2D</span> <span class="nb">object</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id11">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_untextured_point_cloud_1a133c9af1b6fc7f971b48e1635cd4c958"></span><span class="sig-name descname"><span class="pre">is_empty</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id11" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Returns</span> <span class="n">true</span> <span class="k">if</span> <span class="n">the</span> <span class="n">Array2D</span> <span class="nb">object</span> <span class="n">has</span> <span class="n">no</span> <span class="n">elements</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id12">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_untextured_point_cloud_1a819e785561f7a1e5c9ab566c167365c5"></span><span class="sig-name descname"><span class="pre">data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id12" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id13">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_untextured_point_cloud_1a559e00dabd1d5c3e15b05e3b11c7c07d"></span><span class="sig-name descname"><span class="pre">at</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">row</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">col</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id13" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="n">Returns</span> <span class="n">a</span> <span class="n">reference</span> <span class="n">to</span> <span class="n">the</span> <span class="n">element</span> <span class="n">at</span> <span class="n">the</span> <span class="n">specified</span> <span class="n">row</span> <span class="ow">and</span> <span class="n">column</span> <span class="ow">in</span> <span class="n">the</span> <span class="n">Array2D</span>
+    <span class="nb">object</span><span class="o">.</span>
+    <span class="p">:</span><span class="nb">type</span> <span class="n">row</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="p">:</span><span class="n">param</span> <span class="n">row</span><span class="p">:</span> <span class="n">The</span> <span class="n">index</span> <span class="n">along</span> <span class="n">the</span> <span class="n">height</span> <span class="n">dimension</span><span class="o">.</span> <span class="n">An</span> <span class="n">exception</span> <span class="ow">is</span> <span class="n">thrown</span> <span class="k">if</span> <span class="n">the</span> <span class="nb">input</span> <span class="n">row</span>
+        <span class="ow">is</span> <span class="n">greater</span> <span class="n">than</span> <span class="s1">&#39;width&#39;</span><span class="o">.</span>
+    <span class="p">:</span><span class="nb">type</span> <span class="n">col</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="p">:</span><span class="n">param</span> <span class="n">col</span><span class="p">:</span> <span class="n">The</span> <span class="n">index</span> <span class="n">along</span> <span class="n">the</span> <span class="n">width</span> <span class="n">dimension</span><span class="o">.</span> <span class="n">An</span> <span class="n">exception</span> <span class="ow">is</span> <span class="n">thrown</span> <span class="k">if</span> <span class="n">the</span> <span class="nb">input</span> <span class="n">col</span>
+        <span class="ow">is</span> <span class="n">greater</span> <span class="n">than</span> <span class="s1">&#39;height&#39;</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id14">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_untextured_point_cloud_1aad52d01ab2e9fc3e46a3bf4c4e5517b9"></span><span class="sig-name descname"><span class="pre">clone</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id14" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Creates</span> <span class="n">a</span> <span class="n">deep</span> <span class="n">copy</span> <span class="n">of</span> <span class="n">the</span> <span class="n">Array2D</span> <span class="nb">object</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id15">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_untextured_point_cloud_1a92db6b4b7f46dd8718bc68ee185f8214"></span><span class="sig-name descname"><span class="pre">resize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id15" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="n">Changes</span> <span class="n">the</span> <span class="n">size</span> <span class="n">of</span> <span class="n">the</span> <span class="n">Array2D</span> <span class="nb">object</span><span class="o">.</span> <span class="n">It</span> <span class="n">destroys</span> <span class="n">the</span> <span class="n">existing</span> <span class="n">data</span> <span class="ow">and</span> <span class="n">reallocates</span>
+    <span class="n">memory</span> <span class="n">according</span> <span class="n">to</span> <span class="n">the</span> <span class="n">new</span> <span class="n">size</span><span class="p">,</span> <span class="k">if</span> <span class="n">the</span> <span class="n">new</span> <span class="n">size</span> <span class="ow">is</span> <span class="n">different</span> <span class="kn">from</span><span class="w"> </span><span class="nn">the</span> <span class="n">old</span> <span class="n">size</span><span class="o">.</span>
+    <span class="p">:</span><span class="n">param</span> <span class="p">[</span><span class="ow">in</span><span class="p">]:</span> <span class="n">width</span> <span class="n">The</span> <span class="n">new</span> <span class="n">width</span> <span class="n">of</span> <span class="n">the</span> <span class="n">Array2D</span> <span class="nb">object</span><span class="o">.</span>
+    <span class="p">:</span><span class="n">param</span> <span class="p">[</span><span class="ow">in</span><span class="p">]:</span> <span class="n">height</span> <span class="n">The</span> <span class="n">new</span> <span class="n">height</span> <span class="n">of</span> <span class="n">the</span> <span class="n">Array2D</span> <span class="nb">object</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id16">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_untextured_point_cloud_1aea6e62fcdcb022051e86ca2c95c29d01"></span><span class="sig-name descname"><span class="pre">release</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id16" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Deallocates</span> <span class="n">the</span> <span class="n">data</span> <span class="ow">in</span> <span class="n">the</span> <span class="n">Array2D</span> <span class="nb">object</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id17">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_untextured_point_cloud_1aa152c3c6cf2317b13b29c79a45218442"></span><span class="sig-name descname"><span class="pre">__getitem__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id17" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="fm">__getitem__</span><span class="p">(</span><span class="n">UntexturedPointCloud</span> <span class="bp">self</span><span class="p">,</span> <span class="n">size_t</span> <span class="n">n</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PointXYZ</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="id7">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_untextured_point_cloud_1a47e8c56f1111a4331f6d4cfb7fd62e86"></span><span class="sig-name descname"><span class="pre">thisown</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(lambda</span> <span class="pre">x:</span> <span class="pre">x.this.own(),</span> <span class="pre">lambda</span> <span class="pre">x,</span> <span class="pre">v:</span> <span class="pre">x.this.own(v),</span> <span class="pre">doc=&quot;The</span> <span class="pre">membership</span> <span class="pre">flag&quot;)</span></em><a class="headerlink" href="#id7" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_untextured_point_cloud_with_normals"></span><span class="sig-name descname"><span class="pre">mecheye.area_scan_3d_camera.UntexturedPointCloudWithNormals</span> <span class="pre">:</span> <span class="pre">public</span> <span class="pre">object</span></span></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Represents</span> <span class="n">a</span> <span class="mi">2</span><span class="n">D</span> <span class="n">container</span> <span class="n">of</span> <span class="n">data</span><span class="o">.</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="id19">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_untextured_point_cloud_with_normals_1a2eccc518500994b4b7b3d1a6bc195049"></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id19" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Constructor</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id20">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_untextured_point_cloud_with_normals_1a82de49f423bbcbe1c7f350326cf10da8"></span><span class="sig-name descname"><span class="pre">width</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id20" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Returns</span> <span class="n">the</span> <span class="n">width</span> <span class="n">of</span> <span class="n">the</span> <span class="n">Array2D</span> <span class="nb">object</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id21">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_untextured_point_cloud_with_normals_1aa361ae708fe818f336eeaab43cea7340"></span><span class="sig-name descname"><span class="pre">height</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id21" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Returns</span> <span class="n">the</span> <span class="n">height</span> <span class="n">of</span> <span class="n">the</span> <span class="n">Array2D</span> <span class="nb">object</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id22">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_untextured_point_cloud_with_normals_1abac84aea8d798e87dc58fe43ebc6170e"></span><span class="sig-name descname"><span class="pre">is_empty</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id22" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Returns</span> <span class="n">true</span> <span class="k">if</span> <span class="n">the</span> <span class="n">Array2D</span> <span class="nb">object</span> <span class="n">has</span> <span class="n">no</span> <span class="n">elements</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id23">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_untextured_point_cloud_with_normals_1a1d232161aca794dfd0807f71066a3bc7"></span><span class="sig-name descname"><span class="pre">data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id23" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id24">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_untextured_point_cloud_with_normals_1a47f307b911d04e30fab7364f3b00afe1"></span><span class="sig-name descname"><span class="pre">at</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">row</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">col</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id24" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="n">Returns</span> <span class="n">a</span> <span class="n">reference</span> <span class="n">to</span> <span class="n">the</span> <span class="n">element</span> <span class="n">at</span> <span class="n">the</span> <span class="n">specified</span> <span class="n">row</span> <span class="ow">and</span> <span class="n">column</span> <span class="ow">in</span> <span class="n">the</span> <span class="n">Array2D</span>
+    <span class="nb">object</span><span class="o">.</span>
+    <span class="p">:</span><span class="nb">type</span> <span class="n">row</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="p">:</span><span class="n">param</span> <span class="n">row</span><span class="p">:</span> <span class="n">The</span> <span class="n">index</span> <span class="n">along</span> <span class="n">the</span> <span class="n">height</span> <span class="n">dimension</span><span class="o">.</span> <span class="n">An</span> <span class="n">exception</span> <span class="ow">is</span> <span class="n">thrown</span> <span class="k">if</span> <span class="n">the</span> <span class="nb">input</span> <span class="n">row</span>
+        <span class="ow">is</span> <span class="n">greater</span> <span class="n">than</span> <span class="s1">&#39;width&#39;</span><span class="o">.</span>
+    <span class="p">:</span><span class="nb">type</span> <span class="n">col</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="p">:</span><span class="n">param</span> <span class="n">col</span><span class="p">:</span> <span class="n">The</span> <span class="n">index</span> <span class="n">along</span> <span class="n">the</span> <span class="n">width</span> <span class="n">dimension</span><span class="o">.</span> <span class="n">An</span> <span class="n">exception</span> <span class="ow">is</span> <span class="n">thrown</span> <span class="k">if</span> <span class="n">the</span> <span class="nb">input</span> <span class="n">col</span>
+        <span class="ow">is</span> <span class="n">greater</span> <span class="n">than</span> <span class="s1">&#39;height&#39;</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id25">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_untextured_point_cloud_with_normals_1aee69a37e694b944982ddbfa8f1f64d1b"></span><span class="sig-name descname"><span class="pre">clone</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id25" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Creates</span> <span class="n">a</span> <span class="n">deep</span> <span class="n">copy</span> <span class="n">of</span> <span class="n">the</span> <span class="n">Array2D</span> <span class="nb">object</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id26">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_untextured_point_cloud_with_normals_1a924059b0248fb439321d6d86d5783bf4"></span><span class="sig-name descname"><span class="pre">resize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id26" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="n">Changes</span> <span class="n">the</span> <span class="n">size</span> <span class="n">of</span> <span class="n">the</span> <span class="n">Array2D</span> <span class="nb">object</span><span class="o">.</span> <span class="n">It</span> <span class="n">destroys</span> <span class="n">the</span> <span class="n">existing</span> <span class="n">data</span> <span class="ow">and</span> <span class="n">reallocates</span>
+    <span class="n">memory</span> <span class="n">according</span> <span class="n">to</span> <span class="n">the</span> <span class="n">new</span> <span class="n">size</span><span class="p">,</span> <span class="k">if</span> <span class="n">the</span> <span class="n">new</span> <span class="n">size</span> <span class="ow">is</span> <span class="n">different</span> <span class="kn">from</span><span class="w"> </span><span class="nn">the</span> <span class="n">old</span> <span class="n">size</span><span class="o">.</span>
+    <span class="p">:</span><span class="n">param</span> <span class="p">[</span><span class="ow">in</span><span class="p">]:</span> <span class="n">width</span> <span class="n">The</span> <span class="n">new</span> <span class="n">width</span> <span class="n">of</span> <span class="n">the</span> <span class="n">Array2D</span> <span class="nb">object</span><span class="o">.</span>
+    <span class="p">:</span><span class="n">param</span> <span class="p">[</span><span class="ow">in</span><span class="p">]:</span> <span class="n">height</span> <span class="n">The</span> <span class="n">new</span> <span class="n">height</span> <span class="n">of</span> <span class="n">the</span> <span class="n">Array2D</span> <span class="nb">object</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id27">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_untextured_point_cloud_with_normals_1a389d79d715ddcf35b1b9585d7f268d43"></span><span class="sig-name descname"><span class="pre">release</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id27" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Deallocates</span> <span class="n">the</span> <span class="n">data</span> <span class="ow">in</span> <span class="n">the</span> <span class="n">Array2D</span> <span class="nb">object</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id28">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_untextured_point_cloud_with_normals_1ad898b0640e8ec937d5a30168b0c5c818"></span><span class="sig-name descname"><span class="pre">__getitem__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id28" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="fm">__getitem__</span><span class="p">(</span><span class="n">UntexturedPointCloudWithNormals</span> <span class="bp">self</span><span class="p">,</span> <span class="n">size_t</span> <span class="n">n</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PointXYZWithNormals</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="id18">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_untextured_point_cloud_with_normals_1a8b9fc0a477185aa4188ba7b8705c168e"></span><span class="sig-name descname"><span class="pre">thisown</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(lambda</span> <span class="pre">x:</span> <span class="pre">x.this.own(),</span> <span class="pre">lambda</span> <span class="pre">x,</span> <span class="pre">v:</span> <span class="pre">x.this.own(v),</span> <span class="pre">doc=&quot;The</span> <span class="pre">membership</span> <span class="pre">flag&quot;)</span></em><a class="headerlink" href="#id18" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>doxygenvariable: Cannot find variable “mecheye::area_scan_3d_camera::FileFormat_PLY” in doxygen xml output for project “MechEye Python Interface” from directory: ./_doxygen/python/xml</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>doxygenvariable: Cannot find variable “mecheye::area_scan_3d_camera::FileFormat_PCD” in doxygen xml output for project “MechEye Python Interface” from directory: ./_doxygen/python/xml</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>doxygenvariable: Cannot find variable “mecheye::area_scan_3d_camera::FileFormat_CSV” in doxygen xml output for project “MechEye Python Interface” from directory: ./_doxygen/python/xml</p>
+</div>
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_frame3_d"></span><span class="sig-name descname"><span class="pre">mecheye.area_scan_3d_camera.Frame3D</span> <span class="pre">:</span> <span class="pre">public</span> <span class="pre">object</span></span></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Represents</span> <span class="n">the</span> <span class="mi">3</span><span class="n">D</span> <span class="n">capture</span> <span class="n">result</span><span class="p">,</span> <span class="n">which</span> <span class="n">can</span> <span class="n">be</span> <span class="n">obtained</span> <span class="n">by</span> <span class="n">calling</span>
+<span class="s1">&#39;Camera.capture3D&#39;</span><span class="o">.</span> <span class="n">The</span> <span class="mi">3</span><span class="n">D</span> <span class="n">data</span> <span class="n">can</span> <span class="n">be</span> <span class="ow">in</span> <span class="n">the</span>
+<span class="n">form</span> <span class="n">of</span> <span class="s1">&#39;PointZ&#39;</span> <span class="ow">or</span> <span class="s1">&#39;PointXYZ&#39;</span> <span class="ow">and</span> <span class="ow">is</span> <span class="n">stored</span> <span class="ow">in</span> <span class="n">a</span> <span class="mi">2</span><span class="n">D</span> <span class="n">array</span><span class="p">,</span> <span class="k">with</span> <span class="n">each</span> <span class="n">element</span> <span class="ow">in</span> <span class="n">the</span> <span class="n">array</span>
+<span class="n">representing</span> <span class="n">a</span> <span class="n">point</span><span class="o">.</span> <span class="n">The</span> <span class="k">class</span><span class="w"> </span><span class="nc">also</span> <span class="n">provides</span> <span class="n">methods</span> <span class="k">for</span> <span class="n">saving</span> <span class="n">the</span> <span class="n">point</span> <span class="n">cloud</span> <span class="n">data</span> <span class="n">to</span> <span class="n">a</span> <span class="n">local</span>
+<span class="n">file</span><span class="o">.</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="id30">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_frame3_d_1a9598298558ff7e13a1e1d7844f65f2ea"></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id30" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="o">*</span><span class="n">Overload</span> <span class="mi">1</span><span class="p">:</span><span class="o">*</span>
+
+    <span class="n">Constructor</span><span class="o">.</span>
+
+    <span class="o">|</span>
+
+    <span class="o">*</span><span class="n">Overload</span> <span class="mi">2</span><span class="p">:</span><span class="o">*</span>
+
+    <span class="n">Copy</span> <span class="n">constructor</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="image_size">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_frame3_d_1a7b4348643219353d382905bf3ac625fb"></span><span class="sig-name descname"><span class="pre">image_size</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#image_size" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Gets</span> <span class="n">the</span> <span class="n">image</span> <span class="n">size</span> <span class="n">of</span> <span class="s1">&#39;Frame3D&#39;</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="frame_id">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_frame3_d_1ae0ece39812922d5d2bf43ceee614cfc9"></span><span class="sig-name descname"><span class="pre">frame_id</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#frame_id" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">The</span> <span class="n">ID</span> <span class="n">of</span> <span class="n">the</span> <span class="s1">&#39;Frame3D&#39;</span> <span class="n">frame</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id31">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_frame3_d_1abb886ee9922e9c86964f53c26df1d03e"></span><span class="sig-name descname"><span class="pre">is_empty</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id31" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Judges</span> <span class="n">whether</span> <span class="s1">&#39;Frame3D&#39;</span> <span class="ow">is</span> <span class="n">empty</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="clear">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_frame3_d_1ac33f53c91a2dd15baad2ebd86b82aaab"></span><span class="sig-name descname"><span class="pre">clear</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#clear" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Clears</span> <span class="n">the</span> <span class="n">data</span> <span class="ow">in</span> <span class="s1">&#39;Frame3D&#39;</span> <span class="ow">and</span> <span class="n">releases</span> <span class="n">the</span> <span class="n">associated</span> <span class="n">resources</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="get_untextured_point_cloud">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_frame3_d_1a455a1a896cd8de6548c8cce93ad4b898"></span><span class="sig-name descname"><span class="pre">get_untextured_point_cloud</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#get_untextured_point_cloud" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    Gets the organized 3D data map with a &#39;PointXYZ&#39; pixel data format. Each point
+    in &#39;PointCloud&#39; contains the X, Y, and Z data represented in the camera coordinate
+    system. The X, Y, and Z data default unit is in mm (You can change the unit by calling
+    Camera.setPointCloudUnit before calling &#39;Camera.capture3D)&#39;, and invalid data is in nan.
+    :rtype: :py:class:`PointCloud`
+    :return: See &#39;PointCloud&#39; for details.
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="get_untextured_point_cloud_with_normals">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_frame3_d_1a93f8547ec014ca0b314ca0635d443a68"></span><span class="sig-name descname"><span class="pre">get_untextured_point_cloud_with_normals</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#get_untextured_point_cloud_with_normals" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    Gets the organized 3D data map with a &#39;PointXYZWithNormals&#39; pixel data format.
+    Each point in &#39;PointCloudWithNormals&#39; contains the X, Y, Z data represented in the camera
+    coordinate system. The X, Y, and Z data default unit is in mm (You can change the unit by
+    calling &#39;Camera.setPointCloudUnit&#39; before calling &#39;Camera.capture3D)&#39;, and invalid data
+    is in nan. Normal vectors are computed for each point. If the &#39;Frame3D&#39; is obtained by
+    &#39;Camera.capture3DWithNormal&#39;, the normal vectors are computed at the camera side.
+    :rtype: :py:class:`PointCloudWithNormals`
+    :return: See &#39;PointCloudWithNormals&#39; for details.
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="get_depth_map">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_frame3_d_1a7dbad3b4fe79f849c22a981672dc065d"></span><span class="sig-name descname"><span class="pre">get_depth_map</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#get_depth_map" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    Gets the organized 3D data with the &#39;PointZ&#39; data format. Each point in
+    &#39;DepthMap&#39; contains the depth (z-coordinate) data in the camera reference frame.
+    If the application only requires the depth data, obtaining the &#39;DepthMap&#39; is more
+    efficient. The default unit of the depth data is millimeter (You can change the unit by
+    calling &#39;Camera.setPointCloudUnit&#39; before calling &#39;Camera.capture3D)&#39;, and the invalid
+    data is represented by &quot;nan&quot;.
+    :rtype: :py:class:`DepthMap`
+    :return: See &#39;DepthMap&#39; for details.
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="get_orthogonal_depth_map">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_frame3_d_1aa233b9b16adcac8f5ab729f59f9be6ec"></span><span class="sig-name descname"><span class="pre">get_orthogonal_depth_map</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#get_orthogonal_depth_map" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    Obtains the 3D data with the &#39;PointZ&#39; data format. The 3D data is
+    projected under the orthographic projection camera model. Four parameters are provided to
+    assist in converting depth pixel positions into coordinate values in the camera
+    reference frame according to the following equation: X = col * xScale + xOffset, Y = row *
+    yScale + yOffset.
+    :param [out]: xScale The output parameter.
+    :param [out]: yScale The output parameter.
+    :param [out]: xOffset The output parameter.
+    :param [out]: yOffset The output parameter.
+    :rtype: :py:class:`DepthMap`
+    :return: See &#39;DepthMap&#39; for details.
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="save_untextured_point_cloud">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_frame3_d_1a62c40de07c613edaa730de28989d5574"></span><span class="sig-name descname"><span class="pre">save_untextured_point_cloud</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fileFormat</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fileName</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">isOrganized</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#save_untextured_point_cloud" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    Saves the untextured point cloud to a file of the input file format and filename.
+    Each point contains x, y, and z fields. The default unit of the coordinate data is
+    millimeter (You can change the unit by calling &#39;Camera.setPointCloudUnit&#39; before calling
+    &#39;Camera.capture3D)&#39;. Point cloud can be saved in organized or unorganized structure with
+    ACSII mode.
+    :param [in]: fileFormat The format of the point cloud file. Possible values include PLY, PCD,
+        and CSV. See &#39;FileFormat&#39; for details.
+    :param [in]: fileName The filename of the point cloud file.
+    :param [in]: isOrganized Whether the point cloud is organized. An organized point cloud saves
+        all points in order, with invalid data as nan, and an unorganized point cloud saves only
+        valid points.
+    :rtype: :py:class:`ErrorStatus`
+    :return: 
+         &#39;ErrorStatus.MMIND_STATUS_SUCCESS&#39; Success.
+
+         &#39;ErrorStatus.MMIND_STATUS_NO_DATA_ERROR&#39; &#39;Frame3D&#39; is empty.
+
+         &#39;ErrorStatus.MMIND_STATUS_FILE_IO_ERROR&#39; Error occurred while writing the point cloud
+        file.
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="save_untextured_point_cloud_with_normals">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_frame3_d_1a62cd75d4f13c1fdd5a12147ec0a54f26"></span><span class="sig-name descname"><span class="pre">save_untextured_point_cloud_with_normals</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fileFormat</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fileName</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">isOrganized</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#save_untextured_point_cloud_with_normals" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    Saves the untextured point cloud to a file of the input file format and filename.
+    Each point contains x, y, z, normalX, normalY, and normalZ fields. The default unit of the
+    coordinate data is millimeter (You can change the unit by calling
+    Camera.setPointCloudUnit before calling &#39;Camera.capture3D)&#39;. Point cloud can be saved in
+    organized or unorganized structure with ACSII mode.
+    :param [in]: fileFormat The format of the point cloud file. Possible values include PLY, PCD,
+        and CSV. See &#39;FileFormat&#39; for details.
+    :param [in]: fileName The filename of the point cloud file.
+    :param [in]: isOrganized Whether the point cloud is organized. An organized point cloud saves
+        all points in order, with invalid data as nan, and an unorganized point cloud saves only
+        valid points.
+    :rtype: :py:class:`ErrorStatus`
+    :return: 
+         &#39;ErrorStatus.MMIND_STATUS_SUCCESS&#39; Success.
+
+         &#39;ErrorStatus.MMIND_STATUS_NO_DATA_ERROR&#39; &#39;Frame3D&#39; is empty.
+
+         &#39;ErrorStatus.MMIND_STATUS_FILE_IO_ERROR&#39; Error occurred while writing the point cloud
+        file.
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="id29">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_frame3_d_1a64fd72fceade00de8296fb729745ac6b"></span><span class="sig-name descname"><span class="pre">thisown</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(lambda</span> <span class="pre">x:</span> <span class="pre">x.this.own(),</span> <span class="pre">lambda</span> <span class="pre">x,</span> <span class="pre">v:</span> <span class="pre">x.this.own(v),</span> <span class="pre">doc=&quot;The</span> <span class="pre">membership</span> <span class="pre">flag&quot;)</span></em><a class="headerlink" href="#id29" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="save_point_cloud">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_frame3_d_1a35edcd968c52fc99117b1f5338d67039"></span><span class="sig-name descname"><span class="pre">save_point_cloud</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#save_point_cloud" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    Saves the untextured point cloud to a file of the input file format and filename.
+    Each point contains x, y, and z fields. The default unit of the coordinate data is
+    millimeter. Point cloud can be saved in organized or unorganized structure with ACSII mode.
+    :param [in]: pointCloud The point cloud data to be saved. See &#39;PointCloud&#39; for details.
+    :param [in]: fileFormat The format of the point cloud file. Possible values include PLY, PCD,
+        and CSV. See &#39;FileFormat&#39; for details.
+    :param [in]: fileName The filename of the point cloud file.
+    :param [in]: isOrganized Whether the point cloud is organized. An organized point cloud saves
+        all points in order, with invalid data as nan, and an unorganized point cloud saves only
+        valid points.
+    :param [in]: pointCloudUnit The unit of the coordinate data.
+    :rtype: :py:class:`ErrorStatus`
+    :return: 
+         &#39;ErrorStatus.MMIND_STATUS_SUCCESS&#39; Success.
+
+         &#39;ErrorStatus.MMIND_STATUS_NO_DATA_ERROR&#39; &#39;Frame3D&#39; is empty.
+
+         &#39;ErrorStatus.MMIND_STATUS_FILE_IO_ERROR&#39; Error occurred while writing the point cloud
+        file.
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="save_point_cloud_with_normals">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_frame3_d_1a81e437f181665116251b15551b2b4e45"></span><span class="sig-name descname"><span class="pre">save_point_cloud_with_normals</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#save_point_cloud_with_normals" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    Saves the untextured point cloud to a file of the input file format and filename.
+    Each point contains x, y, z, normalX, normalY, and normalZ fields. The default unit of the
+    coordinate data is millimeter. Point cloud can be saved in organized or unorganized structure
+    with ACSII mode.
+    :param [in]: pointCloud The point cloud data to be saved. See &#39;PointCloudWithNormals&#39; for
+        details.
+    :param [in]: fileFormat The format of the point cloud file. Possible values include PLY, PCD,
+        and CSV. See &#39;FileFormat&#39; for details.
+    :param [in]: fileName The filename of the point cloud file.
+    :param [in]: isOrganized Whether the point cloud is organized. An organized point cloud saves
+        all points in order, with invalid data as nan, and an unorganized point cloud saves only
+        valid points.
+    :param [in]: pointCloudUnit The unit of the coordinate data.
+    :rtype: :py:class:`ErrorStatus`
+    :return: 
+         &#39;ErrorStatus.MMIND_STATUS_SUCCESS&#39; Success.
+
+         &#39;ErrorStatus.MMIND_STATUS_NO_DATA_ERROR&#39; &#39;Frame3D&#39; is empty.
+
+         &#39;ErrorStatus.MMIND_STATUS_FILE_IO_ERROR&#39; Error occurred while writing the point cloud
+        file.
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="frame_2d.html" class="btn btn-neutral float-left" title="Frame2D" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="frame_2d_and_3d.html" class="btn btn-neutral float-right" title="Frame2DAnd3D" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

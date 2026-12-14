@@ -1,0 +1,446 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Scanning Parameters &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/favicon.ico"/>
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Point Cloud Processing Parameters" href="point_cloud_processing.html" />
+    <link rel="prev" title="2D Scanning Parameters" href="scanning2d.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../cpp/index.html">C++ Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">C# Documentation</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">Industrial 3D Camera</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../camera.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../camera_event.html">Camera Event</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../camera_properties.html">Camera Properties</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../frame_2d.html">Frame2D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../frame_3d.html">Frame3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../frame_2d_and_3d.html">Frame2DAnd3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hand_eye_calibration.html">Hand-Eye Calibration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../mapping_2d_to_depth.html">Mapping2DToDepth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../point_cloud_transformation.html">PointCloudTransformation</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="index.html">Industrial 3D Camera Parameters</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="scanning2d.html">2D Scanning Parameters</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">3D Scanning Parameters</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#namespace-MMind.Eye.Scanning3DSetting"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::Scanning3DSetting</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="point_cloud_processing.html">Point Cloud Processing Parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="projector.html">Projector Parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="laser.html">Laser Parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="uhp.html">Parameters for UHP-140 Camera</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../profiler/index.html">3D Laser Profiler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../samples/README.html">Mech-Eye API C# Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">C# Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Industrial 3D Camera</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Industrial 3D Camera Parameters</a></li>
+      <li class="breadcrumb-item active">3D Scanning Parameters</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="d-scanning-parameters">
+<h1>3D Scanning Parameters<a class="headerlink" href="#d-scanning-parameters" title="Link to this heading"></a></h1>
+<dl class="cs namespace">
+<dt class="sig sig-object cs" id="namespace-MMind.Eye.Scanning3DSetting">
+<span class="target" id="namespace_m_mind_1_1_eye_1_1_scanning3_d_setting"></span><em class="property"><span class="pre">namespace</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.Scanning3DSetting</span></span><a class="headerlink" href="#namespace-MMind.Eye.Scanning3DSetting" title="Link to this definition"></a></dt>
+<dd><dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.Scanning3DSetting.DepthRange">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scanning3_d_setting_1_1_depth_range"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">DepthRange</span></span><a class="headerlink" href="#class-MMind.Eye.Scanning3DSetting.DepthRange" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Scanning3DSetting.DepthRange.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scanning3_d_setting_1_1_depth_range_1a367099f1d30d639e0586a2eb4d38b270"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“DepthRange”</span><a class="headerlink" href="#var-MMind.Eye.Scanning3DSetting.DepthRange.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Scanning3DSetting.DepthRange.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scanning3_d_setting_1_1_depth_range_1ad51841a65fd182a9471f8d85d8cd2578"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Set</span> <span class="pre">the</span> <span class="pre">depth</span> <span class="pre">range</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">camera</span> <span class="pre">reference</span> <span class="pre">frame.</span> <span class="pre">Points</span> <span class="pre">outside</span> <span class="pre">this</span> <span class="pre">range</span> <span class="pre">are</span> <span class="pre">removed</span> <span class="pre">from</span> <span class="pre">the</span> <span class="pre">depth</span> <span class="pre">map</span> <span class="pre">and</span> <span class="pre">point</span> <span class="pre">cloud.”</span><a class="headerlink" href="#var-MMind.Eye.Scanning3DSetting.DepthRange.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Scanning3DSetting.DepthRange.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scanning3_d_setting_1_1_depth_range_1a913acc99c42b09778c83bdf2bb58185b"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Range</span><a class="headerlink" href="#var-MMind.Eye.Scanning3DSetting.DepthRange.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Scanning3DSetting.DepthRange.Range">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scanning3_d_setting_1_1_depth_range_1a4db4a13d01a2dba8a6d30c88e7672972"></span><a class="reference internal" href="../../general/common_types.html#class-MMind.Eye.IntRange" title="C# class: MMind.Eye.IntRange"><span class="pre">IntRange</span></a> <span class="sig-name descname"><span class="pre">Range</span></span> <span class="pre">=</span> <span class="pre">new</span> <span class="pre">IntRange(1,</span> <span class="pre">5000)</span><a class="headerlink" href="#var-MMind.Eye.Scanning3DSetting.DepthRange.Range" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Scanning3DSetting.DepthRange.Unit">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scanning3_d_setting_1_1_depth_range_1ac8d1cf3c1f04dc9c8e7e26cadc73cdbb"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Unit</span></span> <span class="pre">=</span> <span class="pre">“mm”</span><a class="headerlink" href="#var-MMind.Eye.Scanning3DSetting.DepthRange.Unit" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.Scanning3DSetting.ExposureCount">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scanning3_d_setting_1_1_exposure_count"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">ExposureCount</span></span><a class="headerlink" href="#class-MMind.Eye.Scanning3DSetting.ExposureCount" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Scanning3DSetting.ExposureCount.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scanning3_d_setting_1_1_exposure_count_1aa42fb9bcb31e5dacf3fe4d06503749ce"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“Scan3DExposureCount”</span><a class="headerlink" href="#var-MMind.Eye.Scanning3DSetting.ExposureCount.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Scanning3DSetting.ExposureCount.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scanning3_d_setting_1_1_exposure_count_1aa87b204f2134995a357af1115a21b20b"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Sets</span> <span class="pre">the</span> <span class="pre">number</span> <span class="pre">of</span> <span class="pre">exposure</span> <span class="pre">times.</span> <span class="pre">If</span> <span class="pre">the</span> <span class="pre">value</span> <span class="pre">of</span> <span class="pre">ExposureCount</span> <span class="pre">is</span> <span class="pre">greater</span> <span class="pre">than</span> <span class="pre">1,</span> <span class="pre">multiple</span> <span class="pre">exposure</span> <span class="pre">times</span> <span class="pre">must</span> <span class="pre">be</span> <span class="pre">set.</span> <span class="pre">All</span> <span class="pre">images</span> <span class="pre">captured</span> <span class="pre">with</span> <span class="pre">different</span> <span class="pre">exposure</span> <span class="pre">times</span> <span class="pre">are</span> <span class="pre">used</span> <span class="pre">for</span> <span class="pre">calculating</span> <span class="pre">depth.”</span><a class="headerlink" href="#var-MMind.Eye.Scanning3DSetting.ExposureCount.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Scanning3DSetting.ExposureCount.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scanning3_d_setting_1_1_exposure_count_1a8714c6c6145098f8f63fdf71978164a4"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Int</span><a class="headerlink" href="#var-MMind.Eye.Scanning3DSetting.ExposureCount.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Scanning3DSetting.ExposureCount.Range">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scanning3_d_setting_1_1_exposure_count_1a1c21e58c2aebb7cc8b4150d573e9cc80"></span><a class="reference internal" href="../../general/common_types.html#class-MMind.Eye.IntRange" title="C# class: MMind.Eye.IntRange"><span class="pre">IntRange</span></a> <span class="sig-name descname"><span class="pre">Range</span></span> <span class="pre">=</span> <span class="pre">new</span> <span class="pre">IntRange(1,</span> <span class="pre">2)</span><a class="headerlink" href="#var-MMind.Eye.Scanning3DSetting.ExposureCount.Range" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.Scanning3DSetting.ExposureSequence">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scanning3_d_setting_1_1_exposure_sequence"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">ExposureSequence</span></span><a class="headerlink" href="#class-MMind.Eye.Scanning3DSetting.ExposureSequence" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Scanning3DSetting.ExposureSequence.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scanning3_d_setting_1_1_exposure_sequence_1ae6424e1dd1f5373970f1f29170c4348e"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“Scan3DExposureSequence”</span><a class="headerlink" href="#var-MMind.Eye.Scanning3DSetting.ExposureSequence.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Scanning3DSetting.ExposureSequence.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scanning3_d_setting_1_1_exposure_sequence_1a08221613e0555a5e2ef12db7a537a522"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Set</span> <span class="pre">the</span> <span class="pre">exposure</span> <span class="pre">time</span> <span class="pre">and</span> <span class="pre">exposure</span> <span class="pre">multiplier</span> <span class="pre">for</span> <span class="pre">acquiring</span> <span class="pre">depth</span> <span class="pre">information.</span> <span class="pre">Usually,</span> <span class="pre">long</span> <span class="pre">exposure</span> <span class="pre">time</span> <span class="pre">is</span> <span class="pre">used</span> <span class="pre">for</span> <span class="pre">dark</span> <span class="pre">objects,</span> <span class="pre">and</span> <span class="pre">short</span> <span class="pre">exposure</span> <span class="pre">time</span> <span class="pre">is</span> <span class="pre">used</span> <span class="pre">for</span> <span class="pre">light</span> <span class="pre">objects.</span> <span class="pre">If</span> <span class="pre">the</span> <span class="pre">size</span> <span class="pre">of</span> <span class="pre">array</span> <span class="pre">is</span> <span class="pre">greater</span> <span class="pre">than</span> <span class="pre">1,</span> <span class="pre">multiple</span> <span class="pre">exposure</span> <span class="pre">times</span> <span class="pre">must</span> <span class="pre">be</span> <span class="pre">set.</span> <span class="pre">Using</span> <span class="pre">multiple</span> <span class="pre">exposure</span> <span class="pre">times</span> <span class="pre">can</span> <span class="pre">improve</span> <span class="pre">the</span> <span class="pre">completeness</span> <span class="pre">of</span> <span class="pre">depth</span> <span class="pre">data</span> <span class="pre">but</span> <span class="pre">also</span> <span class="pre">increases</span> <span class="pre">processing</span> <span class="pre">time.\n\nNote:</span> <span class="pre">multiple</span> <span class="pre">exposure</span> <span class="pre">time</span> <span class="pre">is</span> <span class="pre">unavailable</span> <span class="pre">when</span> <span class="pre">&quot;FringeCodingMode&quot;</span> <span class="pre">is</span> <span class="pre">set</span> <span class="pre">to</span> <span class="pre">&quot;Reflective&quot;.”</span><a class="headerlink" href="#var-MMind.Eye.Scanning3DSetting.ExposureSequence.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Scanning3DSetting.ExposureSequence.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scanning3_d_setting_1_1_exposure_sequence_1a506b808eeb9b89c09d779ef2cc435957"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._FloatArray</span><a class="headerlink" href="#var-MMind.Eye.Scanning3DSetting.ExposureSequence.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Scanning3DSetting.ExposureSequence.Range">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scanning3_d_setting_1_1_exposure_sequence_1aad686cae2b07fb662423b8d86954be1d"></span><a class="reference internal" href="../../general/common_types.html#class-MMind.Eye.DoubleRange" title="C# class: MMind.Eye.DoubleRange"><span class="pre">DoubleRange</span></a> <span class="sig-name descname"><span class="pre">Range</span></span> <span class="pre">=</span> <span class="pre">new</span> <span class="pre">DoubleRange(0.1,</span> <span class="pre">99)</span><a class="headerlink" href="#var-MMind.Eye.Scanning3DSetting.ExposureSequence.Range" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Scanning3DSetting.ExposureSequence.MaxSize">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scanning3_d_setting_1_1_exposure_sequence_1afa461dda6f5648f1d540bd7b45a771f9"></span><span class="pre">int</span> <span class="sig-name descname"><span class="pre">MaxSize</span></span> <span class="pre">=</span> <span class="pre">3</span><a class="headerlink" href="#var-MMind.Eye.Scanning3DSetting.ExposureSequence.MaxSize" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Scanning3DSetting.ExposureSequence.Unit">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scanning3_d_setting_1_1_exposure_sequence_1a0da5d10a1b1980599e51932709d3217a"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Unit</span></span> <span class="pre">=</span> <span class="pre">“ms”</span><a class="headerlink" href="#var-MMind.Eye.Scanning3DSetting.ExposureSequence.Unit" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.Scanning3DSetting.Gain">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scanning3_d_setting_1_1_gain"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">Gain</span></span><a class="headerlink" href="#class-MMind.Eye.Scanning3DSetting.Gain" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Scanning3DSetting.Gain.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scanning3_d_setting_1_1_gain_1adb457274f098762b736fb619a51ce858"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“Scan3DGain”</span><a class="headerlink" href="#var-MMind.Eye.Scanning3DSetting.Gain.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Scanning3DSetting.Gain.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scanning3_d_setting_1_1_gain_1a1cbf08cb17a9fe7fc231249203d16059"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Set</span> <span class="pre">camera’s</span> <span class="pre">gain</span> <span class="pre">value</span> <span class="pre">during</span> <span class="pre">scanning</span> <span class="pre">3D</span> <span class="pre">images.</span> <span class="pre">Gain</span> <span class="pre">is</span> <span class="pre">an</span> <span class="pre">electronic</span> <span class="pre">amplification</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">image</span> <span class="pre">signal.</span> <span class="pre">Large</span> <span class="pre">gain</span> <span class="pre">value</span> <span class="pre">is</span> <span class="pre">needed</span> <span class="pre">only</span> <span class="pre">when</span> <span class="pre">scanning</span> <span class="pre">extremely</span> <span class="pre">dark</span> <span class="pre">objects.”</span><a class="headerlink" href="#var-MMind.Eye.Scanning3DSetting.Gain.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Scanning3DSetting.Gain.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scanning3_d_setting_1_1_gain_1a4176462ad53d8f7f5255888488988f1d"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Float</span><a class="headerlink" href="#var-MMind.Eye.Scanning3DSetting.Gain.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Scanning3DSetting.Gain.Range">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scanning3_d_setting_1_1_gain_1a86b4f96750ee4270d11992ade3f7542f"></span><a class="reference internal" href="../../general/common_types.html#class-MMind.Eye.DoubleRange" title="C# class: MMind.Eye.DoubleRange"><span class="pre">DoubleRange</span></a> <span class="sig-name descname"><span class="pre">Range</span></span> <span class="pre">=</span> <span class="pre">new</span> <span class="pre">DoubleRange(0.0,</span> <span class="pre">16.0)</span><a class="headerlink" href="#var-MMind.Eye.Scanning3DSetting.Gain.Range" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Scanning3DSetting.Gain.Unit">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scanning3_d_setting_1_1_gain_1ab3b37e3604a0da18e5b5f350e7e2dae8"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Unit</span></span> <span class="pre">=</span> <span class="pre">“dB”</span><a class="headerlink" href="#var-MMind.Eye.Scanning3DSetting.Gain.Unit" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.Scanning3DSetting.GroupDlpPowerLevel">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scanning3_d_setting_1_1_group_dlp_power_level"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">GroupDlpPowerLevel</span></span><a class="headerlink" href="#class-MMind.Eye.Scanning3DSetting.GroupDlpPowerLevel" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Scanning3DSetting.GroupDlpPowerLevel.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scanning3_d_setting_1_1_group_dlp_power_level_1a23558ead1a4469f42efcf9929f742ef4"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“GroupDlpPowerLevel”</span><a class="headerlink" href="#var-MMind.Eye.Scanning3DSetting.GroupDlpPowerLevel.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Scanning3DSetting.GroupDlpPowerLevel.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scanning3_d_setting_1_1_group_dlp_power_level_1a3c8c3293899819de11df537bab20c6d0"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Sets</span> <span class="pre">the</span> <span class="pre">DLP</span> <span class="pre">projector</span> <span class="pre">power</span> <span class="pre">level</span> <span class="pre">for</span> <span class="pre">the</span> <span class="pre">selected</span> <span class="pre">exposure</span> <span class="pre">group.</span> <span class="pre">Use</span> <span class="pre">&quot;GroupExposureSelector&quot;</span> <span class="pre">to</span> <span class="pre">select</span> <span class="pre">the</span> <span class="pre">exposure</span> <span class="pre">group.”</span><a class="headerlink" href="#var-MMind.Eye.Scanning3DSetting.GroupDlpPowerLevel.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Scanning3DSetting.GroupDlpPowerLevel.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scanning3_d_setting_1_1_group_dlp_power_level_1a094d1ca0bf6ff0bdf67795753b1827cb"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Int</span><a class="headerlink" href="#var-MMind.Eye.Scanning3DSetting.GroupDlpPowerLevel.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Scanning3DSetting.GroupDlpPowerLevel.Range">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scanning3_d_setting_1_1_group_dlp_power_level_1ae27e9ff2cd9ae23d0ed71c676a9f00ea"></span><a class="reference internal" href="../../general/common_types.html#class-MMind.Eye.IntRange" title="C# class: MMind.Eye.IntRange"><span class="pre">IntRange</span></a> <span class="sig-name descname"><span class="pre">Range</span></span> <span class="pre">=</span> <span class="pre">new</span> <span class="pre">IntRange(20,</span> <span class="pre">100)</span><a class="headerlink" href="#var-MMind.Eye.Scanning3DSetting.GroupDlpPowerLevel.Range" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Scanning3DSetting.GroupDlpPowerLevel.Unit">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scanning3_d_setting_1_1_group_dlp_power_level_1ac4c2c8d414010c7d74099d6d63ae1441"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Unit</span></span> <span class="pre">=</span> <span class="pre">“%”</span><a class="headerlink" href="#var-MMind.Eye.Scanning3DSetting.GroupDlpPowerLevel.Unit" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.Scanning3DSetting.GroupExposureSelector">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scanning3_d_setting_1_1_group_exposure_selector"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">GroupExposureSelector</span></span><a class="headerlink" href="#class-MMind.Eye.Scanning3DSetting.GroupExposureSelector" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cs enum">
+<dt class="sig sig-object cs" id="enum-MMind.Eye.Scanning3DSetting.GroupExposureSelector.Value">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scanning3_d_setting_1_1_group_exposure_selector_1a678b3c7ba55193ec81ccc940e3cfe1df"></span><em class="property"><span class="pre">enum</span> </em><span class="sig-name descname"><span class="pre">Value</span></span><a class="headerlink" href="#enum-MMind.Eye.Scanning3DSetting.GroupExposureSelector.Value" title="Link to this definition"></a></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.Scanning3DSetting.GroupExposureSelector.Value.Exposure1">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scanning3_d_setting_1_1_group_exposure_selector_1a678b3c7ba55193ec81ccc940e3cfe1dfaeeebfb79eb03784dc062cfe6a8328271"></span><span class="sig-name descname"><span class="pre">Exposure1</span></span><a class="headerlink" href="#enumerator-MMind.Eye.Scanning3DSetting.GroupExposureSelector.Value.Exposure1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.Scanning3DSetting.GroupExposureSelector.Value.Exposure2">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scanning3_d_setting_1_1_group_exposure_selector_1a678b3c7ba55193ec81ccc940e3cfe1dfa28c7c034efd5e9f21300c3aa5b3f79f4"></span><span class="sig-name descname"><span class="pre">Exposure2</span></span><a class="headerlink" href="#enumerator-MMind.Eye.Scanning3DSetting.GroupExposureSelector.Value.Exposure2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Scanning3DSetting.GroupExposureSelector.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scanning3_d_setting_1_1_group_exposure_selector_1a277c97d97a38a1def845151f0206f19c"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“GroupExposureSelector”</span><a class="headerlink" href="#var-MMind.Eye.Scanning3DSetting.GroupExposureSelector.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Scanning3DSetting.GroupExposureSelector.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scanning3_d_setting_1_1_group_exposure_selector_1a4b7b08c1056cf7e571a0adaa18e9546c"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Selects</span> <span class="pre">the</span> <span class="pre">exposure</span> <span class="pre">group</span> <span class="pre">for</span> <span class="pre">configuring</span> <span class="pre">&quot;GroupScan3DExposureTime&quot;,</span> <span class="pre">&quot;GroupScan3DGain&quot;,</span> <span class="pre">and</span> <span class="pre">&quot;GroupDlpPowerLevel&quot;.”</span><a class="headerlink" href="#var-MMind.Eye.Scanning3DSetting.GroupExposureSelector.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Scanning3DSetting.GroupExposureSelector.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scanning3_d_setting_1_1_group_exposure_selector_1a00c6774b124e8e68f1b2655f45742e5f"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Enum</span><a class="headerlink" href="#var-MMind.Eye.Scanning3DSetting.GroupExposureSelector.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.Scanning3DSetting.GroupExposureTime">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scanning3_d_setting_1_1_group_exposure_time"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">GroupExposureTime</span></span><a class="headerlink" href="#class-MMind.Eye.Scanning3DSetting.GroupExposureTime" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Scanning3DSetting.GroupExposureTime.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scanning3_d_setting_1_1_group_exposure_time_1a00af190d45ddd76508cd85fef4ebcfa9"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“GroupScan3DExposureTime”</span><a class="headerlink" href="#var-MMind.Eye.Scanning3DSetting.GroupExposureTime.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Scanning3DSetting.GroupExposureTime.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scanning3_d_setting_1_1_group_exposure_time_1a5e01041332a12496a6099aa1d80b950a"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Sets</span> <span class="pre">the</span> <span class="pre">exposure</span> <span class="pre">time</span> <span class="pre">for</span> <span class="pre">the</span> <span class="pre">selected</span> <span class="pre">exposure</span> <span class="pre">group.</span> <span class="pre">Use</span> <span class="pre">&quot;GroupExposureSelector&quot;</span> <span class="pre">to</span> <span class="pre">select</span> <span class="pre">the</span> <span class="pre">exposure</span> <span class="pre">group.”</span><a class="headerlink" href="#var-MMind.Eye.Scanning3DSetting.GroupExposureTime.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Scanning3DSetting.GroupExposureTime.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scanning3_d_setting_1_1_group_exposure_time_1a516754f8a00f4662d4921d9e00a7732d"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Float</span><a class="headerlink" href="#var-MMind.Eye.Scanning3DSetting.GroupExposureTime.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Scanning3DSetting.GroupExposureTime.Range">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scanning3_d_setting_1_1_group_exposure_time_1a20b325f8455d42a2447cea0c459c4ecf"></span><a class="reference internal" href="../../general/common_types.html#class-MMind.Eye.DoubleRange" title="C# class: MMind.Eye.DoubleRange"><span class="pre">DoubleRange</span></a> <span class="sig-name descname"><span class="pre">Range</span></span> <span class="pre">=</span> <span class="pre">new</span> <span class="pre">DoubleRange(0.1,</span> <span class="pre">99)</span><a class="headerlink" href="#var-MMind.Eye.Scanning3DSetting.GroupExposureTime.Range" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Scanning3DSetting.GroupExposureTime.Unit">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scanning3_d_setting_1_1_group_exposure_time_1a59cb2c41c185f3c293efb820060129da"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Unit</span></span> <span class="pre">=</span> <span class="pre">“ms”</span><a class="headerlink" href="#var-MMind.Eye.Scanning3DSetting.GroupExposureTime.Unit" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.Scanning3DSetting.GroupGain">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scanning3_d_setting_1_1_group_gain"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">GroupGain</span></span><a class="headerlink" href="#class-MMind.Eye.Scanning3DSetting.GroupGain" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Scanning3DSetting.GroupGain.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scanning3_d_setting_1_1_group_gain_1a06c04b1a856c3ce14346eaa4cc64e4d1"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“GroupScan3DGain”</span><a class="headerlink" href="#var-MMind.Eye.Scanning3DSetting.GroupGain.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Scanning3DSetting.GroupGain.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scanning3_d_setting_1_1_group_gain_1a2b19e076f2e2cb75879e4c48b89e6c19"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Sets</span> <span class="pre">the</span> <span class="pre">gain</span> <span class="pre">for</span> <span class="pre">the</span> <span class="pre">selected</span> <span class="pre">exposure</span> <span class="pre">group.</span> <span class="pre">Use</span> <span class="pre">&quot;GroupExposureSelector&quot;</span> <span class="pre">to</span> <span class="pre">select</span> <span class="pre">the</span> <span class="pre">exposure</span> <span class="pre">group.”</span><a class="headerlink" href="#var-MMind.Eye.Scanning3DSetting.GroupGain.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Scanning3DSetting.GroupGain.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scanning3_d_setting_1_1_group_gain_1a8e44f1df1dc4d17867462f0f2f9281a3"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Float</span><a class="headerlink" href="#var-MMind.Eye.Scanning3DSetting.GroupGain.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Scanning3DSetting.GroupGain.Range">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scanning3_d_setting_1_1_group_gain_1ab7310d6169dbbf77b286f2ca878104ed"></span><a class="reference internal" href="../../general/common_types.html#class-MMind.Eye.DoubleRange" title="C# class: MMind.Eye.DoubleRange"><span class="pre">DoubleRange</span></a> <span class="sig-name descname"><span class="pre">Range</span></span> <span class="pre">=</span> <span class="pre">new</span> <span class="pre">DoubleRange(0.0,</span> <span class="pre">16.0)</span><a class="headerlink" href="#var-MMind.Eye.Scanning3DSetting.GroupGain.Range" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Scanning3DSetting.GroupGain.Unit">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scanning3_d_setting_1_1_group_gain_1a2617e05174e24cf64445918d63ee536a"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Unit</span></span> <span class="pre">=</span> <span class="pre">“dB”</span><a class="headerlink" href="#var-MMind.Eye.Scanning3DSetting.GroupGain.Unit" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.Scanning3DSetting.ROI">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scanning3_d_setting_1_1_r_o_i"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">ROI</span></span><a class="headerlink" href="#class-MMind.Eye.Scanning3DSetting.ROI" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Scanning3DSetting.ROI.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scanning3_d_setting_1_1_r_o_i_1a53c22b78ab1581e5c263523d2dc4078f"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“Scan3DROI”</span><a class="headerlink" href="#var-MMind.Eye.Scanning3DSetting.ROI.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Scanning3DSetting.ROI.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scanning3_d_setting_1_1_r_o_i_1a124e3bb1a3eda2241492b5cf0b801065"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Set</span> <span class="pre">the</span> <span class="pre">ROI</span> <span class="pre">for</span> <span class="pre">the</span> <span class="pre">depth</span> <span class="pre">map</span> <span class="pre">and</span> <span class="pre">point</span> <span class="pre">cloud.</span> <span class="pre">Points</span> <span class="pre">outside</span> <span class="pre">the</span> <span class="pre">selected</span> <span class="pre">region</span> <span class="pre">are</span> <span class="pre">removed.</span> <span class="pre">All</span> <span class="pre">values</span> <span class="pre">are</span> <span class="pre">zero</span> <span class="pre">if</span> <span class="pre">an</span> <span class="pre">ROI</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">set.”</span><a class="headerlink" href="#var-MMind.Eye.Scanning3DSetting.ROI.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Scanning3DSetting.ROI.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_scanning3_d_setting_1_1_r_o_i_1a05639f60ab6d80042f800293dd763b48"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Roi</span><a class="headerlink" href="#var-MMind.Eye.Scanning3DSetting.ROI.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="scanning2d.html" class="btn btn-neutral float-left" title="2D Scanning Parameters" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="point_cloud_processing.html" class="btn btn-neutral float-right" title="Point Cloud Processing Parameters" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

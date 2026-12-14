@@ -1,0 +1,533 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trigger Parameters &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../../../_static/favicon.ico"/>
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="Scan Parameters" href="scan_settings.html" />
+    <link rel="prev" title="Scan Parameters" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../../cpp/index.html">C++ Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../index.html">C# Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../area_scan_3d_camera/index.html">Industrial 3D Camera</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../index.html">3D Laser Profiler</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../../profiler.html">Profiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../virtual_profiler.html">Virtual Profiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../profiler_event.html">Profiler Event</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../profiler_info.html">Profiler Info</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../profile_data.html">Profile Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../batch_array.html">Batch Array</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../point_cloud_transformation.html">PointCloudTransformation</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../index.html">3D Laser Profiler Parameters</a><ul class="current">
+<li class="toctree-l4 current"><a class="reference internal" href="index.html">Scan Parameters</a><ul class="current">
+<li class="toctree-l5 current"><a class="current reference internal" href="#">Trigger Parameters</a></li>
+<li class="toctree-l5"><a class="reference internal" href="scan_settings.html">Scan Parameters</a></li>
+<li class="toctree-l5"><a class="reference internal" href="point_cloud_resolutions.html">Point Cloud Resolution Parameters</a></li>
+<li class="toctree-l5"><a class="reference internal" href="correction.html">Correction Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="../raw_image_parameters/index.html">Raw Image Parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../profile_extraction.html">Profile Extraction Parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../profile_processing.html">Profile Processing Parameters</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../samples/README.html">Mech-Eye API C# Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">C# Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">3D Laser Profiler</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">3D Laser Profiler Parameters</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Scan Parameters</a></li>
+      <li class="breadcrumb-item active">Trigger Parameters</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="trigger-parameters">
+<h1>Trigger Parameters<a class="headerlink" href="#trigger-parameters" title="Link to this heading"></a></h1>
+<dl class="cs namespace">
+<dt class="sig sig-object cs" id="namespace-MMind.Eye.TriggerSettings">
+<span class="target" id="namespace_m_mind_1_1_eye_1_1_trigger_settings"></span><em class="property"><span class="pre">namespace</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.TriggerSettings</span></span><a class="headerlink" href="#namespace-MMind.Eye.TriggerSettings" title="Link to this definition"></a></dt>
+<dd><dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.TriggerSettings.DataAcquisitionMethod">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_data_acquisition_method"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">DataAcquisitionMethod</span></span><a class="headerlink" href="#class-MMind.Eye.TriggerSettings.DataAcquisitionMethod" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cs enum">
+<dt class="sig sig-object cs" id="enum-MMind.Eye.TriggerSettings.DataAcquisitionMethod.Value">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_data_acquisition_method_1a8ba2312c967de9f914553e8e004310a7"></span><em class="property"><span class="pre">enum</span> </em><span class="sig-name descname"><span class="pre">Value</span></span><a class="headerlink" href="#enum-MMind.Eye.TriggerSettings.DataAcquisitionMethod.Value" title="Link to this definition"></a></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.TriggerSettings.DataAcquisitionMethod.Value.Frame_Based">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_data_acquisition_method_1a8ba2312c967de9f914553e8e004310a7ae3cead9cb085c122be7f895420024e9d"></span><span class="sig-name descname"><span class="pre">Frame_Based</span></span><a class="headerlink" href="#enumerator-MMind.Eye.TriggerSettings.DataAcquisitionMethod.Value.Frame_Based" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.TriggerSettings.DataAcquisitionMethod.Value.Nonstop">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_data_acquisition_method_1a8ba2312c967de9f914553e8e004310a7aa5c5fbb2a296e10759c0a759d7110434"></span><span class="sig-name descname"><span class="pre">Nonstop</span></span><a class="headerlink" href="#enumerator-MMind.Eye.TriggerSettings.DataAcquisitionMethod.Value.Nonstop" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.TriggerSettings.DataAcquisitionMethod.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_data_acquisition_method_1acc0ea65f9efa0b8ab863e6534466dce2"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“DataAcquisitionMethod”</span><a class="headerlink" href="#var-MMind.Eye.TriggerSettings.DataAcquisitionMethod.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.TriggerSettings.DataAcquisitionMethod.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_data_acquisition_method_1a81f43368ee95145dfe664f80b552046f"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“This</span> <span class="pre">parameter</span> <span class="pre">determines</span> <span class="pre">how</span> <span class="pre">to</span> <span class="pre">generate</span> <span class="pre">data.\n\nFrame_Based:</span> <span class="pre">Generates</span> <span class="pre">one</span> <span class="pre">intensity</span> <span class="pre">image</span> <span class="pre">and</span> <span class="pre">one</span> <span class="pre">depth</span> <span class="pre">map</span> <span class="pre">each</span> <span class="pre">time</span> <span class="pre">data</span> <span class="pre">acquisition</span> <span class="pre">is</span> <span class="pre">triggered.\nNonStop:</span> <span class="pre">Continuously</span> <span class="pre">scans</span> <span class="pre">the</span> <span class="pre">target</span> <span class="pre">object</span> <span class="pre">and</span> <span class="pre">returns</span> <span class="pre">fixed-length</span> <span class="pre">data</span> <span class="pre">segments</span> <span class="pre">after</span> <span class="pre">data</span> <span class="pre">acquisition</span> <span class="pre">is</span> <span class="pre">triggered.\n\nNote:\n*</span> <span class="pre">The</span> <span class="pre">length</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">intensity</span> <span class="pre">image</span> <span class="pre">and</span> <span class="pre">depth</span> <span class="pre">map</span> <span class="pre">or</span> <span class="pre">the</span> <span class="pre">data</span> <span class="pre">segment</span> <span class="pre">is</span> <span class="pre">set</span> <span class="pre">by</span> <span class="pre">the</span> <span class="pre">&quot;ScanLineCount&quot;</span> <span class="pre">parameter</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">&quot;scan_settings&quot;</span> <span class="pre">namespace.”</span><a class="headerlink" href="#var-MMind.Eye.TriggerSettings.DataAcquisitionMethod.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.TriggerSettings.DataAcquisitionMethod.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_data_acquisition_method_1adcb5bf5b25a016115f0cd5357615117e"></span><a class="reference internal" href="../../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Enum</span><a class="headerlink" href="#var-MMind.Eye.TriggerSettings.DataAcquisitionMethod.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.TriggerSettings.DataAcquisitionTriggerSource">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_data_acquisition_trigger_source"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">DataAcquisitionTriggerSource</span></span><a class="headerlink" href="#class-MMind.Eye.TriggerSettings.DataAcquisitionTriggerSource" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cs enum">
+<dt class="sig sig-object cs" id="enum-MMind.Eye.TriggerSettings.DataAcquisitionTriggerSource.Value">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_data_acquisition_trigger_source_1a5c6ee5c998811042cf1d8eb7e5eff9bb"></span><em class="property"><span class="pre">enum</span> </em><span class="sig-name descname"><span class="pre">Value</span></span><a class="headerlink" href="#enum-MMind.Eye.TriggerSettings.DataAcquisitionTriggerSource.Value" title="Link to this definition"></a></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.TriggerSettings.DataAcquisitionTriggerSource.Value.Software">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_data_acquisition_trigger_source_1a5c6ee5c998811042cf1d8eb7e5eff9bba719d067b229178f03bcfa1da4ac4dede"></span><span class="sig-name descname"><span class="pre">Software</span></span><a class="headerlink" href="#enumerator-MMind.Eye.TriggerSettings.DataAcquisitionTriggerSource.Value.Software" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.TriggerSettings.DataAcquisitionTriggerSource.Value.External">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_data_acquisition_trigger_source_1a5c6ee5c998811042cf1d8eb7e5eff9bbab206a1b4ea1097761f78e8876f6da779"></span><span class="sig-name descname"><span class="pre">External</span></span><a class="headerlink" href="#enumerator-MMind.Eye.TriggerSettings.DataAcquisitionTriggerSource.Value.External" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.TriggerSettings.DataAcquisitionTriggerSource.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_data_acquisition_trigger_source_1aeb43e4891e9f9bbc0f42f43ceb59fe4e"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“DataAcquisitionTriggerSource”</span><a class="headerlink" href="#var-MMind.Eye.TriggerSettings.DataAcquisitionTriggerSource.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.TriggerSettings.DataAcquisitionTriggerSource.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_data_acquisition_trigger_source_1a04960e8928061f3e3a284e8fb6ab7209"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Select</span> <span class="pre">the</span> <span class="pre">source</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">signals</span> <span class="pre">that</span> <span class="pre">trigger</span> <span class="pre">the</span> <span class="pre">scan</span> <span class="pre">of</span> <span class="pre">a</span> <span class="pre">single</span> <span class="pre">frame.\nIf</span> <span class="pre">you</span> <span class="pre">use</span> <span class="pre">external</span> <span class="pre">input</span> <span class="pre">signal</span> <span class="pre">to</span> <span class="pre">trigger</span> <span class="pre">scanning,</span> <span class="pre">select</span> <span class="pre">&quot;External&quot;.\nIf</span> <span class="pre">you</span> <span class="pre">need</span> <span class="pre">to</span> <span class="pre">trigger</span> <span class="pre">scanning</span> <span class="pre">with</span> <span class="pre">software,</span> <span class="pre">select</span> <span class="pre">&quot;Software&quot;.”</span><a class="headerlink" href="#var-MMind.Eye.TriggerSettings.DataAcquisitionTriggerSource.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.TriggerSettings.DataAcquisitionTriggerSource.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_data_acquisition_trigger_source_1acdb03022a17007d1e871f6e0ff4488f1"></span><a class="reference internal" href="../../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Enum</span><a class="headerlink" href="#var-MMind.Eye.TriggerSettings.DataAcquisitionTriggerSource.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.TriggerSettings.EncoderResolution">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_encoder_resolution"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">EncoderResolution</span></span><a class="headerlink" href="#class-MMind.Eye.TriggerSettings.EncoderResolution" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.TriggerSettings.EncoderResolution.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_encoder_resolution_1a0db2ec870a1eb6228f5203007786e8e3"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“EncoderResolution”</span><a class="headerlink" href="#var-MMind.Eye.TriggerSettings.EncoderResolution.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.TriggerSettings.EncoderResolution.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_encoder_resolution_1a0c52415e3bcbab83e65536fc322870f4"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Sets</span> <span class="pre">the</span> <span class="pre">encoder</span> <span class="pre">resolution,</span> <span class="pre">which</span> <span class="pre">is</span> <span class="pre">the</span> <span class="pre">travel</span> <span class="pre">distance</span> <span class="pre">corresponding</span> <span class="pre">to</span> <span class="pre">one</span> <span class="pre">quadrature</span> <span class="pre">signal.</span> <span class="pre">You</span> <span class="pre">can</span> <span class="pre">also</span> <span class="pre">use</span> <span class="pre">the</span> <span class="pre">Encoder</span> <span class="pre">Settings</span> <span class="pre">tool</span> <span class="pre">to</span> <span class="pre">calculate</span> <span class="pre">the</span> <span class="pre">encoder</span> <span class="pre">resolution.”</span><a class="headerlink" href="#var-MMind.Eye.TriggerSettings.EncoderResolution.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.TriggerSettings.EncoderResolution.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_encoder_resolution_1a18b40dd89f341068fd16845c93a43e19"></span><a class="reference internal" href="../../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Float</span><a class="headerlink" href="#var-MMind.Eye.TriggerSettings.EncoderResolution.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.TriggerSettings.EncoderResolution.Unit">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_encoder_resolution_1a3f89c4dc17bb9f052fdc53065a9067d8"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Unit</span></span> <span class="pre">=</span> <span class="pre">“um”</span><a class="headerlink" href="#var-MMind.Eye.TriggerSettings.EncoderResolution.Unit" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.TriggerSettings.EncoderTriggerDirection">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_encoder_trigger_direction"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">EncoderTriggerDirection</span></span><a class="headerlink" href="#class-MMind.Eye.TriggerSettings.EncoderTriggerDirection" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cs enum">
+<dt class="sig sig-object cs" id="enum-MMind.Eye.TriggerSettings.EncoderTriggerDirection.Value">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_encoder_trigger_direction_1ad5d7ff7e7ccf8c71e74500619f03748b"></span><em class="property"><span class="pre">enum</span> </em><span class="sig-name descname"><span class="pre">Value</span></span><a class="headerlink" href="#enum-MMind.Eye.TriggerSettings.EncoderTriggerDirection.Value" title="Link to this definition"></a></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.TriggerSettings.EncoderTriggerDirection.Value.ChannelALeading">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_encoder_trigger_direction_1ad5d7ff7e7ccf8c71e74500619f03748ba0c1170f7270a42f333f02d89d910327e"></span><span class="sig-name descname"><span class="pre">ChannelALeading</span></span><a class="headerlink" href="#enumerator-MMind.Eye.TriggerSettings.EncoderTriggerDirection.Value.ChannelALeading" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.TriggerSettings.EncoderTriggerDirection.Value.ChannelBLeading">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_encoder_trigger_direction_1ad5d7ff7e7ccf8c71e74500619f03748ba1fe44086fde9926b8832aa71cd746b85"></span><span class="sig-name descname"><span class="pre">ChannelBLeading</span></span><a class="headerlink" href="#enumerator-MMind.Eye.TriggerSettings.EncoderTriggerDirection.Value.ChannelBLeading" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.TriggerSettings.EncoderTriggerDirection.Value.Both">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_encoder_trigger_direction_1ad5d7ff7e7ccf8c71e74500619f03748ba130c5b3473c57faa76e2a1c54e26f88e"></span><span class="sig-name descname"><span class="pre">Both</span></span><a class="headerlink" href="#enumerator-MMind.Eye.TriggerSettings.EncoderTriggerDirection.Value.Both" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.TriggerSettings.EncoderTriggerDirection.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_encoder_trigger_direction_1adb0890fdcc33195d7057dba5214e6a46"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“EncoderTriggerDirection”</span><a class="headerlink" href="#var-MMind.Eye.TriggerSettings.EncoderTriggerDirection.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.TriggerSettings.EncoderTriggerDirection.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_encoder_trigger_direction_1a2f7c64a0ee1042458b9b7ad8dcf5b26d"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Select</span> <span class="pre">the</span> <span class="pre">encoder</span> <span class="pre">motion</span> <span class="pre">direction</span> <span class="pre">that</span> <span class="pre">triggers</span> <span class="pre">scanning.\nChannelALeading:</span> <span class="pre">Scanning</span> <span class="pre">is</span> <span class="pre">triggered</span> <span class="pre">when</span> <span class="pre">channel</span> <span class="pre">A</span> <span class="pre">is</span> <span class="pre">leading.\nChannelBLeading:</span> <span class="pre">Scanning</span> <span class="pre">is</span> <span class="pre">triggered</span> <span class="pre">when</span> <span class="pre">channel</span> <span class="pre">B</span> <span class="pre">is</span> <span class="pre">leading.</span> <span class="pre">\nBoth:</span> <span class="pre">Scanning</span> <span class="pre">is</span> <span class="pre">triggered</span> <span class="pre">when</span> <span class="pre">either</span> <span class="pre">channel</span> <span class="pre">A</span> <span class="pre">or</span> <span class="pre">channel</span> <span class="pre">B</span> <span class="pre">is</span> <span class="pre">leading.”</span><a class="headerlink" href="#var-MMind.Eye.TriggerSettings.EncoderTriggerDirection.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.TriggerSettings.EncoderTriggerDirection.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_encoder_trigger_direction_1a8d774780499f1f0e7a55148729a7fe4b"></span><a class="reference internal" href="../../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Enum</span><a class="headerlink" href="#var-MMind.Eye.TriggerSettings.EncoderTriggerDirection.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.TriggerSettings.EncoderTriggerInterval">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_encoder_trigger_interval"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">EncoderTriggerInterval</span></span><a class="headerlink" href="#class-MMind.Eye.TriggerSettings.EncoderTriggerInterval" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.TriggerSettings.EncoderTriggerInterval.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_encoder_trigger_interval_1a534e44d633473ea9e62984a85f9fb34c"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“EncoderTriggerInterval”</span><a class="headerlink" href="#var-MMind.Eye.TriggerSettings.EncoderTriggerInterval.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.TriggerSettings.EncoderTriggerInterval.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_encoder_trigger_interval_1a69a4ea198ec1511cd924b3f2a9dd231a"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Set</span> <span class="pre">the</span> <span class="pre">number</span> <span class="pre">of</span> <span class="pre">trigger</span> <span class="pre">signals</span> <span class="pre">needed</span> <span class="pre">for</span> <span class="pre">scanning</span> <span class="pre">one</span> <span class="pre">line.”</span><a class="headerlink" href="#var-MMind.Eye.TriggerSettings.EncoderTriggerInterval.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.TriggerSettings.EncoderTriggerInterval.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_encoder_trigger_interval_1a316fe3ee98a32641fb571ca081d7a6ec"></span><a class="reference internal" href="../../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Int</span><a class="headerlink" href="#var-MMind.Eye.TriggerSettings.EncoderTriggerInterval.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.TriggerSettings.EncoderTriggerSignalCountingMode">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_encoder_trigger_signal_counting_mode"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">EncoderTriggerSignalCountingMode</span></span><a class="headerlink" href="#class-MMind.Eye.TriggerSettings.EncoderTriggerSignalCountingMode" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cs enum">
+<dt class="sig sig-object cs" id="enum-MMind.Eye.TriggerSettings.EncoderTriggerSignalCountingMode.Value">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_encoder_trigger_signal_counting_mode_1aa89e7fe4b929141661f2b96304c23f51"></span><em class="property"><span class="pre">enum</span> </em><span class="sig-name descname"><span class="pre">Value</span></span><a class="headerlink" href="#enum-MMind.Eye.TriggerSettings.EncoderTriggerSignalCountingMode.Value" title="Link to this definition"></a></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.TriggerSettings.EncoderTriggerSignalCountingMode.Value.Multiple_1">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_encoder_trigger_signal_counting_mode_1aa89e7fe4b929141661f2b96304c23f51ae72c8c870a9f6c8ea814c2dfd09d12c6"></span><span class="sig-name descname"><span class="pre">Multiple_1</span></span><a class="headerlink" href="#enumerator-MMind.Eye.TriggerSettings.EncoderTriggerSignalCountingMode.Value.Multiple_1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.TriggerSettings.EncoderTriggerSignalCountingMode.Value.Multiple_2">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_encoder_trigger_signal_counting_mode_1aa89e7fe4b929141661f2b96304c23f51a11a9c4fc5b6cafeacf9ce281dbedbd35"></span><span class="sig-name descname"><span class="pre">Multiple_2</span></span><a class="headerlink" href="#enumerator-MMind.Eye.TriggerSettings.EncoderTriggerSignalCountingMode.Value.Multiple_2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.TriggerSettings.EncoderTriggerSignalCountingMode.Value.Multiple_4">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_encoder_trigger_signal_counting_mode_1aa89e7fe4b929141661f2b96304c23f51a88b3c7ce0dcf8bc88a4ff3e74ddddf7a"></span><span class="sig-name descname"><span class="pre">Multiple_4</span></span><a class="headerlink" href="#enumerator-MMind.Eye.TriggerSettings.EncoderTriggerSignalCountingMode.Value.Multiple_4" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.TriggerSettings.EncoderTriggerSignalCountingMode.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_encoder_trigger_signal_counting_mode_1a2ded75c29780d9c97453b0960c38d332"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“EncoderTriggerSignalCountingMode”</span><a class="headerlink" href="#var-MMind.Eye.TriggerSettings.EncoderTriggerSignalCountingMode.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.TriggerSettings.EncoderTriggerSignalCountingMode.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_encoder_trigger_signal_counting_mode_1a5126baf2a810ac1628a1a09fc1a53bc0"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Set</span> <span class="pre">the</span> <span class="pre">number</span> <span class="pre">of</span> <span class="pre">signals</span> <span class="pre">to</span> <span class="pre">be</span> <span class="pre">counted</span> <span class="pre">in</span> <span class="pre">an</span> <span class="pre">encoder</span> <span class="pre">cycle.</span> <span class="pre">Counted</span> <span class="pre">signals</span> <span class="pre">are</span> <span class="pre">used</span> <span class="pre">to</span> <span class="pre">trigger</span> <span class="pre">scanning.\nNote:</span> <span class="pre">This</span> <span class="pre">parameter</span> <span class="pre">affects</span> <span class="pre">the</span> <span class="pre">adjustment</span> <span class="pre">of</span> <span class="pre">&quot;EncoderTriggerInterval&quot;.\n\nMultiple_1:</span> <span class="pre">counts</span> <span class="pre">1</span> <span class="pre">signal</span> <span class="pre">in</span> <span class="pre">an</span> <span class="pre">encoder</span> <span class="pre">cycle.\nMULTIPLE_2:</span> <span class="pre">counts</span> <span class="pre">2</span> <span class="pre">signals</span> <span class="pre">in</span> <span class="pre">an</span> <span class="pre">encoder</span> <span class="pre">cycle.\nMULTIPLE_4:</span> <span class="pre">counts</span> <span class="pre">3</span> <span class="pre">signals</span> <span class="pre">in</span> <span class="pre">an</span> <span class="pre">encoder</span> <span class="pre">cycle.”</span><a class="headerlink" href="#var-MMind.Eye.TriggerSettings.EncoderTriggerSignalCountingMode.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.TriggerSettings.EncoderTriggerSignalCountingMode.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_encoder_trigger_signal_counting_mode_1aa350c3a4cb880fa0a58c3106bbfb54ba"></span><a class="reference internal" href="../../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Enum</span><a class="headerlink" href="#var-MMind.Eye.TriggerSettings.EncoderTriggerSignalCountingMode.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.TriggerSettings.LineScanTriggerSource">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_line_scan_trigger_source"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">LineScanTriggerSource</span></span><a class="headerlink" href="#class-MMind.Eye.TriggerSettings.LineScanTriggerSource" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cs enum">
+<dt class="sig sig-object cs" id="enum-MMind.Eye.TriggerSettings.LineScanTriggerSource.Value">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_line_scan_trigger_source_1a245c123df41007a5319f38e495b6360a"></span><em class="property"><span class="pre">enum</span> </em><span class="sig-name descname"><span class="pre">Value</span></span><a class="headerlink" href="#enum-MMind.Eye.TriggerSettings.LineScanTriggerSource.Value" title="Link to this definition"></a></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.TriggerSettings.LineScanTriggerSource.Value.FixedRate">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_line_scan_trigger_source_1a245c123df41007a5319f38e495b6360aaa4cdaf233abb8cface873d120f8917b1"></span><span class="sig-name descname"><span class="pre">FixedRate</span></span><a class="headerlink" href="#enumerator-MMind.Eye.TriggerSettings.LineScanTriggerSource.Value.FixedRate" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.TriggerSettings.LineScanTriggerSource.Value.Encoder">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_line_scan_trigger_source_1a245c123df41007a5319f38e495b6360aa87d487f6f605eb96e61be67988e41e6d"></span><span class="sig-name descname"><span class="pre">Encoder</span></span><a class="headerlink" href="#enumerator-MMind.Eye.TriggerSettings.LineScanTriggerSource.Value.Encoder" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.TriggerSettings.LineScanTriggerSource.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_line_scan_trigger_source_1acdea6455982be92869f45e74299da835"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“LineScanTriggerSource”</span><a class="headerlink" href="#var-MMind.Eye.TriggerSettings.LineScanTriggerSource.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.TriggerSettings.LineScanTriggerSource.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_line_scan_trigger_source_1a7202b636ebcb4ffc2e09eeeb81980b01"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Select</span> <span class="pre">the</span> <span class="pre">source</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">signals</span> <span class="pre">that</span> <span class="pre">trigger</span> <span class="pre">the</span> <span class="pre">scan</span> <span class="pre">of</span> <span class="pre">a</span> <span class="pre">single</span> <span class="pre">line.\nIf</span> <span class="pre">you</span> <span class="pre">use</span> <span class="pre">encoder</span> <span class="pre">to</span> <span class="pre">trigger</span> <span class="pre">scanning,</span> <span class="pre">select</span> <span class="pre">&quot;Encoder&quot;.\nIf</span> <span class="pre">you</span> <span class="pre">need</span> <span class="pre">to</span> <span class="pre">trigger</span> <span class="pre">scanning</span> <span class="pre">at</span> <span class="pre">a</span> <span class="pre">fixed</span> <span class="pre">rate,</span> <span class="pre">select</span> <span class="pre">&quot;FixedRate&quot;</span> <span class="pre">and</span> <span class="pre">adjust</span> <span class="pre">&quot;SoftwareTriggerRate&quot;.”</span><a class="headerlink" href="#var-MMind.Eye.TriggerSettings.LineScanTriggerSource.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.TriggerSettings.LineScanTriggerSource.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_line_scan_trigger_source_1a8c7783dd11e7bf4864a1e35d75d78bbd"></span><a class="reference internal" href="../../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Enum</span><a class="headerlink" href="#var-MMind.Eye.TriggerSettings.LineScanTriggerSource.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.TriggerSettings.MaxScanRate">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_max_scan_rate"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">MaxScanRate</span></span><a class="headerlink" href="#class-MMind.Eye.TriggerSettings.MaxScanRate" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.TriggerSettings.MaxScanRate.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_max_scan_rate_1ab8ef1c1b8450f6f7f223e35480d42e66"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“MaxScanRate”</span><a class="headerlink" href="#var-MMind.Eye.TriggerSettings.MaxScanRate.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.TriggerSettings.MaxScanRate.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_max_scan_rate_1a025b3ff1784f259c243285a8b054e5d0"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“The</span> <span class="pre">maximum</span> <span class="pre">scan</span> <span class="pre">rate</span> <span class="pre">that</span> <span class="pre">the</span> <span class="pre">laser</span> <span class="pre">profiler</span> <span class="pre">can</span> <span class="pre">reach.</span> <span class="pre">The</span> <span class="pre">maximum</span> <span class="pre">scan</span> <span class="pre">rate</span> <span class="pre">is</span> <span class="pre">affected</span> <span class="pre">by</span> <span class="pre">the</span> <span class="pre">following</span> <span class="pre">parameters:</span> <span class="pre">&quot;ExposureTime&quot;,</span> <span class="pre">&quot;ZDirectionRoi&quot;,</span> <span class="pre">and</span> <span class="pre">&quot;TriggerDelay&quot;”</span><a class="headerlink" href="#var-MMind.Eye.TriggerSettings.MaxScanRate.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.TriggerSettings.MaxScanRate.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_max_scan_rate_1a05673f55b6061ece5f2222ba9b6d9212"></span><a class="reference internal" href="../../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Float</span><a class="headerlink" href="#var-MMind.Eye.TriggerSettings.MaxScanRate.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.TriggerSettings.MaxScanRate.Unit">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_max_scan_rate_1a5a8b8271ed14121497dca1cc7b4eff9f"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Unit</span></span> <span class="pre">=</span> <span class="pre">“Hz”</span><a class="headerlink" href="#var-MMind.Eye.TriggerSettings.MaxScanRate.Unit" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.TriggerSettings.SoftwareTriggerRate">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_software_trigger_rate"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">SoftwareTriggerRate</span></span><a class="headerlink" href="#class-MMind.Eye.TriggerSettings.SoftwareTriggerRate" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.TriggerSettings.SoftwareTriggerRate.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_software_trigger_rate_1a5038ba917d466e675d6b5e69af5ff748"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“SoftwareTriggerRate”</span><a class="headerlink" href="#var-MMind.Eye.TriggerSettings.SoftwareTriggerRate.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.TriggerSettings.SoftwareTriggerRate.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_software_trigger_rate_1a2a74cb16214efd385e4c78e3f04ba261"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“When</span> <span class="pre">&quot;LineScanTriggerSource&quot;</span> <span class="pre">is</span> <span class="pre">set</span> <span class="pre">to</span> <span class="pre">&quot;FixedRate&quot;,</span> <span class="pre">set</span> <span class="pre">the</span> <span class="pre">fixed</span> <span class="pre">rate</span> <span class="pre">at</span> <span class="pre">which</span> <span class="pre">the</span> <span class="pre">laser</span> <span class="pre">profiler</span> <span class="pre">is</span> <span class="pre">triggered</span> <span class="pre">to</span> <span class="pre">scan.\n\nThe</span> <span class="pre">maximum</span> <span class="pre">value</span> <span class="pre">of</span> <span class="pre">this</span> <span class="pre">parameter</span> <span class="pre">is</span> <span class="pre">the</span> <span class="pre">current</span> <span class="pre">&quot;MaxScanRate&quot;.</span> <span class="pre">&quot;SoftwareTriggerRate&quot;</span> <span class="pre">is</span> <span class="pre">unavailable</span> <span class="pre">when</span> <span class="pre">&quot;LineScanTriggerSource&quot;</span> <span class="pre">is</span> <span class="pre">set</span> <span class="pre">to</span> <span class="pre">&quot;Encoder&quot;.”</span><a class="headerlink" href="#var-MMind.Eye.TriggerSettings.SoftwareTriggerRate.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.TriggerSettings.SoftwareTriggerRate.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_software_trigger_rate_1a8ebce1de1f3a1f9232b1d41650494a7b"></span><a class="reference internal" href="../../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Float</span><a class="headerlink" href="#var-MMind.Eye.TriggerSettings.SoftwareTriggerRate.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.TriggerSettings.SoftwareTriggerRate.Unit">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_software_trigger_rate_1ab6334d7be50bf2b12037fc6885bfaad6"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Unit</span></span> <span class="pre">=</span> <span class="pre">“Hz”</span><a class="headerlink" href="#var-MMind.Eye.TriggerSettings.SoftwareTriggerRate.Unit" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.TriggerSettings.TravelSpeed">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_travel_speed"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">TravelSpeed</span></span><a class="headerlink" href="#class-MMind.Eye.TriggerSettings.TravelSpeed" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.TriggerSettings.TravelSpeed.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_travel_speed_1af921c9caa9398aa4ce406e95fa9fcb37"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“TravelSpeed”</span><a class="headerlink" href="#var-MMind.Eye.TriggerSettings.TravelSpeed.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.TriggerSettings.TravelSpeed.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_travel_speed_1a739b0b89a70b9ae55288646cc626e37f"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Enter</span> <span class="pre">the</span> <span class="pre">travel</span> <span class="pre">speed</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">target</span> <span class="pre">object</span> <span class="pre">relative</span> <span class="pre">to</span> <span class="pre">the</span> <span class="pre">profiler</span> <span class="pre">to</span> <span class="pre">calculate</span> <span class="pre">the</span> <span class="pre">Y-axis</span> <span class="pre">resolution.”</span><a class="headerlink" href="#var-MMind.Eye.TriggerSettings.TravelSpeed.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.TriggerSettings.TravelSpeed.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_travel_speed_1a089f316010d74e1c222500e16da762ee"></span><a class="reference internal" href="../../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Float</span><a class="headerlink" href="#var-MMind.Eye.TriggerSettings.TravelSpeed.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.TriggerSettings.TravelSpeed.Unit">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_travel_speed_1ae3c610d10059bc2bc6bbf412c3ef0100"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Unit</span></span> <span class="pre">=</span> <span class="pre">“mm/s”</span><a class="headerlink" href="#var-MMind.Eye.TriggerSettings.TravelSpeed.Unit" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.TriggerSettings.TriggerDelay">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_trigger_delay"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">TriggerDelay</span></span><a class="headerlink" href="#class-MMind.Eye.TriggerSettings.TriggerDelay" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.TriggerSettings.TriggerDelay.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_trigger_delay_1a59443b187efe1331c7b59637837ce2c2"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“TriggerDelay”</span><a class="headerlink" href="#var-MMind.Eye.TriggerSettings.TriggerDelay.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.TriggerSettings.TriggerDelay.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_trigger_delay_1a8289e63cd1a3b42fd76ff6065892d7d0"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“This</span> <span class="pre">parameter</span> <span class="pre">is</span> <span class="pre">only</span> <span class="pre">effective</span> <span class="pre">for</span> <span class="pre">firmware</span> <span class="pre">2.4.0</span> <span class="pre">and</span> <span class="pre">above.\nSet</span> <span class="pre">the</span> <span class="pre">delay</span> <span class="pre">time</span> <span class="pre">between</span> <span class="pre">receiving</span> <span class="pre">a</span> <span class="pre">line</span> <span class="pre">scan</span> <span class="pre">trigger</span> <span class="pre">signal</span> <span class="pre">and</span> <span class="pre">emitting</span> <span class="pre">laser</span> <span class="pre">light.\n\nNote:\n*</span> <span class="pre">Only</span> <span class="pre">adjust</span> <span class="pre">this</span> <span class="pre">parameter</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">following</span> <span class="pre">situation:</span> <span class="pre">Multiple</span> <span class="pre">laser</span> <span class="pre">profilers</span> <span class="pre">are</span> <span class="pre">used</span> <span class="pre">to</span> <span class="pre">scan</span> <span class="pre">the</span> <span class="pre">same</span> <span class="pre">target</span> <span class="pre">object,</span> <span class="pre">and</span> <span class="pre">their</span> <span class="pre">FOVs</span> <span class="pre">overlap.</span> <span class="pre">The</span> <span class="pre">laser</span> <span class="pre">profilers</span> <span class="pre">will</span> <span class="pre">interfere</span> <span class="pre">with</span> <span class="pre">each</span> <span class="pre">other</span> <span class="pre">if</span> <span class="pre">they</span> <span class="pre">emit</span> <span class="pre">laser</span> <span class="pre">light</span> <span class="pre">at</span> <span class="pre">the</span> <span class="pre">same</span> <span class="pre">time.\n*</span> <span class="pre">Increasing</span> <span class="pre">this</span> <span class="pre">parameter</span> <span class="pre">will</span> <span class="pre">reduce</span> <span class="pre">the</span> <span class="pre">max</span> <span class="pre">scan</span> <span class="pre">rate.\n*</span> <span class="pre">The</span> <span class="pre">laser</span> <span class="pre">profiler</span> <span class="pre">starts</span> <span class="pre">exposure</span> <span class="pre">10</span> <span class="pre">μs</span> <span class="pre">after</span> <span class="pre">emitting</span> <span class="pre">laser</span> <span class="pre">light</span> <span class="pre">to</span> <span class="pre">ensure</span> <span class="pre">stable</span> <span class="pre">brightness</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">laser</span> <span class="pre">lines</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">raw</span> <span class="pre">image.”</span><a class="headerlink" href="#var-MMind.Eye.TriggerSettings.TriggerDelay.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.TriggerSettings.TriggerDelay.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_trigger_delay_1a312fb07080e41b900c11ba3973919420"></span><a class="reference internal" href="../../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Int</span><a class="headerlink" href="#var-MMind.Eye.TriggerSettings.TriggerDelay.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.TriggerSettings.TriggerDelay.Unit">
+<span class="target" id="class_m_mind_1_1_eye_1_1_trigger_settings_1_1_trigger_delay_1af9e73d6cea945558bd4a30a8ccb57c56"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Unit</span></span> <span class="pre">=</span> <span class="pre">“us”</span><a class="headerlink" href="#var-MMind.Eye.TriggerSettings.TriggerDelay.Unit" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Scan Parameters" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="scan_settings.html" class="btn btn-neutral float-right" title="Scan Parameters" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

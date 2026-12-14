@@ -1,0 +1,646 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Camera &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Camera Event" href="camera_event.html" />
+    <link rel="prev" title="Industrial 3D Camera" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../cpp/index.html">C++ Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../csharp/index.html">C# Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Python Documentation</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Industrial 3D Camera</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Camera</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#init__"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#connect"><code class="docutils literal notranslate"><span class="pre">connect()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#disconnect"><code class="docutils literal notranslate"><span class="pre">disconnect()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#set_heartbeat_interval"><code class="docutils literal notranslate"><span class="pre">set_heartbeat_interval()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#get_camera_info"><code class="docutils literal notranslate"><span class="pre">get_camera_info()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#get_camera_status"><code class="docutils literal notranslate"><span class="pre">get_camera_status()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#get_camera_resolutions"><code class="docutils literal notranslate"><span class="pre">get_camera_resolutions()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#current_user_set"><code class="docutils literal notranslate"><span class="pre">current_user_set()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#user_set_manager"><code class="docutils literal notranslate"><span class="pre">user_set_manager()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#capture_3d"><code class="docutils literal notranslate"><span class="pre">capture_3d()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#capture_3d_with_normal"><code class="docutils literal notranslate"><span class="pre">capture_3d_with_normal()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#capture_2d"><code class="docutils literal notranslate"><span class="pre">capture_2d()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#capture_2d_and_3d"><code class="docutils literal notranslate"><span class="pre">capture_2d_and_3d()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#capture_2d_and_3d_with_normal"><code class="docutils literal notranslate"><span class="pre">capture_2d_and_3d_with_normal()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#capture_stereo_2d"><code class="docutils literal notranslate"><span class="pre">capture_stereo_2d()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#set_point_cloud_unit"><code class="docutils literal notranslate"><span class="pre">set_point_cloud_unit()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#save_virtual_device_file"><code class="docutils literal notranslate"><span class="pre">save_virtual_device_file()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#get_camera_intrinsics"><code class="docutils literal notranslate"><span class="pre">get_camera_intrinsics()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#get_point_cloud_unit"><code class="docutils literal notranslate"><span class="pre">get_point_cloud_unit()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#thisown"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#discover_cameras"><code class="docutils literal notranslate"><span class="pre">discover_cameras()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="camera_event.html">Camera Event</a></li>
+<li class="toctree-l3"><a class="reference internal" href="camera_properties.html">Camera Properties</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_2d.html">Frame2D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_3d.html">Frame3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_2d_and_3d.html">Frame2DAnd3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hand_eye_calibration.html">Hand-Eye Calibration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="point_cloud_transformation.html">PointCloudTransformation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parameters/index.html">Industrial 3D Camera Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../profiler/index.html">3D Laser Profiler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/README.html">Mech-Eye API Python Samples</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Python Documentation</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Industrial 3D Camera</a></li>
+      <li class="breadcrumb-item active">Camera</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="camera">
+<h1>Camera<a class="headerlink" href="#camera" title="Link to this heading"></a></h1>
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera"></span><span class="sig-name descname"><span class="pre">mecheye.area_scan_3d_camera.Camera</span> <span class="pre">:</span> <span class="pre">public</span> <span class="pre">object</span></span></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Operates</span> <span class="n">the</span> <span class="n">camera</span><span class="o">.</span>
+<span class="n">Use</span> <span class="s1">&#39;Camera.connect&#39;</span> <span class="n">to</span> <span class="n">connect</span> <span class="n">an</span> <span class="n">available</span> <span class="n">camera</span><span class="p">,</span> <span class="ow">and</span> <span class="n">then</span> <span class="n">call</span> <span class="n">the</span> <span class="n">corresponding</span> <span class="n">methods</span>
+<span class="n">to</span> <span class="n">perform</span> <span class="n">data</span> <span class="n">acquisition</span><span class="p">,</span> <span class="n">configure</span> <span class="n">parameters</span><span class="p">,</span> <span class="ow">and</span> <span class="n">so</span> <span class="n">on</span><span class="o">.</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="init__">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_1a0770a029e6c16e5fa3400f7f0132ff7c"></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#init__" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="o">*</span><span class="n">Overload</span> <span class="mi">1</span><span class="p">:</span><span class="o">*</span>
+
+    <span class="n">Constructor</span><span class="o">.</span>
+
+    <span class="o">|</span>
+
+    <span class="o">*</span><span class="n">Overload</span> <span class="mi">2</span><span class="p">:</span><span class="o">*</span>
+
+    <span class="n">Copy</span> <span class="n">constructor</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="connect">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_1a1c764555e00b3ba7514cdfe6a92021c3"></span><span class="sig-name descname"><span class="pre">connect</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#connect" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    *Overload 1:*
+
+    Connects to a camera using &#39;CameraInfo&#39;.
+    :param [in]: info The information of the camera to be connected. You can use
+        Camera.discoverCameras to discover all available cameras.
+    :param [in]: timeoutMs The timeout period (in ms) for connecting to a camera. If the camera
+        connection does not succeed after the timeout period has passed, this method returns
+        ErrorStatus.MMIND_STATUS_TIMEOUT_ERROR.
+    :rtype: :py:class:`ErrorStatus`
+    :return: 
+         &#39;ErrorStatus.MMIND_STATUS_SUCCESS&#39; Success.
+
+         &#39;ErrorStatus.MMIND_STATUS_INVALID_INPUT_ERROR&#39; IP address format error.
+
+         &#39;ErrorStatus.MMIND_STATUS_INVALID_DEVICE&#39; IP address not corresponding to an available
+         device.
+
+         &#39;ErrorStatus.MMIND_STATUS_NO_SUPPORT_ERROR&#39; Unsupported camera model or firmware
+         version.
+
+         &#39;ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR&#39; Timeout error.
+
+
+    |
+
+    *Overload 2:*
+
+    Connects to a camera using the IP address.
+    :param [in]: ipAddress The IP address of the camera to be connected. The format of a valid IP
+        address: 100.100.1.1.
+    :param [in]: timeoutMs The timeout period (in ms) for connecting to a camera. If the camera
+        connection does not succeed after the timeout period has passed, this method returns
+        ErrorStatus.MMIND_STATUS_TIMEOUT_ERROR.
+    :rtype: :py:class:`ErrorStatus`
+    :return: 
+         &#39;ErrorStatus.MMIND_STATUS_SUCCESS&#39; Success.
+
+         &#39;ErrorStatus.MMIND_STATUS_INVALID_INPUT_ERROR&#39; IP address format error.
+
+         &#39;ErrorStatus.MMIND_STATUS_INVALID_DEVICE&#39; IP address not corresponding to an available
+         device.
+
+         &#39;ErrorStatus.MMIND_STATUS_NO_SUPPORT_ERROR&#39; Unsupported camera model or firmware
+         version.
+
+         &#39;ErrorStatus.MMIND_STATUS_TIMEOUT_ERROR&#39; Timeout error.
+
+
+    |
+
+    *Overload 3:*
+
+    Connects to a camera using the IP address.
+    :param [in]: ipAddress The IP address of the camera to be connected. The format of a valid IP
+        address: 100.100.1.1.
+    :param [in]: timeoutMs The timeout period (in ms) for connecting to a camera. If the camera
+        connection does not succeed after the timeout period has passed, this method returns
+        ErrorStatus.MMIND_STATUS_TIMEOUT_ERROR.
+    :rtype: :py:class:`ErrorStatus`
+    :return: 
+         &#39;ErrorStatus.MMIND_STATUS_SUCCESS&#39; Success.
+
+         &#39;ErrorStatus.MMIND_STATUS_INVALID_INPUT_ERROR&#39; IP address format error.
+
+         &#39;ErrorStatus.MMIND_STATUS_INVALID_DEVICE&#39; IP address not corresponding to an available
+         device.
+
+         &#39;ErrorStatus.MMIND_STATUS_NO_SUPPORT_ERROR&#39; Unsupported camera model or firmware
+         version.
+
+         &#39;ErrorStatus.MMIND_STATUS_TIMEOUT_ERROR&#39; Timeout error.
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="disconnect">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_1a5d445ece06fc0f8d29badedb8a16322c"></span><span class="sig-name descname"><span class="pre">disconnect</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#disconnect" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Disconnects</span> <span class="kn">from</span><span class="w"> </span><span class="nn">the</span> <span class="n">camera</span> <span class="ow">and</span> <span class="n">releases</span> <span class="n">the</span> <span class="n">associated</span> <span class="n">resources</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="set_heartbeat_interval">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_1ac579fcf5972d9180c3bcc38d0976744c"></span><span class="sig-name descname"><span class="pre">set_heartbeat_interval</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeIntervalMs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#set_heartbeat_interval" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    Sets the time interval at which the client sends periodic heartbeat messages to the
+    camera side. The default time interval is 10s.
+    :param [in]: timeIntervalMs The time interval for periodic sending heartbeat messages in
+        milliseconds. The valid setting range is from 1s to 3600s.
+    :rtype: :py:class:`ErrorStatus`
+    :return: 
+         &#39;ErrorStatus.MMIND_STATUS_SUCCESS&#39; Success.
+
+         &#39;ErrorStatus.MMIND_STATUS_INVALID_DEVICE&#39; Invalid camera handle.
+
+         &#39;ErrorStatus.MMIND_STATUS_DEVICE_OFFLINE&#39; Camera disconnected.
+
+         &#39;ErrorStatus.MMIND_STATUS_OUT_OF_RANGE_ERROR&#39; Invalid parameter input.
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="get_camera_info">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_1ad69b858db5255f093ebab826ffda9726"></span><span class="sig-name descname"><span class="pre">get_camera_info</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">info</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#get_camera_info" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    Gets the basic information of the camera, such as the model, serial number,
+    firmware version, and IP configuration.
+    :param [out]: See &#39;CameraInfo&#39; for details.
+    :rtype: :py:class:`ErrorStatus`
+    :return: 
+         &#39;ErrorStatus.MMIND_STATUS_SUCCESS&#39; Success.
+
+         &#39;ErrorStatus.MMIND_STATUS_INVALID_DEVICE&#39; Invalid camera handle.
+
+         &#39;ErrorStatus.MMIND_STATUS_DEVICE_OFFLINE&#39; Camera disconnected.
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="get_camera_status">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_1a9c6829236001900de03650d9c182c1c6"></span><span class="sig-name descname"><span class="pre">get_camera_status</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">status</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#get_camera_status" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    Gets various statuses of the camera.
+    :param [out]: See &#39;CameraStatus&#39; for details.
+    :rtype: :py:class:`ErrorStatus`
+    :return: 
+         &#39;ErrorStatus.MMIND_STATUS_SUCCESS&#39; Success.
+
+         &#39;ErrorStatus.MMIND_STATUS_INVALID_DEVICE&#39; Invalid camera handle.
+
+         &#39;ErrorStatus.MMIND_STATUS_DEVICE_OFFLINE&#39; Camera disconnected.
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="get_camera_resolutions">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_1aa09a558b1fbf1c4aa03e01177fdd9e6b"></span><span class="sig-name descname"><span class="pre">get_camera_resolutions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">resolutions</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#get_camera_resolutions" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    Gets the image resolutions of the camera. Two image resolutions are provided,
+    2D image (texture) and depth map, which correspond to the 2D and 3D capture results
+    Frame2D and &#39;Frame3D&#39;.
+    :param [out]: See &#39;CameraResolutions&#39; for details.
+    :rtype: :py:class:`ErrorStatus`
+    :return: 
+         &#39;ErrorStatus.MMIND_STATUS_SUCCESS&#39; Success.
+
+         &#39;ErrorStatus.MMIND_STATUS_INVALID_DEVICE&#39; Invalid camera handle.
+
+         &#39;ErrorStatus.MMIND_STATUS_DEVICE_OFFLINE&#39; Camera disconnected.
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="current_user_set">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_1ac8398f3505cf9765a532e9b20f8387d6"></span><span class="sig-name descname"><span class="pre">current_user_set</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#current_user_set" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    Gets the &#39;UserSet&#39; currently in use.Through &#39;UserSet&#39;, you can access all
+    available parameters of the camera related to 2D and 3D data acquisition. You can also use
+    &#39;UserSet&#39; to directly set and get the parameter values instead of using &#39;Parameter&#39;
+    interface.
+    :rtype: :py:class:`UserSet`
+    :return: See &#39;UserSet&#39; for details.
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="user_set_manager">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_1a1bf70bf62575d954f410a54bcdc95fe1"></span><span class="sig-name descname"><span class="pre">user_set_manager</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#user_set_manager" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    Gets the &#39;UserSetManager&#39; of the camera. &#39;UserSetManager&#39; provides various
+    operations for managing all user sets saved in the camera, including adding and deleting user
+    sets and selecting the user set to be used. It also provides the methods for saving all user
+    sets to a JSON file and load all user sets from a JSON file.
+    :rtype: :py:class:`UserSetManager`
+    :return: See &#39;UserSetManager&#39; for details.
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="capture_3d">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_1ac895d8bb7119cb7ea832a946415f0af4"></span><span class="sig-name descname"><span class="pre">capture_3d</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frame3D</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeoutMs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5000</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#capture_3d" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    Projects structured light and captures a single 3D frame. 3D
+    information is computed on the camera. The result is retrieved after the
+    computation is completed.
+    :param [out]: frame3D The capture result. See &#39;Frame3D&#39; for details.
+    :param [in]: timeoutMs The timeout period (in ms) for the capturing process. If no data is
+        received within the timeout period, this method returns
+        &#39;ErrorStatus.MMIND_STATUS_TIMEOUT_ERROR&#39;.
+    :rtype: :py:class:`ErrorStatus`
+    :return: 
+         &#39;ErrorStatus.MMIND_STATUS_SUCCESS&#39; Success.
+
+         &#39;ErrorStatus.MMIND_STATUS_INVALID_DEVICE&#39; Invalid camera handle.
+
+         &#39;ErrorStatus.MMIND_STATUS_DEVICE_OFFLINE&#39; Camera disconnected.
+
+         &#39;ErrorStatus.MMIND_STATUS_NO_DATA_ERROR&#39; No frame data obtained. Some error may have
+         occurred on the device.
+
+         &#39;ErrorStatus.MMIND_STATUS_NO_SUPPORT_ERROR&#39; Unsupported camera model.
+
+         &#39;ErrorStatus.MMIND_STATUS_TIMEOUT_ERROR&#39; Timeout error.
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="capture_3d_with_normal">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_1a2c7de315b0397f3dd11ed60928be49d8"></span><span class="sig-name descname"><span class="pre">capture_3d_with_normal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frame3D</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeoutMs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10000</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#capture_3d_with_normal" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    Projects structured light and captures a single 3D frame. 3D
+    information and normal vector are computed on the camera. The result is
+    retrieved after the computation is completed.
+    :param [out]: frame3D The capture result. See &#39;Frame3D&#39; for details.
+    :param [in]: timeoutMs The timeout period (in ms) for the capturing process. If no data is
+        received within the timeout period, this method returns
+        &#39;ErrorStatus.MMIND_STATUS_TIMEOUT_ERROR&#39;.
+    :rtype: :py:class:`ErrorStatus`
+    :return: 
+         &#39;ErrorStatus.MMIND_STATUS_SUCCESS&#39; Success.
+
+         &#39;ErrorStatus.MMIND_STATUS_INVALID_DEVICE&#39; Invalid camera handle.
+
+         &#39;ErrorStatus.MMIND_STATUS_DEVICE_OFFLINE&#39; Camera disconnected.
+
+         &#39;ErrorStatus.MMIND_STATUS_NO_DATA_ERROR&#39; No frame data obtained. Some error may have
+         occurred on the device.
+
+         &#39;ErrorStatus.MMIND_STATUS_NO_SUPPORT_ERROR&#39; Unsupported camera model.
+
+         &#39;ErrorStatus.MMIND_STATUS_TIMEOUT_ERROR&#39; Timeout error.
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="capture_2d">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_1ae3ebdfc47d4ce7c5b00d32f3a702628b"></span><span class="sig-name descname"><span class="pre">capture_2d</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frame2D</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeoutMs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5000</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#capture_2d" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    Captures a single 2D frame using the 2D camera in the 3D camera. The result is
+    retrieved after the capture is completed.
+    :param [out]: frame2D The capture result. See &#39;Frame2D&#39; for details.
+    :param [in]: timeoutMs The timeout period (in ms) for the capturing process. If no data is
+        received within the timeout period, this method returns
+        &#39;ErrorStatus.MMIND_STATUS_TIMEOUT_ERROR&#39;.
+    :rtype: :py:class:`ErrorStatus`
+    :return: 
+         &#39;ErrorStatus.MMIND_STATUS_SUCCESS&#39; Success.
+
+         &#39;ErrorStatus.MMIND_STATUS_INVALID_DEVICE&#39; Invalid camera handle.
+
+         &#39;ErrorStatus.MMIND_STATUS_DEVICE_OFFLINE&#39; Camera disconnected.
+
+         &#39;ErrorStatus.MMIND_STATUS_NO_DATA_ERROR&#39; No frame data obtained. Some error may have
+         occurred on the device.
+
+         &#39;ErrorStatus.MMIND_STATUS_NO_SUPPORT_ERROR&#39; Unsupported camera model.
+
+         &#39;ErrorStatus.MMIND_STATUS_TIMEOUT_ERROR&#39; Timeout error.
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="capture_2d_and_3d">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_1a0284acf1576464f3dc432e8a49ab2196"></span><span class="sig-name descname"><span class="pre">capture_2d_and_3d</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frame2DAnd3D</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeoutMs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10000</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#capture_2d_and_3d" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    Simultaneously captures a single 2D frame and 3D frame. 3D
+    information is computed on the camera. Both 2D and 3D capture results are
+    retrieved after the capturing and computation processes are completed. Using this method, you
+    can easily generate the textured point cloud from both 2D and 3D data.
+    :param [out]: frame2DAnd3D The capture result containing &#39;Frame2D&#39; and &#39;Frame3D&#39;. See
+        &#39;Frame2DAnd3D&#39; for details.
+    :param [in]: timeoutMs The timeout period (in ms) for the capturing process. If no data is
+        received within the timeout period, this method returns
+        &#39;ErrorStatus.MMIND_STATUS_TIMEOUT_ERROR&#39;.
+    :rtype: :py:class:`ErrorStatus`
+    :return: 
+         &#39;ErrorStatus.MMIND_STATUS_SUCCESS&#39; Success.
+
+         &#39;ErrorStatus.MMIND_STATUS_INVALID_DEVICE&#39; Invalid camera handle.
+
+         &#39;ErrorStatus.MMIND_STATUS_DEVICE_OFFLINE&#39; Camera disconnected.
+
+         &#39;ErrorStatus.MMIND_STATUS_NO_DATA_ERROR&#39; No frame data obtained. Some error may have
+         occurred on the device.
+
+         &#39;ErrorStatus.MMIND_STATUS_NO_SUPPORT_ERROR&#39; Unsupported camera model.
+
+         &#39;ErrorStatus.MMIND_STATUS_TIMEOUT_ERROR&#39; Timeout error.
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="capture_2d_and_3d_with_normal">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_1a2fb154c6dd7115e2b85c21b3a863b326"></span><span class="sig-name descname"><span class="pre">capture_2d_and_3d_with_normal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frame2DAnd3D</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeoutMs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">15000</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#capture_2d_and_3d_with_normal" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    Simultaneously captures a single 2D frame and 3D frame. 3D
+    information and normal vector are computed on the camera.
+    Both 2D and 3D capture results are retrieved after the capturing and computation processes
+    are completed. Using this method, you can easily generate the texture point cloud from both
+    2D and 3D data.
+    :param [out]: frame2DAnd3D The capture result containing &#39;Frame2D&#39; and &#39;Frame3D&#39;. See
+        &#39;Frame2DAnd3D&#39; for details.
+    :param [in]: timeoutMs The timeout period (in ms) for the capturing process. If no data is
+        received within the timeout period, this method returns
+        &#39;ErrorStatus.MMIND_STATUS_TIMEOUT_ERROR&#39;.
+    :rtype: :py:class:`ErrorStatus`
+    :return: 
+         &#39;ErrorStatus.MMIND_STATUS_SUCCESS&#39; Success.
+
+         &#39;ErrorStatus.MMIND_STATUS_INVALID_DEVICE&#39; Invalid camera handle.
+
+         &#39;ErrorStatus.MMIND_STATUS_DEVICE_OFFLINE&#39; Camera disconnected.
+
+         &#39;ErrorStatus.MMIND_STATUS_NO_DATA_ERROR&#39; No frame data obtained. Some error may have
+         occurred on the device.
+
+         &#39;ErrorStatus.MMIND_STATUS_NO_SUPPORT_ERROR&#39; Unsupported camera model.
+
+         &#39;ErrorStatus.MMIND_STATUS_TIMEOUT_ERROR&#39; Timeout error.
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="capture_stereo_2d">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_1ac646646cb6a35b0586fbe5c9219b4c0e"></span><span class="sig-name descname"><span class="pre">capture_stereo_2d</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">left</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">right</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">isRectified</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeoutMs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5000</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#capture_stereo_2d" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    Captures the 2D images from both 2D cameras in the 3D camera. This method is
+    only available for DEEP, DEEP-GL, LSR S, LSR S-GL, LSR L, LSR L-GL, PRO XS, and PRO XS-GL.
+    Since: V2.2.1
+    :param [out]: left The 2D image of the left 2D camera. See &#39;Frame2D&#39; for details.
+    :param [out]: right The 2D image of the right 2D camera. See &#39;Frame2D&#39; for details.
+    :param [in]: isRectified Whether to perform stereo rectification. After the rectification, The
+        left image and the depth map are aligned pixel-to-pixel. If true, the rectified 2D images are
+        returned. If false, the original images are returned.
+    :param [in]: timeoutMs The timeout period (in ms) for the capturing process. If no data is
+        received within the timeout period, this method returns
+        ErrorStatus.MMIND_STATUS_TIMEOUT_ERROR.
+    :rtype: :py:class:`ErrorStatus`
+    :return: 
+         &#39;ErrorStatus.MMIND_STATUS_SUCCESS&#39; Success.
+
+         &#39;ErrorStatus.MMIND_STATUS_INVALID_DEVICE&#39; Invalid camera handle.
+
+         &#39;ErrorStatus.MMIND_STATUS_DEVICE_OFFLINE&#39; Camera disconnected.
+
+         &#39;ErrorStatus.MMIND_STATUS_NO_DATA_ERROR&#39; No frame data obtained. Some error may have
+         occurred on the device.
+
+         &#39;ErrorStatus.MMIND_STATUS_NO_SUPPORT_ERROR&#39; Unsupported camera model or firmware
+         version.
+
+         &#39;ErrorStatus.MMIND_STATUS_TIMEOUT_ERROR&#39; Timeout error.
+
+    Notes: Different camera models have different parameters for adjusting the exposure of
+    these 2D images. For DEEP, DEEP-GL, LSR S, LSR S-GL, LSR L, and LSR L-GL,adjust
+    DepthSourceExposureMode and &#39;DepthSourceExposureTime&#39;. For the other models,
+    adjust &#39;ExposureMode&#39; and &#39;ExposureTime&#39;.
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="set_point_cloud_unit">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_1a388729c7bffb5ac970dae444f78f483c"></span><span class="sig-name descname"><span class="pre">set_point_cloud_unit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unit</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#set_point_cloud_unit" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    Sets the unit of the point cloud.
+    :param [in]: unit The new &#39;CoordinateUnit&#39; of the point cloud.
+    :rtype: :py:class:`ErrorStatus`
+    :return: 
+         &#39;ErrorStatus.MMIND_STATUS_SUCCESS&#39; Success.
+
+         &#39;ErrorStatus.MMIND_STATUS_INVALID_DEVICE&#39; Invalid camera handle.
+
+         &#39;ErrorStatus.MMIND_STATUS_DEVICE_OFFLINE&#39; Camera disconnected.
+
+         &#39;ErrorStatus.MMIND_STATUS_NO_DATA_ERROR&#39; No frame data obtained. Some error may have
+         occurred on the device.
+
+         &#39;ErrorStatus.MMIND_STATUS_NO_SUPPORT_ERROR&#39; Unsupported camera model.
+
+         &#39;ErrorStatus.MMIND_STATUS_TIMEOUT_ERROR&#39; Timeout error.
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="save_virtual_device_file">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_1a1d4822deab106d2f874388ff903e3574"></span><span class="sig-name descname"><span class="pre">save_virtual_device_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fileName</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#save_virtual_device_file" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    Saves the acquired data, &#39;Parameter&#39; s, and &#39;CameraInfo&#39; in an MRAW format file
+    that can be loaded as a virtual device in Mech-Eye Viewer.
+
+    :type fileName: string
+    :param fileName: The name of the MRAW file to be saved. You can add a path before the name to
+        specify the path for saving the file.
+    Notes: Depending on the parameter settings and amount of data to be saved, it may take up to a
+    few minutes to save the virtual device file. Please ensure that the file name is encoded in
+    UTF-8 format.
+    :rtype: :py:class:`ErrorStatus`
+    :return: 
+         &#39;ErrorStatus.MMIND_STATUS_SUCCESS&#39; Success.
+
+         &#39;ErrorStatus.MMIND_STATUS_INVALID_DEVICE&#39; Invalid camera handle.
+
+         &#39;ErrorStatus.MMIND_STATUS_DEVICE_OFFLINE&#39; Camera disconnected.
+
+         &#39;ErrorStatus.MMIND_STATUS_TIMEOUT_ERROR&#39; Timeout error.
+
+         &#39;ErrorStatus.MMIND_STATUS_RESPONSE_PARSE_ERROR&#39; Parse response error.
+
+         &#39;ErrorStatus.MMIND_STATUS_REPLY_WITH_ERROR&#39; There are errors in reply.
+
+         &#39;ErrorStatus.MMIND_STATUS_FILE_IO_ERROR&#39; Failed to create the virtual device file.
+
+         &#39;ErrorStatus.MMIND_STATUS_NO_DATA_ERROR&#39; No data available for saving.
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="get_camera_intrinsics">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_1a18097be6da865b55cf4fe0dcc2f2de15"></span><span class="sig-name descname"><span class="pre">get_camera_intrinsics</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wrappedIntrinsics</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#get_camera_intrinsics" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">get_camera_intrinsics</span><span class="p">(</span><span class="n">Camera</span> <span class="bp">self</span><span class="p">,</span> <span class="n">CameraIntrinsics</span> <span class="n">wrappedIntrinsics</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ErrorStatus</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="get_point_cloud_unit">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_1ae925beceef4c53d4caded4178a8154fc"></span><span class="sig-name descname"><span class="pre">get_point_cloud_unit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#get_point_cloud_unit" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">get_point_cloud_unit</span><span class="p">(</span><span class="n">Camera</span> <span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ErrorStatus</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="thisown">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_1ae48123305dfd9fd8eb393f5b282567ab"></span><span class="sig-name descname"><span class="pre">thisown</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(lambda</span> <span class="pre">x:</span> <span class="pre">x.this.own(),</span> <span class="pre">lambda</span> <span class="pre">x,</span> <span class="pre">v:</span> <span class="pre">x.this.own(v),</span> <span class="pre">doc=&quot;The</span> <span class="pre">membership</span> <span class="pre">flag&quot;)</span></em><a class="headerlink" href="#thisown" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="discover_cameras">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_1ab0584c8aed0916da668bbd7bf0f0c1ac"></span><span class="sig-name descname"><span class="pre">discover_cameras</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">timeoutMs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5000</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#discover_cameras" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="n">Discovers</span> <span class="nb">all</span> <span class="n">available</span> <span class="n">cameras</span> <span class="ow">and</span> <span class="n">returns</span> <span class="n">the</span> <span class="nb">list</span> <span class="n">of</span>
+    <span class="n">information</span> <span class="n">of</span> <span class="nb">all</span> <span class="n">available</span> <span class="n">cameras</span><span class="o">.</span> <span class="n">If</span> <span class="n">a</span> <span class="n">camera</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">successfully</span> <span class="n">discovered</span><span class="p">,</span> <span class="n">please</span>
+    <span class="n">check</span> <span class="n">the</span> <span class="n">network</span> <span class="n">connection</span> <span class="ow">and</span> <span class="n">indicator</span> <span class="n">lights</span> <span class="n">on</span> <span class="n">the</span> <span class="n">camera</span><span class="o">.</span>
+    <span class="p">:</span><span class="n">param</span> <span class="p">[</span><span class="ow">in</span><span class="p">]:</span> <span class="n">timeoutMs</span> <span class="n">The</span> <span class="n">timeout</span> <span class="n">period</span> <span class="p">(</span><span class="ow">in</span> <span class="n">ms</span><span class="p">)</span> <span class="k">for</span> <span class="n">discovering</span> <span class="n">cameras</span><span class="o">.</span> <span class="n">If</span> <span class="n">no</span> <span class="n">cameras</span> <span class="n">are</span>
+        <span class="n">discovered</span> <span class="n">after</span> <span class="n">the</span> <span class="n">timeout</span> <span class="n">period</span> <span class="n">has</span> <span class="n">passed</span><span class="p">,</span> <span class="n">this</span> <span class="n">method</span> <span class="n">returns</span> <span class="n">an</span> <span class="n">empty</span> <span class="nb">list</span><span class="o">.</span>
+    <span class="p">:</span><span class="n">rtype</span><span class="p">:</span> <span class="n">std</span><span class="p">::</span><span class="n">vector</span><span class="o">&lt;</span> <span class="n">mmind</span><span class="p">::</span><span class="n">eye</span><span class="p">::</span><span class="n">CameraInfo</span><span class="p">,</span><span class="n">std</span><span class="p">::</span><span class="n">allocator</span><span class="o">&lt;</span> <span class="n">mmind</span><span class="p">::</span><span class="n">eye</span><span class="p">::</span><span class="n">CameraInfo</span> <span class="o">&gt;</span> <span class="o">&gt;</span>
+    <span class="p">:</span><span class="k">return</span><span class="p">:</span> <span class="n">The</span> <span class="nb">list</span> <span class="n">of</span> <span class="n">information</span> <span class="n">of</span> <span class="nb">all</span> <span class="n">available</span> <span class="n">cameras</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Industrial 3D Camera" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="camera_event.html" class="btn btn-neutral float-right" title="Camera Event" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

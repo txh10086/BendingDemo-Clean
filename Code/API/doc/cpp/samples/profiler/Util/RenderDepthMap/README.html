@@ -1,0 +1,510 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RenderDepthMap Sample &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../../../../_static/favicon.ico"/>
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" />
+    <link rel="next" title="C# Documentation" href="../../../../../csharp/index.html" />
+    <link rel="prev" title="PrintProfilerStatus Sample" href="../PrintProfilerStatus/README.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../../../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../../../index.html">C++ Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../../area_scan_3d_camera/index.html">Industrial 3D Camera</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../profiler/index.html">3D Laser Profiler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../../README.html">Mech-Eye API C++ Samples</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../../../area_scan_3d_camera/README.html">C++ Samples for Mech-Eye Industrial 3D Camera</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../../README.html">C++ Samples for Mech-Eye 3D Laser Profiler</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../../Advanced/index.html">Advanced Samples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../Basic/index.html">Basic Samples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../Calibration/index.html">Calibration Samples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../Pcl/index.html">PCL Samples</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="../index.html">Util Samples</a><ul class="current">
+<li class="toctree-l5"><a class="reference internal" href="../HandleNanAndNegativeInDepth/README.html">HandleNanAndNegativeInDepth Sample</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../ManageUserSets/README.html">ManageUserSets Sample</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../PrintProfilerStatus/README.html">PrintProfilerStatus Sample</a></li>
+<li class="toctree-l5 current"><a class="current reference internal" href="#">RenderDepthMap Sample</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="../../README.html#sample-list">Sample List</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../README.html#build-the-samples">Build the Samples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../README.html#license">License</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../csharp/index.html">C# Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">C++ Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../../../README.html">Mech-Eye API C++ Samples</a></li>
+          <li class="breadcrumb-item"><a href="../../README.html">C++ Samples for Mech-Eye 3D Laser Profiler</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Util Samples</a></li>
+      <li class="breadcrumb-item active">RenderDepthMap Sample</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="renderdepthmap-sample">
+<h1>RenderDepthMap Sample<a class="headerlink" href="#renderdepthmap-sample" title="Link to this heading"></a></h1>
+<p>With this sample, you can obtain and save the depth map rendered with the jet color scheme.</p>
+<p>If you have any questions or have anything to share, feel free to post on the <a class="reference external" href="https://community.mech-mind.com/">Mech-Mind Online Community</a>. The community also contains a <a class="reference external" href="https://community.mech-mind.com/c/mech-eye-sdk-development/19">specific category for development with Mech-Eye SDK</a>.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>/*******************************************************************************
+ *BSD 3-Clause License
+ *
+ *Copyright (c) 2016-2025, Mech-Mind Robotics Technologies Co., Ltd.
+ *All rights reserved.
+ *
+ *Redistribution and use in source and binary forms, with or without
+ *modification, are permitted provided that the following conditions are met:
+ *
+ *1. Redistributions of source code must retain the above copyright notice, this
+ *   list of conditions and the following disclaimer.
+ *
+ *2. Redistributions in binary form must reproduce the above copyright notice,
+ *   this list of conditions and the following disclaimer in the documentation
+ *   and/or other materials provided with the distribution.
+ *
+ *3. Neither the name of the copyright holder nor the names of its
+ *   contributors may be used to endorse or promote products derived from
+ *   this software without specific prior written permission.
+ *
+ *THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS &quot;AS IS&quot;
+ *AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ *IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+ *DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+ *FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+ *DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+ *SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+ *CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+ *OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+ *OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ ******************************************************************************/
+
+/*
+With this sample, you can obtain and save the depth map rendered with the jet color scheme.
+*/
+
+#include &lt;opencv2/imgcodecs.hpp&gt;
+#include &lt;opencv2/imgproc.hpp&gt;
+#include &lt;iostream&gt;
+#include &lt;thread&gt;
+#include &lt;cstdio&gt;
+#include &lt;cmath&gt;
+#include &lt;chrono&gt;
+#include &lt;mutex&gt;
+#include &quot;profiler/Profiler.h&quot;
+#include &quot;profiler/api_util.h&quot;
+#include &quot;profiler/parameters/ProfileProcessingParameters.h&quot;
+#include &quot;profiler/parameters/ProfileExtractionParameters.h&quot;
+#include &quot;profiler/parameters/RawImageParameters.h&quot;
+#include &quot;profiler/parameters/ScanParameters.h&quot;
+
+namespace {
+std::mutex kMutex;
+
+// Define the callback function for retrieving the profile data
+void callbackFunc(const mmind::eye::ProfileBatch&amp; batch, void* pUser)
+{
+    std::unique_lock&lt;std::mutex&gt; lock(kMutex);
+    if (!batch.getErrorStatus().isOK()) {
+        std::cout &lt;&lt; &quot;Error occurred during data acquisition.&quot; &lt;&lt; std::endl;
+        showError(batch.getErrorStatus());
+    }
+    auto* outPutBatch = static_cast&lt;mmind::eye::ProfileBatch*&gt;(pUser);
+    outPutBatch-&gt;append(batch);
+}
+
+bool acquireProfileDataUsingCallback(mmind::eye::Profiler&amp; profiler,
+                                     mmind::eye::ProfileBatch&amp; profileBatch, bool isSoftwareTrigger)
+{
+    profileBatch.clear();
+
+    // Set a large value for CallbackRetrievalTimeout
+    showError(profiler.currentUserSet().setIntValue(
+        mmind::eye::scan_settings::CallbackRetrievalTimeout::name, 60000));
+
+    // Register the callback function
+    auto status = profiler.registerAcquisitionCallback(callbackFunc, &amp;profileBatch);
+    if (!status.isOK()) {
+        showError(status);
+        return false;
+    }
+
+    // Call startAcquisition() to enter the laser profiler into the acquisition ready status
+    std::cout &lt;&lt; &quot;Start data acquisition.&quot; &lt;&lt; std::endl;
+    status = profiler.startAcquisition();
+    if (!status.isOK()) {
+        showError(status);
+        return false;
+    }
+
+    // Call triggerSoftware() to start the data acquisition
+    if (isSoftwareTrigger) {
+        status = profiler.triggerSoftware();
+        if (!status.isOK()) {
+            showError(status);
+            return false;
+        }
+    }
+
+    while (true) {
+        std::unique_lock&lt;std::mutex&gt; lock(kMutex);
+        if (profileBatch.isEmpty()) {
+            lock.unlock();
+            std::this_thread::sleep_for(std::chrono::milliseconds(500));
+        } else
+            break;
+    }
+
+    std::cout &lt;&lt; &quot;Stop data acquisition.&quot; &lt;&lt; std::endl;
+    status = profiler.stopAcquisition();
+    if (!status.isOK())
+        showError(status);
+    return status.isOK();
+}
+
+void saveDepthMap(const mmind::eye::ProfileBatch&amp; batch, int lineCount, int width,
+                  const std::string&amp; path)
+{
+    if (batch.isEmpty()) {
+        std::cout
+            &lt;&lt; &quot;The depth map cannot be saved because the batch does not contain any profile data.&quot;
+            &lt;&lt; std::endl;
+        return;
+    }
+    cv::imwrite(path, cv::Mat(lineCount, width, CV_32FC1, batch.getDepthMap().data()));
+}
+
+inline bool isApprox0(double d) { return std::fabs(d) &lt;= DBL_EPSILON; }
+
+cv::Mat renderDepthData(const cv::Mat&amp; depth)
+{
+    if (depth.empty())
+        return cv::Mat();
+
+    cv::Mat mask = cv::Mat(depth == depth);
+    double minDepthValue, maxDepthValue;
+    cv::minMaxLoc(depth, &amp;minDepthValue, &amp;maxDepthValue, nullptr, nullptr, mask);
+
+    cv::Mat depth8U;
+    isApprox0(maxDepthValue - minDepthValue)
+        ? depth.convertTo(depth8U, CV_8UC1)
+        : depth.convertTo(depth8U, CV_8UC1, (255.0 / (minDepthValue - maxDepthValue)),
+                          (((maxDepthValue * 255.0) / (maxDepthValue - minDepthValue)) + 1));
+
+    if (depth8U.empty())
+        return cv::Mat();
+
+    cv::Mat coloredDepth;
+    cv::applyColorMap(depth8U, coloredDepth, cv::COLORMAP_JET);
+    coloredDepth.forEach&lt;cv::Vec3b&gt;([&amp;](auto&amp; val, const int* pos) {
+        if (!depth8U.ptr&lt;uchar&gt;(pos[0])[pos[1]]) {
+            val[0] = 0;
+            val[1] = 0;
+            val[2] = 0;
+        }
+    });
+    return coloredDepth;
+}
+
+void saveRenderedDepthMap(const mmind::eye::ProfileBatch&amp; batch, int lineCount, int width,
+                          const std::string&amp; path)
+{
+    if (batch.isEmpty()) {
+        std::cout
+            &lt;&lt; &quot;The depth map cannot be saved because the batch does not contain any profile data.&quot;
+            &lt;&lt; std::endl;
+        return;
+    }
+
+    cv::Mat depth = cv::Mat(lineCount, width, CV_32FC1, batch.getDepthMap().data());
+    cv::Mat renderedDepth = renderDepthData(depth);
+
+    cv::imwrite(path, renderedDepth);
+}
+
+void saveIntensityImage(const mmind::eye::ProfileBatch&amp; batch, int lineCount, int width,
+                        const std::string&amp; path)
+{
+    if (batch.isEmpty()) {
+        std::cout &lt;&lt; &quot;The intensity image cannot be saved because the batch does not contain any &quot;
+                     &quot;profile data.&quot;
+                  &lt;&lt; std::endl;
+        return;
+    }
+    cv::imwrite(path, cv::Mat(lineCount, width, CV_8UC1, batch.getIntensityImage().data()));
+}
+} // namespace
+
+int main()
+{
+    mmind::eye::Profiler profiler;
+    if (!findAndConnect(profiler))
+        return -1;
+
+    if (!confirmCapture()) {
+        profiler.disconnect();
+        return -1;
+    }
+
+    mmind::eye::UserSet userSet = profiler.currentUserSet();
+
+    int dataWidth = 0;
+    // Get the number of data points in each profile
+    showError(
+        userSet.getIntValue(mmind::eye::scan_settings::DataPointsPerProfile::name, dataWidth));
+    int captureLineCount = 0;
+    // Get the current value of the &quot;Scan Line Count&quot; parameter
+    userSet.getIntValue(mmind::eye::scan_settings::ScanLineCount::name, captureLineCount);
+
+    // Define a ProfileBatch object to store the profile data
+    mmind::eye::ProfileBatch profileBatch(dataWidth);
+
+    int dataAcquisitionTriggerSource{};
+    showError(userSet.getEnumValue(mmind::eye::trigger_settings::DataAcquisitionTriggerSource::name,
+                                   dataAcquisitionTriggerSource));
+    bool isSoftwareTrigger =
+        dataAcquisitionTriggerSource ==
+        static_cast&lt;int&gt;(
+            mmind::eye::trigger_settings::DataAcquisitionTriggerSource::Value::Software);
+
+    // Acquire the profile data using the callback function
+    if (!acquireProfileDataUsingCallback(profiler, profileBatch, isSoftwareTrigger))
+        return -1;
+
+    std::cout &lt;&lt; &quot;Save the depth map and intensity image.&quot; &lt;&lt; std::endl;
+    saveDepthMap(profileBatch, captureLineCount, dataWidth, &quot;DepthMap.tiff&quot;);
+    saveRenderedDepthMap(profileBatch, captureLineCount, dataWidth, &quot;RenderedDepthMap.tiff&quot;);
+    saveIntensityImage(profileBatch, captureLineCount, dataWidth, &quot;IntensityImage.png&quot;);
+
+    // Disconnect from the laser profiler
+    profiler.disconnect();
+    return 0;
+}
+</pre></div>
+</div>
+<section id="build-the-sample">
+<h2>Build the Sample<a class="headerlink" href="#build-the-sample" title="Link to this heading"></a></h2>
+<p>Prerequisites and instructions for building the sample on Windows and Ubuntu are provided.</p>
+<section id="windows">
+<h3>Windows<a class="headerlink" href="#windows" title="Link to this heading"></a></h3>
+<section id="prerequisites">
+<h4>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h4>
+<p>The following software are required to build this sample. Please download and install these software.</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://downloads.mech-mind.com/?tab=tab-sdk">Mech-Eye SDK (latest version)</a></p></li>
+<li><p><a class="reference external" href="https://visualstudio.microsoft.com/vs/community/">Visual Studio (version 2017 or above)</a></p></li>
+<li><p><a class="reference external" href="https://cmake.org/download/">CMake (version 3.2 or above)</a></p></li>
+<li><p><a class="reference external" href="https://opencv.org/releases/">OpenCV (version 3.4.5 or above)</a></p></li>
+</ul>
+</section>
+<section id="instructions">
+<h4>Instructions<a class="headerlink" href="#instructions" title="Link to this heading"></a></h4>
+<ol class="arabic simple">
+<li><p>Make sure that the sample is stored in a location with read and write permissions.</p></li>
+<li><p>Add the following directories to the <strong>Path</strong> environment variable:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">xxx/opencv/build/x64/vc14/bin</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">xxx/opencv/build/x64/vc14/lib</span></code></p></li>
+</ul>
+</li>
+<li><p>Run Cmake and set the source and build paths:</p></li>
+</ol>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Path</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Where is the source code</p></td>
+<td><p>xxx/RenderDepthMap</p></td>
+</tr>
+<tr class="row-odd"><td><p>Where to build the binaries</p></td>
+<td><p>xxx/RenderDepthMap/build</p></td>
+</tr>
+</tbody>
+</table>
+<ol class="arabic simple">
+<li><p>Click the <strong>Configure</strong> button. In the pop-up window, set the generator and platform according to the actual situation, and then click the <strong>Finish</strong> button.</p></li>
+<li><p>When the log displays <strong>Configuring done</strong>, click the <strong>Generate</strong> button. When the log displays <strong>Generating done</strong>, click the <strong>Open Project</strong> button.</p></li>
+<li><p>In Visual Studio toolbar, change the solution configuration from <strong>Debug</strong> to <strong>Release</strong>.</p></li>
+<li><p>In the <strong>Solution Explorer</strong> panel, right-click the sample, and select <strong>Set as Startup Project</strong>.</p></li>
+<li><p>Click the <strong>Local Windows Debugger</strong> button in the toolbar to run the sample.</p></li>
+<li><p>Enter the index of the laser profiler to which you want to connect, and press the Enter key. The obtained files are saved to the <code class="docutils literal notranslate"><span class="pre">build</span></code> folder.</p></li>
+</ol>
+</section>
+</section>
+<section id="ubuntu">
+<h3>Ubuntu<a class="headerlink" href="#ubuntu" title="Link to this heading"></a></h3>
+<p>Ubuntu 18 or above is required.</p>
+<section id="id1">
+<h4>Prerequisites<a class="headerlink" href="#id1" title="Link to this heading"></a></h4>
+<ul>
+<li><p>Update the software source list.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt-get<span class="w"> </span>update
+</pre></div>
+</div>
+</li>
+<li><p>Install required tools.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>build-essential<span class="w"> </span>pkg-config<span class="w"> </span>cmake
+</pre></div>
+</div>
+</li>
+<li><p>Install <a class="reference external" href="https://downloads.mech-mind.com/?tab=tab-sdk">Mech-Eye SDK (latest version)</a>.</p>
+<blockquote>
+<div><p>Note: If you have installed Mech-Eye SDK before, please uninstall it first with the following command:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>dpkg<span class="w"> </span>-P<span class="w"> </span>MechEyeApi
+</pre></div>
+</div>
+</div></blockquote>
+<ul>
+<li><p>If the system architecture is AMD64, execute the following command:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>dpkg<span class="w"> </span>-i<span class="w"> </span><span class="s1">&#39;Mech-Eye_API_x.x.x_amd64.deb&#39;</span>
+</pre></div>
+</div>
+</li>
+<li><p>If the system architecture is ARM64, execute the following command:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>dpkg<span class="w"> </span>-i<span class="w"> </span><span class="s1">&#39;Mech-Eye_API_x.x.x_arm64.deb&#39;</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p>Install third-party libraries: OpenCV is required.</p>
+<ul>
+<li><p>Install OpenCV (latest version):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>unzip
+wget<span class="w"> </span>-O<span class="w"> </span>opencv.zip<span class="w"> </span>https://github.com/opencv/opencv/archive/4.x.zip
+unzip<span class="w"> </span>opencv.zip
+mkdir<span class="w"> </span>build<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>build
+cmake<span class="w"> </span>../opencv-4.x
+cmake<span class="w"> </span>--build<span class="w"> </span>.
+sudo<span class="w"> </span>make<span class="w"> </span>install
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="id3">
+<h4>Instructions<a class="headerlink" href="#id3" title="Link to this heading"></a></h4>
+<ol class="arabic">
+<li><p>Navigate to the directory of the sample.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>xxx/profiler/RenderDepthMap/
+</pre></div>
+</div>
+</li>
+<li><p>Configure and build the sample.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>mkdir<span class="w"> </span>build<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>build
+sudo<span class="w"> </span>cmake<span class="w"> </span>..
+sudo<span class="w"> </span>make
+</pre></div>
+</div>
+</li>
+<li><p>Run the sample.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>./RenderDepthMap
+</pre></div>
+</div>
+</li>
+<li><p>Enter the index of the laser profiler to which you want to connect, and press the Enter key. The obtained files are saved to <code class="docutils literal notranslate"><span class="pre">/RenderDepthMap/build</span></code>.</p></li>
+</ol>
+</section>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../PrintProfilerStatus/README.html" class="btn btn-neutral float-left" title="PrintProfilerStatus Sample" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../../../../../csharp/index.html" class="btn btn-neutral float-right" title="C# Documentation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

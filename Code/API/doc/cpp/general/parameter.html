@@ -1,0 +1,581 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parameters &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="User Set" href="user_set.html" />
+    <link rel="prev" title="Error Status" href="error_status.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">C++ Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../area_scan_3d_camera/index.html">Industrial 3D Camera</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../profiler/index.html">3D Laser Profiler</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Shared Contents</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="array2d.html">Array 2D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="common_types.html">Common Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="error_status.html">Error Status</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Parameters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5mmind3eye9ParameterE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::Parameter</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye9Parameter4TypeE"><code class="docutils literal notranslate"><span class="pre">Type</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye9ParameterD0Ev"><code class="docutils literal notranslate"><span class="pre">~Parameter()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye9Parameter4nameEv"><code class="docutils literal notranslate"><span class="pre">name()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye9Parameter4typeEv"><code class="docutils literal notranslate"><span class="pre">type()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye9Parameter11descriptionEv"><code class="docutils literal notranslate"><span class="pre">description()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye9Parameter10isWritableEv"><code class="docutils literal notranslate"><span class="pre">isWritable()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye9Parameter10isReadableEv"><code class="docutils literal notranslate"><span class="pre">isReadable()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5mmind3eye12IntParameterE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::IntParameter</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye12IntParameter8getValueERi"><code class="docutils literal notranslate"><span class="pre">getValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye12IntParameter8setValueEi"><code class="docutils literal notranslate"><span class="pre">setValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye12IntParameter6getMinERi"><code class="docutils literal notranslate"><span class="pre">getMin()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye12IntParameter6getMaxERi"><code class="docutils literal notranslate"><span class="pre">getMax()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye12IntParameter7getStepERi"><code class="docutils literal notranslate"><span class="pre">getStep()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye12IntParameter7getUnitERNSt6stringE"><code class="docutils literal notranslate"><span class="pre">getUnit()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5mmind3eye14FloatParameterE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::FloatParameter</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye14FloatParameter8getValueERd"><code class="docutils literal notranslate"><span class="pre">getValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye14FloatParameter8setValueEd"><code class="docutils literal notranslate"><span class="pre">setValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye14FloatParameter6getMinERd"><code class="docutils literal notranslate"><span class="pre">getMin()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye14FloatParameter6getMaxERd"><code class="docutils literal notranslate"><span class="pre">getMax()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye14FloatParameter7getStepERd"><code class="docutils literal notranslate"><span class="pre">getStep()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye14FloatParameter7getUnitERNSt6stringE"><code class="docutils literal notranslate"><span class="pre">getUnit()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5mmind3eye13EnumParameterE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::EnumParameter</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye13EnumParameter8getValueERi"><code class="docutils literal notranslate"><span class="pre">getValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye13EnumParameter8setValueEi"><code class="docutils literal notranslate"><span class="pre">setValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye13EnumParameter8getValueERNSt6stringE"><code class="docutils literal notranslate"><span class="pre">getValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye13EnumParameter8setValueERKNSt6stringE"><code class="docutils literal notranslate"><span class="pre">setValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye13EnumParameter9getValuesERNSt3mapINSt6stringEiEE"><code class="docutils literal notranslate"><span class="pre">getValues()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5mmind3eye13BoolParameterE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::BoolParameter</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye13BoolParameter8getValueERb"><code class="docutils literal notranslate"><span class="pre">getValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye13BoolParameter8setValueEb"><code class="docutils literal notranslate"><span class="pre">setValue()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5mmind3eye12RoiParameterE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::RoiParameter</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye12RoiParameter8getValueER3ROI"><code class="docutils literal notranslate"><span class="pre">getValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye12RoiParameter8setValueE3ROI"><code class="docutils literal notranslate"><span class="pre">setValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye12RoiParameter13getMaxRoiSizeER4Size"><code class="docutils literal notranslate"><span class="pre">getMaxRoiSize()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5mmind3eye14RangeParameterE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::RangeParameter</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye14RangeParameter8getValueER5RangeIiE"><code class="docutils literal notranslate"><span class="pre">getValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye14RangeParameter8setValueE5RangeIiE"><code class="docutils literal notranslate"><span class="pre">setValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye14RangeParameter6getMinERi"><code class="docutils literal notranslate"><span class="pre">getMin()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye14RangeParameter6getMaxERi"><code class="docutils literal notranslate"><span class="pre">getMax()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye14RangeParameter7getStepERi"><code class="docutils literal notranslate"><span class="pre">getStep()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye14RangeParameter7getUnitERNSt6stringE"><code class="docutils literal notranslate"><span class="pre">getUnit()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5mmind3eye19FloatArrayParameterE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::FloatArrayParameter</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye19FloatArrayParameter8getValueERNSt6vectorIdEE"><code class="docutils literal notranslate"><span class="pre">getValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye19FloatArrayParameter8setValueERKNSt6vectorIdEE"><code class="docutils literal notranslate"><span class="pre">setValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye19FloatArrayParameter6getMinERd"><code class="docutils literal notranslate"><span class="pre">getMin()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye19FloatArrayParameter6getMaxERd"><code class="docutils literal notranslate"><span class="pre">getMax()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye19FloatArrayParameter15getMaxArraySizeERi"><code class="docutils literal notranslate"><span class="pre">getMaxArraySize()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye19FloatArrayParameter7getStepERd"><code class="docutils literal notranslate"><span class="pre">getStep()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye19FloatArrayParameter7getUnitERNSt6stringE"><code class="docutils literal notranslate"><span class="pre">getUnit()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="user_set.html">User Set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="virtual_user_set.html">Virtual User Set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_set_manager.html">User Set Manager</a></li>
+<li class="toctree-l3"><a class="reference internal" href="version.html">Version</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/README.html">Mech-Eye API C++ Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../csharp/index.html">C# Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">C++ Documentation</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Shared Contents</a></li>
+      <li class="breadcrumb-item active">Parameters</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="parameters">
+<h1>Parameters<a class="headerlink" href="#parameters" title="Link to this heading"></a></h1>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye9ParameterE">
+<span id="_CPPv3N5mmind3eye9ParameterE"></span><span id="_CPPv2N5mmind3eye9ParameterE"></span><span id="mmind::eye::Parameter"></span><span class="target" id="classmmind_1_1eye_1_1_parameter"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Parameter</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye9ParameterE" title="Link to this definition"></a><br /></dt>
+<dd><p>Represents a parameter of the device. </p>
+<p>Subclassed by <a class="reference internal" href="#classmmind_1_1eye_1_1_bool_parameter"><span class="std std-ref">mmind::eye::BoolParameter</span></a>, <a class="reference internal" href="#classmmind_1_1eye_1_1_enum_parameter"><span class="std std-ref">mmind::eye::EnumParameter</span></a>, <a class="reference internal" href="#classmmind_1_1eye_1_1_float_array_parameter"><span class="std std-ref">mmind::eye::FloatArrayParameter</span></a>, <a class="reference internal" href="#classmmind_1_1eye_1_1_float_parameter"><span class="std std-ref">mmind::eye::FloatParameter</span></a>, <a class="reference internal" href="#classmmind_1_1eye_1_1_int_parameter"><span class="std std-ref">mmind::eye::IntParameter</span></a>, mmind::eye::ProfileRoiParameter, <a class="reference internal" href="#classmmind_1_1eye_1_1_range_parameter"><span class="std std-ref">mmind::eye::RangeParameter</span></a>, mmind::eye::RoiArrayParameter, <a class="reference internal" href="#classmmind_1_1eye_1_1_roi_parameter"><span class="std std-ref">mmind::eye::RoiParameter</span></a></p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cpp enum">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye9Parameter4TypeE">
+<span id="_CPPv3N5mmind3eye9Parameter4TypeE"></span><span id="_CPPv2N5mmind3eye9Parameter4TypeE"></span><span class="target" id="classmmind_1_1eye_1_1_parameter_1af3e5a2b9db5c6a6c3e9708c8da7905b3"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Type</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye9Parameter4TypeE" title="Link to this definition"></a><br /></dt>
+<dd><p>Describes the device parameter data types. </p>
+<p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye9Parameter4Type4_IntE">
+<span id="_CPPv3N5mmind3eye9Parameter4Type4_IntE"></span><span id="_CPPv2N5mmind3eye9Parameter4Type4_IntE"></span><span class="target" id="classmmind_1_1eye_1_1_parameter_1af3e5a2b9db5c6a6c3e9708c8da7905b3a1640efaaaf5f707086d0eec6465edc88"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">_Int</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye9Parameter4Type4_IntE" title="Link to this definition"></a><br /></dt>
+<dd><p>Integer type. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye9Parameter4Type6_FloatE">
+<span id="_CPPv3N5mmind3eye9Parameter4Type6_FloatE"></span><span id="_CPPv2N5mmind3eye9Parameter4Type6_FloatE"></span><span class="target" id="classmmind_1_1eye_1_1_parameter_1af3e5a2b9db5c6a6c3e9708c8da7905b3a8a7b16772de60805856a63720f80ee74"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">_Float</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye9Parameter4Type6_FloatE" title="Link to this definition"></a><br /></dt>
+<dd><p>Double type. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye9Parameter4Type5_BoolE">
+<span id="_CPPv3N5mmind3eye9Parameter4Type5_BoolE"></span><span id="_CPPv2N5mmind3eye9Parameter4Type5_BoolE"></span><span class="target" id="classmmind_1_1eye_1_1_parameter_1af3e5a2b9db5c6a6c3e9708c8da7905b3a9120d27ffdee4c4a3847db6d1d48ada9"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">_Bool</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye9Parameter4Type5_BoolE" title="Link to this definition"></a><br /></dt>
+<dd><p>Boolean type. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye9Parameter4Type5_EnumE">
+<span id="_CPPv3N5mmind3eye9Parameter4Type5_EnumE"></span><span id="_CPPv2N5mmind3eye9Parameter4Type5_EnumE"></span><span class="target" id="classmmind_1_1eye_1_1_parameter_1af3e5a2b9db5c6a6c3e9708c8da7905b3a67455350c1936642cd42fab037f7a263"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">_Enum</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye9Parameter4Type5_EnumE" title="Link to this definition"></a><br /></dt>
+<dd><p>Enumeration type. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye9Parameter4Type4_RoiE">
+<span id="_CPPv3N5mmind3eye9Parameter4Type4_RoiE"></span><span id="_CPPv2N5mmind3eye9Parameter4Type4_RoiE"></span><span class="target" id="classmmind_1_1eye_1_1_parameter_1af3e5a2b9db5c6a6c3e9708c8da7905b3a5fe6205d07af5fd5fc5e8e2a8d79d094"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">_Roi</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye9Parameter4Type4_RoiE" title="Link to this definition"></a><br /></dt>
+<dd><p>ROI type. See <a class="reference internal" href="common_types.html#structmmind_1_1eye_1_1_r_o_i"><span class="std std-ref">ROI</span></a> for details. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye9Parameter4Type6_RangeE">
+<span id="_CPPv3N5mmind3eye9Parameter4Type6_RangeE"></span><span id="_CPPv2N5mmind3eye9Parameter4Type6_RangeE"></span><span class="target" id="classmmind_1_1eye_1_1_parameter_1af3e5a2b9db5c6a6c3e9708c8da7905b3a84f094c7d5dfb2e1beb5f0ba402d3273"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">_Range</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye9Parameter4Type6_RangeE" title="Link to this definition"></a><br /></dt>
+<dd><p>Range type. See <a class="reference internal" href="common_types.html#structmmind_1_1eye_1_1_range"><span class="std std-ref">Range</span></a> for details. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye9Parameter4Type11_FloatArrayE">
+<span id="_CPPv3N5mmind3eye9Parameter4Type11_FloatArrayE"></span><span id="_CPPv2N5mmind3eye9Parameter4Type11_FloatArrayE"></span><span class="target" id="classmmind_1_1eye_1_1_parameter_1af3e5a2b9db5c6a6c3e9708c8da7905b3a9f1925193a25782e1c27cd247f049026"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">_FloatArray</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye9Parameter4Type11_FloatArrayE" title="Link to this definition"></a><br /></dt>
+<dd><p>Vector of double types. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye9Parameter4Type9_RoiArrayE">
+<span id="_CPPv3N5mmind3eye9Parameter4Type9_RoiArrayE"></span><span id="_CPPv2N5mmind3eye9Parameter4Type9_RoiArrayE"></span><span class="target" id="classmmind_1_1eye_1_1_parameter_1af3e5a2b9db5c6a6c3e9708c8da7905b3a2fef0b521f82654c3fd8d9d9bcd8f424"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">_RoiArray</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye9Parameter4Type9_RoiArrayE" title="Link to this definition"></a><br /></dt>
+<dd><p>Vector of <a class="reference internal" href="common_types.html#structmmind_1_1eye_1_1_r_o_i"><span class="std std-ref">ROI</span></a> types. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye9Parameter4Type11_ProfileRoiE">
+<span id="_CPPv3N5mmind3eye9Parameter4Type11_ProfileRoiE"></span><span id="_CPPv2N5mmind3eye9Parameter4Type11_ProfileRoiE"></span><span class="target" id="classmmind_1_1eye_1_1_parameter_1af3e5a2b9db5c6a6c3e9708c8da7905b3a7af3851086cc236fd8bf341d5e66f05a"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">_ProfileRoi</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye9Parameter4Type11_ProfileRoiE" title="Link to this definition"></a><br /></dt>
+<dd><p><a class="reference internal" href="../profiler/profile_data.html#structmmind_1_1eye_1_1_profile"><span class="std std-ref">Profile</span></a> <a class="reference internal" href="common_types.html#structmmind_1_1eye_1_1_r_o_i"><span class="std std-ref">ROI</span></a> type. See ProfileROI for details. </p>
+</dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye9ParameterD0Ev">
+<span id="_CPPv3N5mmind3eye9ParameterD0Ev"></span><span id="_CPPv2N5mmind3eye9ParameterD0Ev"></span><span id="mmind::eye::Parameter::~Parameter"></span><span class="target" id="classmmind_1_1eye_1_1_parameter_1abcfedf603304c4323ded6a6c1cc50221"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">~Parameter</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye9ParameterD0Ev" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye9Parameter4nameEv">
+<span id="_CPPv3NK5mmind3eye9Parameter4nameEv"></span><span id="_CPPv2NK5mmind3eye9Parameter4nameEv"></span><span id="mmind::eye::Parameter::nameC"></span><span class="target" id="classmmind_1_1eye_1_1_parameter_1a2d31a211a879e43815859d5821e205e5"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye9Parameter4nameEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the name of the device parameter. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye9Parameter4typeEv">
+<span id="_CPPv3NK5mmind3eye9Parameter4typeEv"></span><span id="_CPPv2NK5mmind3eye9Parameter4typeEv"></span><span id="mmind::eye::Parameter::typeC"></span><span class="target" id="classmmind_1_1eye_1_1_parameter_1adfa757b0429a81d25a128884f35f39f6"></span><a class="reference internal" href="#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">type</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye9Parameter4typeEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the data type of the device parameter. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye9Parameter11descriptionEv">
+<span id="_CPPv3NK5mmind3eye9Parameter11descriptionEv"></span><span id="_CPPv2NK5mmind3eye9Parameter11descriptionEv"></span><span id="mmind::eye::Parameter::descriptionC"></span><span class="target" id="classmmind_1_1eye_1_1_parameter_1a217890abf83f2f95162123ce14f94bcc"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">description</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye9Parameter11descriptionEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the description of the device parameter. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye9Parameter10isWritableEv">
+<span id="_CPPv3NK5mmind3eye9Parameter10isWritableEv"></span><span id="_CPPv2NK5mmind3eye9Parameter10isWritableEv"></span><span id="mmind::eye::Parameter::isWritableC"></span><span class="target" id="classmmind_1_1eye_1_1_parameter_1a6e22ec3bf70ec32df7e34df84aa85f96"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">isWritable</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye9Parameter10isWritableEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns a Boolean value that indicates the write permission of the device parameter. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye9Parameter10isReadableEv">
+<span id="_CPPv3NK5mmind3eye9Parameter10isReadableEv"></span><span id="_CPPv2NK5mmind3eye9Parameter10isReadableEv"></span><span id="mmind::eye::Parameter::isReadableC"></span><span class="target" id="classmmind_1_1eye_1_1_parameter_1ac93bea7e788e730595edd34055fd2474"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">isReadable</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye9Parameter10isReadableEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns a Boolean value that indicates the read permission of the device parameter. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye12IntParameterE">
+<span id="_CPPv3N5mmind3eye12IntParameterE"></span><span id="_CPPv2N5mmind3eye12IntParameterE"></span><span id="mmind::eye::IntParameter"></span><span class="target" id="classmmind_1_1eye_1_1_int_parameter"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">IntParameter</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">mmind</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">eye</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><a class="headerlink" href="#_CPPv4N5mmind3eye12IntParameterE" title="Link to this definition"></a><br /></dt>
+<dd><p>Represents an _Int-type device parameter. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye12IntParameter8getValueERi">
+<span id="_CPPv3NK5mmind3eye12IntParameter8getValueERi"></span><span id="_CPPv2NK5mmind3eye12IntParameter8getValueERi"></span><span id="mmind::eye::IntParameter::getValue__iRC"></span><span class="target" id="classmmind_1_1eye_1_1_int_parameter_1ab4cea2733078a343ca7318ed03fa29dd"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getValue</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye12IntParameter8getValueERi" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the current value of the device parameter. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye12IntParameter8setValueEi">
+<span id="_CPPv3N5mmind3eye12IntParameter8setValueEi"></span><span id="_CPPv2N5mmind3eye12IntParameter8setValueEi"></span><span id="mmind::eye::IntParameter::setValue__i"></span><span class="target" id="classmmind_1_1eye_1_1_int_parameter_1a748333f536135a1bba5c9acffd0103b4"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setValue</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye12IntParameter8setValueEi" title="Link to this definition"></a><br /></dt>
+<dd><p>Sets the value of the device parameter. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye12IntParameter6getMinERi">
+<span id="_CPPv3NK5mmind3eye12IntParameter6getMinERi"></span><span id="_CPPv2NK5mmind3eye12IntParameter6getMinERi"></span><span id="mmind::eye::IntParameter::getMin__iRC"></span><span class="target" id="classmmind_1_1eye_1_1_int_parameter_1a7a99766a788048f1b43c7d2b0af90e92"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getMin</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">min</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye12IntParameter6getMinERi" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the minimum settable value of the device parameter. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye12IntParameter6getMaxERi">
+<span id="_CPPv3NK5mmind3eye12IntParameter6getMaxERi"></span><span id="_CPPv2NK5mmind3eye12IntParameter6getMaxERi"></span><span id="mmind::eye::IntParameter::getMax__iRC"></span><span class="target" id="classmmind_1_1eye_1_1_int_parameter_1a52fe5a50bdfdc31e1531e74c489740c6"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getMax</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">max</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye12IntParameter6getMaxERi" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the maximum settable value of the device parameter. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye12IntParameter7getStepERi">
+<span id="_CPPv3NK5mmind3eye12IntParameter7getStepERi"></span><span id="_CPPv2NK5mmind3eye12IntParameter7getStepERi"></span><span id="mmind::eye::IntParameter::getStep__iRC"></span><span class="target" id="classmmind_1_1eye_1_1_int_parameter_1a894fefed97abcaf6c4c74e6fc5c902ee"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getStep</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">step</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye12IntParameter7getStepERi" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the adjustment step size of the device parameter. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye12IntParameter7getUnitERNSt6stringE">
+<span id="_CPPv3NK5mmind3eye12IntParameter7getUnitERNSt6stringE"></span><span id="_CPPv2NK5mmind3eye12IntParameter7getUnitERNSt6stringE"></span><span id="mmind::eye::IntParameter::getUnit__ssRC"></span><span class="target" id="classmmind_1_1eye_1_1_int_parameter_1a31c8944218b27a30147c71150b181e51"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getUnit</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">unit</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye12IntParameter7getUnitERNSt6stringE" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the unit of the device parameter. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye14FloatParameterE">
+<span id="_CPPv3N5mmind3eye14FloatParameterE"></span><span id="_CPPv2N5mmind3eye14FloatParameterE"></span><span id="mmind::eye::FloatParameter"></span><span class="target" id="classmmind_1_1eye_1_1_float_parameter"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">FloatParameter</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">mmind</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">eye</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><a class="headerlink" href="#_CPPv4N5mmind3eye14FloatParameterE" title="Link to this definition"></a><br /></dt>
+<dd><p>Represents a _Float-type device parameter. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye14FloatParameter8getValueERd">
+<span id="_CPPv3NK5mmind3eye14FloatParameter8getValueERd"></span><span id="_CPPv2NK5mmind3eye14FloatParameter8getValueERd"></span><span id="mmind::eye::FloatParameter::getValue__doubleRC"></span><span class="target" id="classmmind_1_1eye_1_1_float_parameter_1a8e7693a23ca7fc18e4dd618becc809a3"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getValue</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye14FloatParameter8getValueERd" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the current value of the device parameter. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye14FloatParameter8setValueEd">
+<span id="_CPPv3N5mmind3eye14FloatParameter8setValueEd"></span><span id="_CPPv2N5mmind3eye14FloatParameter8setValueEd"></span><span id="mmind::eye::FloatParameter::setValue__double"></span><span class="target" id="classmmind_1_1eye_1_1_float_parameter_1a4b1b5e8145b79c49a2c26c340e6b540d"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setValue</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye14FloatParameter8setValueEd" title="Link to this definition"></a><br /></dt>
+<dd><p>Sets the value of the device parameter. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye14FloatParameter6getMinERd">
+<span id="_CPPv3NK5mmind3eye14FloatParameter6getMinERd"></span><span id="_CPPv2NK5mmind3eye14FloatParameter6getMinERd"></span><span id="mmind::eye::FloatParameter::getMin__doubleRC"></span><span class="target" id="classmmind_1_1eye_1_1_float_parameter_1a6f7b6dca9fbcfd47846804a57557e26e"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getMin</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">min</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye14FloatParameter6getMinERd" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the minimum settable value of the device parameter. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye14FloatParameter6getMaxERd">
+<span id="_CPPv3NK5mmind3eye14FloatParameter6getMaxERd"></span><span id="_CPPv2NK5mmind3eye14FloatParameter6getMaxERd"></span><span id="mmind::eye::FloatParameter::getMax__doubleRC"></span><span class="target" id="classmmind_1_1eye_1_1_float_parameter_1aa21b31cd7afd7e9e88de8ceb22b78383"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getMax</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">max</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye14FloatParameter6getMaxERd" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the maximum settable value of the device parameter. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye14FloatParameter7getStepERd">
+<span id="_CPPv3NK5mmind3eye14FloatParameter7getStepERd"></span><span id="_CPPv2NK5mmind3eye14FloatParameter7getStepERd"></span><span id="mmind::eye::FloatParameter::getStep__doubleRC"></span><span class="target" id="classmmind_1_1eye_1_1_float_parameter_1a1337670f0b46102d604f293f8245adf0"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getStep</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">step</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye14FloatParameter7getStepERd" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the adjustment step size of the device parameter. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye14FloatParameter7getUnitERNSt6stringE">
+<span id="_CPPv3NK5mmind3eye14FloatParameter7getUnitERNSt6stringE"></span><span id="_CPPv2NK5mmind3eye14FloatParameter7getUnitERNSt6stringE"></span><span id="mmind::eye::FloatParameter::getUnit__ssRC"></span><span class="target" id="classmmind_1_1eye_1_1_float_parameter_1af57175ed25ea7582be7eca2457fd0778"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getUnit</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">unit</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye14FloatParameter7getUnitERNSt6stringE" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the unit of the device parameter. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye13EnumParameterE">
+<span id="_CPPv3N5mmind3eye13EnumParameterE"></span><span id="_CPPv2N5mmind3eye13EnumParameterE"></span><span id="mmind::eye::EnumParameter"></span><span class="target" id="classmmind_1_1eye_1_1_enum_parameter"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">EnumParameter</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">mmind</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">eye</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><a class="headerlink" href="#_CPPv4N5mmind3eye13EnumParameterE" title="Link to this definition"></a><br /></dt>
+<dd><p>Represents an _Enum-type device parameter. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye13EnumParameter8getValueERi">
+<span id="_CPPv3NK5mmind3eye13EnumParameter8getValueERi"></span><span id="_CPPv2NK5mmind3eye13EnumParameter8getValueERi"></span><span id="mmind::eye::EnumParameter::getValue__iRC"></span><span class="target" id="classmmind_1_1eye_1_1_enum_parameter_1a9731193e04a994073d1c70a327bd2769"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getValue</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye13EnumParameter8getValueERi" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the current value of the device parameter in the form of the integer value. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye13EnumParameter8setValueEi">
+<span id="_CPPv3N5mmind3eye13EnumParameter8setValueEi"></span><span id="_CPPv2N5mmind3eye13EnumParameter8setValueEi"></span><span id="mmind::eye::EnumParameter::setValue__i"></span><span class="target" id="classmmind_1_1eye_1_1_enum_parameter_1a97853c0698f39a76897117d86e4c4bca"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setValue</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye13EnumParameter8setValueEi" title="Link to this definition"></a><br /></dt>
+<dd><p>Sets the value of the device parameter by inputting the integer value of an enumerator. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye13EnumParameter8getValueERNSt6stringE">
+<span id="_CPPv3NK5mmind3eye13EnumParameter8getValueERNSt6stringE"></span><span id="_CPPv2NK5mmind3eye13EnumParameter8getValueERNSt6stringE"></span><span id="mmind::eye::EnumParameter::getValue__ssRC"></span><span class="target" id="classmmind_1_1eye_1_1_enum_parameter_1a4f93127df25d92eea7720e42911c41e9"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getValue</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">valueStr</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye13EnumParameter8getValueERNSt6stringE" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the current value of the device parameter in the form of a string. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye13EnumParameter8setValueERKNSt6stringE">
+<span id="_CPPv3N5mmind3eye13EnumParameter8setValueERKNSt6stringE"></span><span id="_CPPv2N5mmind3eye13EnumParameter8setValueERKNSt6stringE"></span><span id="mmind::eye::EnumParameter::setValue__ssCR"></span><span class="target" id="classmmind_1_1eye_1_1_enum_parameter_1ab7e588861df57a8ca3ea8242a4d42223"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setValue</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye13EnumParameter8setValueERKNSt6stringE" title="Link to this definition"></a><br /></dt>
+<dd><p>Sets the value of the device parameter by inputting a string. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye13EnumParameter9getValuesERNSt3mapINSt6stringEiEE">
+<span id="_CPPv3NK5mmind3eye13EnumParameter9getValuesERNSt3mapINSt6stringEiEE"></span><span id="_CPPv2NK5mmind3eye13EnumParameter9getValuesERNSt3mapINSt6stringEiEE"></span><span id="mmind::eye::EnumParameter::getValues__std::map:ss.i:RC"></span><span class="target" id="classmmind_1_1eye_1_1_enum_parameter_1a2a176988fd4bc3d18667ca244e032939"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getValues</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">map</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">valueList</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye13EnumParameter9getValuesERNSt3mapINSt6stringEiEE" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the list of available values of the device parameter in the form of a map. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye13BoolParameterE">
+<span id="_CPPv3N5mmind3eye13BoolParameterE"></span><span id="_CPPv2N5mmind3eye13BoolParameterE"></span><span id="mmind::eye::BoolParameter"></span><span class="target" id="classmmind_1_1eye_1_1_bool_parameter"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">BoolParameter</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">mmind</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">eye</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><a class="headerlink" href="#_CPPv4N5mmind3eye13BoolParameterE" title="Link to this definition"></a><br /></dt>
+<dd><p>Represents a _Bool-type device parameter. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye13BoolParameter8getValueERb">
+<span id="_CPPv3NK5mmind3eye13BoolParameter8getValueERb"></span><span id="_CPPv2NK5mmind3eye13BoolParameter8getValueERb"></span><span id="mmind::eye::BoolParameter::getValue__bRC"></span><span class="target" id="classmmind_1_1eye_1_1_bool_parameter_1aaaa099aa5ac0a322cbcd8c2333d0079f"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getValue</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye13BoolParameter8getValueERb" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the current value of the device parameter. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye13BoolParameter8setValueEb">
+<span id="_CPPv3N5mmind3eye13BoolParameter8setValueEb"></span><span id="_CPPv2N5mmind3eye13BoolParameter8setValueEb"></span><span id="mmind::eye::BoolParameter::setValue__b"></span><span class="target" id="classmmind_1_1eye_1_1_bool_parameter_1a6a3d8f0cd70497d0ddbb0b001e7474a8"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setValue</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye13BoolParameter8setValueEb" title="Link to this definition"></a><br /></dt>
+<dd><p>Sets the value of the device parameter. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye12RoiParameterE">
+<span id="_CPPv3N5mmind3eye12RoiParameterE"></span><span id="_CPPv2N5mmind3eye12RoiParameterE"></span><span id="mmind::eye::RoiParameter"></span><span class="target" id="classmmind_1_1eye_1_1_roi_parameter"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">RoiParameter</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">mmind</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">eye</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><a class="headerlink" href="#_CPPv4N5mmind3eye12RoiParameterE" title="Link to this definition"></a><br /></dt>
+<dd><p>Represents an _Roi-type device parameter. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye12RoiParameter8getValueER3ROI">
+<span id="_CPPv3NK5mmind3eye12RoiParameter8getValueER3ROI"></span><span id="_CPPv2NK5mmind3eye12RoiParameter8getValueER3ROI"></span><span id="mmind::eye::RoiParameter::getValue__ROIRC"></span><span class="target" id="classmmind_1_1eye_1_1_roi_parameter_1adae204f50e0f18977cfd68e08edde0df"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getValue</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="common_types.html#_CPPv4N5mmind3eye3ROIE" title="mmind::eye::ROI"><span class="n"><span class="pre">ROI</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye12RoiParameter8getValueER3ROI" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the current value of the device parameter. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye12RoiParameter8setValueE3ROI">
+<span id="_CPPv3N5mmind3eye12RoiParameter8setValueE3ROI"></span><span id="_CPPv2N5mmind3eye12RoiParameter8setValueE3ROI"></span><span id="mmind::eye::RoiParameter::setValue__ROI"></span><span class="target" id="classmmind_1_1eye_1_1_roi_parameter_1a3c555de9a5efaacf2c982ea28a502e15"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setValue</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="common_types.html#_CPPv4N5mmind3eye3ROIE" title="mmind::eye::ROI"><span class="n"><span class="pre">ROI</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye12RoiParameter8setValueE3ROI" title="Link to this definition"></a><br /></dt>
+<dd><p>Sets the value of the device parameter. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye12RoiParameter13getMaxRoiSizeER4Size">
+<span id="_CPPv3NK5mmind3eye12RoiParameter13getMaxRoiSizeER4Size"></span><span id="_CPPv2NK5mmind3eye12RoiParameter13getMaxRoiSizeER4Size"></span><span id="mmind::eye::RoiParameter::getMaxRoiSize__SizeRC"></span><span class="target" id="classmmind_1_1eye_1_1_roi_parameter_1af9645946e8677ebe6807741cf8f4aadd"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getMaxRoiSize</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="common_types.html#_CPPv4N5mmind3eye4SizeE" title="mmind::eye::Size"><span class="n"><span class="pre">Size</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">maxSize</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye12RoiParameter13getMaxRoiSizeER4Size" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the maximum settable value of the device parameter. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye14RangeParameterE">
+<span id="_CPPv3N5mmind3eye14RangeParameterE"></span><span id="_CPPv2N5mmind3eye14RangeParameterE"></span><span id="mmind::eye::RangeParameter"></span><span class="target" id="classmmind_1_1eye_1_1_range_parameter"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">RangeParameter</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">mmind</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">eye</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><a class="headerlink" href="#_CPPv4N5mmind3eye14RangeParameterE" title="Link to this definition"></a><br /></dt>
+<dd><p>Represents a _Range-type device parameter. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye14RangeParameter8getValueER5RangeIiE">
+<span id="_CPPv3NK5mmind3eye14RangeParameter8getValueER5RangeIiE"></span><span id="_CPPv2NK5mmind3eye14RangeParameter8getValueER5RangeIiE"></span><span id="mmind::eye::RangeParameter::getValue__Range:i:RC"></span><span class="target" id="classmmind_1_1eye_1_1_range_parameter_1ae8e25d17f44f42497906b9187afc39fc"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getValue</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="common_types.html#_CPPv4I0EN5mmind3eye5RangeE" title="mmind::eye::Range"><span class="n"><span class="pre">Range</span></span></a><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye14RangeParameter8getValueER5RangeIiE" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the current value of the device parameter. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye14RangeParameter8setValueE5RangeIiE">
+<span id="_CPPv3N5mmind3eye14RangeParameter8setValueE5RangeIiE"></span><span id="_CPPv2N5mmind3eye14RangeParameter8setValueE5RangeIiE"></span><span id="mmind::eye::RangeParameter::setValue__Range:i:"></span><span class="target" id="classmmind_1_1eye_1_1_range_parameter_1a8e35df9519c049c1ac85e935e880ed3b"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setValue</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="common_types.html#_CPPv4I0EN5mmind3eye5RangeE" title="mmind::eye::Range"><span class="n"><span class="pre">Range</span></span></a><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye14RangeParameter8setValueE5RangeIiE" title="Link to this definition"></a><br /></dt>
+<dd><p>Sets the value of the device parameter. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye14RangeParameter6getMinERi">
+<span id="_CPPv3NK5mmind3eye14RangeParameter6getMinERi"></span><span id="_CPPv2NK5mmind3eye14RangeParameter6getMinERi"></span><span id="mmind::eye::RangeParameter::getMin__iRC"></span><span class="target" id="classmmind_1_1eye_1_1_range_parameter_1afe40a34b1101a0d4fcec224b2b3ddc8b"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getMin</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">min</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye14RangeParameter6getMinERi" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the minimum settable value of the device parameter. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye14RangeParameter6getMaxERi">
+<span id="_CPPv3NK5mmind3eye14RangeParameter6getMaxERi"></span><span id="_CPPv2NK5mmind3eye14RangeParameter6getMaxERi"></span><span id="mmind::eye::RangeParameter::getMax__iRC"></span><span class="target" id="classmmind_1_1eye_1_1_range_parameter_1a687acced0e6d9ffb0f44d902349019eb"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getMax</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">max</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye14RangeParameter6getMaxERi" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the maximum settable value of the device parameter. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye14RangeParameter7getStepERi">
+<span id="_CPPv3NK5mmind3eye14RangeParameter7getStepERi"></span><span id="_CPPv2NK5mmind3eye14RangeParameter7getStepERi"></span><span id="mmind::eye::RangeParameter::getStep__iRC"></span><span class="target" id="classmmind_1_1eye_1_1_range_parameter_1a9dc5f7e3864e031bf8bd2f0423c96f67"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getStep</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">step</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye14RangeParameter7getStepERi" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the adjustment step size of the device parameter. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye14RangeParameter7getUnitERNSt6stringE">
+<span id="_CPPv3NK5mmind3eye14RangeParameter7getUnitERNSt6stringE"></span><span id="_CPPv2NK5mmind3eye14RangeParameter7getUnitERNSt6stringE"></span><span id="mmind::eye::RangeParameter::getUnit__ssRC"></span><span class="target" id="classmmind_1_1eye_1_1_range_parameter_1ab79a9bc5f6fc5b2c1473d20bb1922838"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getUnit</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">unit</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye14RangeParameter7getUnitERNSt6stringE" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the unit of the device parameter. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye19FloatArrayParameterE">
+<span id="_CPPv3N5mmind3eye19FloatArrayParameterE"></span><span id="_CPPv2N5mmind3eye19FloatArrayParameterE"></span><span id="mmind::eye::FloatArrayParameter"></span><span class="target" id="classmmind_1_1eye_1_1_float_array_parameter"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">FloatArrayParameter</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">mmind</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">eye</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><a class="headerlink" href="#_CPPv4N5mmind3eye19FloatArrayParameterE" title="Link to this definition"></a><br /></dt>
+<dd><p>Represents a _FloatArray-type device parameter. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye19FloatArrayParameter8getValueERNSt6vectorIdEE">
+<span id="_CPPv3NK5mmind3eye19FloatArrayParameter8getValueERNSt6vectorIdEE"></span><span id="_CPPv2NK5mmind3eye19FloatArrayParameter8getValueERNSt6vectorIdEE"></span><span id="mmind::eye::FloatArrayParameter::getValue__std::vector:double:RC"></span><span class="target" id="classmmind_1_1eye_1_1_float_array_parameter_1a6a24f049bc104477e6c945dc88b11e8a"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getValue</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye19FloatArrayParameter8getValueERNSt6vectorIdEE" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the current value of the device parameter. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye19FloatArrayParameter8setValueERKNSt6vectorIdEE">
+<span id="_CPPv3N5mmind3eye19FloatArrayParameter8setValueERKNSt6vectorIdEE"></span><span id="_CPPv2N5mmind3eye19FloatArrayParameter8setValueERKNSt6vectorIdEE"></span><span id="mmind::eye::FloatArrayParameter::setValue__std::vector:double:CR"></span><span class="target" id="classmmind_1_1eye_1_1_float_array_parameter_1aff2f755f4f754a7462946b8e54ff7a29"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setValue</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye19FloatArrayParameter8setValueERKNSt6vectorIdEE" title="Link to this definition"></a><br /></dt>
+<dd><p>Sets the value of the device parameter. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye19FloatArrayParameter6getMinERd">
+<span id="_CPPv3NK5mmind3eye19FloatArrayParameter6getMinERd"></span><span id="_CPPv2NK5mmind3eye19FloatArrayParameter6getMinERd"></span><span id="mmind::eye::FloatArrayParameter::getMin__doubleRC"></span><span class="target" id="classmmind_1_1eye_1_1_float_array_parameter_1a26294056b2c59189e700a80a5348b095"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getMin</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">min</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye19FloatArrayParameter6getMinERd" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the minimum settable value of the device parameter. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye19FloatArrayParameter6getMaxERd">
+<span id="_CPPv3NK5mmind3eye19FloatArrayParameter6getMaxERd"></span><span id="_CPPv2NK5mmind3eye19FloatArrayParameter6getMaxERd"></span><span id="mmind::eye::FloatArrayParameter::getMax__doubleRC"></span><span class="target" id="classmmind_1_1eye_1_1_float_array_parameter_1a9dcb15d6dbf2072e6c1ac3bf704571d2"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getMax</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">max</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye19FloatArrayParameter6getMaxERd" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the maximum settable value of the device parameter. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye19FloatArrayParameter15getMaxArraySizeERi">
+<span id="_CPPv3NK5mmind3eye19FloatArrayParameter15getMaxArraySizeERi"></span><span id="_CPPv2NK5mmind3eye19FloatArrayParameter15getMaxArraySizeERi"></span><span id="mmind::eye::FloatArrayParameter::getMaxArraySize__iRC"></span><span class="target" id="classmmind_1_1eye_1_1_float_array_parameter_1a37295f30b2be6d94d7a12392b9e04702"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getMaxArraySize</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">maxSize</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye19FloatArrayParameter15getMaxArraySizeERi" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the maximum settable size of the vector. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye19FloatArrayParameter7getStepERd">
+<span id="_CPPv3NK5mmind3eye19FloatArrayParameter7getStepERd"></span><span id="_CPPv2NK5mmind3eye19FloatArrayParameter7getStepERd"></span><span id="mmind::eye::FloatArrayParameter::getStep__doubleRC"></span><span class="target" id="classmmind_1_1eye_1_1_float_array_parameter_1ace5495261163d1fd6b5393ef005588ae"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getStep</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">step</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye19FloatArrayParameter7getStepERd" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the adjustment step size of the device parameter. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye19FloatArrayParameter7getUnitERNSt6stringE">
+<span id="_CPPv3NK5mmind3eye19FloatArrayParameter7getUnitERNSt6stringE"></span><span id="_CPPv2NK5mmind3eye19FloatArrayParameter7getUnitERNSt6stringE"></span><span id="mmind::eye::FloatArrayParameter::getUnit__ssRC"></span><span class="target" id="classmmind_1_1eye_1_1_float_array_parameter_1a8f17310b9dc265c99cba14c3f990f951"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getUnit</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">unit</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye19FloatArrayParameter7getUnitERNSt6stringE" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the unit of the device parameter. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="error_status.html" class="btn btn-neutral float-left" title="Error Status" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="user_set.html" class="btn btn-neutral float-right" title="User Set" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

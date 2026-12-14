@@ -1,0 +1,767 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frame3D &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Frame2DAnd3D" href="frame_2d_and_3d.html" />
+    <link rel="prev" title="Frame2D" href="frame_2d.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../cpp/index.html">C++ Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">C# Documentation</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Industrial 3D Camera</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="camera.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="camera_event.html">Camera Event</a></li>
+<li class="toctree-l3"><a class="reference internal" href="camera_properties.html">Camera Properties</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_2d.html">Frame2D</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Frame3D</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#struct-MMind.Eye.PointZ"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::PointZ</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#var-MMind.Eye.PointZ.Z"><code class="docutils literal notranslate"><span class="pre">Z</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#struct-MMind.Eye.PointXYZ"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::PointXYZ</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#var-MMind.Eye.PointXYZ.X"><code class="docutils literal notranslate"><span class="pre">X</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#var-MMind.Eye.PointXYZ.Y"><code class="docutils literal notranslate"><span class="pre">Y</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#var-MMind.Eye.PointXYZ.Z"><code class="docutils literal notranslate"><span class="pre">Z</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#struct-MMind.Eye.NormalVector"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::NormalVector</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#var-MMind.Eye.NormalVector.X"><code class="docutils literal notranslate"><span class="pre">X</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#var-MMind.Eye.NormalVector.Y"><code class="docutils literal notranslate"><span class="pre">Y</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#var-MMind.Eye.NormalVector.Z"><code class="docutils literal notranslate"><span class="pre">Z</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#var-MMind.Eye.NormalVector.Curvature"><code class="docutils literal notranslate"><span class="pre">Curvature</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#struct-MMind.Eye.PointXYZWithNormals"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::PointXYZWithNormals</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#var-MMind.Eye.PointXYZWithNormals.Point"><code class="docutils literal notranslate"><span class="pre">Point</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#var-MMind.Eye.PointXYZWithNormals.Normal"><code class="docutils literal notranslate"><span class="pre">Normal</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#class-MMind.Eye.DepthMap"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::DepthMap</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.DepthMap.DepthMap"><code class="docutils literal notranslate"><span class="pre">DepthMap()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.DepthMap.Width"><code class="docutils literal notranslate"><span class="pre">Width()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.DepthMap.Height"><code class="docutils literal notranslate"><span class="pre">Height()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.DepthMap.IsEmpty"><code class="docutils literal notranslate"><span class="pre">IsEmpty()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.DepthMap.Data"><code class="docutils literal notranslate"><span class="pre">Data()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.DepthMap.At"><code class="docutils literal notranslate"><span class="pre">At()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.DepthMap.Resize"><code class="docutils literal notranslate"><span class="pre">Resize()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.DepthMap.Clone"><code class="docutils literal notranslate"><span class="pre">Clone()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.DepthMap.Release"><code class="docutils literal notranslate"><span class="pre">Release()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.DepthMap.ToBitmap"><code class="docutils literal notranslate"><span class="pre">ToBitmap()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.DepthMap.Save"><code class="docutils literal notranslate"><span class="pre">Save()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.DepthMap.ImagePixels"><code class="docutils literal notranslate"><span class="pre">ImagePixels()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#class-MMind.Eye.UntexturedPointCloud"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::UntexturedPointCloud</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.UntexturedPointCloud.UntexturedPointCloud"><code class="docutils literal notranslate"><span class="pre">UntexturedPointCloud()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.UntexturedPointCloud.Width"><code class="docutils literal notranslate"><span class="pre">Width()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.UntexturedPointCloud.Height"><code class="docutils literal notranslate"><span class="pre">Height()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.UntexturedPointCloud.IsEmpty"><code class="docutils literal notranslate"><span class="pre">IsEmpty()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.UntexturedPointCloud.Data"><code class="docutils literal notranslate"><span class="pre">Data()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.UntexturedPointCloud.At"><code class="docutils literal notranslate"><span class="pre">At()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.UntexturedPointCloud.Resize"><code class="docutils literal notranslate"><span class="pre">Resize()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.UntexturedPointCloud.Clone"><code class="docutils literal notranslate"><span class="pre">Clone()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.UntexturedPointCloud.Release"><code class="docutils literal notranslate"><span class="pre">Release()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.UntexturedPointCloud.Save"><code class="docutils literal notranslate"><span class="pre">Save()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#class-MMind.Eye.UntexturedPointCloudWithNormals"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::UntexturedPointCloudWithNormals</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.UntexturedPointCloudWithNormals.UntexturedPointCloudWithNormals"><code class="docutils literal notranslate"><span class="pre">UntexturedPointCloudWithNormals()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.UntexturedPointCloudWithNormals.Width"><code class="docutils literal notranslate"><span class="pre">Width()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.UntexturedPointCloudWithNormals.Height"><code class="docutils literal notranslate"><span class="pre">Height()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.UntexturedPointCloudWithNormals.IsEmpty"><code class="docutils literal notranslate"><span class="pre">IsEmpty()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.UntexturedPointCloudWithNormals.Data"><code class="docutils literal notranslate"><span class="pre">Data()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.UntexturedPointCloudWithNormals.At"><code class="docutils literal notranslate"><span class="pre">At()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.UntexturedPointCloudWithNormals.Resize"><code class="docutils literal notranslate"><span class="pre">Resize()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.UntexturedPointCloudWithNormals.Clone"><code class="docutils literal notranslate"><span class="pre">Clone()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.UntexturedPointCloudWithNormals.Release"><code class="docutils literal notranslate"><span class="pre">Release()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.UntexturedPointCloudWithNormals.Save"><code class="docutils literal notranslate"><span class="pre">Save()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#enum-MMind.Eye.FileFormat"><code class="docutils literal notranslate"><span class="pre">FileFormat</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#enumerator-MMind.Eye.FileFormat.PLY"><code class="docutils literal notranslate"><span class="pre">PLY</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#enumerator-MMind.Eye.FileFormat.PCD"><code class="docutils literal notranslate"><span class="pre">PCD</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#enumerator-MMind.Eye.FileFormat.CSV"><code class="docutils literal notranslate"><span class="pre">CSV</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#class-MMind.Eye.Frame3D"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::Frame3D</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Frame3D.Frame3D"><code class="docutils literal notranslate"><span class="pre">Frame3D()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Frame3D.ImageSize"><code class="docutils literal notranslate"><span class="pre">ImageSize()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Frame3D.FrameId"><code class="docutils literal notranslate"><span class="pre">FrameId()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Frame3D.IsEmpty"><code class="docutils literal notranslate"><span class="pre">IsEmpty()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Frame3D.Clear"><code class="docutils literal notranslate"><span class="pre">Clear()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Frame3D.GetUntexturedPointCloud"><code class="docutils literal notranslate"><span class="pre">GetUntexturedPointCloud()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Frame3D.GetUntexturedPointCloudWithNormals"><code class="docutils literal notranslate"><span class="pre">GetUntexturedPointCloudWithNormals()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Frame3D.GetDepthMap"><code class="docutils literal notranslate"><span class="pre">GetDepthMap()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Frame3D.GetOrthogonalDepthMap"><code class="docutils literal notranslate"><span class="pre">GetOrthogonalDepthMap()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Frame3D.SaveUntexturedPointCloud"><code class="docutils literal notranslate"><span class="pre">SaveUntexturedPointCloud()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.Frame3D.SaveUntexturedPointCloudWithNormals"><code class="docutils literal notranslate"><span class="pre">SaveUntexturedPointCloudWithNormals()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="frame_2d_and_3d.html">Frame2DAnd3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hand_eye_calibration.html">Hand-Eye Calibration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mapping_2d_to_depth.html">Mapping2DToDepth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="point_cloud_transformation.html">PointCloudTransformation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parameters/index.html">Industrial 3D Camera Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../profiler/index.html">3D Laser Profiler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/README.html">Mech-Eye API C# Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">C# Documentation</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Industrial 3D Camera</a></li>
+      <li class="breadcrumb-item active">Frame3D</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="frame3d">
+<h1>Frame3D<a class="headerlink" href="#frame3d" title="Link to this heading"></a></h1>
+<dl class="cs struct">
+<dt class="sig sig-object cs" id="struct-MMind.Eye.PointZ">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_point_z"></span><em class="property"><span class="pre">struct</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.PointZ</span></span><a class="headerlink" href="#struct-MMind.Eye.PointZ" title="Link to this definition"></a></dt>
+<dd><p>The pixel element struct in <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_depth_map"><span class="std std-ref">MMind.Eye.DepthMap</span></a> with Z information. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointZ.Z">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_point_z_1a6a235e089748ba43f57933b266bf9560"></span><span class="pre">float</span> <span class="sig-name descname"><span class="pre">Z</span></span><a class="headerlink" href="#var-MMind.Eye.PointZ.Z" title="Link to this definition"></a></dt>
+<dd><p>Depth channel, unit: mm, invalid data: nan. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs struct">
+<dt class="sig sig-object cs" id="struct-MMind.Eye.PointXYZ">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_point_x_y_z"></span><em class="property"><span class="pre">struct</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.PointXYZ</span></span><a class="headerlink" href="#struct-MMind.Eye.PointXYZ" title="Link to this definition"></a></dt>
+<dd><p>The pixel element struct in <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_untextured_point_cloud"><span class="std std-ref">MMind.Eye.UntexturedPointCloud</span></a> with X, Y, and Z information. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointXYZ.X">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_point_x_y_z_1a324cae3137333e94412d1d9a4ab606e7"></span><span class="pre">float</span> <span class="sig-name descname"><span class="pre">X</span></span><a class="headerlink" href="#var-MMind.Eye.PointXYZ.X" title="Link to this definition"></a></dt>
+<dd><p>X channel, default unit: mm, invalid data: nan. </p>
+</dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointXYZ.Y">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_point_x_y_z_1a280f648b75b63d4a6033582aa40a3ffd"></span><span class="pre">float</span> <span class="sig-name descname"><span class="pre">Y</span></span><a class="headerlink" href="#var-MMind.Eye.PointXYZ.Y" title="Link to this definition"></a></dt>
+<dd><p>Y channel, default unit: mm, invalid data: nan. </p>
+</dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointXYZ.Z">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_point_x_y_z_1a54d6046b48363913ea44c31de3168d6e"></span><span class="pre">float</span> <span class="sig-name descname"><span class="pre">Z</span></span><a class="headerlink" href="#var-MMind.Eye.PointXYZ.Z" title="Link to this definition"></a></dt>
+<dd><p>Z channel, default unit: mm, invalid data: nan. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs struct">
+<dt class="sig sig-object cs" id="struct-MMind.Eye.NormalVector">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_normal_vector"></span><em class="property"><span class="pre">struct</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.NormalVector</span></span><a class="headerlink" href="#struct-MMind.Eye.NormalVector" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.NormalVector.X">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_normal_vector_1a2e6e65cd4100a05ce3e1c3e84d162b27"></span><span class="pre">float</span> <span class="sig-name descname"><span class="pre">X</span></span><a class="headerlink" href="#var-MMind.Eye.NormalVector.X" title="Link to this definition"></a></dt>
+<dd><p>Normal vector X coordinate, invalid data: nan. </p>
+</dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.NormalVector.Y">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_normal_vector_1a4fb7ba307a6ecbcabf1e4e6324702608"></span><span class="pre">float</span> <span class="sig-name descname"><span class="pre">Y</span></span><a class="headerlink" href="#var-MMind.Eye.NormalVector.Y" title="Link to this definition"></a></dt>
+<dd><p>Normal vector Y coordinate, invalid data: nan. </p>
+</dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.NormalVector.Z">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_normal_vector_1af6a20763596f2bb0e72a2654dc9a36ee"></span><span class="pre">float</span> <span class="sig-name descname"><span class="pre">Z</span></span><a class="headerlink" href="#var-MMind.Eye.NormalVector.Z" title="Link to this definition"></a></dt>
+<dd><p>Normal vector Z coordinate, invalid data: nan. </p>
+</dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.NormalVector.Curvature">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_normal_vector_1a1624b5d0b895307089a468a6f20f9603"></span><span class="pre">float</span> <span class="sig-name descname"><span class="pre">Curvature</span></span><a class="headerlink" href="#var-MMind.Eye.NormalVector.Curvature" title="Link to this definition"></a></dt>
+<dd><p>Normal vector Curvature, invalid data: nan. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs struct">
+<dt class="sig sig-object cs" id="struct-MMind.Eye.PointXYZWithNormals">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_point_x_y_z_with_normals"></span><em class="property"><span class="pre">struct</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.PointXYZWithNormals</span></span><a class="headerlink" href="#struct-MMind.Eye.PointXYZWithNormals" title="Link to this definition"></a></dt>
+<dd><p>The pixel element struct in <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_untextured_point_cloud_with_normals"><span class="std std-ref">MMind.Eye.UntexturedPointCloudWithNormals</span></a> with X, Y, Z, normalX, normalY, and normalZ information. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointXYZWithNormals.Point">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_point_x_y_z_with_normals_1a90a176a8977b0d28fe443edd34403058"></span><a class="reference internal" href="#struct-MMind.Eye.PointXYZ" title="C# struct: MMind.Eye.PointXYZ"><span class="pre">PointXYZ</span></a> <span class="sig-name descname"><span class="pre">Point</span></span><a class="headerlink" href="#var-MMind.Eye.PointXYZWithNormals.Point" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointXYZWithNormals.Normal">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_point_x_y_z_with_normals_1ae6e0930a78c14eb7f2d82f80ea357a70"></span><a class="reference internal" href="#struct-MMind.Eye.NormalVector" title="C# struct: MMind.Eye.NormalVector"><span class="pre">NormalVector</span></a> <span class="sig-name descname"><span class="pre">Normal</span></span><a class="headerlink" href="#var-MMind.Eye.PointXYZWithNormals.Normal" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.DepthMap">
+<span class="target" id="class_m_mind_1_1_eye_1_1_depth_map"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.DepthMap</span></span><a class="headerlink" href="#class-MMind.Eye.DepthMap" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.DepthMap.DepthMap">
+<span class="target" id="class_m_mind_1_1_eye_1_1_depth_map_1a9dab62394f2991e22185e94c2dab0e5e"></span><span class="sig-name descname"><span class="pre">DepthMap</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.DepthMap.DepthMap" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.DepthMap.Width">
+<span class="target" id="class_m_mind_1_1_eye_1_1_depth_map_1aabf93405501bac07240db4f9832aff08"></span><span class="pre">ulong</span> <span class="sig-name descname"><span class="pre">Width</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.DepthMap.Width" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.DepthMap.Height">
+<span class="target" id="class_m_mind_1_1_eye_1_1_depth_map_1a0a52e40c30ca1983eccb0fc47e539eb1"></span><span class="pre">ulong</span> <span class="sig-name descname"><span class="pre">Height</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.DepthMap.Height" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.DepthMap.IsEmpty">
+<span class="target" id="class_m_mind_1_1_eye_1_1_depth_map_1af9e5f1593d667ee8c519b315370115e8"></span><span class="pre">bool</span> <span class="sig-name descname"><span class="pre">IsEmpty</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.DepthMap.IsEmpty" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.DepthMap.Data">
+<span class="target" id="class_m_mind_1_1_eye_1_1_depth_map_1ac514f40ba619b6e2ad87f115d381af5f"></span><span class="pre">IntPtr</span> <span class="sig-name descname"><span class="pre">Data</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.DepthMap.Data" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.DepthMap.At">
+<span class="target" id="class_m_mind_1_1_eye_1_1_depth_map_1ad1f1d490ed5960036b7fd17c7c39898f"></span><em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="#struct-MMind.Eye.PointZ" title="C# struct: MMind.Eye.PointZ"><span class="pre">PointZ</span></a> <span class="sig-name descname"><span class="pre">At</span></span> <span class="sig-paren">(</span><span class="pre">ulong</span> <em><span class="pre">row</span></em>, <span class="pre">ulong</span> <em><span class="pre">col</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.DepthMap.At" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.DepthMap.Resize">
+<span class="target" id="class_m_mind_1_1_eye_1_1_depth_map_1aa334a03bb68a683dac53430b6bc2c83b"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">Resize</span></span> <span class="sig-paren">(</span><span class="pre">ulong</span> <em><span class="pre">width</span></em>, <span class="pre">ulong</span> <em><span class="pre">height</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.DepthMap.Resize" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.DepthMap.Clone">
+<span class="target" id="class_m_mind_1_1_eye_1_1_depth_map_1ae8fbab7a987a72ecab8485afa63467a4"></span><a class="reference internal" href="#class-MMind.Eye.DepthMap" title="C# class: MMind.Eye.DepthMap"><span class="pre">DepthMap</span></a> <span class="sig-name descname"><span class="pre">Clone</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.DepthMap.Clone" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.DepthMap.Release">
+<span class="target" id="class_m_mind_1_1_eye_1_1_depth_map_1adf2f6f433ac4df3c39b6d83b8d13e7ac"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">Release</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.DepthMap.Release" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.DepthMap.ToBitmap">
+<span class="target" id="class_m_mind_1_1_eye_1_1_depth_map_1a7faf0a448b67465875a4f7022116fa44"></span><span class="pre">SKBitmap</span> <span class="sig-name descname"><span class="pre">ToBitmap</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.DepthMap.ToBitmap" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.DepthMap.Save">
+<span class="target" id="class_m_mind_1_1_eye_1_1_depth_map_1a4fc62d26875b9ba56837e47b9a5e48a1"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">Save</span></span> <span class="sig-paren">(</span><span class="pre">string</span> <em><span class="pre">fileName</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.DepthMap.Save" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.DepthMap.ImagePixels">
+<span class="target" id="class_m_mind_1_1_eye_1_1_depth_map_1aee3e946e2b373bd6eed94c7edb4548fa"></span><span class="pre">float</span><span class="pre">[,]</span> <span class="sig-name descname"><span class="pre">ImagePixels</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.DepthMap.ImagePixels" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="cs property">
+<dt class="sig sig-object cs">
+<span class="target" id="class_m_mind_1_1_eye_1_1_depth_map_1a7df4b71a4a4db7d83b9a21c670cc1e5a"></span><span class="sig-name descname"><span class="pre">ref</span> <span class="pre">PointZ</span> <span class="pre">this[ulong</span> <span class="pre">index]</span> <span class="pre">{get;set;}</span></span></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.UntexturedPointCloud">
+<span class="target" id="class_m_mind_1_1_eye_1_1_untextured_point_cloud"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.UntexturedPointCloud</span></span><a class="headerlink" href="#class-MMind.Eye.UntexturedPointCloud" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.UntexturedPointCloud.UntexturedPointCloud">
+<span class="target" id="class_m_mind_1_1_eye_1_1_untextured_point_cloud_1af3917c3817736e85a2524cb3dc415009"></span><span class="sig-name descname"><span class="pre">UntexturedPointCloud</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.UntexturedPointCloud.UntexturedPointCloud" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.UntexturedPointCloud.Width">
+<span class="target" id="class_m_mind_1_1_eye_1_1_untextured_point_cloud_1a47f73a8b28ad894012f9aeef0f3bb691"></span><span class="pre">ulong</span> <span class="sig-name descname"><span class="pre">Width</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.UntexturedPointCloud.Width" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.UntexturedPointCloud.Height">
+<span class="target" id="class_m_mind_1_1_eye_1_1_untextured_point_cloud_1ac27eab59884ef6e466813b34b070365a"></span><span class="pre">ulong</span> <span class="sig-name descname"><span class="pre">Height</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.UntexturedPointCloud.Height" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.UntexturedPointCloud.IsEmpty">
+<span class="target" id="class_m_mind_1_1_eye_1_1_untextured_point_cloud_1ad4bacea88c0af066854579b3d3cf5644"></span><span class="pre">bool</span> <span class="sig-name descname"><span class="pre">IsEmpty</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.UntexturedPointCloud.IsEmpty" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.UntexturedPointCloud.Data">
+<span class="target" id="class_m_mind_1_1_eye_1_1_untextured_point_cloud_1af5d7c5101e13c448e0b65d95aaa4cc16"></span><span class="pre">IntPtr</span> <span class="sig-name descname"><span class="pre">Data</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.UntexturedPointCloud.Data" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.UntexturedPointCloud.At">
+<span class="target" id="class_m_mind_1_1_eye_1_1_untextured_point_cloud_1a94d213d92e318b6c9d6a004ca2092428"></span><em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="#struct-MMind.Eye.PointXYZ" title="C# struct: MMind.Eye.PointXYZ"><span class="pre">PointXYZ</span></a> <span class="sig-name descname"><span class="pre">At</span></span> <span class="sig-paren">(</span><span class="pre">ulong</span> <em><span class="pre">row</span></em>, <span class="pre">ulong</span> <em><span class="pre">col</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.UntexturedPointCloud.At" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.UntexturedPointCloud.Resize">
+<span class="target" id="class_m_mind_1_1_eye_1_1_untextured_point_cloud_1a21f6aaa7f3eedf5fc49c904bafaa92ac"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">Resize</span></span> <span class="sig-paren">(</span><span class="pre">ulong</span> <em><span class="pre">width</span></em>, <span class="pre">ulong</span> <em><span class="pre">height</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.UntexturedPointCloud.Resize" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.UntexturedPointCloud.Clone">
+<span class="target" id="class_m_mind_1_1_eye_1_1_untextured_point_cloud_1a5587e36f13a88818c16ecaa363f3204d"></span><a class="reference internal" href="#class-MMind.Eye.UntexturedPointCloud" title="C# class: MMind.Eye.UntexturedPointCloud"><span class="pre">UntexturedPointCloud</span></a> <span class="sig-name descname"><span class="pre">Clone</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.UntexturedPointCloud.Clone" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.UntexturedPointCloud.Release">
+<span class="target" id="class_m_mind_1_1_eye_1_1_untextured_point_cloud_1a834592e81ccee79c473d9a8f69983112"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">Release</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.UntexturedPointCloud.Release" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.UntexturedPointCloud.Save">
+<span class="target" id="class_m_mind_1_1_eye_1_1_untextured_point_cloud_1a5ea0f55fe8c6aa0874a1130f9dac8b50"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">Save</span></span> <span class="sig-paren">(</span><a class="reference internal" href="#enum-MMind.Eye.FileFormat" title="C# enum: MMind.Eye.FileFormat"><span class="pre">FileFormat</span></a> <em><span class="pre">fileFormat</span></em>, <span class="pre">string</span> <em><span class="pre">fileName</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.UntexturedPointCloud.Save" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="cs property">
+<dt class="sig sig-object cs">
+<span class="target" id="class_m_mind_1_1_eye_1_1_untextured_point_cloud_1a1ceb254d42fbe0d68400f8da64eab2ad"></span><span class="sig-name descname"><span class="pre">ref</span> <span class="pre">PointXYZ</span> <span class="pre">this[ulong</span> <span class="pre">index]</span> <span class="pre">{get;set;}</span></span></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.UntexturedPointCloudWithNormals">
+<span class="target" id="class_m_mind_1_1_eye_1_1_untextured_point_cloud_with_normals"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.UntexturedPointCloudWithNormals</span></span><a class="headerlink" href="#class-MMind.Eye.UntexturedPointCloudWithNormals" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.UntexturedPointCloudWithNormals.UntexturedPointCloudWithNormals">
+<span class="target" id="class_m_mind_1_1_eye_1_1_untextured_point_cloud_with_normals_1a4e6875ef6e21362e4297c89e5effccf2"></span><span class="sig-name descname"><span class="pre">UntexturedPointCloudWithNormals</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.UntexturedPointCloudWithNormals.UntexturedPointCloudWithNormals" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.UntexturedPointCloudWithNormals.Width">
+<span class="target" id="class_m_mind_1_1_eye_1_1_untextured_point_cloud_with_normals_1ada5ee376fd0c10ce15b8c64c12743a40"></span><span class="pre">ulong</span> <span class="sig-name descname"><span class="pre">Width</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.UntexturedPointCloudWithNormals.Width" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.UntexturedPointCloudWithNormals.Height">
+<span class="target" id="class_m_mind_1_1_eye_1_1_untextured_point_cloud_with_normals_1a9032e319624a4af24ba2364af13a78d1"></span><span class="pre">ulong</span> <span class="sig-name descname"><span class="pre">Height</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.UntexturedPointCloudWithNormals.Height" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.UntexturedPointCloudWithNormals.IsEmpty">
+<span class="target" id="class_m_mind_1_1_eye_1_1_untextured_point_cloud_with_normals_1add28f8b348baacf4f10ce09a310f9925"></span><span class="pre">bool</span> <span class="sig-name descname"><span class="pre">IsEmpty</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.UntexturedPointCloudWithNormals.IsEmpty" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.UntexturedPointCloudWithNormals.Data">
+<span class="target" id="class_m_mind_1_1_eye_1_1_untextured_point_cloud_with_normals_1adf2d72ad6fe678e5cee771442dcf118c"></span><span class="pre">IntPtr</span> <span class="sig-name descname"><span class="pre">Data</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.UntexturedPointCloudWithNormals.Data" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.UntexturedPointCloudWithNormals.At">
+<span class="target" id="class_m_mind_1_1_eye_1_1_untextured_point_cloud_with_normals_1a30e745a124fdfb70b83ddaf4f80697da"></span><em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="#struct-MMind.Eye.PointXYZWithNormals" title="C# struct: MMind.Eye.PointXYZWithNormals"><span class="pre">PointXYZWithNormals</span></a> <span class="sig-name descname"><span class="pre">At</span></span> <span class="sig-paren">(</span><span class="pre">ulong</span> <em><span class="pre">row</span></em>, <span class="pre">ulong</span> <em><span class="pre">col</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.UntexturedPointCloudWithNormals.At" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.UntexturedPointCloudWithNormals.Resize">
+<span class="target" id="class_m_mind_1_1_eye_1_1_untextured_point_cloud_with_normals_1a1438bb4ae5b6dcce1d0edc57adca4eb3"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">Resize</span></span> <span class="sig-paren">(</span><span class="pre">ulong</span> <em><span class="pre">width</span></em>, <span class="pre">ulong</span> <em><span class="pre">height</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.UntexturedPointCloudWithNormals.Resize" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.UntexturedPointCloudWithNormals.Clone">
+<span class="target" id="class_m_mind_1_1_eye_1_1_untextured_point_cloud_with_normals_1abdbe5a4fd37b26349a7f4ed6e037676c"></span><a class="reference internal" href="#class-MMind.Eye.UntexturedPointCloudWithNormals" title="C# class: MMind.Eye.UntexturedPointCloudWithNormals"><span class="pre">UntexturedPointCloudWithNormals</span></a> <span class="sig-name descname"><span class="pre">Clone</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.UntexturedPointCloudWithNormals.Clone" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.UntexturedPointCloudWithNormals.Release">
+<span class="target" id="class_m_mind_1_1_eye_1_1_untextured_point_cloud_with_normals_1a18145121ff1deadb4b1bd66fab19d922"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">Release</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.UntexturedPointCloudWithNormals.Release" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.UntexturedPointCloudWithNormals.Save">
+<span class="target" id="class_m_mind_1_1_eye_1_1_untextured_point_cloud_with_normals_1a247fd43df8c82df8e601aa53bd5838f8"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">Save</span></span> <span class="sig-paren">(</span><a class="reference internal" href="#enum-MMind.Eye.FileFormat" title="C# enum: MMind.Eye.FileFormat"><span class="pre">FileFormat</span></a> <em><span class="pre">fileFormat</span></em>, <span class="pre">string</span> <em><span class="pre">fileName</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.UntexturedPointCloudWithNormals.Save" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="cs property">
+<dt class="sig sig-object cs">
+<span class="target" id="class_m_mind_1_1_eye_1_1_untextured_point_cloud_with_normals_1ad512f1b5917d9676f2cbd2e8d54011be"></span><span class="sig-name descname"><span class="pre">ref</span> <span class="pre">PointXYZWithNormals</span> <span class="pre">this[ulong</span> <span class="pre">index]</span> <span class="pre">{get;set;}</span></span></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs enum">
+<dt class="sig sig-object cs" id="enum-MMind.Eye.FileFormat">
+<span class="target" id="namespace_m_mind_1_1_eye_1a859b836e8ac5c164ee13fafebf2d9253"></span><em class="property"><span class="pre">enum</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.FileFormat</span></span><a class="headerlink" href="#enum-MMind.Eye.FileFormat" title="Link to this definition"></a></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.FileFormat.PLY">
+<span class="target" id="namespace_m_mind_1_1_eye_1a859b836e8ac5c164ee13fafebf2d9253a4a3c9b033e217d93b5841938bc23e3a2"></span><span class="sig-name descname"><span class="pre">PLY</span></span><a class="headerlink" href="#enumerator-MMind.Eye.FileFormat.PLY" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.FileFormat.PCD">
+<span class="target" id="namespace_m_mind_1_1_eye_1a859b836e8ac5c164ee13fafebf2d9253a64bd82be2f900e31c0c58b47fb919c28"></span><span class="sig-name descname"><span class="pre">PCD</span></span><a class="headerlink" href="#enumerator-MMind.Eye.FileFormat.PCD" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.FileFormat.CSV">
+<span class="target" id="namespace_m_mind_1_1_eye_1a859b836e8ac5c164ee13fafebf2d9253acc8d68c551c4a9a6d5313e07de4deafd"></span><span class="sig-name descname"><span class="pre">CSV</span></span><a class="headerlink" href="#enumerator-MMind.Eye.FileFormat.CSV" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.Frame3D">
+<span class="target" id="class_m_mind_1_1_eye_1_1_frame3_d"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.Frame3D</span></span><a class="headerlink" href="#class-MMind.Eye.Frame3D" title="Link to this definition"></a></dt>
+<dd><p>Represents the 3D capture result, which can be obtained by calling <a class="reference internal" href="camera.html#class_m_mind_1_1_eye_1_1_camera_1ae5a2c05e2c356c4bfa58e46b77744d9e"><span class="std std-ref">MMind.Eye.Camera.Capture3D(ref MMind.Eye.Frame3D, uint)</span></a> or <a class="reference internal" href="camera.html#class_m_mind_1_1_eye_1_1_camera_1a0090c45ed9685588a7109c644ebfff53"><span class="std std-ref">MMind.Eye.Camera.Capture3DWithNormal(ref MMind.Eye.Frame3D, uint)</span></a>. The 3D data can be in the form of <a class="reference internal" href="#struct_m_mind_1_1_eye_1_1_point_z"><span class="std std-ref">MMind.Eye.PointZ</span></a> or <a class="reference internal" href="#struct_m_mind_1_1_eye_1_1_point_x_y_z"><span class="std std-ref">MMind.Eye.PointXYZ</span></a> and is stored in a 2D array, with each element in the array representing a point. The class also provides methods for saving the point cloud data to a local file. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Frame3D.Frame3D">
+<span class="target" id="class_m_mind_1_1_eye_1_1_frame3_d_1aabcb5c78da1a6d247056de89fd6031a8"></span><span class="sig-name descname"><span class="pre">Frame3D</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Frame3D.Frame3D" title="Link to this definition"></a></dt>
+<dd><p>Constructor. </p>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs">
+<span class="target" id="class_m_mind_1_1_eye_1_1_frame3_d_1ad8f718913bb3b6d47eb703dac1345d88"></span><span class="sig-name descname"><span class="pre">Frame3D</span></span> <span class="sig-paren">(</span><a class="reference internal" href="#class-MMind.Eye.Frame3D" title="C# class: MMind.Eye.Frame3D"><span class="pre">Frame3D</span></a> <em><span class="pre">other</span></em><span class="sig-paren">)</span></dt>
+<dd><p>Copy constructor. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param other<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Frame3D.ImageSize">
+<span class="target" id="class_m_mind_1_1_eye_1_1_frame3_d_1a4cc59437280f6ab44f6c8e00ce0b7acd"></span><a class="reference internal" href="../general/common_types.html#class-MMind.Eye.Size" title="C# class: MMind.Eye.Size"><span class="pre">Size</span></a> <span class="sig-name descname"><span class="pre">ImageSize</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Frame3D.ImageSize" title="Link to this definition"></a></dt>
+<dd><p>Gets the image size of <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_frame3_d"><span class="std std-ref">MMind.Eye.Frame3D</span></a>. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p>See <a class="reference internal" href="../general/common_types.html#class_m_mind_1_1_eye_1_1_size"><span class="std std-ref">MMind.Eye.Size</span></a> for details.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Frame3D.FrameId">
+<span class="target" id="class_m_mind_1_1_eye_1_1_frame3_d_1a32020181fe2eaa416a7a4d26173ea2d0"></span><span class="pre">ulong</span> <span class="sig-name descname"><span class="pre">FrameId</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Frame3D.FrameId" title="Link to this definition"></a></dt>
+<dd><p>The ID of the <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_frame3_d"><span class="std std-ref">MMind.Eye.Frame3D</span></a> frame. </p>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Frame3D.IsEmpty">
+<span class="target" id="class_m_mind_1_1_eye_1_1_frame3_d_1ab7c0eb682feb8b1f56a4c67f6420ec42"></span><span class="pre">bool</span> <span class="sig-name descname"><span class="pre">IsEmpty</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Frame3D.IsEmpty" title="Link to this definition"></a></dt>
+<dd><p>Judges whether the <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_frame3_d"><span class="std std-ref">MMind.Eye.Frame3D</span></a> is empty. </p>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Frame3D.Clear">
+<span class="target" id="class_m_mind_1_1_eye_1_1_frame3_d_1a2e54307fe8fa7f58afb03f73e775c507"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">Clear</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Frame3D.Clear" title="Link to this definition"></a></dt>
+<dd><p>Clears the data in <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_frame3_d"><span class="std std-ref">MMind.Eye.Frame3D</span></a> and releases the associated resources. </p>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Frame3D.GetUntexturedPointCloud">
+<span class="target" id="class_m_mind_1_1_eye_1_1_frame3_d_1a5496d50fc1e2f637707fa7c12c1d6c77"></span><a class="reference internal" href="#class-MMind.Eye.UntexturedPointCloud" title="C# class: MMind.Eye.UntexturedPointCloud"><span class="pre">UntexturedPointCloud</span></a> <span class="sig-name descname"><span class="pre">GetUntexturedPointCloud</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Frame3D.GetUntexturedPointCloud" title="Link to this definition"></a></dt>
+<dd><p>Gets the organized 3D data map with a <a class="reference internal" href="#struct_m_mind_1_1_eye_1_1_point_x_y_z"><span class="std std-ref">MMind.Eye.PointXYZ</span></a> pixel data format. Each point in <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_untextured_point_cloud"><span class="std std-ref">MMind.Eye.UntexturedPointCloud</span></a> contains the X, Y, and Z data represented in the camera coordinate system. The X, Y, and Z data default unit is in mm (You can change the unit by calling <a class="reference internal" href="camera.html#class_m_mind_1_1_eye_1_1_camera_1a6fbfa22a0a3409300ae61314815a6c90"><span class="std std-ref">MMind.Eye.Camera.SetPointCloudUnit(MMind.Eye.CoordinateUnit)</span></a> before calling <a class="reference internal" href="camera.html#class_m_mind_1_1_eye_1_1_camera_1ae5a2c05e2c356c4bfa58e46b77744d9e"><span class="std std-ref">MMind.Eye.Camera.Capture3D(ref MMind.Eye.Frame3D, uint)</span></a>), and invalid data is in nan. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p>See <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_untextured_point_cloud"><span class="std std-ref">MMind.Eye.UntexturedPointCloud</span></a> for details.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Frame3D.GetUntexturedPointCloudWithNormals">
+<span class="target" id="class_m_mind_1_1_eye_1_1_frame3_d_1ac9be9c32a873e56731f3ed7a7c858605"></span><a class="reference internal" href="#class-MMind.Eye.UntexturedPointCloudWithNormals" title="C# class: MMind.Eye.UntexturedPointCloudWithNormals"><span class="pre">UntexturedPointCloudWithNormals</span></a> <span class="sig-name descname"><span class="pre">GetUntexturedPointCloudWithNormals</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Frame3D.GetUntexturedPointCloudWithNormals" title="Link to this definition"></a></dt>
+<dd><p>Gets the organized 3D data map with a <a class="reference internal" href="#struct_m_mind_1_1_eye_1_1_point_x_y_z_with_normals"><span class="std std-ref">MMind.Eye.PointXYZWithNormals</span></a> pixel data format. Each point in <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_untextured_point_cloud_with_normals"><span class="std std-ref">MMind.Eye.UntexturedPointCloudWithNormals</span></a> contains the X, Y, Z data represented in the camera coordinate system. The X, Y, and Z data default unit is in mm (You can change the unit by calling <a class="reference internal" href="camera.html#class_m_mind_1_1_eye_1_1_camera_1a6fbfa22a0a3409300ae61314815a6c90"><span class="std std-ref">MMind.Eye.Camera.SetPointCloudUnit(MMind.Eye.CoordinateUnit)</span></a> before calling <a class="reference internal" href="camera.html#class_m_mind_1_1_eye_1_1_camera_1ae5a2c05e2c356c4bfa58e46b77744d9e"><span class="std std-ref">MMind.Eye.Camera.Capture3D(ref MMind.Eye.Frame3D, uint)</span></a>), and invalid data is in nan. Normal vectors are computed for each point. If the <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_frame3_d"><span class="std std-ref">MMind.Eye.Frame3D</span></a> is obtained by <a class="reference internal" href="camera.html#class_m_mind_1_1_eye_1_1_camera_1a0090c45ed9685588a7109c644ebfff53"><span class="std std-ref">MMind.Eye.Camera.Capture3DWithNormal(ref Frame3D, uint)</span></a> , the normal vectors are computed at the camera side. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p>See <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_untextured_point_cloud_with_normals"><span class="std std-ref">MMind.Eye.UntexturedPointCloudWithNormals</span></a> for details.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Frame3D.GetDepthMap">
+<span class="target" id="class_m_mind_1_1_eye_1_1_frame3_d_1a4cd8e45cf1bf0c78b41efd6c6c2e4f9a"></span><a class="reference internal" href="#class-MMind.Eye.DepthMap" title="C# class: MMind.Eye.DepthMap"><span class="pre">DepthMap</span></a> <span class="sig-name descname"><span class="pre">GetDepthMap</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Frame3D.GetDepthMap" title="Link to this definition"></a></dt>
+<dd><p>Gets the organized 3D data with the <a class="reference internal" href="#struct_m_mind_1_1_eye_1_1_point_z"><span class="std std-ref">MMind.Eye.PointZ</span></a> data format. Each point in <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_depth_map"><span class="std std-ref">MMind.Eye.DepthMap</span></a> contains the depth (z-coordinate) data in the camera reference frame. If the application only requires the depth data, obtaining the <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_depth_map"><span class="std std-ref">MMind.Eye.DepthMap</span></a> is more efficient. The default unit of the depth data is millimeter (You can change the unit by calling <a class="reference internal" href="camera.html#class_m_mind_1_1_eye_1_1_camera_1a6fbfa22a0a3409300ae61314815a6c90"><span class="std std-ref">MMind.Eye.Camera.SetPointCloudUnit(MMind.Eye.CoordinateUnit)</span></a> before calling <a class="reference internal" href="camera.html#class_m_mind_1_1_eye_1_1_camera_1ae5a2c05e2c356c4bfa58e46b77744d9e"><span class="std std-ref">MMind.Eye.Camera.Capture3D(ref MMind.Eye.Frame3D, uint)</span></a>), and the invalid data is represented by “nan”. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p>See <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_depth_map"><span class="std std-ref">MMind.Eye.DepthMap</span></a> for details.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Frame3D.GetOrthogonalDepthMap">
+<span class="target" id="class_m_mind_1_1_eye_1_1_frame3_d_1a25ccd9b81ec0490786149ee68e46cfb5"></span><a class="reference internal" href="#class-MMind.Eye.DepthMap" title="C# class: MMind.Eye.DepthMap"><span class="pre">DepthMap</span></a> <span class="sig-name descname"><span class="pre">GetOrthogonalDepthMap</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <span class="pre">double</span> <em><span class="pre">xScale</span></em>, <em class="property"><span class="pre">ref</span></em> <span class="pre">double</span> <em><span class="pre">yScale</span></em>, <em class="property"><span class="pre">ref</span></em> <span class="pre">double</span> <em><span class="pre">xOffset</span></em>, <em class="property"><span class="pre">ref</span></em> <span class="pre">double</span> <em><span class="pre">yOffset</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Frame3D.GetOrthogonalDepthMap" title="Link to this definition"></a></dt>
+<dd><p>Obtains the 3D data map with the <a class="reference internal" href="#struct_m_mind_1_1_eye_1_1_point_z"><span class="std std-ref">MMind.Eye.PointZ</span></a> pixel data format. The 3D data is projected under the orthographic projection camera model. Four parameters are provided to assist in converting depth pixel positions into coordinate values in the camera reference frame according to the following equation: X = col * xScale + xOffset, Y = row * yScale + yOffset. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param xScale<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The output parameter.</p>
+</dd>
+<dt class="field-even">Param yScale<span class="colon">:</span></dt>
+<dd class="field-even"><p>The output parameter.</p>
+</dd>
+<dt class="field-odd">Param xOffset<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The output parameter.</p>
+</dd>
+<dt class="field-even">Param yOffset<span class="colon">:</span></dt>
+<dd class="field-even"><p>The output parameter.</p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p>See <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_depth_map"><span class="std std-ref">MMind.Eye.DepthMap</span></a> for details.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Frame3D.SaveUntexturedPointCloud">
+<span class="target" id="class_m_mind_1_1_eye_1_1_frame3_d_1a12ab0407c7b7d30717ae86d5ecd77ad0"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">SaveUntexturedPointCloud</span></span> <span class="sig-paren">(</span><a class="reference internal" href="#enum-MMind.Eye.FileFormat" title="C# enum: MMind.Eye.FileFormat"><span class="pre">FileFormat</span></a> <em><span class="pre">fileFormat</span></em>, <span class="pre">string</span> <em><span class="pre">fileName</span></em>, <span class="pre">bool</span> <em><span class="pre">isOrganized</span></em><em> <span class="pre">=</span> <span class="pre">false</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Frame3D.SaveUntexturedPointCloud" title="Link to this definition"></a></dt>
+<dd><p>Saves the untextured point cloud to a file of the input file format and filename. Each point contains x, y, and z fields. The default unit of the coordinate data is millimeter (You can change the unit by calling <a class="reference internal" href="camera.html#class_m_mind_1_1_eye_1_1_camera_1a6fbfa22a0a3409300ae61314815a6c90"><span class="std std-ref">MMind.Eye.Camera.SetPointCloudUnit(MMind.Eye.CoordinateUnit)</span></a> before calling <a class="reference internal" href="camera.html#class_m_mind_1_1_eye_1_1_camera_1ae5a2c05e2c356c4bfa58e46b77744d9e"><span class="std std-ref">MMind.Eye.Camera.Capture3D(ref MMind.Eye.Frame3D, uint)</span></a>). Point cloud can be saved in organized or unorganized structure with ACSII mode. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param fileFormat<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The format of the point cloud file. Possible values include PLY, PCD, and CSV. See <a class="reference internal" href="#namespace_m_mind_1_1_eye_1a859b836e8ac5c164ee13fafebf2d9253"><span class="std std-ref">MMind.Eye.FileFormat</span></a> for details.</p>
+</dd>
+<dt class="field-even">Param fileName<span class="colon">:</span></dt>
+<dd class="field-even"><p>The filename of the point cloud file.</p>
+</dd>
+<dt class="field-odd">Param isOrganized<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Whether the point cloud is organized. An organized point cloud saves all points in order, with invalid data as nan, and an unorganized point cloud saves only valid points.</p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a>: Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aa65484c0792e8b56f919766d5e6272ed"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_NO_DATA_ERROR</span></a>: <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_frame3_d"><span class="std std-ref">MMind.Eye.Frame3D</span></a> is empty.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a4d8441d3beffc755327867afee80fc94"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_FILE_IO_ERROR</span></a>: Error occurred while writing the point cloud file.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.Frame3D.SaveUntexturedPointCloudWithNormals">
+<span class="target" id="class_m_mind_1_1_eye_1_1_frame3_d_1a87d7169e7d0daff09f4b4f54609ee747"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">SaveUntexturedPointCloudWithNormals</span></span> <span class="sig-paren">(</span><a class="reference internal" href="#enum-MMind.Eye.FileFormat" title="C# enum: MMind.Eye.FileFormat"><span class="pre">FileFormat</span></a> <em><span class="pre">fileFormat</span></em>, <span class="pre">string</span> <em><span class="pre">fileName</span></em>, <span class="pre">bool</span> <em><span class="pre">isOrganized</span></em><em> <span class="pre">=</span> <span class="pre">false</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.Frame3D.SaveUntexturedPointCloudWithNormals" title="Link to this definition"></a></dt>
+<dd><p>Saves the untextured point cloud to a file of the input file format and filename. Each point contains x, y, z, normalX, normalY, and normalZ fields. The default unit of the coordinate data is millimeter (You can change the unit by calling <a class="reference internal" href="camera.html#class_m_mind_1_1_eye_1_1_camera_1a6fbfa22a0a3409300ae61314815a6c90"><span class="std std-ref">MMind.Eye.Camera.SetPointCloudUnit(MMind.Eye.CoordinateUnit)</span></a> before calling <a class="reference internal" href="camera.html#class_m_mind_1_1_eye_1_1_camera_1ae5a2c05e2c356c4bfa58e46b77744d9e"><span class="std std-ref">MMind.Eye.Camera.Capture3D(ref MMind.Eye.Frame3D, uint)</span></a>). Point cloud can be saved in organized or unorganized structure with ACSII mode. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param fileFormat<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The format of the point cloud file. Possible values include PLY, PCD, and CSV. See <a class="reference internal" href="#namespace_m_mind_1_1_eye_1a859b836e8ac5c164ee13fafebf2d9253"><span class="std std-ref">MMind.Eye.FileFormat</span></a> for details.</p>
+</dd>
+<dt class="field-even">Param fileName<span class="colon">:</span></dt>
+<dd class="field-even"><p>The filename of the point cloud file.</p>
+</dd>
+<dt class="field-odd">Param isOrganized<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Whether the point cloud is organized. An organized point cloud saves all points in order, with invalid data as nan, and an unorganized point cloud saves only valid points..</p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a>: Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aa65484c0792e8b56f919766d5e6272ed"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_NO_DATA_ERROR</span></a>: <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_frame3_d"><span class="std std-ref">MMind.Eye.Frame3D</span></a> is empty.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a4d8441d3beffc755327867afee80fc94"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_FILE_IO_ERROR</span></a>: Error occurred while writing the point cloud file.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<dl class="cs function">
+<dt class="sig sig-object cs">
+<span class="target" id="class_m_mind_1_1_eye_1_1_frame3_d_1a16e92980073e492afdde0b9a2060a358"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">SaveUntexturedPointCloud</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="#class-MMind.Eye.UntexturedPointCloud" title="C# class: MMind.Eye.UntexturedPointCloud"><span class="pre">UntexturedPointCloud</span></a> <em><span class="pre">untexturedPointCloud</span></em>, <a class="reference internal" href="#enum-MMind.Eye.FileFormat" title="C# enum: MMind.Eye.FileFormat"><span class="pre">FileFormat</span></a> <em><span class="pre">fileFormat</span></em>, <span class="pre">string</span> <em><span class="pre">fileName</span></em>, <span class="pre">bool</span> <em><span class="pre">isOrganized</span></em><em> <span class="pre">=</span> <span class="pre">false</span></em><span class="sig-paren">)</span></dt>
+<dd><p>Saves the untextured point cloud to a file of the input file format and filename. Each point contains x, y, and z fields. The default unit of the coordinate data is millimeter. Point cloud can be saved in organized or unorganized structure with ACSII mode. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param untexturedPointCloud<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The point cloud data to be saved. See <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_untextured_point_cloud_with_normals"><span class="std std-ref">MMind.Eye.UntexturedPointCloudWithNormals</span></a> for details.</p>
+</dd>
+<dt class="field-even">Param fileFormat<span class="colon">:</span></dt>
+<dd class="field-even"><p>The format of the point cloud file. Possible values include PLY, PCD, and CSV. See <a class="reference internal" href="#namespace_m_mind_1_1_eye_1a859b836e8ac5c164ee13fafebf2d9253"><span class="std std-ref">MMind.Eye.FileFormat</span></a> for details.</p>
+</dd>
+<dt class="field-odd">Param fileName<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The filename of the point cloud file.</p>
+</dd>
+<dt class="field-even">Param isOrganized<span class="colon">:</span></dt>
+<dd class="field-even"><p>Whether the point cloud is organized. An organized point cloud saves all points in order, with invalid data as nan, and an unorganized point cloud saves only valid points.</p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a>: Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aa65484c0792e8b56f919766d5e6272ed"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_NO_DATA_ERROR</span></a>: <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_frame3_d"><span class="std std-ref">MMind.Eye.Frame3D</span></a> is empty.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a4d8441d3beffc755327867afee80fc94"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_FILE_IO_ERROR</span></a>: Error writing point cloud file.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs">
+<span class="target" id="class_m_mind_1_1_eye_1_1_frame3_d_1a4908b09fa079ef458f5efa7794b6aa21"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">SaveUntexturedPointCloudWithNormals</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="#class-MMind.Eye.UntexturedPointCloudWithNormals" title="C# class: MMind.Eye.UntexturedPointCloudWithNormals"><span class="pre">UntexturedPointCloudWithNormals</span></a> <em><span class="pre">untexturedPointCloudWithNormals</span></em>, <a class="reference internal" href="#enum-MMind.Eye.FileFormat" title="C# enum: MMind.Eye.FileFormat"><span class="pre">FileFormat</span></a> <em><span class="pre">fileFormat</span></em>, <span class="pre">string</span> <em><span class="pre">fileName</span></em>, <span class="pre">bool</span> <em><span class="pre">isOrganized</span></em><em> <span class="pre">=</span> <span class="pre">false</span></em><span class="sig-paren">)</span></dt>
+<dd><p>Saves the untextured point cloud to a file of the input file format and filename. coordinate data is millimeter. Point cloud can be saved in organized or unorganized structure with ACSII mode. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param untexturedPointCloudWithNormals<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The point cloud data to be saved., See <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_untextured_point_cloud_with_normals"><span class="std std-ref">MMind.Eye.UntexturedPointCloudWithNormals</span></a> for details.</p>
+</dd>
+<dt class="field-even">Param fileFormat<span class="colon">:</span></dt>
+<dd class="field-even"><p>The format of the point cloud file. Possible values include PLY, PCD, and CSV. See <a class="reference internal" href="#namespace_m_mind_1_1_eye_1a859b836e8ac5c164ee13fafebf2d9253"><span class="std std-ref">MMind.Eye.FileFormat</span></a> for details.</p>
+</dd>
+<dt class="field-odd">Param fileName<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The filename of the point cloud file.</p>
+</dd>
+<dt class="field-even">Param isOrganized<span class="colon">:</span></dt>
+<dd class="field-even"><p>Whether the point cloud is organized. An organized point cloud saves all points in order, with invalid data as nan, and an unorganized point cloud saves only valid points.</p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a>: Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aa65484c0792e8b56f919766d5e6272ed"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_NO_DATA_ERROR</span></a>: <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_frame3_d"><span class="std std-ref">MMind.Eye.Frame3D</span></a> is empty.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a4d8441d3beffc755327867afee80fc94"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_FILE_IO_ERROR</span></a>: Error writing point cloud file.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="frame_2d.html" class="btn btn-neutral float-left" title="Frame2D" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="frame_2d_and_3d.html" class="btn btn-neutral float-right" title="Frame2DAnd3D" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

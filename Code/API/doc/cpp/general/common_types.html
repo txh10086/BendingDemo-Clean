@@ -1,0 +1,434 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Common Types &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Error Status" href="error_status.html" />
+    <link rel="prev" title="Array 2D" href="array2d.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">C++ Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../area_scan_3d_camera/index.html">Industrial 3D Camera</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../profiler/index.html">3D Laser Profiler</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Shared Contents</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="array2d.html">Array 2D</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Common Types</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4I0EN5mmind3eye5RangeE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::Range</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye5Range5RangeEv"><code class="docutils literal notranslate"><span class="pre">Range()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye5Range5RangeE1T1T"><code class="docutils literal notranslate"><span class="pre">Range()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye5Range3minE"><code class="docutils literal notranslate"><span class="pre">min</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye5Range3maxE"><code class="docutils literal notranslate"><span class="pre">max</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5mmind3eye4SizeE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::Size</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye4Size4SizeEv"><code class="docutils literal notranslate"><span class="pre">Size()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye4Size4SizeE6size_t6size_t"><code class="docutils literal notranslate"><span class="pre">Size()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye4SizeeqERK4Size"><code class="docutils literal notranslate"><span class="pre">operator==()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye4Size5widthE"><code class="docutils literal notranslate"><span class="pre">width</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye4Size6heightE"><code class="docutils literal notranslate"><span class="pre">height</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5mmind3eye3ROIE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::ROI</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye3ROI3ROIEv"><code class="docutils literal notranslate"><span class="pre">ROI()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye3ROI3ROIEjj6size_t6size_t"><code class="docutils literal notranslate"><span class="pre">ROI()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye3ROIeqERK3ROI"><code class="docutils literal notranslate"><span class="pre">operator==()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye3ROI10upperLeftXE"><code class="docutils literal notranslate"><span class="pre">upperLeftX</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye3ROI10upperLeftYE"><code class="docutils literal notranslate"><span class="pre">upperLeftY</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye3ROI5widthE"><code class="docutils literal notranslate"><span class="pre">width</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye3ROI6heightE"><code class="docutils literal notranslate"><span class="pre">height</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5mmind3eye19FrameTransformationE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::FrameTransformation</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye19FrameTransformation4AxisE"><code class="docutils literal notranslate"><span class="pre">Axis</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye19FrameTransformation19FrameTransformationEv"><code class="docutils literal notranslate"><span class="pre">FrameTransformation()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye19FrameTransformation19FrameTransformationEdddddd"><code class="docutils literal notranslate"><span class="pre">FrameTransformation()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye19FrameTransformation19FrameTransformationERK19FrameTransformation"><code class="docutils literal notranslate"><span class="pre">FrameTransformation()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye19FrameTransformationaSERK19FrameTransformation"><code class="docutils literal notranslate"><span class="pre">operator=()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye19FrameTransformation6rotateEd4Axis"><code class="docutils literal notranslate"><span class="pre">rotate()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye19FrameTransformation9translateEddd"><code class="docutils literal notranslate"><span class="pre">translate()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye19FrameTransformation7isValidEv"><code class="docutils literal notranslate"><span class="pre">isValid()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye19FrameTransformation8rotationE"><code class="docutils literal notranslate"><span class="pre">rotation</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye19FrameTransformation11translationE"><code class="docutils literal notranslate"><span class="pre">translation</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5mmind3eye18IpAssignmentMethodE"><code class="docutils literal notranslate"><span class="pre">IpAssignmentMethod</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye18IpAssignmentMethod7UnknownE"><code class="docutils literal notranslate"><span class="pre">Unknown</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye18IpAssignmentMethod4DHCPE"><code class="docutils literal notranslate"><span class="pre">DHCP</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye18IpAssignmentMethod6StaticE"><code class="docutils literal notranslate"><span class="pre">Static</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye18IpAssignmentMethod3LLAE"><code class="docutils literal notranslate"><span class="pre">LLA</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5mmind3eye26ipAssignmentMethodToStringE18IpAssignmentMethod"><code class="docutils literal notranslate"><span class="pre">ipAssignmentMethodToString()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="error_status.html">Error Status</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parameter.html">Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_set.html">User Set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="virtual_user_set.html">Virtual User Set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_set_manager.html">User Set Manager</a></li>
+<li class="toctree-l3"><a class="reference internal" href="version.html">Version</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/README.html">Mech-Eye API C++ Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../csharp/index.html">C# Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">C++ Documentation</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Shared Contents</a></li>
+      <li class="breadcrumb-item active">Common Types</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="common-types">
+<h1>Common Types<a class="headerlink" href="#common-types" title="Link to this heading"></a></h1>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4I0EN5mmind3eye5RangeE">
+<span id="_CPPv3I0EN5mmind3eye5RangeE"></span><span id="_CPPv2I0EN5mmind3eye5RangeE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="structmmind_1_1eye_1_1_range"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Range</span></span></span><a class="headerlink" href="#_CPPv4I0EN5mmind3eye5RangeE" title="Link to this definition"></a><br /></dt>
+<dd><p>Describes a value range. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye5Range5RangeEv">
+<span id="_CPPv3N5mmind3eye5Range5RangeEv"></span><span id="_CPPv2N5mmind3eye5Range5RangeEv"></span><span id="mmind::eye::Range::RangeCE"></span><span class="target" id="structmmind_1_1eye_1_1_range_1a738de7b098a6057b7bde9261af86831a"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Range</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye5Range5RangeEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye5Range5RangeE1T1T">
+<span id="_CPPv3N5mmind3eye5Range5RangeE1T1T"></span><span id="_CPPv2N5mmind3eye5Range5RangeE1T1T"></span><span id="mmind::eye::Range::Range__T.TCE"></span><span class="target" id="structmmind_1_1eye_1_1_range_1a44233f32b1e9c8a2a0e7ae7542a6505b"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Range</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I0EN5mmind3eye5RangeE" title="mmind::eye::Range::T"><span class="n"><span class="pre">T</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">min</span></span>, <a class="reference internal" href="#_CPPv4I0EN5mmind3eye5RangeE" title="mmind::eye::Range::T"><span class="n"><span class="pre">T</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">max</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye5Range5RangeE1T1T" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye5Range3minE">
+<span id="_CPPv3N5mmind3eye5Range3minE"></span><span id="_CPPv2N5mmind3eye5Range3minE"></span><span id="mmind::eye::Range::min__T"></span><span class="target" id="structmmind_1_1eye_1_1_range_1a882952298f276de21c3c8a7d058d3ee4"></span><a class="reference internal" href="#_CPPv4I0EN5mmind3eye5RangeE" title="mmind::eye::Range::T"><span class="n"><span class="pre">T</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">min</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye5Range3minE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye5Range3maxE">
+<span id="_CPPv3N5mmind3eye5Range3maxE"></span><span id="_CPPv2N5mmind3eye5Range3maxE"></span><span id="mmind::eye::Range::max__T"></span><span class="target" id="structmmind_1_1eye_1_1_range_1a573c7cc6f8440f55c4c672b30d7d49e1"></span><a class="reference internal" href="#_CPPv4I0EN5mmind3eye5RangeE" title="mmind::eye::Range::T"><span class="n"><span class="pre">T</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">max</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye5Range3maxE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye4SizeE">
+<span id="_CPPv3N5mmind3eye4SizeE"></span><span id="_CPPv2N5mmind3eye4SizeE"></span><span id="mmind::eye::Size"></span><span class="target" id="structmmind_1_1eye_1_1_size"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Size</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye4SizeE" title="Link to this definition"></a><br /></dt>
+<dd><p>Describes a two-dimensional size with a width and a height. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye4Size4SizeEv">
+<span id="_CPPv3N5mmind3eye4Size4SizeEv"></span><span id="_CPPv2N5mmind3eye4Size4SizeEv"></span><span id="mmind::eye::Size::SizeCE"></span><span class="target" id="structmmind_1_1eye_1_1_size_1ada75c8e7c8190bddfe28beb7ea89f8e8"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Size</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye4Size4SizeEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye4Size4SizeE6size_t6size_t">
+<span id="_CPPv3N5mmind3eye4Size4SizeE6size_t6size_t"></span><span id="_CPPv2N5mmind3eye4Size4SizeE6size_t6size_t"></span><span id="mmind::eye::Size::Size__s.sCE"></span><span class="target" id="structmmind_1_1eye_1_1_size_1af8aee04e637a84e0afbffcd6a0262c01"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Size</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">width</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">height</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye4Size4SizeE6size_t6size_t" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye4SizeeqERK4Size">
+<span id="_CPPv3N5mmind3eye4SizeeqERK4Size"></span><span id="_CPPv2N5mmind3eye4SizeeqERK4Size"></span><span id="mmind::eye::Size::eq-operator__SizeCR"></span><span class="target" id="structmmind_1_1eye_1_1_size_1a99ad3a5ead53d58d1f76afba52cd3283"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">==</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N5mmind3eye4SizeE" title="mmind::eye::Size"><span class="n"><span class="pre">Size</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">other</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye4SizeeqERK4Size" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye4Size5widthE">
+<span id="_CPPv3N5mmind3eye4Size5widthE"></span><span id="_CPPv2N5mmind3eye4Size5widthE"></span><span id="mmind::eye::Size::width__s"></span><span class="target" id="structmmind_1_1eye_1_1_size_1afef8c1213f9a8c4b8a5ca23d4d21f9b5"></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">width</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye4Size5widthE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye4Size6heightE">
+<span id="_CPPv3N5mmind3eye4Size6heightE"></span><span id="_CPPv2N5mmind3eye4Size6heightE"></span><span id="mmind::eye::Size::height__s"></span><span class="target" id="structmmind_1_1eye_1_1_size_1a14aa11dbe68fdfabb82346642974c481"></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">height</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye4Size6heightE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye3ROIE">
+<span id="_CPPv3N5mmind3eye3ROIE"></span><span id="_CPPv2N5mmind3eye3ROIE"></span><span id="mmind::eye::ROI"></span><span class="target" id="structmmind_1_1eye_1_1_r_o_i"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ROI</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye3ROIE" title="Link to this definition"></a><br /></dt>
+<dd><p>Describes a region of interest (<a class="reference internal" href="#structmmind_1_1eye_1_1_r_o_i"><span class="std std-ref">ROI</span></a>). </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye3ROI3ROIEv">
+<span id="_CPPv3N5mmind3eye3ROI3ROIEv"></span><span id="_CPPv2N5mmind3eye3ROI3ROIEv"></span><span id="mmind::eye::ROI::ROICE"></span><span class="target" id="structmmind_1_1eye_1_1_r_o_i_1af24db6a5ae89d672db125a4adf8b5f1e"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ROI</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye3ROI3ROIEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye3ROI3ROIEjj6size_t6size_t">
+<span id="_CPPv3N5mmind3eye3ROI3ROIEjj6size_t6size_t"></span><span id="_CPPv2N5mmind3eye3ROI3ROIEjj6size_t6size_t"></span><span id="mmind::eye::ROI::ROI__unsigned.unsigned.s.sCE"></span><span class="target" id="structmmind_1_1eye_1_1_r_o_i_1a2b52013934bbead6756a59c1e1cf2889"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ROI</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">upperLeftX</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">upperLeftY</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">width</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">height</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye3ROI3ROIEjj6size_t6size_t" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye3ROIeqERK3ROI">
+<span id="_CPPv3N5mmind3eye3ROIeqERK3ROI"></span><span id="_CPPv2N5mmind3eye3ROIeqERK3ROI"></span><span id="mmind::eye::ROI::eq-operator__ROICR"></span><span class="target" id="structmmind_1_1eye_1_1_r_o_i_1a1a633110d67902a4e2c1afdab29df5c4"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">==</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N5mmind3eye3ROIE" title="mmind::eye::ROI"><span class="n"><span class="pre">ROI</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">other</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye3ROIeqERK3ROI" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye3ROI10upperLeftXE">
+<span id="_CPPv3N5mmind3eye3ROI10upperLeftXE"></span><span id="_CPPv2N5mmind3eye3ROI10upperLeftXE"></span><span id="mmind::eye::ROI::upperLeftX__unsigned"></span><span class="target" id="structmmind_1_1eye_1_1_r_o_i_1a96e901d82e6d3550c5adf1dcc3fc8b00"></span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">upperLeftX</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye3ROI10upperLeftXE" title="Link to this definition"></a><br /></dt>
+<dd><p>The column coordinate of the upper-left corner of the <a class="reference internal" href="#structmmind_1_1eye_1_1_r_o_i"><span class="std std-ref">ROI</span></a>. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye3ROI10upperLeftYE">
+<span id="_CPPv3N5mmind3eye3ROI10upperLeftYE"></span><span id="_CPPv2N5mmind3eye3ROI10upperLeftYE"></span><span id="mmind::eye::ROI::upperLeftY__unsigned"></span><span class="target" id="structmmind_1_1eye_1_1_r_o_i_1a470c662fcd2b47ec667a921ec7a6fa32"></span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">upperLeftY</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye3ROI10upperLeftYE" title="Link to this definition"></a><br /></dt>
+<dd><p>The row coordinate of the upper-left corner of the <a class="reference internal" href="#structmmind_1_1eye_1_1_r_o_i"><span class="std std-ref">ROI</span></a>. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye3ROI5widthE">
+<span id="_CPPv3N5mmind3eye3ROI5widthE"></span><span id="_CPPv2N5mmind3eye3ROI5widthE"></span><span id="mmind::eye::ROI::width__s"></span><span class="target" id="structmmind_1_1eye_1_1_r_o_i_1a76a2531d2f6f2a445b4db6daab6e5ab6"></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">width</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye3ROI5widthE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye3ROI6heightE">
+<span id="_CPPv3N5mmind3eye3ROI6heightE"></span><span id="_CPPv2N5mmind3eye3ROI6heightE"></span><span id="mmind::eye::ROI::height__s"></span><span class="target" id="structmmind_1_1eye_1_1_r_o_i_1ab1780b3e4aa5cc6e7437bf03d6d2816f"></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">height</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye3ROI6heightE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye19FrameTransformationE">
+<span id="_CPPv3N5mmind3eye19FrameTransformationE"></span><span id="_CPPv2N5mmind3eye19FrameTransformationE"></span><span id="mmind::eye::FrameTransformation"></span><span class="target" id="structmmind_1_1eye_1_1_frame_transformation"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">FrameTransformation</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye19FrameTransformationE" title="Link to this definition"></a><br /></dt>
+<dd><p>Defines the rigid body transformations from one reference frame to another, including the rotation matrix and translation vector. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cpp enum-class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye19FrameTransformation4AxisE">
+<span id="_CPPv3N5mmind3eye19FrameTransformation4AxisE"></span><span id="_CPPv2N5mmind3eye19FrameTransformation4AxisE"></span><span class="target" id="structmmind_1_1eye_1_1_frame_transformation_1a12edcc024215d4d9b6684a4245d6bfde"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Axis</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye19FrameTransformation4AxisE" title="Link to this definition"></a><br /></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye19FrameTransformation4Axis1XE">
+<span id="_CPPv3N5mmind3eye19FrameTransformation4Axis1XE"></span><span id="_CPPv2N5mmind3eye19FrameTransformation4Axis1XE"></span><span class="target" id="structmmind_1_1eye_1_1_frame_transformation_1a12edcc024215d4d9b6684a4245d6bfdea02129bb861061d1a052c592e2dc6b383"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">X</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye19FrameTransformation4Axis1XE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye19FrameTransformation4Axis1YE">
+<span id="_CPPv3N5mmind3eye19FrameTransformation4Axis1YE"></span><span id="_CPPv2N5mmind3eye19FrameTransformation4Axis1YE"></span><span class="target" id="structmmind_1_1eye_1_1_frame_transformation_1a12edcc024215d4d9b6684a4245d6bfdea57cec4137b614c87cb4e24a3d003a3e0"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Y</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye19FrameTransformation4Axis1YE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye19FrameTransformation4Axis1ZE">
+<span id="_CPPv3N5mmind3eye19FrameTransformation4Axis1ZE"></span><span id="_CPPv2N5mmind3eye19FrameTransformation4Axis1ZE"></span><span class="target" id="structmmind_1_1eye_1_1_frame_transformation_1a12edcc024215d4d9b6684a4245d6bfdea21c2e59531c8710156d34a3c30ac81d5"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Z</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye19FrameTransformation4Axis1ZE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye19FrameTransformation19FrameTransformationEv">
+<span id="_CPPv3N5mmind3eye19FrameTransformation19FrameTransformationEv"></span><span id="_CPPv2N5mmind3eye19FrameTransformation19FrameTransformationEv"></span><span id="mmind::eye::FrameTransformation::FrameTransformation"></span><span class="target" id="structmmind_1_1eye_1_1_frame_transformation_1a329b338cab4a6a6b4b9063d75ecacc25"></span><span class="sig-name descname"><span class="n"><span class="pre">FrameTransformation</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">default</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye19FrameTransformation19FrameTransformationEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye19FrameTransformation19FrameTransformationEdddddd">
+<span id="_CPPv3N5mmind3eye19FrameTransformation19FrameTransformationEdddddd"></span><span id="_CPPv2N5mmind3eye19FrameTransformation19FrameTransformationEdddddd"></span><span id="mmind::eye::FrameTransformation::FrameTransformation__double.double.double.double.double.double"></span><span class="target" id="structmmind_1_1eye_1_1_frame_transformation_1adb406352cee4e34f418efacbca4b5251"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">FrameTransformation</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">rotateX</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">rotateY</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">rotateZ</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">translateX</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">translateY</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">translateZ</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye19FrameTransformation19FrameTransformationEdddddd" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye19FrameTransformation19FrameTransformationERK19FrameTransformation">
+<span id="_CPPv3N5mmind3eye19FrameTransformation19FrameTransformationERK19FrameTransformation"></span><span id="_CPPv2N5mmind3eye19FrameTransformation19FrameTransformationERK19FrameTransformation"></span><span id="mmind::eye::FrameTransformation::FrameTransformation__FrameTransformationCR"></span><span class="target" id="structmmind_1_1eye_1_1_frame_transformation_1a2928a28af2b40fb292e7aedaca40b2d2"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">FrameTransformation</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N5mmind3eye19FrameTransformation19FrameTransformationERK19FrameTransformation" title="mmind::eye::FrameTransformation::FrameTransformation"><span class="n"><span class="pre">FrameTransformation</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">rhs</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye19FrameTransformation19FrameTransformationERK19FrameTransformation" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye19FrameTransformationaSERK19FrameTransformation">
+<span id="_CPPv3N5mmind3eye19FrameTransformationaSERK19FrameTransformation"></span><span id="_CPPv2N5mmind3eye19FrameTransformationaSERK19FrameTransformation"></span><span id="mmind::eye::FrameTransformation::assign-operator__FrameTransformationCR"></span><span class="target" id="structmmind_1_1eye_1_1_frame_transformation_1adb3f069aed353b5d7dd69ce01daeec1b"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N5mmind3eye19FrameTransformationE" title="mmind::eye::FrameTransformation"><span class="n"><span class="pre">FrameTransformation</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">=</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N5mmind3eye19FrameTransformationE" title="mmind::eye::FrameTransformation"><span class="n"><span class="pre">FrameTransformation</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">rhs</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye19FrameTransformationaSERK19FrameTransformation" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye19FrameTransformation6rotateEd4Axis">
+<span id="_CPPv3N5mmind3eye19FrameTransformation6rotateEd4Axis"></span><span id="_CPPv2N5mmind3eye19FrameTransformation6rotateEd4Axis"></span><span id="mmind::eye::FrameTransformation::rotate__double.Axis"></span><span class="target" id="structmmind_1_1eye_1_1_frame_transformation_1a97476b47348a957f2fd802e36264f83d"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">rotate</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">theta</span></span>, <a class="reference internal" href="#_CPPv4N5mmind3eye19FrameTransformation4AxisE" title="mmind::eye::FrameTransformation::Axis"><span class="n"><span class="pre">Axis</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">rotationAxis</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye19FrameTransformation6rotateEd4Axis" title="Link to this definition"></a><br /></dt>
+<dd><p>Rotates the reference frame of the point cloud. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>theta</strong> – <strong>[in]</strong> The amount of rotation. </p></li>
+<li><p><strong>rotationAxis</strong> – <strong>[in]</strong> The axis around which the rotation is performed. X-, Y-, and Z-Axes can be input. </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye19FrameTransformation9translateEddd">
+<span id="_CPPv3N5mmind3eye19FrameTransformation9translateEddd"></span><span id="_CPPv2N5mmind3eye19FrameTransformation9translateEddd"></span><span id="mmind::eye::FrameTransformation::translate__double.double.double"></span><span class="target" id="structmmind_1_1eye_1_1_frame_transformation_1aa4dceafa9e5f00c6f3eb4d5bd15d35f0"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">translate</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">x</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">y</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">z</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye19FrameTransformation9translateEddd" title="Link to this definition"></a><br /></dt>
+<dd><p>Translates the reference frame of the point cloud. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> – <strong>[in]</strong> The amount of translation (in mm) along the X-axis. </p></li>
+<li><p><strong>y</strong> – <strong>[in]</strong> The amount of translation (in mm) along the Y-axis. </p></li>
+<li><p><strong>z</strong> – <strong>[in]</strong> The amount of translation (in mm) along the Z-axis. </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye19FrameTransformation7isValidEv">
+<span id="_CPPv3NK5mmind3eye19FrameTransformation7isValidEv"></span><span id="_CPPv2NK5mmind3eye19FrameTransformation7isValidEv"></span><span id="mmind::eye::FrameTransformation::isValidC"></span><span class="target" id="structmmind_1_1eye_1_1_frame_transformation_1add1345be99c373b78c5897a53758d5e3"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">isValid</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye19FrameTransformation7isValidEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Check if a custom reference frame has been set using Mech-Eye Viewer. </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye19FrameTransformation8rotationE">
+<span id="_CPPv3N5mmind3eye19FrameTransformation8rotationE"></span><span id="_CPPv2N5mmind3eye19FrameTransformation8rotationE"></span><span id="mmind::eye::FrameTransformation::rotation__doubleAA"></span><span class="target" id="structmmind_1_1eye_1_1_frame_transformation_1a0ae1524f72330105c560758e17555e72"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">rotation</span></span></span><span class="p"><span class="pre">[</span></span><span class="m"><span class="pre">3</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">[</span></span><span class="m"><span class="pre">3</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">1</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">}</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">1</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">}</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">1</span></span><span class="p"><span class="pre">}</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye19FrameTransformation8rotationE" title="Link to this definition"></a><br /></dt>
+<dd><p>3*3 rotation matrix. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye19FrameTransformation11translationE">
+<span id="_CPPv3N5mmind3eye19FrameTransformation11translationE"></span><span id="_CPPv2N5mmind3eye19FrameTransformation11translationE"></span><span id="mmind::eye::FrameTransformation::translation__doubleA"></span><span class="target" id="structmmind_1_1eye_1_1_frame_transformation_1a003a27b02201d45d874eb5ad729b61d4"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">translation</span></span></span><span class="p"><span class="pre">[</span></span><span class="m"><span class="pre">3</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye19FrameTransformation11translationE" title="Link to this definition"></a><br /></dt>
+<dd><p>3*1 translation vector in [x(mm), y(mm), z(mm)]. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp enum-class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18IpAssignmentMethodE">
+<span id="_CPPv3N5mmind3eye18IpAssignmentMethodE"></span><span id="_CPPv2N5mmind3eye18IpAssignmentMethodE"></span><span class="target" id="namespacemmind_1_1eye_1aedab19b4634268bd02fd47b357829cd1"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">mmind</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">eye</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">IpAssignmentMethod</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18IpAssignmentMethodE" title="Link to this definition"></a><br /></dt>
+<dd><p>Describes the assignment method of the device IP address. </p>
+<p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18IpAssignmentMethod7UnknownE">
+<span id="_CPPv3N5mmind3eye18IpAssignmentMethod7UnknownE"></span><span id="_CPPv2N5mmind3eye18IpAssignmentMethod7UnknownE"></span><span class="target" id="namespacemmind_1_1eye_1aedab19b4634268bd02fd47b357829cd1a88183b946cc5f0e8c96b2e66e1c74a7e"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Unknown</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18IpAssignmentMethod7UnknownE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18IpAssignmentMethod4DHCPE">
+<span id="_CPPv3N5mmind3eye18IpAssignmentMethod4DHCPE"></span><span id="_CPPv2N5mmind3eye18IpAssignmentMethod4DHCPE"></span><span class="target" id="namespacemmind_1_1eye_1aedab19b4634268bd02fd47b357829cd1a54201c55d2bdc7a9e19d9e032d8c0ede"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DHCP</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18IpAssignmentMethod4DHCPE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18IpAssignmentMethod6StaticE">
+<span id="_CPPv3N5mmind3eye18IpAssignmentMethod6StaticE"></span><span id="_CPPv2N5mmind3eye18IpAssignmentMethod6StaticE"></span><span class="target" id="namespacemmind_1_1eye_1aedab19b4634268bd02fd47b357829cd1a84a8921b25f505d0d2077aeb5db4bc16"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Static</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18IpAssignmentMethod6StaticE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18IpAssignmentMethod3LLAE">
+<span id="_CPPv3N5mmind3eye18IpAssignmentMethod3LLAE"></span><span id="_CPPv2N5mmind3eye18IpAssignmentMethod3LLAE"></span><span class="target" id="namespacemmind_1_1eye_1aedab19b4634268bd02fd47b357829cd1a12606487276650180570ece64f6c41dc"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LLA</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18IpAssignmentMethod3LLAE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye26ipAssignmentMethodToStringE18IpAssignmentMethod">
+<span id="_CPPv3N5mmind3eye26ipAssignmentMethodToStringE18IpAssignmentMethod"></span><span id="_CPPv2N5mmind3eye26ipAssignmentMethodToStringE18IpAssignmentMethod"></span><span id="mmind::eye::ipAssignmentMethodToString__IpAssignmentMethod"></span><span class="target" id="namespacemmind_1_1eye_1a6242a9cabbea43ea3f7159b7e91308b7"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">mmind</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">eye</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">ipAssignmentMethodToString</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N5mmind3eye18IpAssignmentMethodE" title="mmind::eye::IpAssignmentMethod"><span class="n"><span class="pre">IpAssignmentMethod</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">type</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye26ipAssignmentMethodToStringE18IpAssignmentMethod" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="array2d.html" class="btn btn-neutral float-left" title="Array 2D" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="error_status.html" class="btn btn-neutral float-right" title="Error Status" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

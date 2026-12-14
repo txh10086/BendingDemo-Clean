@@ -1,0 +1,349 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virtual Profiler &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Profiler Event" href="profiler_event.html" />
+    <link rel="prev" title="Profiler" href="profiler.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">C++ Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../area_scan_3d_camera/index.html">Industrial 3D Camera</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">3D Laser Profiler</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="profiler.html">Profiler</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Virtual Profiler</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5mmind3eye17AcquisitionStatusE"><code class="docutils literal notranslate"><span class="pre">AcquisitionStatus</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye17AcquisitionStatus22AcquisitionTriggerWaitE"><code class="docutils literal notranslate"><span class="pre">AcquisitionTriggerWait</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye17AcquisitionStatus17AcquisitionActiveE"><code class="docutils literal notranslate"><span class="pre">AcquisitionActive</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye17AcquisitionStatus16FrameTriggerWaitE"><code class="docutils literal notranslate"><span class="pre">FrameTriggerWait</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye17AcquisitionStatus11FrameActiveE"><code class="docutils literal notranslate"><span class="pre">FrameActive</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5mmind3eye15VirtualProfilerE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::VirtualProfiler</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye15VirtualProfiler19AcquisitionCallbackE"><code class="docutils literal notranslate"><span class="pre">AcquisitionCallback</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye15VirtualProfiler15VirtualProfilerERKNSt6stringE"><code class="docutils literal notranslate"><span class="pre">VirtualProfiler()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye15VirtualProfilerD0Ev"><code class="docutils literal notranslate"><span class="pre">~VirtualProfiler()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye15VirtualProfiler15VirtualProfilerERK15VirtualProfiler"><code class="docutils literal notranslate"><span class="pre">VirtualProfiler()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye15VirtualProfileraSERK15VirtualProfiler"><code class="docutils literal notranslate"><span class="pre">operator=()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye15VirtualProfiler15getProfilerInfoER12ProfilerInfo"><code class="docutils literal notranslate"><span class="pre">getProfilerInfo()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye15VirtualProfiler14currentUserSetEv"><code class="docutils literal notranslate"><span class="pre">currentUserSet()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye15VirtualProfiler17retrieveBatchDataER12ProfileBatch"><code class="docutils literal notranslate"><span class="pre">retrieveBatchData()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye15VirtualProfiler27registerAcquisitionCallbackERKN15VirtualProfiler19AcquisitionCallbackEPv"><code class="docutils literal notranslate"><span class="pre">registerAcquisitionCallback()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye15VirtualProfiler16startAcquisitionEv"><code class="docutils literal notranslate"><span class="pre">startAcquisition()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye15VirtualProfiler15stopAcquisitionEv"><code class="docutils literal notranslate"><span class="pre">stopAcquisition()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="profiler_event.html">Profiler Event</a></li>
+<li class="toctree-l3"><a class="reference internal" href="profiler_info.html">Profiler Info</a></li>
+<li class="toctree-l3"><a class="reference internal" href="profile_data.html">Profile Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="batch_array.html">Batch Array</a></li>
+<li class="toctree-l3"><a class="reference internal" href="point_cloud_transformation.html">PointCloudTransformation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parameters/index.html">3D Laser Profiler Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/README.html">Mech-Eye API C++ Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../csharp/index.html">C# Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">C++ Documentation</a></li>
+          <li class="breadcrumb-item"><a href="index.html">3D Laser Profiler</a></li>
+      <li class="breadcrumb-item active">Virtual Profiler</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="virtual-profiler">
+<h1>Virtual Profiler<a class="headerlink" href="#virtual-profiler" title="Link to this heading"></a></h1>
+<dl class="cpp enum-class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye17AcquisitionStatusE">
+<span id="_CPPv3N5mmind3eye17AcquisitionStatusE"></span><span id="_CPPv2N5mmind3eye17AcquisitionStatusE"></span><span class="target" id="namespacemmind_1_1eye_1a317a1f1449c2fb1788e9e6695c891424"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">mmind</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">eye</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">AcquisitionStatus</span></span></span><br /></dt>
+<dd><p>Describes the types of acquisition status. </p>
+<p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye17AcquisitionStatus22AcquisitionTriggerWaitE">
+<span id="_CPPv3N5mmind3eye17AcquisitionStatus22AcquisitionTriggerWaitE"></span><span id="_CPPv2N5mmind3eye17AcquisitionStatus22AcquisitionTriggerWaitE"></span><span class="target" id="namespacemmind_1_1eye_1a317a1f1449c2fb1788e9e6695c891424acb941e24e35843fd3ccd4b082487a7c1"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">AcquisitionTriggerWait</span></span></span><br /></dt>
+<dd><p><a class="reference internal" href="profiler.html#classmmind_1_1eye_1_1_profiler_1aea8d680514bd908633d1c08dff646d5d"><span class="std std-ref">Profiler::startAcquisition</span></a> not called. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye17AcquisitionStatus17AcquisitionActiveE">
+<span id="_CPPv3N5mmind3eye17AcquisitionStatus17AcquisitionActiveE"></span><span id="_CPPv2N5mmind3eye17AcquisitionStatus17AcquisitionActiveE"></span><span class="target" id="namespacemmind_1_1eye_1a317a1f1449c2fb1788e9e6695c891424a0c8751197e3548f13344064b44f3a932"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">AcquisitionActive</span></span></span><br /></dt>
+<dd><p><a class="reference internal" href="profiler.html#classmmind_1_1eye_1_1_profiler_1aea8d680514bd908633d1c08dff646d5d"><span class="std std-ref">Profiler::startAcquisition</span></a> called. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye17AcquisitionStatus16FrameTriggerWaitE">
+<span id="_CPPv3N5mmind3eye17AcquisitionStatus16FrameTriggerWaitE"></span><span id="_CPPv2N5mmind3eye17AcquisitionStatus16FrameTriggerWaitE"></span><span class="target" id="namespacemmind_1_1eye_1a317a1f1449c2fb1788e9e6695c891424a1ea2de85b0164c78462a6c1a1b21b4f5"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">FrameTriggerWait</span></span></span><br /></dt>
+<dd><p><a class="reference internal" href="profiler.html#classmmind_1_1eye_1_1_profiler_1a6e7f34f5988aea98590c3377f2c827ca"><span class="std std-ref">Profiler::triggerSoftware</span></a> not called or GPIO input frame start signal not received. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye17AcquisitionStatus11FrameActiveE">
+<span id="_CPPv3N5mmind3eye17AcquisitionStatus11FrameActiveE"></span><span id="_CPPv2N5mmind3eye17AcquisitionStatus11FrameActiveE"></span><span class="target" id="namespacemmind_1_1eye_1a317a1f1449c2fb1788e9e6695c891424adae47b2e0ad793f9e25f0fe46bd180d5"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">FrameActive</span></span></span><br /></dt>
+<dd><p><a class="reference internal" href="profiler.html#classmmind_1_1eye_1_1_profiler_1a6e7f34f5988aea98590c3377f2c827ca"><span class="std std-ref">Profiler::triggerSoftware</span></a> called or GPIO input frame start signal received. </p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye15VirtualProfilerE">
+<span id="_CPPv3N5mmind3eye15VirtualProfilerE"></span><span id="_CPPv2N5mmind3eye15VirtualProfilerE"></span><span id="mmind::eye::VirtualProfiler"></span><span class="target" id="classmmind_1_1eye_1_1_virtual_profiler"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">VirtualProfiler</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye15VirtualProfilerE" title="Link to this definition"></a><br /></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye15VirtualProfiler19AcquisitionCallbackE">
+<span id="_CPPv3N5mmind3eye15VirtualProfiler19AcquisitionCallbackE"></span><span id="_CPPv2N5mmind3eye15VirtualProfiler19AcquisitionCallbackE"></span><span class="target" id="classmmind_1_1eye_1_1_virtual_profiler_1a59e58545dbddc183a75174adbb9dd48d"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">AcquisitionCallback</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">function</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">void</span></span><span class="p"><span class="pre">(</span></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="profile_data.html#_CPPv4N5mmind3eye12ProfileBatchE" title="mmind::eye::ProfileBatch"><span class="n"><span class="pre">ProfileBatch</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n"><span class="pre">batch</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">pUser</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye15VirtualProfiler19AcquisitionCallbackE" title="Link to this definition"></a><br /></dt>
+<dd><p>The type of callback function. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param batch<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> The retrieved data of multiple profiles. See <a class="reference internal" href="profile_data.html#classmmind_1_1eye_1_1_profile_batch"><span class="std std-ref">ProfileBatch</span></a> for details. </p>
+</dd>
+<dt class="field-even">Param pUser<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> The user data pointer. </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye15VirtualProfiler15VirtualProfilerERKNSt6stringE">
+<span id="_CPPv3N5mmind3eye15VirtualProfiler15VirtualProfilerERKNSt6stringE"></span><span id="_CPPv2N5mmind3eye15VirtualProfiler15VirtualProfilerERKNSt6stringE"></span><span id="mmind::eye::VirtualProfiler::VirtualProfiler__ssCR"></span><span class="target" id="classmmind_1_1eye_1_1_virtual_profiler_1a555e07fe79f6fe1d20a7a9b2991ed3e6"></span><span class="sig-name descname"><span class="n"><span class="pre">VirtualProfiler</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">filePath</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye15VirtualProfiler15VirtualProfilerERKNSt6stringE" title="Link to this definition"></a><br /></dt>
+<dd><p>Constructor. </p>
+<p><p> </p>
+<p> </p>
+<p>ref </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aee40cd0aac054dd2f9d22b58f00091ee"><span class="std std-ref">ErrorStatus.MMIND_STATUS_FILE_IO_ERROR</span></a> Fails to load the virtual data. </p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Please ensure that the file name is encoded in UTF-8 format. </p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>filePath</strong> – The path of the virtual laser profiler file (.mraw) to be loaded. </p>
+</dd>
+<dt class="field-even">Throws <span class="colon">:</span></dt>
+<dd class="field-even"><p></p></dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye15VirtualProfilerD0Ev">
+<span id="_CPPv3N5mmind3eye15VirtualProfilerD0Ev"></span><span id="_CPPv2N5mmind3eye15VirtualProfilerD0Ev"></span><span id="mmind::eye::VirtualProfiler::~VirtualProfiler"></span><span class="target" id="classmmind_1_1eye_1_1_virtual_profiler_1a0f8865db003e664750b5c2d1ccc83d33"></span><span class="sig-name descname"><span class="n"><span class="pre">~VirtualProfiler</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye15VirtualProfilerD0Ev" title="Link to this definition"></a><br /></dt>
+<dd><p>Destructor. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye15VirtualProfiler15VirtualProfilerERK15VirtualProfiler">
+<span id="_CPPv3N5mmind3eye15VirtualProfiler15VirtualProfilerERK15VirtualProfiler"></span><span id="_CPPv2N5mmind3eye15VirtualProfiler15VirtualProfilerERK15VirtualProfiler"></span><span id="mmind::eye::VirtualProfiler::VirtualProfiler__VirtualProfilerCR"></span><span class="target" id="classmmind_1_1eye_1_1_virtual_profiler_1a669e14f9d80625fa68431e032e140426"></span><span class="sig-name descname"><span class="n"><span class="pre">VirtualProfiler</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N5mmind3eye15VirtualProfiler15VirtualProfilerERK15VirtualProfiler" title="mmind::eye::VirtualProfiler::VirtualProfiler"><span class="n"><span class="pre">VirtualProfiler</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">other</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye15VirtualProfiler15VirtualProfilerERK15VirtualProfiler" title="Link to this definition"></a><br /></dt>
+<dd><p>Copy constructor. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye15VirtualProfileraSERK15VirtualProfiler">
+<span id="_CPPv3N5mmind3eye15VirtualProfileraSERK15VirtualProfiler"></span><span id="_CPPv2N5mmind3eye15VirtualProfileraSERK15VirtualProfiler"></span><span id="mmind::eye::VirtualProfiler::assign-operator__VirtualProfilerCR"></span><span class="target" id="classmmind_1_1eye_1_1_virtual_profiler_1aec6f98821e1e8b261b95a59eeb3319c4"></span><a class="reference internal" href="#_CPPv4N5mmind3eye15VirtualProfilerE" title="mmind::eye::VirtualProfiler"><span class="n"><span class="pre">VirtualProfiler</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">=</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N5mmind3eye15VirtualProfilerE" title="mmind::eye::VirtualProfiler"><span class="n"><span class="pre">VirtualProfiler</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">other</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye15VirtualProfileraSERK15VirtualProfiler" title="Link to this definition"></a><br /></dt>
+<dd><p>Copy assignment. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye15VirtualProfiler15getProfilerInfoER12ProfilerInfo">
+<span id="_CPPv3NK5mmind3eye15VirtualProfiler15getProfilerInfoER12ProfilerInfo"></span><span id="_CPPv2NK5mmind3eye15VirtualProfiler15getProfilerInfoER12ProfilerInfo"></span><span id="mmind::eye::VirtualProfiler::getProfilerInfo__ProfilerInfoRC"></span><span class="target" id="classmmind_1_1eye_1_1_virtual_profiler_1a43645103c6052f68d584c948475f2a16"></span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getProfilerInfo</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="profiler_info.html#_CPPv4N5mmind3eye12ProfilerInfoE" title="mmind::eye::ProfilerInfo"><span class="n"><span class="pre">ProfilerInfo</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">info</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye15VirtualProfiler15getProfilerInfoER12ProfilerInfo" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the basic information of the virtual laser profiler, such as model, serial number, and firmware version. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>See</strong> – <strong>[out]</strong> <a class="reference internal" href="profiler_info.html#structmmind_1_1eye_1_1_profiler_info"><span class="std std-ref">ProfilerInfo</span></a> for details. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye15VirtualProfiler14currentUserSetEv">
+<span id="_CPPv3N5mmind3eye15VirtualProfiler14currentUserSetEv"></span><span id="_CPPv2N5mmind3eye15VirtualProfiler14currentUserSetEv"></span><span id="mmind::eye::VirtualProfiler::currentUserSet"></span><span class="target" id="classmmind_1_1eye_1_1_virtual_profiler_1a1aa7373e26dc81be9d35bfc94c4862e0"></span><a class="reference internal" href="../general/virtual_user_set.html#_CPPv4N5mmind3eye14VirtualUserSetE" title="mmind::eye::VirtualUserSet"><span class="n"><span class="pre">VirtualUserSet</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">currentUserSet</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye15VirtualProfiler14currentUserSetEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the parameter information used when the virtual device was saved. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>An object of <a class="reference internal" href="../general/virtual_user_set.html#classmmind_1_1eye_1_1_virtual_user_set"><span class="std std-ref">VirtualUserSet</span></a>. Through <a class="reference internal" href="../general/virtual_user_set.html#classmmind_1_1eye_1_1_virtual_user_set"><span class="std std-ref">VirtualUserSet</span></a>, you can access all available parameters of the virtual device. See <a class="reference internal" href="../general/virtual_user_set.html#classmmind_1_1eye_1_1_virtual_user_set"><span class="std std-ref">VirtualUserSet</span></a> for details. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye15VirtualProfiler17retrieveBatchDataER12ProfileBatch">
+<span id="_CPPv3NK5mmind3eye15VirtualProfiler17retrieveBatchDataER12ProfileBatch"></span><span id="_CPPv2NK5mmind3eye15VirtualProfiler17retrieveBatchDataER12ProfileBatch"></span><span id="mmind::eye::VirtualProfiler::retrieveBatchData__ProfileBatchRC"></span><span class="target" id="classmmind_1_1eye_1_1_virtual_profiler_1ae4e021eea5bc2aa4f744d817df97ed5b"></span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">retrieveBatchData</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="profile_data.html#_CPPv4N5mmind3eye12ProfileBatchE" title="mmind::eye::ProfileBatch"><span class="n"><span class="pre">ProfileBatch</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">batch</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye15VirtualProfiler17retrieveBatchDataER12ProfileBatch" title="Link to this definition"></a><br /></dt>
+<dd><p>Retrieves a batch of the profiles. There are two ways to retrieve profile data, by polling or callback. This method is only used with the polling method. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>batch</strong> – <strong>[out]</strong> The retrieved data of multiple profiles. See <a class="reference internal" href="profile_data.html#classmmind_1_1eye_1_1_profile_batch"><span class="std std-ref">ProfileBatch</span></a> for details. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410ae6cae81045d4ba51ea2f616ce24c0552"><span class="std std-ref">ErrorStatus::MMIND_STATUS_ACQUISITION_TRIGGER_WAIT</span></a> Acquisition not started or stopped.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a37540a1e2e8a874984adfadd5acf1c5c"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_INPUT_ERROR</span></a> The <a class="reference internal" href="profile_data.html#classmmind_1_1eye_1_1_profile_batch"><span class="std std-ref">ProfileBatch</span></a> batch input is invalid.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye15VirtualProfiler27registerAcquisitionCallbackERKN15VirtualProfiler19AcquisitionCallbackEPv">
+<span id="_CPPv3N5mmind3eye15VirtualProfiler27registerAcquisitionCallbackERKN15VirtualProfiler19AcquisitionCallbackEPv"></span><span id="_CPPv2N5mmind3eye15VirtualProfiler27registerAcquisitionCallbackERKN15VirtualProfiler19AcquisitionCallbackEPv"></span><span id="mmind::eye::VirtualProfiler::registerAcquisitionCallback__VirtualProfiler::AcquisitionCallbackCR.voidP"></span><span class="target" id="classmmind_1_1eye_1_1_virtual_profiler_1aebf9807760804b44b84f1f75837de7ce"></span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">registerAcquisitionCallback</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N5mmind3eye15VirtualProfilerE" title="mmind::eye::VirtualProfiler"><span class="n"><span class="pre">VirtualProfiler</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N5mmind3eye15VirtualProfiler19AcquisitionCallbackE" title="mmind::eye::VirtualProfiler::AcquisitionCallback"><span class="n"><span class="pre">AcquisitionCallback</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">func</span></span>, <span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">pUser</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye15VirtualProfiler27registerAcquisitionCallbackERKN15VirtualProfiler19AcquisitionCallbackEPv" title="Link to this definition"></a><br /></dt>
+<dd><p>Registers the callback function for data acquisition. There are two ways to retrieve profile data, by polling or callback. This method is only used with the callback method. This method must be called before <a class="reference internal" href="#classmmind_1_1eye_1_1_virtual_profiler_1aab8e43454f9a2843b0295e02f0bc8ba6"><span class="std std-ref">startAcquisition</span></a>. If the virtual device is in acquisition ready status, <a class="reference internal" href="#classmmind_1_1eye_1_1_virtual_profiler_1af5ec99e8f51df6a7ccb4dfe5b9539bdb"><span class="std std-ref">stopAcquisition</span></a> should be called before registering a different callback function. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>func</strong> – <strong>[in]</strong> The callback function to be registered. When the number of retrieved profiles equals to the set value of ScanLineCount, the callback function will be executed. See <a class="reference internal" href="#classmmind_1_1eye_1_1_virtual_profiler_1a59e58545dbddc183a75174adbb9dd48d"><span class="std std-ref">AcquisitionCallback</span></a> for details. </p></li>
+<li><p><strong>pUser</strong> – <strong>[out]</strong> The user data pointer. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a1b7487cb85910952b2246ad7ec8e1878"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_CALLBACKFUNC</span></a> Invalid callback function.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a67d68c0f20f7eb2feedf5f9cc52a73cc"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_BUSY</span></a> The callback function registration is executed again before data acquisition is stopped.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye15VirtualProfiler16startAcquisitionEv">
+<span id="_CPPv3N5mmind3eye15VirtualProfiler16startAcquisitionEv"></span><span id="_CPPv2N5mmind3eye15VirtualProfiler16startAcquisitionEv"></span><span id="mmind::eye::VirtualProfiler::startAcquisition"></span><span class="target" id="classmmind_1_1eye_1_1_virtual_profiler_1aab8e43454f9a2843b0295e02f0bc8ba6"></span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">startAcquisition</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye15VirtualProfiler16startAcquisitionEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Enters the virtual device into the acquisition ready status, where it can accept trigger signals for scanning. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye15VirtualProfiler15stopAcquisitionEv">
+<span id="_CPPv3N5mmind3eye15VirtualProfiler15stopAcquisitionEv"></span><span id="_CPPv2N5mmind3eye15VirtualProfiler15stopAcquisitionEv"></span><span id="mmind::eye::VirtualProfiler::stopAcquisition"></span><span class="target" id="classmmind_1_1eye_1_1_virtual_profiler_1af5ec99e8f51df6a7ccb4dfe5b9539bdb"></span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">stopAcquisition</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye15VirtualProfiler15stopAcquisitionEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Exits the virtual profiler from the acquisition ready status to avoid accidental triggering of scanning. If a callback function is being executed when this method is called, this method is not executed until the execution of the callback function is finished. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="profiler.html" class="btn btn-neutral float-left" title="Profiler" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="profiler_event.html" class="btn btn-neutral float-right" title="Profiler Event" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

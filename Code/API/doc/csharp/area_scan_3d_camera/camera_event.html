@@ -1,0 +1,531 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Camera Event &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Camera Properties" href="camera_properties.html" />
+    <link rel="prev" title="Camera" href="camera.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../cpp/index.html">C++ Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">C# Documentation</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Industrial 3D Camera</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="camera.html">Camera</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Camera Event</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#class-MMind.Eye.CameraEvent"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::CameraEvent</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#enum-MMind.Eye.CameraEvent.Event"><code class="docutils literal notranslate"><span class="pre">Event</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#enum-MMind.Eye.CameraEvent.PayloadMemberType"><code class="docutils literal notranslate"><span class="pre">PayloadMemberType</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.CameraEvent.EventCallback"><code class="docutils literal notranslate"><span class="pre">EventCallback()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.CameraEvent.CameraEventCallback"><code class="docutils literal notranslate"><span class="pre">CameraEventCallback()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.CameraEvent.CameraEventCallbackWithPayloadMember"><code class="docutils literal notranslate"><span class="pre">CameraEventCallbackWithPayloadMember()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.CameraEvent.RegisterCameraEventCallback"><code class="docutils literal notranslate"><span class="pre">RegisterCameraEventCallback()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.CameraEvent.GetSupportedEvents"><code class="docutils literal notranslate"><span class="pre">GetSupportedEvents()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.CameraEvent.UnregisterCameraEventCallback"><code class="docutils literal notranslate"><span class="pre">UnregisterCameraEventCallback()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#class-MMind.Eye.CameraEvent.EventInfo"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::CameraEvent::EventInfo</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#class-MMind.Eye.CameraEvent.PayloadMember"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::CameraEvent::PayloadMember</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="camera_properties.html">Camera Properties</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_2d.html">Frame2D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_3d.html">Frame3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_2d_and_3d.html">Frame2DAnd3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hand_eye_calibration.html">Hand-Eye Calibration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mapping_2d_to_depth.html">Mapping2DToDepth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="point_cloud_transformation.html">PointCloudTransformation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parameters/index.html">Industrial 3D Camera Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../profiler/index.html">3D Laser Profiler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/README.html">Mech-Eye API C# Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">C# Documentation</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Industrial 3D Camera</a></li>
+      <li class="breadcrumb-item active">Camera Event</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="camera-event">
+<h1>Camera Event<a class="headerlink" href="#camera-event" title="Link to this heading"></a></h1>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>doxygenstruct: Cannot find class “MMind::Eye::EventData” in doxygen xml output for project “MechEye CSharp Interface” from directory: ./_doxygen/csharp/xml</p>
+</div>
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.CameraEvent">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_event"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.CameraEvent</span></span><a class="headerlink" href="#class-MMind.Eye.CameraEvent" title="Link to this definition"></a></dt>
+<dd><p>The camera event related. </p>
+<p>Use MMind.Eye.CameraEvent.GetSupportedEvents(ref Camera, out CameraEvent.EventInfo[]) to get supported events.<p>Use MMind.Eye.CameraEvent.RegisterCameraEventCallback(ref Camera, ushort, CameraEvent.CameraEventCallbackWithPayloadMember) to register an event of interest. </p>
+</p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cs enum">
+<dt class="sig sig-object cs" id="enum-MMind.Eye.CameraEvent.Event">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_event_1a6ce4f00f2ca1ca51889ce9fadf1ffab7"></span><em class="property"><span class="pre">enum</span> </em><span class="sig-name descname"><span class="pre">Event</span></span><a class="headerlink" href="#enum-MMind.Eye.CameraEvent.Event" title="Link to this definition"></a></dt>
+<dd><p>The defined camera event. </p>
+<p>This enum is deprecated since version 2.5.0. Please use the following method: MMind.Eye.CameraEvent.GetSupportedEvents(ref Camera, out EventInfo[]) to get supported events. </p>
+<p><em>Values:</em></p>
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.CameraEvent.Event.CAMERA_EVENT_NONE">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_event_1a6ce4f00f2ca1ca51889ce9fadf1ffab7aec46a893d2d18fbe65fb621f9c018524"></span><span class="sig-name descname"><span class="pre">CAMERA_EVENT_NONE</span></span><a class="headerlink" href="#enumerator-MMind.Eye.CameraEvent.Event.CAMERA_EVENT_NONE" title="Link to this definition"></a></dt>
+<dd><p>The default value. </p>
+</dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.CameraEvent.Event.CAMERA_EVENT_DISCONNECTED">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_event_1a6ce4f00f2ca1ca51889ce9fadf1ffab7aaf83e5133c0ac7999387891f76762d09"></span><span class="sig-name descname"><span class="pre">CAMERA_EVENT_DISCONNECTED</span></span><a class="headerlink" href="#enumerator-MMind.Eye.CameraEvent.Event.CAMERA_EVENT_DISCONNECTED" title="Link to this definition"></a></dt>
+<dd><p>The camera has disconnected. </p>
+</dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.CameraEvent.Event.CAMERA_EVENT_EXPOSURE_END">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_event_1a6ce4f00f2ca1ca51889ce9fadf1ffab7a7b754865d3a0ef802747a1599f6da112"></span><span class="sig-name descname"><span class="pre">CAMERA_EVENT_EXPOSURE_END</span></span><a class="headerlink" href="#enumerator-MMind.Eye.CameraEvent.Event.CAMERA_EVENT_EXPOSURE_END" title="Link to this definition"></a></dt>
+<dd><p>The camera has completed structured-light projection and exposure. </p>
+</dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.CameraEvent.Event.CAMERA_EVENT_ALL">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_event_1a6ce4f00f2ca1ca51889ce9fadf1ffab7a73338b5ec447fdc6bf07b0b30f628bcd"></span><span class="sig-name descname"><span class="pre">CAMERA_EVENT_ALL</span></span><a class="headerlink" href="#enumerator-MMind.Eye.CameraEvent.Event.CAMERA_EVENT_ALL" title="Link to this definition"></a></dt>
+<dd><p>All camera events. </p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="cs enum">
+<dt class="sig sig-object cs" id="enum-MMind.Eye.CameraEvent.PayloadMemberType">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_event_1a79dcccc590441ec09ef8669b519552cd"></span><em class="property"><span class="pre">enum</span> </em><span class="sig-name descname"><span class="pre">PayloadMemberType</span></span><a class="headerlink" href="#enum-MMind.Eye.CameraEvent.PayloadMemberType" title="Link to this definition"></a></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.CameraEvent.PayloadMemberType._UInt32">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_event_1a79dcccc590441ec09ef8669b519552cdace833676a721e964422feb4f71b2aca0"></span><span class="sig-name descname"><span class="pre">_UInt32</span></span><a class="headerlink" href="#enumerator-MMind.Eye.CameraEvent.PayloadMemberType._UInt32" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.CameraEvent.PayloadMemberType._Int32">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_event_1a79dcccc590441ec09ef8669b519552cda6e67bb54a30317e8417853c3d7dfef53"></span><span class="sig-name descname"><span class="pre">_Int32</span></span><a class="headerlink" href="#enumerator-MMind.Eye.CameraEvent.PayloadMemberType._Int32" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.CameraEvent.PayloadMemberType._Int64">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_event_1a79dcccc590441ec09ef8669b519552cdab5e1c287b43b785f44a8a911c9a4e0c4"></span><span class="sig-name descname"><span class="pre">_Int64</span></span><a class="headerlink" href="#enumerator-MMind.Eye.CameraEvent.PayloadMemberType._Int64" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.CameraEvent.PayloadMemberType._Float">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_event_1a79dcccc590441ec09ef8669b519552cdaff6c728100d5e05ab06dc67a1121c286"></span><span class="sig-name descname"><span class="pre">_Float</span></span><a class="headerlink" href="#enumerator-MMind.Eye.CameraEvent.PayloadMemberType._Float" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.CameraEvent.PayloadMemberType._Double">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_event_1a79dcccc590441ec09ef8669b519552cdae2f2eeaa15a10113a3af19d13c01c116"></span><span class="sig-name descname"><span class="pre">_Double</span></span><a class="headerlink" href="#enumerator-MMind.Eye.CameraEvent.PayloadMemberType._Double" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.CameraEvent.PayloadMemberType._Bool">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_event_1a79dcccc590441ec09ef8669b519552cdaf6bef327cf567713c625c6debc682a51"></span><span class="sig-name descname"><span class="pre">_Bool</span></span><a class="headerlink" href="#enumerator-MMind.Eye.CameraEvent.PayloadMemberType._Bool" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.CameraEvent.PayloadMemberType._String">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_event_1a79dcccc590441ec09ef8669b519552cda348f8e83733a6d4aa87e2879c54e770e"></span><span class="sig-name descname"><span class="pre">_String</span></span><a class="headerlink" href="#enumerator-MMind.Eye.CameraEvent.PayloadMemberType._String" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.CameraEvent.EventCallback">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_event_1aa0670cb1408dc279d4f34cfd439341a3"></span><em class="property"><span class="pre">delegate</span></em> <span class="pre">void</span> <span class="sig-name descname"><span class="pre">EventCallback</span></span> <span class="sig-paren">(</span><a class="reference internal" href="#enum-MMind.Eye.CameraEvent.Event" title="C# enum: MMind.Eye.CameraEvent.Event"><span class="pre">Event</span></a> <em><span class="pre">cameraEvent</span></em>, <span class="pre">IntPtr</span> <em><span class="pre">pUser</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.CameraEvent.EventCallback" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.CameraEvent.CameraEventCallback">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_event_1a9e9a435e122217d7615d16d0ea109614"></span><em class="property"><span class="pre">delegate</span></em> <span class="pre">void</span> <span class="sig-name descname"><span class="pre">CameraEventCallback</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="../profiler/profiler_event.html#class-MMind.Eye.ProfilerEvent.EventData" title="C# class: MMind.Eye.ProfilerEvent.EventData"><span class="pre">EventData</span></a> <em><span class="pre">eventData</span></em>, <span class="pre">IntPtr</span> <em><span class="pre">extraPayload</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.CameraEvent.CameraEventCallback" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.CameraEvent.CameraEventCallbackWithPayloadMember">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_event_1af63d42bbb1d6e3e57adc7295bb1f2520"></span><em class="property"><span class="pre">delegate</span></em> <span class="pre">void</span> <span class="sig-name descname"><span class="pre">CameraEventCallbackWithPayloadMember</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="../profiler/profiler_event.html#class-MMind.Eye.ProfilerEvent.EventData" title="C# class: MMind.Eye.ProfilerEvent.EventData"><span class="pre">EventData</span></a> <em><span class="pre">eventData</span></em>, <em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="#class-MMind.Eye.CameraEvent.PayloadMember" title="C# class: MMind.Eye.CameraEvent.PayloadMember"><span class="pre">PayloadMember</span></a><span class="pre">[]</span> <em><span class="pre">payload</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.CameraEvent.CameraEventCallbackWithPayloadMember" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.CameraEvent.RegisterCameraEventCallback">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_event_1a7c4e28fc3cdc9769bd032a718034165e"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">RegisterCameraEventCallback</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="camera.html#class-MMind.Eye.Camera" title="C# class: MMind.Eye.Camera"><span class="pre">Camera</span></a> <em><span class="pre">camera</span></em>, <span class="pre">EventCallback</span> <em><span class="pre">func</span></em>, <span class="pre">IntPtr</span> <em><span class="pre">pUser</span></em>, <span class="pre">uint</span> <em><span class="pre">cameraEvents</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.CameraEvent.RegisterCameraEventCallback" title="Link to this definition"></a></dt>
+<dd><p>Registers a camera event of interest. </p>
+<p>This method is deprecated since version 2.4.0. Please use the following method instead: <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_camera_event_1ac5f55e5394685f116b78a1ae944d7823"><span class="std std-ref">MMind.Eye.CameraEvent.RegisterCameraEventCallback(ref Camera, ushort, CameraEventCallbackWithPayloadMember)</span></a>. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param camera<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The camera handle.</p>
+</dd>
+<dt class="field-even">Param func<span class="colon">:</span></dt>
+<dd class="field-even"><p>The callback functions for responding to camera events.</p>
+</dd>
+<dt class="field-odd">Param pUser<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Pointer used by the user.</p>
+</dd>
+<dt class="field-even">Param cameraEvents<span class="colon">:</span></dt>
+<dd class="field-even"><p>The camera event. See <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_camera_event_1a6ce4f00f2ca1ca51889ce9fadf1ffab7"><span class="std std-ref">MMind.Eye.CameraEvent.Event</span></a> for details.</p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a>: Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a>: Invalid camera handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a>: <a class="reference internal" href="camera.html#class_m_mind_1_1_eye_1_1_camera"><span class="std std-ref">Camera</span></a> disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ac23ed915f3307154e20b36347f087216"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_NO_SUPPORT_ERROR</span></a>Not supported camera model.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.CameraEvent.GetSupportedEvents">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_event_1a47404dd553b1568bd33e626c2a70ebff"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetSupportedEvents</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="camera.html#class-MMind.Eye.Camera" title="C# class: MMind.Eye.Camera"><span class="pre">Camera</span></a> <em><span class="pre">camera</span></em>, <em class="property"><span class="pre">out</span></em> <a class="reference internal" href="#class-MMind.Eye.CameraEvent.EventInfo" title="C# class: MMind.Eye.CameraEvent.EventInfo"><span class="pre">EventInfo</span></a><span class="pre">[]</span> <em><span class="pre">eventInfos</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.CameraEvent.GetSupportedEvents" title="Link to this definition"></a></dt>
+<dd><p>Get supported events by the camera. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param camera<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The camera for which to get supported events.</p>
+</dd>
+<dt class="field-even">Param eventInfos<span class="colon">:</span></dt>
+<dd class="field-even"><p>The information of the events supported.</p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a>: Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a>: Invalid camera handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a>: <a class="reference internal" href="camera.html#class_m_mind_1_1_eye_1_1_camera"><span class="std std-ref">Camera</span></a> disconnected.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_event_1abfbbf2c83711cc3e146f2e809b47172b"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">RegisterCameraEventCallback</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="camera.html#class-MMind.Eye.Camera" title="C# class: MMind.Eye.Camera"><span class="pre">Camera</span></a> <em><span class="pre">camera</span></em>, <a class="reference internal" href="#enum-MMind.Eye.CameraEvent.Event" title="C# enum: MMind.Eye.CameraEvent.Event"><span class="pre">Event</span></a> <em><span class="pre">cameraEvent</span></em>, <span class="pre">CameraEventCallback</span> <em><span class="pre">func</span></em><span class="sig-paren">)</span></dt>
+<dd><p>Registers a callback function to be executed when the specified <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_camera_event_1a6ce4f00f2ca1ca51889ce9fadf1ffab7"><span class="std std-ref">MMind.Eye.CameraEvent.Event</span></a> occurs on the specified <a class="reference internal" href="camera.html#class_m_mind_1_1_eye_1_1_camera"><span class="std std-ref">MMind.Eye.Camera</span></a> object. </p>
+<p>This method is deprecated since version 2.5.0. Please use the following method instead: <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_camera_event_1ac5f55e5394685f116b78a1ae944d7823"><span class="std std-ref">MMind.Eye.CameraEvent.RegisterCameraEventCallback(ref Camera, ushort, CameraEventCallbackWithPayloadMember)</span></a>. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param camera<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The camera for which the callback function is registered.</p>
+</dd>
+<dt class="field-even">Param cameraEvent<span class="colon">:</span></dt>
+<dd class="field-even"><p>The event for which the callback function is registered. See <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_camera_event_1a6ce4f00f2ca1ca51889ce9fadf1ffab7"><span class="std std-ref">MMind.Eye.CameraEvent.Event</span></a> for details.</p>
+</dd>
+<dt class="field-odd">Param func<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The callback function to be executed when the specified event occurs.</p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a>: Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a>: Invalid camera handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a>: <a class="reference internal" href="camera.html#class_m_mind_1_1_eye_1_1_camera"><span class="std std-ref">Camera</span></a> disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ac23ed915f3307154e20b36347f087216"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_NO_SUPPORT_ERROR</span></a>Unsupported camera model or firmware version.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aad5f3daf1e8be5a986d872c875d6ef7a"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_CALLBACKFUNC</span></a>The registered callback function is invalid.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ac99628eae3a6a196f48780ee4f244110"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DUPLICATE_REGISTRATION</span></a> A callback function for this event has already been registered.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ad6360d4510667794134b7acced978daa"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_MESSAGE_CHANNEL_ERROR</span></a>Failed to establish the channel for delivering the event occurrence.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.CameraEvent.UnregisterCameraEventCallback">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_event_1a60b088b1067ef8c9425de5b9d695cf8e"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">UnregisterCameraEventCallback</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="camera.html#class-MMind.Eye.Camera" title="C# class: MMind.Eye.Camera"><span class="pre">Camera</span></a> <em><span class="pre">camera</span></em>, <a class="reference internal" href="#enum-MMind.Eye.CameraEvent.Event" title="C# enum: MMind.Eye.CameraEvent.Event"><span class="pre">Event</span></a> <em><span class="pre">cameraEvent</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.CameraEvent.UnregisterCameraEventCallback" title="Link to this definition"></a></dt>
+<dd><p>Cancels the registration of a callback function for the specified event and <a class="reference internal" href="camera.html#class_m_mind_1_1_eye_1_1_camera"><span class="std std-ref">MMind.Eye.Camera</span></a> object. </p>
+<p>This method is deprecated since version 2.5.0. Please use the following method instead: <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_camera_event_1a7115e74e36b7134cd30afd48842249fb"><span class="std std-ref">MMind.Eye.CameraEvent.UnregisterCameraEventCallback(ref Camera, ushort)</span></a>. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param camera<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The camera for which to cancel the registration of the callback function.</p>
+</dd>
+<dt class="field-even">Param cameraEvent<span class="colon">:</span></dt>
+<dd class="field-even"><p>The event for which to cancel the registration of the callback function.</p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a>: Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a>: Invalid camera handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a>: <a class="reference internal" href="camera.html#class_m_mind_1_1_eye_1_1_camera"><span class="std std-ref">Camera</span></a> disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ac23ed915f3307154e20b36347f087216"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_NO_SUPPORT_ERROR</span></a>Unsupported camera model or firmware version.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aad5f3daf1e8be5a986d872c875d6ef7a"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_CALLBACKFUNC</span></a>The registered callback function is invalid.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ad6360d4510667794134b7acced978daa"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_MESSAGE_CHANNEL_ERROR</span></a>Failed to close the channel for delivering the event occurrence.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_event_1ac5f55e5394685f116b78a1ae944d7823"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">RegisterCameraEventCallback</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="camera.html#class-MMind.Eye.Camera" title="C# class: MMind.Eye.Camera"><span class="pre">Camera</span></a> <em><span class="pre">camera</span></em>, <span class="pre">ushort</span> <em><span class="pre">cameraEvent</span></em>, <span class="pre">CameraEventCallbackWithPayloadMember</span> <em><span class="pre">func</span></em><span class="sig-paren">)</span></dt>
+<dd><p>Registers a callback function to be executed when the specified <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_camera_event_1a6ce4f00f2ca1ca51889ce9fadf1ffab7"><span class="std std-ref">MMind.Eye.CameraEvent.Event</span></a> occurs on the specified <a class="reference internal" href="camera.html#class_m_mind_1_1_eye_1_1_camera"><span class="std std-ref">MMind.Eye.Camera</span></a> object. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param camera<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The camera for which the callback function is registered.</p>
+</dd>
+<dt class="field-even">Param cameraEvent<span class="colon">:</span></dt>
+<dd class="field-even"><p>The event for which the callback function is registered. See <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_camera_event_1a6ce4f00f2ca1ca51889ce9fadf1ffab7"><span class="std std-ref">MMind.Eye.CameraEvent.Event</span></a> for details.</p>
+</dd>
+<dt class="field-odd">Param func<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The callback function to be executed when the specified event occurs.</p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a>: Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a>: Invalid camera handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a>: <a class="reference internal" href="camera.html#class_m_mind_1_1_eye_1_1_camera"><span class="std std-ref">Camera</span></a> disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ac23ed915f3307154e20b36347f087216"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_NO_SUPPORT_ERROR</span></a>Unsupported camera model or firmware version.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aad5f3daf1e8be5a986d872c875d6ef7a"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_CALLBACKFUNC</span></a>The registered callback function is invalid.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ac99628eae3a6a196f48780ee4f244110"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DUPLICATE_REGISTRATION</span></a> A callback function for this event has already been registered.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ad6360d4510667794134b7acced978daa"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_MESSAGE_CHANNEL_ERROR</span></a>Failed to establish the channel for delivering the event occurrence.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_event_1a7115e74e36b7134cd30afd48842249fb"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">UnregisterCameraEventCallback</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="camera.html#class-MMind.Eye.Camera" title="C# class: MMind.Eye.Camera"><span class="pre">Camera</span></a> <em><span class="pre">camera</span></em>, <span class="pre">ushort</span> <em><span class="pre">cameraEvent</span></em><span class="sig-paren">)</span></dt>
+<dd><p>Cancels the registration of a callback function for the specified event and <a class="reference internal" href="camera.html#class_m_mind_1_1_eye_1_1_camera"><span class="std std-ref">MMind.Eye.Camera</span></a> object. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param camera<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The camera for which to cancel the registration of the callback function.</p>
+</dd>
+<dt class="field-even">Param cameraEvent<span class="colon">:</span></dt>
+<dd class="field-even"><p>The event for which to cancel the registration of the callback function.</p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a>: Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a>: Invalid camera handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a>: <a class="reference internal" href="camera.html#class_m_mind_1_1_eye_1_1_camera"><span class="std std-ref">Camera</span></a> disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ac23ed915f3307154e20b36347f087216"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_NO_SUPPORT_ERROR</span></a>Unsupported camera model or firmware version.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aad5f3daf1e8be5a986d872c875d6ef7a"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_CALLBACKFUNC</span></a>The registered callback function is invalid.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ad6360d4510667794134b7acced978daa"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_MESSAGE_CHANNEL_ERROR</span></a>Failed to close the channel for delivering the event occurrence.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.CameraEvent.EventInfo">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_event_1_1_event_info"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">EventInfo</span></span><a class="headerlink" href="#class-MMind.Eye.CameraEvent.EventInfo" title="Link to this definition"></a></dt>
+<dd><p>Describes the event information. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.CameraEvent.EventInfo.EventInfo">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_event_1_1_event_info_1ad4fd11e97ea3ce4928c068f0916806f2"></span><span class="sig-name descname"><span class="pre">EventInfo</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.CameraEvent.EventInfo.EventInfo" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.CameraEvent.EventInfo.EventName">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_event_1_1_event_info_1a3f9f98ab10d74270298e87e240eaf77f"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">EventName</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.CameraEvent.EventInfo.EventName" title="Link to this definition"></a></dt>
+<dd><p>The name of the event. </p>
+</dd></dl>
+
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.CameraEvent.EventInfo.EventId">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_event_1_1_event_info_1a0056bb399daf663ba9e96ac2c7219ead"></span><span class="pre">ushort</span> <span class="sig-name descname"><span class="pre">EventId</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.CameraEvent.EventInfo.EventId" title="Link to this definition"></a></dt>
+<dd><p>The ID of the event. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.CameraEvent.PayloadMember">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_event_1_1_payload_member"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">PayloadMember</span></span><a class="headerlink" href="#class-MMind.Eye.CameraEvent.PayloadMember" title="Link to this definition"></a></dt>
+<dd><p>Describes the data member of the event’s payload. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.CameraEvent.PayloadMember.PayloadMember">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_event_1_1_payload_member_1ad41bf2e6328ee393c93f06fa5bf0de17"></span><span class="sig-name descname"><span class="pre">PayloadMember</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.CameraEvent.PayloadMember.PayloadMember" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.CameraEvent.PayloadMember.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_event_1_1_payload_member_1ae9dc1ce200e27321cad686fd758d3bf9"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.CameraEvent.PayloadMember.Name" title="Link to this definition"></a></dt>
+<dd><p>Member name. </p>
+</dd></dl>
+
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.CameraEvent.PayloadMember.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_event_1_1_payload_member_1a64a81d1fac1235014683fefd08f95d2a"></span><a class="reference internal" href="#enum-MMind.Eye.CameraEvent.PayloadMemberType" title="C# enum: MMind.Eye.CameraEvent.PayloadMemberType"><span class="pre">PayloadMemberType</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.CameraEvent.PayloadMember.Type" title="Link to this definition"></a></dt>
+<dd><p>Member type. </p>
+</dd></dl>
+
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.CameraEvent.PayloadMember.Value">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_event_1_1_payload_member_1adfbe17d1b903309fa0a7b37923b70be0"></span><a class="reference internal" href="#class-MMind.Eye.CameraEvent.PayloadMember.MemberValue" title="C# class: MMind.Eye.CameraEvent.PayloadMember.MemberValue"><span class="pre">MemberValue</span></a> <span class="sig-name descname"><span class="pre">Value</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.CameraEvent.PayloadMember.Value" title="Link to this definition"></a></dt>
+<dd><p>Member value. </p>
+</dd></dl>
+
+</div>
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.CameraEvent.PayloadMember.MemberValue">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_event_1_1_payload_member_1_1_member_value"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">MemberValue</span></span><a class="headerlink" href="#class-MMind.Eye.CameraEvent.PayloadMember.MemberValue" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.CameraEvent.PayloadMember.MemberValue.UInt32Value">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_event_1_1_payload_member_1_1_member_value_1a3a70236dae8c77151b3fbd821d39be55"></span><span class="pre">uint</span> <span class="sig-name descname"><span class="pre">UInt32Value</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.CameraEvent.PayloadMember.MemberValue.UInt32Value" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.CameraEvent.PayloadMember.MemberValue.Int32Value">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_event_1_1_payload_member_1_1_member_value_1a60c2c334326fe9bb4d6d0cc4549b824c"></span><span class="pre">int</span> <span class="sig-name descname"><span class="pre">Int32Value</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.CameraEvent.PayloadMember.MemberValue.Int32Value" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.CameraEvent.PayloadMember.MemberValue.Int64Value">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_event_1_1_payload_member_1_1_member_value_1af837422387cbc3efa7e1180286440a41"></span><span class="pre">long</span> <span class="sig-name descname"><span class="pre">Int64Value</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.CameraEvent.PayloadMember.MemberValue.Int64Value" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.CameraEvent.PayloadMember.MemberValue.FloatValue">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_event_1_1_payload_member_1_1_member_value_1a670576def28dbf55c4a0d00ca0057dce"></span><span class="pre">float</span> <span class="sig-name descname"><span class="pre">FloatValue</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.CameraEvent.PayloadMember.MemberValue.FloatValue" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.CameraEvent.PayloadMember.MemberValue.DoubleValue">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_event_1_1_payload_member_1_1_member_value_1a20cbbdf8d75ccf4cf331aed69e25aad8"></span><span class="pre">double</span> <span class="sig-name descname"><span class="pre">DoubleValue</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.CameraEvent.PayloadMember.MemberValue.DoubleValue" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.CameraEvent.PayloadMember.MemberValue.BoolValue">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_event_1_1_payload_member_1_1_member_value_1a726854e1696ff28ce6755257d7a18e89"></span><span class="pre">bool</span> <span class="sig-name descname"><span class="pre">BoolValue</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.CameraEvent.PayloadMember.MemberValue.BoolValue" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.CameraEvent.PayloadMember.MemberValue.StringValue">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_event_1_1_payload_member_1_1_member_value_1a4d7767ec31b40206f92f5ac0d159acbd"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">StringValue</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.CameraEvent.PayloadMember.MemberValue.StringValue" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="camera.html" class="btn btn-neutral float-left" title="Camera" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="camera_properties.html" class="btn btn-neutral float-right" title="Camera Properties" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

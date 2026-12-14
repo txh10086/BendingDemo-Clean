@@ -1,0 +1,622 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoveDirVecCalibration Sample &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../../../../_static/favicon.ico"/>
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" />
+    <link rel="next" title="MultipleProfilersCalibration Sample" href="../MultipleProfilersCalibration/README.html" />
+    <link rel="prev" title="Calibration Samples" href="../index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../../../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../../../index.html">C++ Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../../area_scan_3d_camera/index.html">Industrial 3D Camera</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../profiler/index.html">3D Laser Profiler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../../README.html">Mech-Eye API C++ Samples</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../../../area_scan_3d_camera/README.html">C++ Samples for Mech-Eye Industrial 3D Camera</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../../README.html">C++ Samples for Mech-Eye 3D Laser Profiler</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../../Advanced/index.html">Advanced Samples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../Basic/index.html">Basic Samples</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="../index.html">Calibration Samples</a><ul class="current">
+<li class="toctree-l5 current"><a class="current reference internal" href="#">MoveDirVecCalibration Sample</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../MultipleProfilersCalibration/README.html">MultipleProfilersCalibration Sample</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../WidthExpansionCalibration/README.html">WidthExpansionCalibration Sample</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="../../Pcl/index.html">PCL Samples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../Util/index.html">Util Samples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../README.html#sample-list">Sample List</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../README.html#build-the-samples">Build the Samples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../README.html#license">License</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../csharp/index.html">C# Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">C++ Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../../../README.html">Mech-Eye API C++ Samples</a></li>
+          <li class="breadcrumb-item"><a href="../../README.html">C++ Samples for Mech-Eye 3D Laser Profiler</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Calibration Samples</a></li>
+      <li class="breadcrumb-item active">MoveDirVecCalibration Sample</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="movedirveccalibration-sample">
+<h1>MoveDirVecCalibration Sample<a class="headerlink" href="#movedirveccalibration-sample" title="Link to this heading"></a></h1>
+<p>Using this sample, you can complete the calibration of the movement direction vector for a single laser profiler, obtain the calibrated movement direction vector, the corresponding reprojection error, and correction parameters for downstream processing (including depth maps and pixel offsets obtained from direction correction). The sample aims for engineering reproducibility and result acceptability, demonstrating a complete closed-loop process from acquisition to correction and back to the camera coordinate system.</p>
+<p>If you have any questions or have anything to share, feel free to post on the <a class="reference external" href="https://community.mech-mind.com/">Mech-Mind Online Community</a>. The community also contains a <a class="reference external" href="https://community.mech-mind.com/c/mech-eye-sdk-development/19">specific category for development with Mech-Eye SDK</a>.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>#include &lt;opencv2/imgcodecs.hpp&gt;
+#include &lt;opencv2/imgproc.hpp&gt;
+#include &quot;../SingleProfilersCalibration.h&quot;
+
+using namespace mmind::eye;
+using Calibration = mmind::eye::ProfilerCalibrationInterfaces;
+
+/**
+ * @brief Entry of single profiler movement direction calibration and correction demo.
+ *
+ * This demo demonstrates the complete workflow of:
+ * 1) Capturing depth images using a single line-scan profiler
+ * 2) Calibrating the movement direction vector of the profiler
+ * 3) Correcting the scanning direction to obtain a rectified depth image
+ * 4) Removing pixel offset to align the result back to the camera coordinate system
+ *
+ * The final aligned depth image can be directly used for stitching or further measurement.
+ */
+int main()
+{
+    // Step 1. Input target parameters.
+    TargetSize targetSize;
+    while (true) {
+        std::cout &lt;&lt; &quot;\nPlease input target parameters:\n&quot;;
+        std::cout &lt;&lt; &quot;Target top length: &quot;;
+        targetSize.targetTopLength = getInputNumber&lt;float&gt;();
+
+        std::cout &lt;&lt; &quot;Target bottom length: &quot;;
+        targetSize.targetBottomLength = getInputNumber&lt;float&gt;();
+
+        std::cout &lt;&lt; &quot;Target height: &quot;;
+        targetSize.targetHeight = getInputNumber&lt;float&gt;();
+
+        std::cout &lt;&lt; &quot;\nConfirm target parameters:\n&quot;
+                  &lt;&lt; &quot;Top Length    : &quot; &lt;&lt; targetSize.targetTopLength &lt;&lt; &quot;\n&quot;
+                  &lt;&lt; &quot;Bottom Length : &quot; &lt;&lt; targetSize.targetBottomLength &lt;&lt; &quot;\n&quot;
+                  &lt;&lt; &quot;Height        : &quot; &lt;&lt; targetSize.targetHeight &lt;&lt; &quot;\n&quot;
+                  &lt;&lt; &quot;Continue? (y/n): &quot;;
+
+        char confirm;
+        std::cin &gt;&gt; confirm;
+        if (confirm == &#39;y&#39; || confirm == &#39;Y&#39;) {
+            break;
+        }
+    }
+
+    // Step 2. Connect profiler and acquire device information.
+    auto profilerOpt = findAndConnectProfilerForCalibration();
+    if (!profilerOpt) {
+        std::cout &lt;&lt; &quot;Failed to connect profiler.\n&quot;;
+        return -1;
+    }
+    auto profiler = profilerOpt.value();
+
+    // Get the device Info by retrieving user input.
+    std::cout &lt;&lt; &quot;\nGet the major deviceInfo&quot; &lt;&lt; std::endl;
+    DeviceInfo profilerDeviceInfo = getDeviceInfo(profiler);
+
+    // Get the profiler info
+    mmind::eye::ProfilerInfo profilerInfo;
+    auto status = profiler.getProfilerInfo(profilerInfo);
+    if (!status.isOK()) {
+        showError(status);
+        return -1;
+    }
+
+    /**************************************************************************
+     * Step 3. Capture images for movement direction calibration
+     *
+     * Two depth images are required:
+     * - depth1: captured during the first scan (A -&gt; B)
+     * - depth2: captured during the second scan (C -&gt; D)
+     **************************************************************************/
+    std::vector&lt;ProfilerImage&gt; profilerImages;
+    // Start to capture images for calibration.
+    if (!captureImages(profiler, profilerImages) || profilerImages.size() &lt; 2) {
+        std::cerr &lt;&lt; &quot;Failed to capture sufficient images for calibration.\n&quot;;
+        return -1;
+    }
+
+    // Step 4. Configure calibration parameters.
+    std::vector&lt;TargetPose&gt; targetsPoses;
+    TargetPose targetPose;
+
+    bool continuePoseProcess = false;
+    while (!continuePoseProcess) {
+        std::cout &lt;&lt; &quot;\nEnter the distance between targets: &quot; &lt;&lt; std::endl;
+        targetPose.translateDistance = getInputNumber&lt;float&gt;();
+
+        std::cout &lt;&lt; &quot;\nEnter the rotation angle between targets: &quot; &lt;&lt; std::endl;
+        targetPose.rotateAngleInDegree = getInputNumber&lt;float&gt;();
+
+        std::cout &lt;&lt; &quot;\nEnter the rotation radius between targets: &quot; &lt;&lt; std::endl;
+        targetPose.rotateRadius = getInputNumber&lt;float&gt;();
+
+        // Show the input values for confirmation.
+        std::cout &lt;&lt; &quot;\nYou entered the following values:&quot;
+                  &lt;&lt; &quot;\nDistance: &quot; &lt;&lt; targetPose.translateDistance
+                  &lt;&lt; &quot;\nRotation Angle: &quot; &lt;&lt; targetPose.rotateAngleInDegree
+                  &lt;&lt; &quot;\nRotation Radius: &quot; &lt;&lt; targetPose.rotateRadius &lt;&lt; std::endl;
+        // Ask user if they want to continue or reinput
+        std::cout &lt;&lt; &quot;\nContinue with the process? (y to continue, any other key to reinput): &quot;;
+        char choice;
+        std::cin &gt;&gt; choice;
+        continuePoseProcess = (choice == &#39;y&#39; || choice == &#39;Y&#39;);
+    }
+    // Set the calib mode.
+    ProfilerCalibrationMode calibMode = inputCalibType();
+
+    // Set the transform axis.
+    TargetTransformAxis transformAxis = inputTargetTransformAxis();
+
+    // Set the translation/rotation axis parameters based on the calibration mode type.
+    targetPose.mode = calibMode;
+
+    switch (calibMode) {
+    case ProfilerCalibrationMode::Wide:
+        targetPose.translateAxis = TargetTranslateAxis(static_cast&lt;int&gt;(transformAxis));
+        targetPose.rotateAxis = TargetRotateAxis::NullAxis;
+        break;
+
+    case ProfilerCalibrationMode::Angle:
+        targetPose.rotateAxis = TargetRotateAxis(static_cast&lt;int&gt;(transformAxis));
+        targetPose.translateAxis = TargetTranslateAxis::NullAxis;
+        break;
+    }
+    targetsPoses.push_back(targetPose);
+
+    ProfilerMovementAxis moveAxis = inputMovementAxis();
+
+    std::cout &lt;&lt; &quot;\n+++++++Starting movement direction calibration++++++&quot; &lt;&lt; std::endl;
+
+    // Set the params for calibration.
+    Calibration calibInstance(profilerInfo.model, profilerDeviceInfo, targetSize, targetsPoses);
+
+    MoveDirCalibResult calibResult;
+
+    auto errorStatus = calibInstance.calibrateSingleProfilerMoveDirection(
+        profilerImages[0].depth, profilerImages[1].depth, moveAxis, calibResult);
+
+    if (!errorStatus.isOK()) {
+        printError(errorStatus);
+        return -1;
+    }
+
+    std::cout &lt;&lt; &quot;\nCalibration completed successfully.&quot; &lt;&lt; std::endl;
+    std::cout &lt;&lt; &quot;Movement direct vector is : {&quot; &lt;&lt; calibResult.moveDirVec.x &lt;&lt; &quot;,&quot;
+              &lt;&lt; calibResult.moveDirVec.y &lt;&lt; &quot;,&quot; &lt;&lt; calibResult.moveDirVec.z &lt;&lt; &quot;}&quot; &lt;&lt; std::endl;
+
+    /**************************************************************************
+     * Step 6. Correct scanning direction (rotation only)
+     *
+     * This step rectifies the scanning direction so that the scan axis aligns
+     * with the camera coordinate system. The output image is direction-corrected
+     * but may contain a pixel offset relative to the camera origin.
+     **************************************************************************/
+    Calibration::CorrectedResult correctedResult;
+
+    errorStatus = calibInstance.correctProfilerMoveDir(calibResult.moveDirVec, profilerImages[0],
+                                                       correctedResult);
+
+    if (!errorStatus.isOK()) {
+        printError(errorStatus);
+        return -1;
+    }
+
+    std::cout &lt;&lt; &quot;\nDirection correction completed.&quot; &lt;&lt; std::endl;
+    std::cout &lt;&lt; &quot;Pixel offset to camera origin: [&quot; &lt;&lt; correctedResult.pixelBiasToCamCoord.x &lt;&lt; &quot;, &quot;
+              &lt;&lt; correctedResult.pixelBiasToCamCoord.y &lt;&lt; &quot;] (pixels)\n&quot;;
+
+    /**************************************************************************
+     * Step 7. Remove pixel offset (align back to camera coordinate system)
+     *
+     * The correction step rotates the scan around the camera origin, which
+     * introduces a pixel offset. This offset must be removed before the result
+     * can be used for stitching or multi-frame fusion.
+     **************************************************************************/
+    cv::Mat alignedDepth;
+    cv::Mat translationMat =
+        (cv::Mat_&lt;double&gt;(2, 3) &lt;&lt; 1, 0, -correctedResult.pixelBiasToCamCoord.x, 0, 1,
+         -correctedResult.pixelBiasToCamCoord.y);
+
+    cv::warpAffine(correctedResult.depth, alignedDepth, translationMat,
+                   correctedResult.depth.size(), cv::INTER_NEAREST, cv::BORDER_CONSTANT,
+                   cv::Scalar(std::numeric_limits&lt;float&gt;::quiet_NaN()));
+
+    // Save results for verification.
+    cv::imwrite(&quot;01_raw_depth.tiff&quot;, profilerImages[0].depth);
+    cv::imwrite(&quot;02_corrected_depth_with_offset.tiff&quot;, correctedResult.depth);
+    cv::imwrite(&quot;03_aligned_depth_for_stitching.tiff&quot;, alignedDepth);
+
+    std::cout &lt;&lt; &quot;\nDemo completed successfully.\n&quot;;
+    std::cout &lt;&lt; &quot;Saved results:\n&quot;
+              &lt;&lt; &quot; - 01_raw_depth.tiff\n&quot;
+              &lt;&lt; &quot; - 02_corrected_depth_with_offset.tiff\n&quot;
+              &lt;&lt; &quot; - 03_aligned_depth_for_stitching.tiff\n&quot;;
+
+    /**************************************************************************
+     * // Pixel-to-physical resolution (example: mm per pixel)
+     *	constexpr double kPixelResolutionX = 0.0235; // mm / pixel
+     *	constexpr double kPixelResolutionY = 0.0235;
+     *
+     *	// Convert pixel bias to physical offset (mm)
+     *	double offsetX_mm = correctedResult.pixelBiasToCamCoord.x * kPixelResolutionX;
+     *	double offsetY_mm = correctedResult.pixelBiasToCamCoord.y * kPixelResolutionY;
+     *	// Use these values in camera/world coordinate calibration
+     **************************************************************************/
+
+    return 0;
+}
+</pre></div>
+</div>
+<section id="build-the-sample">
+<h2>Build the Sample<a class="headerlink" href="#build-the-sample" title="Link to this heading"></a></h2>
+<p>Prerequisites and instructions for building the sample on Windows and Ubuntu are provided.</p>
+<section id="windows">
+<h3>Windows<a class="headerlink" href="#windows" title="Link to this heading"></a></h3>
+<section id="prerequisites">
+<h4>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h4>
+<p>The following software are required to build this sample. Please download and install these software.</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://downloads.mech-mind.com/?tab=tab-sdk">Mech-Eye SDK (latest version)</a></p></li>
+<li><p><a class="reference external" href="https://visualstudio.microsoft.com/vs/community/">Visual Studio (version 2017 or above)</a></p></li>
+<li><p><a class="reference external" href="https://cmake.org/download/">CMake (version 3.2 or above)</a></p></li>
+<li><p><a class="reference external" href="https://opencv.org/releases/">OpenCV (version 3.4.5 or above)</a></p></li>
+</ul>
+</section>
+<section id="instructions">
+<h4>Instructions<a class="headerlink" href="#instructions" title="Link to this heading"></a></h4>
+<p>#. Make sure that the sample is stored in a location with read and write permissions.
+#.</p>
+<blockquote>
+<div><p>Add the following directories to the <strong>Path</strong> environment variable:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">xxx/opencv/build/x64/vc14/bin</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">xxx/opencv/build/x64/vc14/lib</span></code></p></li>
+</ul>
+</div></blockquote>
+<ol class="arabic simple">
+<li><p>Run Cmake and set the source and build paths:</p></li>
+</ol>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Path</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Where is the source code</p></td>
+<td><p>xxx/MoveDirVecCalibration</p></td>
+</tr>
+<tr class="row-odd"><td><p>Where to build the binaries</p></td>
+<td><p>xxx/MoveDirVecCalibration/build</p></td>
+</tr>
+</tbody>
+</table>
+<ol class="arabic simple">
+<li><p>Click the <strong>Configure</strong> button. In the pop-up window, set the generator and platform according to the actual situation, and then click the <strong>Finish</strong> button.</p></li>
+<li><p>When the log displays <strong>Configuring done</strong>, click the <strong>Generate</strong> button. When the log displays <strong>Generating done</strong>, click the <strong>Open Project</strong> button.</p></li>
+<li><p>In Visual Studio toolbar, change the solution configuration from <strong>Debug</strong> to <strong>Release</strong>.</p></li>
+<li><p>In the <strong>Solution Explorer</strong> panel, right-click the sample, and select <strong>Set as Startup Project</strong>.</p></li>
+<li><p>Click the <strong>Local Windows Debugger</strong> button in the toolbar to run the sample.</p></li>
+<li><p>During runtime, enter the index of the laser profiler you want to connect to as prompted. The program will save the generated result files to the build folder (the sample saves three types of files: original depth, corrected depth with offset, and aligned depth (returned to camera coordinate system) for verifying the geometric meaning of each step).</p></li>
+</ol>
+</section>
+</section>
+<section id="ubuntu">
+<h3>Ubuntu<a class="headerlink" href="#ubuntu" title="Link to this heading"></a></h3>
+<p>Ubuntu 18 or above is required.</p>
+<section id="id1">
+<h4>Prerequisites<a class="headerlink" href="#id1" title="Link to this heading"></a></h4>
+<ul>
+<li><p>Update the software source list.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt-get<span class="w"> </span>update
+</pre></div>
+</div>
+</li>
+<li><p>Install required tools.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>build-essential<span class="w"> </span>pkg-config<span class="w"> </span>cmake
+</pre></div>
+</div>
+</li>
+<li><p>Install <a class="reference external" href="https://downloads.mech-mind.com/?tab=tab-sdk">Mech-Eye SDK (latest version)</a>.</p>
+<blockquote>
+<div><p>Note: If you have installed Mech-Eye SDK before, please uninstall it first with the following command:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>dpkg<span class="w"> </span>-P<span class="w"> </span>MechEyeApi
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+<li><p>If the system architecture is AMD64, execute the following command:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>dpkg<span class="w"> </span>-i<span class="w"> </span><span class="s1">&#39;Mech-Eye_API_x.x.x_amd64.deb&#39;</span>
+</pre></div>
+</div>
+</li>
+<li><p>If the system architecture is ARM64, execute the following command:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>dpkg<span class="w"> </span>-i<span class="w"> </span><span class="s1">&#39;Mech-Eye_API_x.x.x_arm64.deb&#39;</span>
+</pre></div>
+</div>
+</li>
+<li><p>Install third-party libraries: OpenCV is required.</p>
+<ul>
+<li><p>Install OpenCV (latest version):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>unzip
+wget<span class="w"> </span>-O<span class="w"> </span>opencv.zip<span class="w"> </span>https://github.com/opencv/opencv/archive/4.x.zip
+unzip<span class="w"> </span>opencv.zip
+mkdir<span class="w"> </span>build<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>build
+cmake<span class="w"> </span>../opencv-4.x
+cmake<span class="w"> </span>--build<span class="w"> </span>.
+sudo<span class="w"> </span>make<span class="w"> </span>install
+</pre></div>
+</div>
+</li>
+</ul>
+<blockquote>
+<div><p>Note: On Ubuntu, OpenCV 4.x is recommended. Ensure that CMake can find OpenCVConfig.cmake during the build process, or specify the path using -DOpenCV_DIR=….</p>
+</div></blockquote>
+</li>
+</ul>
+</section>
+<section id="id3">
+<h4>Instructions<a class="headerlink" href="#id3" title="Link to this heading"></a></h4>
+<ol class="arabic">
+<li><p>Navigate to the directory of the sample.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>xxx/profiler/Calibration/MoveDirVecCalibration
+</pre></div>
+</div>
+</li>
+<li><p>Configure and build the sample.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>mkdir<span class="w"> </span>build<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>build
+sudo<span class="w"> </span>cmake<span class="w"> </span>..
+sudo<span class="w"> </span>make
+</pre></div>
+</div>
+</li>
+<li><p>Run the sample.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>./MoveDirVecCalibration
+</pre></div>
+</div>
+</li>
+<li><p>Enter the index of the profiler to connect to as prompted and press Enter. The program will save the generated results to <code class="docutils literal notranslate"><span class="pre">/MoveDirVecCalibration/build</span></code> (or the current build directory), including the original depth, direction correction results (with pixel offset), and aligned depth map for stitching, facilitating step-by-step verification..</p></li>
+</ol>
+</section>
+</section>
+</section>
+<section id="sample-usage">
+<h2>Sample Usage<a class="headerlink" href="#sample-usage" title="Link to this heading"></a></h2>
+<section id="overview">
+<h3>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h3>
+<p>This sample demonstrates the complete calibration and correction process for a single profiler moving along a specified direction. The calibration results can be used for subsequent stitching or measurement. The key steps are as follows (the sample saves the results of each step as independent files for verification and troubleshooting):</p>
+<ol class="arabic simple">
+<li><p>Input calibration target dimensions and pose parameters (to reconstruct geometry and improve calibration stability).</p></li>
+<li><p>Connect to and identify the target profiler device.</p></li>
+<li><p>Capture depth (and optionally intensity) images: at least two frames are required for calibration (A-&gt;B and C-&gt;D).</p></li>
+<li><p>Perform single-direction movement vector calibration to obtain moveDirVec and reprojection error.</p></li>
+<li><p>Use moveDirVec to perform direction correction (rotation/resampling) on the captured depth maps, resulting in correctedDepth and returning pixelBiasToCamCoord (pixel offset).</p></li>
+<li><p>Use the returned pixel offset to translate correctedDepth back to the original camera coordinate system (removing the offset), resulting in the final alignedDepth which can be directly used for stitching/measurement.</p></li>
+<li><p>Save and output three types of files (as named in the sample) for comparative verification:</p></li>
+</ol>
+<ul class="simple">
+<li><p>01_raw_depth.tiff: Original captured depth (scan coordinate system)</p></li>
+<li><p>02_corrected_depth_with_offset.tiff: Direction-corrected (with offset)</p></li>
+<li><p>03_aligned_depth_for_stitching.tiff: Offset-removed, aligned to camera coordinate system (ready for stitching)</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="input-target-dimensions">
+<h3>1. Input Target Dimensions<a class="headerlink" href="#input-target-dimensions" title="Link to this heading"></a></h3>
+<p>Input the calibration target frustum parameters:</p>
+<ul class="simple">
+<li><p><strong>Top Length</strong> (mm): Upper base length of the frustums (e.g., <code class="docutils literal notranslate"><span class="pre">100.0</span></code>).</p></li>
+<li><p><strong>Bottom Length</strong> (mm): Lower base length of the frustums (e.g., <code class="docutils literal notranslate"><span class="pre">150.0</span></code>).</p></li>
+<li><p><strong>Height</strong> (mm): Height of the frustums (e.g., <code class="docutils literal notranslate"><span class="pre">50.0</span></code>).
+These parameters are used to reconstruct the target geometry during calibration and constrain point cloud matching, improving calibration robustness.</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="connect-profiler">
+<h3>2. Connect Profiler<a class="headerlink" href="#connect-profiler" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>The program automatically detects and lists visible profiler devices.</p></li>
+<li><p>Ensure the device is powered on, connected, and within the visible range.</p></li>
+<li><p>Enter the index of the device to connect to as prompted and press Enter.</p></li>
+</ul>
+</section>
+<section id="input-target-pose-parameters">
+<h3>3. Input Target Pose Parameters<a class="headerlink" href="#input-target-pose-parameters" title="Link to this heading"></a></h3>
+<p>For the single profiler:</p>
+<ul class="simple">
+<li><p>Translation Mode:</p>
+<ul>
+<li><p>Distance between two target frustums (mm)</p></li>
+<li><p>Translation axis: X, Y, or Z</p></li>
+</ul>
+</li>
+<li><p>Rotation Mode:</p>
+<ul>
+<li><p>Rotation angle (°)</p></li>
+<li><p>Rotation radius (mm)</p></li>
+<li><p>Rotation axis: X, Y, or Z</p></li>
+</ul>
+</li>
+</ul>
+<p>Select the appropriate mode based on the actual calibration stage movement type and input the parameters.</p>
+</section>
+<hr class="docutils" />
+<section id="capture-images">
+<h3>4. Capture Images<a class="headerlink" href="#capture-images" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>The sample automatically captures depth and intensity maps.</p></li>
+<li><p>Capture requirements: The target must be clearly visible in the field of view, and the start/end positions of the movement segment must match the documentation (to ensure consistent movement between the two captured frames).</p></li>
+<li><p>The two captured depth frames serve as input for calibration: depth1 (A-&gt;B) and depth2 (C-&gt;D).</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="perform-move-direction-calibration">
+<h3>5. Perform Move Direction Calibration<a class="headerlink" href="#perform-move-direction-calibration" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Calculate the actual movement direction vector moveDirVec of the profiler (unit vector in the camera coordinate system) using the two depth maps.</p></li>
+<li><p>Output the reprojection errors of the two calibrations (to determine calibration quality).</p></li>
+<li><p>It is strongly recommended to first calibrate and lock Y (the main scanning direction) before estimating the X/Z components to improve X/Z calibration accuracy (see comments for details).</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="correct-depth-map">
+<h3>6. Correct Depth Map<a class="headerlink" href="#correct-depth-map" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Use moveDirVec to perform direction correction on the captured depth maps (mapping the scan coordinate system to the ideal camera coordinate system).</p></li>
+<li><p>The correction process involves rotation and resampling to align the scan line direction with the camera Y-axis.</p></li>
+<li><p>Correction outputs include:</p>
+<ul>
+<li><p>Corrected depth map (corrected.depth, with direction corrected but origin possibly translated)</p></li>
+<li><p>Pixel offset pixelBiasToCamCoord (in pixels, representing the translation of the corrected image relative to the original camera coordinate system origin)</p></li>
+<li><p>(In the sample) corrected.depth needs to be translated based on the pixel offset to return to the camera coordinate system, resulting in alignedDepth, which can be directly used for stitching or measurement.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="key-notes">
+<h3>Key Notes<a class="headerlink" href="#key-notes" title="Link to this heading"></a></h3>
+<section id="file-paths">
+<h4>File Paths<a class="headerlink" href="#file-paths" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>Use <strong>English-only characters</strong> in paths (e.g., avoid characters in <code class="docutils literal notranslate"><span class="pre">中文</span></code> or <code class="docutils literal notranslate"><span class="pre">日本語</span></code>)</p></li>
+<li><p>Ensure write permissions to target folders</p></li>
+</ul>
+</section>
+<section id="error-handling">
+<h4>Error Handling<a class="headerlink" href="#error-handling" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>The sample prints detailed error information. If data acquisition or calibration fails, check the device connection, target placement, and acquisition parameters as prompted and try again.</p></li>
+<li><p>Common failure reasons include: target occlusion, inconsistent movement between captured frames, poor alignment between camera and target, etc.</p></li>
+</ul>
+</section>
+</section>
+<section id="troubleshooting-tips">
+<h3>Troubleshooting Tips<a class="headerlink" href="#troubleshooting-tips" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Error Message</p></th>
+<th class="head"><p>Solution</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>“Capture failed”</p></td>
+<td><p>Ensure all laser profilers are visible to system</p></td>
+</tr>
+<tr class="row-odd"><td><p>“Failed to save files”</p></td>
+<td><p>Verify folder permissions and path validity</p></td>
+</tr>
+<tr class="row-even"><td><p>Calibration errors</p></td>
+<td><p>Re-measure target dimensions and retry</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../index.html" class="btn btn-neutral float-left" title="Calibration Samples" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../MultipleProfilersCalibration/README.html" class="btn btn-neutral float-right" title="MultipleProfilersCalibration Sample" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

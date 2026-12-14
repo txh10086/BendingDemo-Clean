@@ -1,0 +1,507 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile Extraction Parameters &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/favicon.ico"/>
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Profile Processing Parameters" href="profile_processing.html" />
+    <link rel="prev" title="Z Direction ROI Parameters" href="raw_image_parameters/z_direction_roi.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">C++ Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../area_scan_3d_camera/index.html">Industrial 3D Camera</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">3D Laser Profiler</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../profiler.html">Profiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../virtual_profiler.html">Virtual Profiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../profiler_event.html">Profiler Event</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../profiler_info.html">Profiler Info</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../profile_data.html">Profile Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../batch_array.html">Batch Array</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../point_cloud_transformation.html">PointCloudTransformation</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="index.html">3D Laser Profiler Parameters</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="scan_parameters/index.html">Scan Parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="raw_image_parameters/index.html">Raw Image Parameters</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Profile Extraction Parameters</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye18profile_extractionE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::profile_extraction</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="profile_processing.html">Profile Processing Parameters</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../samples/README.html">Mech-Eye API C++ Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../csharp/index.html">C# Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">C++ Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">3D Laser Profiler</a></li>
+          <li class="breadcrumb-item"><a href="index.html">3D Laser Profiler Parameters</a></li>
+      <li class="breadcrumb-item active">Profile Extraction Parameters</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="profile-extraction-parameters">
+<h1>Profile Extraction Parameters<a class="headerlink" href="#profile-extraction-parameters" title="Link to this heading"></a></h1>
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extractionE">
+<span id="_CPPv3N5mmind3eye18profile_extractionE"></span><span id="_CPPv2N5mmind3eye18profile_extractionE"></span><span id="mmind::eye::profile_extraction"></span><span class="target" id="namespacemmind_1_1eye_1_1profile__extraction"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">profile_extraction</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extractionE" title="Link to this definition"></a><br /></dt>
+<dd><dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extraction20BrightnessAdjustmentE">
+<span id="_CPPv3N5mmind3eye18profile_extraction20BrightnessAdjustmentE"></span><span id="_CPPv2N5mmind3eye18profile_extraction20BrightnessAdjustmentE"></span><span id="mmind::eye::profile_extraction::BrightnessAdjustment"></span><span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_brightness_adjustment"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">BrightnessAdjustment</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extraction20BrightnessAdjustmentE" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;ProfileExtractionParameters.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cpp enum-class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extraction20BrightnessAdjustment5ValueE">
+<span id="_CPPv3N5mmind3eye18profile_extraction20BrightnessAdjustment5ValueE"></span><span id="_CPPv2N5mmind3eye18profile_extraction20BrightnessAdjustment5ValueE"></span><span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_brightness_adjustment_1af9b834071a30f48a030dc24b78d1a0e9"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Value</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extraction20BrightnessAdjustment5ValueE" title="Link to this definition"></a><br /></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extraction20BrightnessAdjustment5Value11Scale_0_5_0E">
+<span id="_CPPv3N5mmind3eye18profile_extraction20BrightnessAdjustment5Value11Scale_0_5_0E"></span><span id="_CPPv2N5mmind3eye18profile_extraction20BrightnessAdjustment5Value11Scale_0_5_0E"></span><span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_brightness_adjustment_1af9b834071a30f48a030dc24b78d1a0e9a639f43038dd617702b67e8d7b7c6769c"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Scale_0_5_0</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extraction20BrightnessAdjustment5Value11Scale_0_5_0E" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extraction20BrightnessAdjustment5Value11Scale_0_7_5E">
+<span id="_CPPv3N5mmind3eye18profile_extraction20BrightnessAdjustment5Value11Scale_0_7_5E"></span><span id="_CPPv2N5mmind3eye18profile_extraction20BrightnessAdjustment5Value11Scale_0_7_5E"></span><span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_brightness_adjustment_1af9b834071a30f48a030dc24b78d1a0e9a2948fb748e9b5466d1fdf3112876a419"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Scale_0_7_5</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extraction20BrightnessAdjustment5Value11Scale_0_7_5E" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extraction20BrightnessAdjustment5Value11Scale_1_0_0E">
+<span id="_CPPv3N5mmind3eye18profile_extraction20BrightnessAdjustment5Value11Scale_1_0_0E"></span><span id="_CPPv2N5mmind3eye18profile_extraction20BrightnessAdjustment5Value11Scale_1_0_0E"></span><span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_brightness_adjustment_1af9b834071a30f48a030dc24b78d1a0e9a5b28ba904c1fcc76bdf715220761a411"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Scale_1_0_0</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extraction20BrightnessAdjustment5Value11Scale_1_0_0E" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extraction20BrightnessAdjustment5Value11Scale_1_5_0E">
+<span id="_CPPv3N5mmind3eye18profile_extraction20BrightnessAdjustment5Value11Scale_1_5_0E"></span><span id="_CPPv2N5mmind3eye18profile_extraction20BrightnessAdjustment5Value11Scale_1_5_0E"></span><span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_brightness_adjustment_1af9b834071a30f48a030dc24b78d1a0e9a6b8f8b3aae1f2beba5dbf2aa9a6e9cbd"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Scale_1_5_0</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extraction20BrightnessAdjustment5Value11Scale_1_5_0E" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extraction20BrightnessAdjustment5Value11Scale_2_0_0E">
+<span id="_CPPv3N5mmind3eye18profile_extraction20BrightnessAdjustment5Value11Scale_2_0_0E"></span><span id="_CPPv2N5mmind3eye18profile_extraction20BrightnessAdjustment5Value11Scale_2_0_0E"></span><span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_brightness_adjustment_1af9b834071a30f48a030dc24b78d1a0e9ab666464ecf6d8848670a49cedc9b0bec"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Scale_2_0_0</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extraction20BrightnessAdjustment5Value11Scale_2_0_0E" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extraction20BrightnessAdjustment4nameE">
+<span id="_CPPv3N5mmind3eye18profile_extraction20BrightnessAdjustment4nameE"></span><span id="_CPPv2N5mmind3eye18profile_extraction20BrightnessAdjustment4nameE"></span><span id="mmind::eye::profile_extraction::BrightnessAdjustment::name__cCP"></span><span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_brightness_adjustment_1a33c509db68370a9d97007bef82a8c9e3"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;BrightnessAdjustment&quot;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extraction20BrightnessAdjustment4nameE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp">
+<span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_brightness_adjustment_1a7a72b23b03d8ca8c828cbbaada0b9073"></span><span class="sig-name descname"><span class="pre">static</span> <span class="pre">const</span> <span class="pre">char</span> <span class="pre">*</span> <span class="pre">description</span>&#160; <span class="pre">=</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;Adjusts</span> <span class="pre">the</span> <span class="pre">brightness</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">intensity</span> <span class="pre">image.</span> <span class="pre">A</span> <span class="pre">greater</span> <span class="pre">value</span> <span class="pre">of</span> <span class="pre">this</span> <span class="pre">parameter</span> <span class="pre">results</span> <span class="pre">&quot;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;in</span> <span class="pre">a</span> <span class="pre">brighter</span> <span class="pre">intensity</span> <span class="pre">image.</span> <span class="pre">The</span> <span class="pre">initial</span> <span class="pre">brightness</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">intensity</span> <span class="pre">image</span> <span class="pre">is</span> <span class="pre">&quot;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;Scale_1_0_0.&quot;</span></span></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extraction20BrightnessAdjustment4typeE">
+<span id="_CPPv3N5mmind3eye18profile_extraction20BrightnessAdjustment4typeE"></span><span id="_CPPv2N5mmind3eye18profile_extraction20BrightnessAdjustment4typeE"></span><span id="mmind::eye::profile_extraction::BrightnessAdjustment::type__Parameter::Type"></span><span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_brightness_adjustment_1a9db4721200708a590a1d18c732c87a15"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">type</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4Type5_EnumE" title="mmind::eye::Parameter::Type::_Enum"><span class="n"><span class="pre">_Enum</span></span></a><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extraction20BrightnessAdjustment4typeE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extraction13EdgeSelectionE">
+<span id="_CPPv3N5mmind3eye18profile_extraction13EdgeSelectionE"></span><span id="_CPPv2N5mmind3eye18profile_extraction13EdgeSelectionE"></span><span id="mmind::eye::profile_extraction::EdgeSelection"></span><span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_edge_selection"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">EdgeSelection</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extraction13EdgeSelectionE" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;ProfileExtractionParameters.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cpp enum-class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extraction13EdgeSelection5ValueE">
+<span id="_CPPv3N5mmind3eye18profile_extraction13EdgeSelection5ValueE"></span><span id="_CPPv2N5mmind3eye18profile_extraction13EdgeSelection5ValueE"></span><span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_edge_selection_1ab6907be85188680d84f7d06faf3743ea"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Value</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extraction13EdgeSelection5ValueE" title="Link to this definition"></a><br /></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extraction13EdgeSelection5Value6CenterE">
+<span id="_CPPv3N5mmind3eye18profile_extraction13EdgeSelection5Value6CenterE"></span><span id="_CPPv2N5mmind3eye18profile_extraction13EdgeSelection5Value6CenterE"></span><span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_edge_selection_1ab6907be85188680d84f7d06faf3743eaa4f1f6016fc9f3f2353c0cc7c67b292bd"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Center</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extraction13EdgeSelection5Value6CenterE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extraction13EdgeSelection5Value7TopEdgeE">
+<span id="_CPPv3N5mmind3eye18profile_extraction13EdgeSelection5Value7TopEdgeE"></span><span id="_CPPv2N5mmind3eye18profile_extraction13EdgeSelection5Value7TopEdgeE"></span><span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_edge_selection_1ab6907be85188680d84f7d06faf3743eaa83460dfc5755c343d135e23067c19e99"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">TopEdge</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extraction13EdgeSelection5Value7TopEdgeE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extraction13EdgeSelection5Value10BottomEdgeE">
+<span id="_CPPv3N5mmind3eye18profile_extraction13EdgeSelection5Value10BottomEdgeE"></span><span id="_CPPv2N5mmind3eye18profile_extraction13EdgeSelection5Value10BottomEdgeE"></span><span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_edge_selection_1ab6907be85188680d84f7d06faf3743eaa738defaa689a0286acdbff5a48223d42"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">BottomEdge</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extraction13EdgeSelection5Value10BottomEdgeE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extraction13EdgeSelection4nameE">
+<span id="_CPPv3N5mmind3eye18profile_extraction13EdgeSelection4nameE"></span><span id="_CPPv2N5mmind3eye18profile_extraction13EdgeSelection4nameE"></span><span id="mmind::eye::profile_extraction::EdgeSelection::name__cCP"></span><span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_edge_selection_1a65468118dbf9583030d04919f05afb98"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;EdgeSelection&quot;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extraction13EdgeSelection4nameE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extraction13EdgeSelection11descriptionE">
+<span id="_CPPv3N5mmind3eye18profile_extraction13EdgeSelection11descriptionE"></span><span id="_CPPv2N5mmind3eye18profile_extraction13EdgeSelection11descriptionE"></span><span id="mmind::eye::profile_extraction::EdgeSelection::description__cCP"></span><span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_edge_selection_1a2138aef61c6ecbe20be721fbcad06118"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">description</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extraction13EdgeSelection11descriptionE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extraction13EdgeSelection4typeE">
+<span id="_CPPv3N5mmind3eye18profile_extraction13EdgeSelection4typeE"></span><span id="_CPPv2N5mmind3eye18profile_extraction13EdgeSelection4typeE"></span><span id="mmind::eye::profile_extraction::EdgeSelection::type__Parameter::Type"></span><span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_edge_selection_1ab3b8923143cba230f45aeec8be407600"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">type</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4Type5_EnumE" title="mmind::eye::Parameter::Type::_Enum"><span class="n"><span class="pre">_Enum</span></span></a><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extraction13EdgeSelection4typeE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extraction25ExtractionSensitivityModeE">
+<span id="_CPPv3N5mmind3eye18profile_extraction25ExtractionSensitivityModeE"></span><span id="_CPPv2N5mmind3eye18profile_extraction25ExtractionSensitivityModeE"></span><span id="mmind::eye::profile_extraction::ExtractionSensitivityMode"></span><span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_extraction_sensitivity_mode"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ExtractionSensitivityMode</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extraction25ExtractionSensitivityModeE" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;ProfileExtractionParameters.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cpp enum-class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extraction25ExtractionSensitivityMode5ValueE">
+<span id="_CPPv3N5mmind3eye18profile_extraction25ExtractionSensitivityMode5ValueE"></span><span id="_CPPv2N5mmind3eye18profile_extraction25ExtractionSensitivityMode5ValueE"></span><span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_extraction_sensitivity_mode_1aa33faf64105ec76c2f24fa7c7a5200e4"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Value</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extraction25ExtractionSensitivityMode5ValueE" title="Link to this definition"></a><br /></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extraction25ExtractionSensitivityMode5Value6StableE">
+<span id="_CPPv3N5mmind3eye18profile_extraction25ExtractionSensitivityMode5Value6StableE"></span><span id="_CPPv2N5mmind3eye18profile_extraction25ExtractionSensitivityMode5Value6StableE"></span><span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_extraction_sensitivity_mode_1aa33faf64105ec76c2f24fa7c7a5200e4afa3aff3c185c6dc7754235f397c2099a"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Stable</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extraction25ExtractionSensitivityMode5Value6StableE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extraction25ExtractionSensitivityMode5Value8BalancedE">
+<span id="_CPPv3N5mmind3eye18profile_extraction25ExtractionSensitivityMode5Value8BalancedE"></span><span id="_CPPv2N5mmind3eye18profile_extraction25ExtractionSensitivityMode5Value8BalancedE"></span><span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_extraction_sensitivity_mode_1aa33faf64105ec76c2f24fa7c7a5200e4ac6589f5236c0c434d0c63dc5f9a856f2"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Balanced</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extraction25ExtractionSensitivityMode5Value8BalancedE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extraction25ExtractionSensitivityMode5Value9SensitiveE">
+<span id="_CPPv3N5mmind3eye18profile_extraction25ExtractionSensitivityMode5Value9SensitiveE"></span><span id="_CPPv2N5mmind3eye18profile_extraction25ExtractionSensitivityMode5Value9SensitiveE"></span><span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_extraction_sensitivity_mode_1aa33faf64105ec76c2f24fa7c7a5200e4a8f21fcdc233ba4078679ca628453d06b"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Sensitive</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extraction25ExtractionSensitivityMode5Value9SensitiveE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extraction25ExtractionSensitivityMode4nameE">
+<span id="_CPPv3N5mmind3eye18profile_extraction25ExtractionSensitivityMode4nameE"></span><span id="_CPPv2N5mmind3eye18profile_extraction25ExtractionSensitivityMode4nameE"></span><span id="mmind::eye::profile_extraction::ExtractionSensitivityMode::name__cCP"></span><span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_extraction_sensitivity_mode_1a8213ddd5c8fd7ad935fa54a006055f99"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;ExtractionSensitivityMode&quot;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extraction25ExtractionSensitivityMode4nameE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extraction25ExtractionSensitivityMode11descriptionE">
+<span id="_CPPv3N5mmind3eye18profile_extraction25ExtractionSensitivityMode11descriptionE"></span><span id="_CPPv2N5mmind3eye18profile_extraction25ExtractionSensitivityMode11descriptionE"></span><span id="mmind::eye::profile_extraction::ExtractionSensitivityMode::description__cCP"></span><span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_extraction_sensitivity_mode_1a642c4600bc663d9dfe633a68ef612339"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">description</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extraction25ExtractionSensitivityMode11descriptionE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extraction25ExtractionSensitivityMode4typeE">
+<span id="_CPPv3N5mmind3eye18profile_extraction25ExtractionSensitivityMode4typeE"></span><span id="_CPPv2N5mmind3eye18profile_extraction25ExtractionSensitivityMode4typeE"></span><span id="mmind::eye::profile_extraction::ExtractionSensitivityMode::type__Parameter::Type"></span><span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_extraction_sensitivity_mode_1a0acef435228635584cfbfcde0105ef03"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">type</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4Type5_EnumE" title="mmind::eye::Parameter::Type::_Enum"><span class="n"><span class="pre">_Enum</span></span></a><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extraction25ExtractionSensitivityMode4typeE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extraction17MaxLaserLineWidthE">
+<span id="_CPPv3N5mmind3eye18profile_extraction17MaxLaserLineWidthE"></span><span id="_CPPv2N5mmind3eye18profile_extraction17MaxLaserLineWidthE"></span><span id="mmind::eye::profile_extraction::MaxLaserLineWidth"></span><span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_max_laser_line_width"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MaxLaserLineWidth</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extraction17MaxLaserLineWidthE" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;ProfileExtractionParameters.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extraction17MaxLaserLineWidth4nameE">
+<span id="_CPPv3N5mmind3eye18profile_extraction17MaxLaserLineWidth4nameE"></span><span id="_CPPv2N5mmind3eye18profile_extraction17MaxLaserLineWidth4nameE"></span><span id="mmind::eye::profile_extraction::MaxLaserLineWidth::name__cCP"></span><span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_max_laser_line_width_1a4ac90997aa034682fee24033168ca3b1"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;MaxLaserLineWidth&quot;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extraction17MaxLaserLineWidth4nameE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extraction17MaxLaserLineWidth11descriptionE">
+<span id="_CPPv3N5mmind3eye18profile_extraction17MaxLaserLineWidth11descriptionE"></span><span id="_CPPv2N5mmind3eye18profile_extraction17MaxLaserLineWidth11descriptionE"></span><span id="mmind::eye::profile_extraction::MaxLaserLineWidth::description__cCP"></span><span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_max_laser_line_width_1af9884a454e7a1160ffa26f05cd6f3991"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">description</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extraction17MaxLaserLineWidth11descriptionE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extraction17MaxLaserLineWidth4typeE">
+<span id="_CPPv3N5mmind3eye18profile_extraction17MaxLaserLineWidth4typeE"></span><span id="_CPPv2N5mmind3eye18profile_extraction17MaxLaserLineWidth4typeE"></span><span id="mmind::eye::profile_extraction::MaxLaserLineWidth::type__Parameter::Type"></span><span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_max_laser_line_width_1a79408e3ad12671d39992f47ae7b1f14d"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">type</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4Type4_IntE" title="mmind::eye::Parameter::Type::_Int"><span class="n"><span class="pre">_Int</span></span></a><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extraction17MaxLaserLineWidth4typeE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extraction16MaxSpotIntensityE">
+<span id="_CPPv3N5mmind3eye18profile_extraction16MaxSpotIntensityE"></span><span id="_CPPv2N5mmind3eye18profile_extraction16MaxSpotIntensityE"></span><span id="mmind::eye::profile_extraction::MaxSpotIntensity"></span><span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_max_spot_intensity"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MaxSpotIntensity</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extraction16MaxSpotIntensityE" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;ProfileExtractionParameters.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extraction16MaxSpotIntensity4nameE">
+<span id="_CPPv3N5mmind3eye18profile_extraction16MaxSpotIntensity4nameE"></span><span id="_CPPv2N5mmind3eye18profile_extraction16MaxSpotIntensity4nameE"></span><span id="mmind::eye::profile_extraction::MaxSpotIntensity::name__cCP"></span><span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_max_spot_intensity_1a07c21900da0742230ea2dbbcf386e552"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;MaxSpotIntensity&quot;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extraction16MaxSpotIntensity4nameE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extraction16MaxSpotIntensity11descriptionE">
+<span id="_CPPv3N5mmind3eye18profile_extraction16MaxSpotIntensity11descriptionE"></span><span id="_CPPv2N5mmind3eye18profile_extraction16MaxSpotIntensity11descriptionE"></span><span id="mmind::eye::profile_extraction::MaxSpotIntensity::description__cCP"></span><span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_max_spot_intensity_1ad312b869e93131e687c46a23add98bf3"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">description</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extraction16MaxSpotIntensity11descriptionE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extraction16MaxSpotIntensity4typeE">
+<span id="_CPPv3N5mmind3eye18profile_extraction16MaxSpotIntensity4typeE"></span><span id="_CPPv2N5mmind3eye18profile_extraction16MaxSpotIntensity4typeE"></span><span id="mmind::eye::profile_extraction::MaxSpotIntensity::type__Parameter::Type"></span><span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_max_spot_intensity_1aef44a69b0d66b128a62bc02258f4e102"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">type</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4Type4_IntE" title="mmind::eye::Parameter::Type::_Int"><span class="n"><span class="pre">_Int</span></span></a><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extraction16MaxSpotIntensity4typeE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extraction17MinGrayscaleValueE">
+<span id="_CPPv3N5mmind3eye18profile_extraction17MinGrayscaleValueE"></span><span id="_CPPv2N5mmind3eye18profile_extraction17MinGrayscaleValueE"></span><span id="mmind::eye::profile_extraction::MinGrayscaleValue"></span><span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_min_grayscale_value"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MinGrayscaleValue</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extraction17MinGrayscaleValueE" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;ProfileExtractionParameters.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extraction17MinGrayscaleValue4nameE">
+<span id="_CPPv3N5mmind3eye18profile_extraction17MinGrayscaleValue4nameE"></span><span id="_CPPv2N5mmind3eye18profile_extraction17MinGrayscaleValue4nameE"></span><span id="mmind::eye::profile_extraction::MinGrayscaleValue::name__cCP"></span><span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_min_grayscale_value_1ae51205b9680d8fc3f3c30c744557ef56"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;MinGrayscaleValue&quot;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extraction17MinGrayscaleValue4nameE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp">
+<span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_min_grayscale_value_1a368826838c719332184641019eaea165"></span><span class="sig-name descname"><span class="pre">static</span> <span class="pre">const</span> <span class="pre">char</span> <span class="pre">*</span> <span class="pre">description</span>&#160; <span class="pre">=</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;Set</span> <span class="pre">the</span> <span class="pre">minimum</span> <span class="pre">grayscale</span> <span class="pre">value</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">valid</span> <span class="pre">pixels</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">raw</span> <span class="pre">image.</span> <span class="pre">Pixels</span> <span class="pre">with</span> <span class="pre">&quot;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;grayscale</span> <span class="pre">values</span> <span class="pre">smaller</span> <span class="pre">than</span> <span class="pre">this</span> <span class="pre">value</span> <span class="pre">will</span> <span class="pre">not</span> <span class="pre">participate</span> <span class="pre">in</span> <span class="pre">profile</span> <span class="pre">&quot;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;extraction.\n\nNote:</span> <span class="pre">\n*</span> <span class="pre">The</span> <span class="pre">minimum</span> <span class="pre">value</span> <span class="pre">of</span> <span class="pre">\&quot;Min</span> <span class="pre">Grayscale</span> <span class="pre">Value\&quot;</span> <span class="pre">is</span> <span class="pre">affected</span> <span class="pre">by</span> <span class="pre">&quot;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;\&quot;Digital</span> <span class="pre">Gain\&quot;.&quot;</span></span></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extraction17MinGrayscaleValue4typeE">
+<span id="_CPPv3N5mmind3eye18profile_extraction17MinGrayscaleValue4typeE"></span><span id="_CPPv2N5mmind3eye18profile_extraction17MinGrayscaleValue4typeE"></span><span id="mmind::eye::profile_extraction::MinGrayscaleValue::type__Parameter::Type"></span><span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_min_grayscale_value_1a47038eb4a6a9167ed83758d5f3322f99"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">type</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4Type4_IntE" title="mmind::eye::Parameter::Type::_Int"><span class="n"><span class="pre">_Int</span></span></a><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extraction17MinGrayscaleValue4typeE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extraction17MinLaserLineWidthE">
+<span id="_CPPv3N5mmind3eye18profile_extraction17MinLaserLineWidthE"></span><span id="_CPPv2N5mmind3eye18profile_extraction17MinLaserLineWidthE"></span><span id="mmind::eye::profile_extraction::MinLaserLineWidth"></span><span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_min_laser_line_width"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MinLaserLineWidth</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extraction17MinLaserLineWidthE" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;ProfileExtractionParameters.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extraction17MinLaserLineWidth4nameE">
+<span id="_CPPv3N5mmind3eye18profile_extraction17MinLaserLineWidth4nameE"></span><span id="_CPPv2N5mmind3eye18profile_extraction17MinLaserLineWidth4nameE"></span><span id="mmind::eye::profile_extraction::MinLaserLineWidth::name__cCP"></span><span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_min_laser_line_width_1a6666c62cb204619acfd671edbd271e03"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;MinLaserLineWidth&quot;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extraction17MinLaserLineWidth4nameE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extraction17MinLaserLineWidth11descriptionE">
+<span id="_CPPv3N5mmind3eye18profile_extraction17MinLaserLineWidth11descriptionE"></span><span id="_CPPv2N5mmind3eye18profile_extraction17MinLaserLineWidth11descriptionE"></span><span id="mmind::eye::profile_extraction::MinLaserLineWidth::description__cCP"></span><span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_min_laser_line_width_1a5364b32ea040e9112ac878884ee3ddd0"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">description</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extraction17MinLaserLineWidth11descriptionE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extraction17MinLaserLineWidth4typeE">
+<span id="_CPPv3N5mmind3eye18profile_extraction17MinLaserLineWidth4typeE"></span><span id="_CPPv2N5mmind3eye18profile_extraction17MinLaserLineWidth4typeE"></span><span id="mmind::eye::profile_extraction::MinLaserLineWidth::type__Parameter::Type"></span><span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_min_laser_line_width_1ad43da930c0783549d3de2a4cc1616537"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">type</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4Type4_IntE" title="mmind::eye::Parameter::Type::_Int"><span class="n"><span class="pre">_Int</span></span></a><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extraction17MinLaserLineWidth4typeE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extraction12MinSharpnessE">
+<span id="_CPPv3N5mmind3eye18profile_extraction12MinSharpnessE"></span><span id="_CPPv2N5mmind3eye18profile_extraction12MinSharpnessE"></span><span id="mmind::eye::profile_extraction::MinSharpness"></span><span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_min_sharpness"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MinSharpness</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extraction12MinSharpnessE" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;ProfileExtractionParameters.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extraction12MinSharpness4nameE">
+<span id="_CPPv3N5mmind3eye18profile_extraction12MinSharpness4nameE"></span><span id="_CPPv2N5mmind3eye18profile_extraction12MinSharpness4nameE"></span><span id="mmind::eye::profile_extraction::MinSharpness::name__cCP"></span><span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_min_sharpness_1af07b9f33ec3fc708be2d9d9a82bca4a3"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;MinSharpness&quot;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extraction12MinSharpness4nameE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp">
+<span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_min_sharpness_1a388f8fecf755d9840f33c1354e2dc43f"></span><span class="sig-name descname"><span class="pre">static</span> <span class="pre">const</span> <span class="pre">char</span> <span class="pre">*</span> <span class="pre">description</span>&#160; <span class="pre">=</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;Set</span> <span class="pre">the</span> <span class="pre">minimum</span> <span class="pre">sharpness</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">laser</span> <span class="pre">lines.</span> <span class="pre">Sharpness</span> <span class="pre">is</span> <span class="pre">the</span> <span class="pre">clearness</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">edges</span> <span class="pre">of</span> <span class="pre">&quot;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;a</span> <span class="pre">laser</span> <span class="pre">line.</span> <span class="pre">Increasing</span> <span class="pre">this</span> <span class="pre">parameter</span> <span class="pre">can</span> <span class="pre">exclude</span> <span class="pre">the</span> <span class="pre">laser</span> <span class="pre">lines</span> <span class="pre">produced</span> <span class="pre">by</span> <span class="pre">stray</span> <span class="pre">&quot;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;light</span> <span class="pre">or</span> <span class="pre">interreflection,</span> <span class="pre">which</span> <span class="pre">are</span> <span class="pre">usually</span> <span class="pre">too</span> <span class="pre">dark</span> <span class="pre">and</span> <span class="pre">blurry.&quot;</span></span></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extraction12MinSharpness4typeE">
+<span id="_CPPv3N5mmind3eye18profile_extraction12MinSharpness4typeE"></span><span id="_CPPv2N5mmind3eye18profile_extraction12MinSharpness4typeE"></span><span id="mmind::eye::profile_extraction::MinSharpness::type__Parameter::Type"></span><span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_min_sharpness_1ae79d6b6047a859897460fd3ca771ab26"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">type</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4Type4_IntE" title="mmind::eye::Parameter::Type::_Int"><span class="n"><span class="pre">_Int</span></span></a><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extraction12MinSharpness4typeE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extraction16MinSpotIntensityE">
+<span id="_CPPv3N5mmind3eye18profile_extraction16MinSpotIntensityE"></span><span id="_CPPv2N5mmind3eye18profile_extraction16MinSpotIntensityE"></span><span id="mmind::eye::profile_extraction::MinSpotIntensity"></span><span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_min_spot_intensity"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MinSpotIntensity</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extraction16MinSpotIntensityE" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;ProfileExtractionParameters.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extraction16MinSpotIntensity4nameE">
+<span id="_CPPv3N5mmind3eye18profile_extraction16MinSpotIntensity4nameE"></span><span id="_CPPv2N5mmind3eye18profile_extraction16MinSpotIntensity4nameE"></span><span id="mmind::eye::profile_extraction::MinSpotIntensity::name__cCP"></span><span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_min_spot_intensity_1a7669ebd79904cfa5faa2bedc9a12a754"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;MinSpotIntensity&quot;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extraction16MinSpotIntensity4nameE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extraction16MinSpotIntensity11descriptionE">
+<span id="_CPPv3N5mmind3eye18profile_extraction16MinSpotIntensity11descriptionE"></span><span id="_CPPv2N5mmind3eye18profile_extraction16MinSpotIntensity11descriptionE"></span><span id="mmind::eye::profile_extraction::MinSpotIntensity::description__cCP"></span><span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_min_spot_intensity_1aa85fb70e9ef12a89c7ae0645f912aaaa"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">description</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extraction16MinSpotIntensity11descriptionE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extraction16MinSpotIntensity4typeE">
+<span id="_CPPv3N5mmind3eye18profile_extraction16MinSpotIntensity4typeE"></span><span id="_CPPv2N5mmind3eye18profile_extraction16MinSpotIntensity4typeE"></span><span id="mmind::eye::profile_extraction::MinSpotIntensity::type__Parameter::Type"></span><span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_min_spot_intensity_1a84d3a641302636fedd8c4ae42d298391"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">type</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4Type4_IntE" title="mmind::eye::Parameter::Type::_Int"><span class="n"><span class="pre">_Int</span></span></a><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extraction16MinSpotIntensity4typeE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extraction13SpotSelectionE">
+<span id="_CPPv3N5mmind3eye18profile_extraction13SpotSelectionE"></span><span id="_CPPv2N5mmind3eye18profile_extraction13SpotSelectionE"></span><span id="mmind::eye::profile_extraction::SpotSelection"></span><span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_spot_selection"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">SpotSelection</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extraction13SpotSelectionE" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;ProfileExtractionParameters.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cpp enum-class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extraction13SpotSelection5ValueE">
+<span id="_CPPv3N5mmind3eye18profile_extraction13SpotSelection5ValueE"></span><span id="_CPPv2N5mmind3eye18profile_extraction13SpotSelection5ValueE"></span><span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_spot_selection_1a8c6a2598508b08e889df2fa1129c3f9e"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Value</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extraction13SpotSelection5ValueE" title="Link to this definition"></a><br /></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extraction13SpotSelection5Value9StrongestE">
+<span id="_CPPv3N5mmind3eye18profile_extraction13SpotSelection5Value9StrongestE"></span><span id="_CPPv2N5mmind3eye18profile_extraction13SpotSelection5Value9StrongestE"></span><span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_spot_selection_1a8c6a2598508b08e889df2fa1129c3f9eada1d569c5bad0cd874e498597871cbef"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Strongest</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extraction13SpotSelection5Value9StrongestE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extraction13SpotSelection5Value7NearestE">
+<span id="_CPPv3N5mmind3eye18profile_extraction13SpotSelection5Value7NearestE"></span><span id="_CPPv2N5mmind3eye18profile_extraction13SpotSelection5Value7NearestE"></span><span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_spot_selection_1a8c6a2598508b08e889df2fa1129c3f9ea60494f02d440f316319dd0fad40ad007"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Nearest</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extraction13SpotSelection5Value7NearestE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extraction13SpotSelection5Value8FarthestE">
+<span id="_CPPv3N5mmind3eye18profile_extraction13SpotSelection5Value8FarthestE"></span><span id="_CPPv2N5mmind3eye18profile_extraction13SpotSelection5Value8FarthestE"></span><span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_spot_selection_1a8c6a2598508b08e889df2fa1129c3f9eaa9c048415b4a7ac134a962963ddb23cb"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Farthest</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extraction13SpotSelection5Value8FarthestE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extraction13SpotSelection5Value7InvalidE">
+<span id="_CPPv3N5mmind3eye18profile_extraction13SpotSelection5Value7InvalidE"></span><span id="_CPPv2N5mmind3eye18profile_extraction13SpotSelection5Value7InvalidE"></span><span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_spot_selection_1a8c6a2598508b08e889df2fa1129c3f9ea4bbb8f967da6d1a610596d7257179c2b"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Invalid</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extraction13SpotSelection5Value7InvalidE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extraction13SpotSelection4nameE">
+<span id="_CPPv3N5mmind3eye18profile_extraction13SpotSelection4nameE"></span><span id="_CPPv2N5mmind3eye18profile_extraction13SpotSelection4nameE"></span><span id="mmind::eye::profile_extraction::SpotSelection::name__cCP"></span><span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_spot_selection_1ad8a60113378cf29f69baaa7273c21968"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;SpotSelection&quot;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extraction13SpotSelection4nameE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extraction13SpotSelection11descriptionE">
+<span id="_CPPv3N5mmind3eye18profile_extraction13SpotSelection11descriptionE"></span><span id="_CPPv2N5mmind3eye18profile_extraction13SpotSelection11descriptionE"></span><span id="mmind::eye::profile_extraction::SpotSelection::description__cCP"></span><span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_spot_selection_1a25f8995f1838337da3c415297f3eff6c"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">description</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extraction13SpotSelection11descriptionE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18profile_extraction13SpotSelection4typeE">
+<span id="_CPPv3N5mmind3eye18profile_extraction13SpotSelection4typeE"></span><span id="_CPPv2N5mmind3eye18profile_extraction13SpotSelection4typeE"></span><span id="mmind::eye::profile_extraction::SpotSelection::type__Parameter::Type"></span><span class="target" id="classmmind_1_1eye_1_1profile__extraction_1_1_spot_selection_1a84bfd293c0f0c366f65f74e4d1fe992a"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">type</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4Type5_EnumE" title="mmind::eye::Parameter::Type::_Enum"><span class="n"><span class="pre">_Enum</span></span></a><a class="headerlink" href="#_CPPv4N5mmind3eye18profile_extraction13SpotSelection4typeE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="raw_image_parameters/z_direction_roi.html" class="btn btn-neutral float-left" title="Z Direction ROI Parameters" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="profile_processing.html" class="btn btn-neutral float-right" title="Profile Processing Parameters" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

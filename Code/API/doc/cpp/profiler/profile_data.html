@@ -1,0 +1,550 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile Data &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Batch Array" href="batch_array.html" />
+    <link rel="prev" title="Profiler Info" href="profiler_info.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">C++ Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../area_scan_3d_camera/index.html">Industrial 3D Camera</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">3D Laser Profiler</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="profiler.html">Profiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="virtual_profiler.html">Virtual Profiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="profiler_event.html">Profiler Event</a></li>
+<li class="toctree-l3"><a class="reference internal" href="profiler_info.html">Profiler Info</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Profile Data</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5mmind3eye7ProfileE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::Profile</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye7Profile12profileIndexE"><code class="docutils literal notranslate"><span class="pre">profileIndex</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye7Profile7encoderE"><code class="docutils literal notranslate"><span class="pre">encoder</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye7Profile9intensityE"><code class="docutils literal notranslate"><span class="pre">intensity</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye7Profile5depthE"><code class="docutils literal notranslate"><span class="pre">depth</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5mmind3eye12ProfileBatchE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::ProfileBatch</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye12ProfileBatch9BatchFlagE"><code class="docutils literal notranslate"><span class="pre">BatchFlag</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye12ProfileBatch17ProfileIndexArrayE"><code class="docutils literal notranslate"><span class="pre">ProfileIndexArray</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye12ProfileBatch12EncoderArrayE"><code class="docutils literal notranslate"><span class="pre">EncoderArray</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye12ProfileBatch14IntensityImageE"><code class="docutils literal notranslate"><span class="pre">IntensityImage</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye12ProfileBatch8DepthMapE"><code class="docutils literal notranslate"><span class="pre">DepthMap</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye12ProfileBatch20UntexturedPointCloudE"><code class="docutils literal notranslate"><span class="pre">UntexturedPointCloud</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye12ProfileBatch10PointCloudE"><code class="docutils literal notranslate"><span class="pre">PointCloud</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye12ProfileBatch18TexturedPointCloudE"><code class="docutils literal notranslate"><span class="pre">TexturedPointCloud</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye12ProfileBatch12ProfileBatchE6size_t"><code class="docutils literal notranslate"><span class="pre">ProfileBatch()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye12ProfileBatchD0Ev"><code class="docutils literal notranslate"><span class="pre">~ProfileBatch()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye12ProfileBatch5widthEv"><code class="docutils literal notranslate"><span class="pre">width()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye12ProfileBatch6heightEv"><code class="docutils literal notranslate"><span class="pre">height()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye12ProfileBatch11validHeightEv"><code class="docutils literal notranslate"><span class="pre">validHeight()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye12ProfileBatch7isEmptyEv"><code class="docutils literal notranslate"><span class="pre">isEmpty()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye12ProfileBatch7reserveE6size_t"><code class="docutils literal notranslate"><span class="pre">reserve()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye12ProfileBatch6appendERK12ProfileBatch"><code class="docutils literal notranslate"><span class="pre">append()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye12ProfileBatch5clearEv"><code class="docutils literal notranslate"><span class="pre">clear()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye12ProfileBatch10getProfileE6size_t"><code class="docutils literal notranslate"><span class="pre">getProfile()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye12ProfileBatch20getProfileIndexArrayEv"><code class="docutils literal notranslate"><span class="pre">getProfileIndexArray()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye12ProfileBatch15getEncoderArrayEv"><code class="docutils literal notranslate"><span class="pre">getEncoderArray()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye12ProfileBatch17getIntensityImageEv"><code class="docutils literal notranslate"><span class="pre">getIntensityImage()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye12ProfileBatch11getDepthMapEv"><code class="docutils literal notranslate"><span class="pre">getDepthMap()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye12ProfileBatch23getUntexturedPointCloudEddbi14CoordinateUnit"><code class="docutils literal notranslate"><span class="pre">getUntexturedPointCloud()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye12ProfileBatch21getTexturedPointCloudEddbi14CoordinateUnit"><code class="docutils literal notranslate"><span class="pre">getTexturedPointCloud()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye12ProfileBatch24saveUntexturedPointCloudEddbi10FileFormatRKNSt6stringE14CoordinateUnitb"><code class="docutils literal notranslate"><span class="pre">saveUntexturedPointCloud()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye12ProfileBatch22saveTexturedPointCloudEddbi10FileFormatRKNSt6stringE14CoordinateUnitb"><code class="docutils literal notranslate"><span class="pre">saveTexturedPointCloud()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye12ProfileBatch14getErrorStatusEv"><code class="docutils literal notranslate"><span class="pre">getErrorStatus()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye12ProfileBatch7getFlagEv"><code class="docutils literal notranslate"><span class="pre">getFlag()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye12ProfileBatch9checkFlagE9BatchFlag"><code class="docutils literal notranslate"><span class="pre">checkFlag()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye12ProfileBatch4flipEbb"><code class="docutils literal notranslate"><span class="pre">flip()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye12ProfileBatch24saveUntexturedPointCloudERK20UntexturedPointCloud10FileFormatRKNSt6stringEb14CoordinateUnit"><code class="docutils literal notranslate"><span class="pre">saveUntexturedPointCloud()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye12ProfileBatch22saveTexturedPointCloudERK18TexturedPointCloud10FileFormatRKNSt6stringEb14CoordinateUnit"><code class="docutils literal notranslate"><span class="pre">saveTexturedPointCloud()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="batch_array.html">Batch Array</a></li>
+<li class="toctree-l3"><a class="reference internal" href="point_cloud_transformation.html">PointCloudTransformation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parameters/index.html">3D Laser Profiler Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/README.html">Mech-Eye API C++ Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../csharp/index.html">C# Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">C++ Documentation</a></li>
+          <li class="breadcrumb-item"><a href="index.html">3D Laser Profiler</a></li>
+      <li class="breadcrumb-item active">Profile Data</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="profile-data">
+<h1>Profile Data<a class="headerlink" href="#profile-data" title="Link to this heading"></a></h1>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye7ProfileE">
+<span id="_CPPv3N5mmind3eye7ProfileE"></span><span id="_CPPv2N5mmind3eye7ProfileE"></span><span id="mmind::eye::Profile"></span><span class="target" id="structmmind_1_1eye_1_1_profile"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Profile</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye7ProfileE" title="Link to this definition"></a><br /></dt>
+<dd><p>Describes a single profile. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye7Profile12profileIndexE">
+<span id="_CPPv3N5mmind3eye7Profile12profileIndexE"></span><span id="_CPPv2N5mmind3eye7Profile12profileIndexE"></span><span id="mmind::eye::Profile::profileIndex__unsigned-i"></span><span class="target" id="structmmind_1_1eye_1_1_profile_1a31b8e8b25ba7b1cde3b470d33a02a939"></span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">profileIndex</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye7Profile12profileIndexE" title="Link to this definition"></a><br /></dt>
+<dd><p>Index of the profile. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye7Profile7encoderE">
+<span id="_CPPv3N5mmind3eye7Profile7encoderE"></span><span id="_CPPv2N5mmind3eye7Profile7encoderE"></span><span id="mmind::eye::Profile::encoder__unsigned-i"></span><span class="target" id="structmmind_1_1eye_1_1_profile_1a16586e1e243ee1c344d78f734a4dc207"></span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">encoder</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye7Profile7encoderE" title="Link to this definition"></a><br /></dt>
+<dd><p>Corresponding encoder value of the profile. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye7Profile9intensityE">
+<span id="_CPPv3N5mmind3eye7Profile9intensityE"></span><span id="_CPPv2N5mmind3eye7Profile9intensityE"></span><span id="mmind::eye::Profile::intensity__unsigned-cCP"></span><span class="target" id="structmmind_1_1eye_1_1_profile_1a0b6f1d1f15334e31589c2ad00ae4c236"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">intensity</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="k"><span class="pre">nullptr</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye7Profile9intensityE" title="Link to this definition"></a><br /></dt>
+<dd><p>Pointer to the intensity values of the profile. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye7Profile5depthE">
+<span id="_CPPv3N5mmind3eye7Profile5depthE"></span><span id="_CPPv2N5mmind3eye7Profile5depthE"></span><span id="mmind::eye::Profile::depth__floatCP"></span><span class="target" id="structmmind_1_1eye_1_1_profile_1a2e8c990ff9beb2ed02003b631af82e23"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">depth</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="k"><span class="pre">nullptr</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye7Profile5depthE" title="Link to this definition"></a><br /></dt>
+<dd><p>Pointer to the depth values of the profile. The unit of depth data is millimeter. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye12ProfileBatchE">
+<span id="_CPPv3N5mmind3eye12ProfileBatchE"></span><span id="_CPPv2N5mmind3eye12ProfileBatchE"></span><span id="mmind::eye::ProfileBatch"></span><span class="target" id="classmmind_1_1eye_1_1_profile_batch"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ProfileBatch</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye12ProfileBatchE" title="Link to this definition"></a><br /></dt>
+<dd><p>Represents a batch of profiles, which can be obtained by calling <a class="reference internal" href="profiler.html#classmmind_1_1eye_1_1_profiler_1a07f7fcaa2b15f7d9620c69f5f119cc4f"><span class="std std-ref">Profiler::retrieveBatchData()</span></a>. It contains four elements of profile index, encoder value, intensity image, and depth map. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cpp enum-class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye12ProfileBatch9BatchFlagE">
+<span id="_CPPv3N5mmind3eye12ProfileBatch9BatchFlagE"></span><span id="_CPPv2N5mmind3eye12ProfileBatch9BatchFlagE"></span><span class="target" id="classmmind_1_1eye_1_1_profile_batch_1ae9e6125e5631b590f660e755642e4170"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">BatchFlag</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye12ProfileBatch9BatchFlagE" title="Link to this definition"></a><br /></dt>
+<dd><p>Describes the status of the <a class="reference internal" href="#classmmind_1_1eye_1_1_profile_batch"><span class="std std-ref">ProfileBatch</span></a> object. </p>
+<p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye12ProfileBatch9BatchFlag7SuccessE">
+<span id="_CPPv3N5mmind3eye12ProfileBatch9BatchFlag7SuccessE"></span><span id="_CPPv2N5mmind3eye12ProfileBatch9BatchFlag7SuccessE"></span><span class="target" id="classmmind_1_1eye_1_1_profile_batch_1ae9e6125e5631b590f660e755642e4170a505a83f220c02df2f85c3810cd9ceb38"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Success</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye12ProfileBatch9BatchFlag7SuccessE" title="Link to this definition"></a><br /></dt>
+<dd><p>All profiles in the <a class="reference internal" href="#classmmind_1_1eye_1_1_profile_batch"><span class="std std-ref">ProfileBatch</span></a> object contain valid intensity and depth data. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye12ProfileBatch9BatchFlag10IncompleteE">
+<span id="_CPPv3N5mmind3eye12ProfileBatch9BatchFlag10IncompleteE"></span><span id="_CPPv2N5mmind3eye12ProfileBatch9BatchFlag10IncompleteE"></span><span class="target" id="classmmind_1_1eye_1_1_profile_batch_1ae9e6125e5631b590f660e755642e4170a4307e7e7986aa21a4b7c3ef2b5e948f6"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Incomplete</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye12ProfileBatch9BatchFlag10IncompleteE" title="Link to this definition"></a><br /></dt>
+<dd><p>Some profiles in the <a class="reference internal" href="#classmmind_1_1eye_1_1_profile_batch"><span class="std std-ref">ProfileBatch</span></a> object do not contain valid intensity and depth data. </p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye12ProfileBatch17ProfileIndexArrayE">
+<span id="_CPPv3N5mmind3eye12ProfileBatch17ProfileIndexArrayE"></span><span id="_CPPv2N5mmind3eye12ProfileBatch17ProfileIndexArrayE"></span><span class="target" id="classmmind_1_1eye_1_1_profile_batch_1a646e5f5bca011dd3f24ab9c8720c75d8"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ProfileIndexArray</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="batch_array.html#_CPPv4I0EN5mmind3eye10BatchArrayE" title="mmind::eye::BatchArray"><span class="n"><span class="pre">BatchArray</span></span></a><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye12ProfileBatch17ProfileIndexArrayE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye12ProfileBatch12EncoderArrayE">
+<span id="_CPPv3N5mmind3eye12ProfileBatch12EncoderArrayE"></span><span id="_CPPv2N5mmind3eye12ProfileBatch12EncoderArrayE"></span><span class="target" id="classmmind_1_1eye_1_1_profile_batch_1a986e834c8b3992b3c67061ab176b3695"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">EncoderArray</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="batch_array.html#_CPPv4I0EN5mmind3eye10BatchArrayE" title="mmind::eye::BatchArray"><span class="n"><span class="pre">BatchArray</span></span></a><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye12ProfileBatch12EncoderArrayE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye12ProfileBatch14IntensityImageE">
+<span id="_CPPv3N5mmind3eye12ProfileBatch14IntensityImageE"></span><span id="_CPPv2N5mmind3eye12ProfileBatch14IntensityImageE"></span><span class="target" id="classmmind_1_1eye_1_1_profile_batch_1ab1c92d67f3fe51f29bea786696e3951d"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">IntensityImage</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="batch_array.html#_CPPv4I0EN5mmind3eye10BatchArrayE" title="mmind::eye::BatchArray"><span class="n"><span class="pre">BatchArray</span></span></a><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye12ProfileBatch14IntensityImageE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye12ProfileBatch8DepthMapE">
+<span id="_CPPv3N5mmind3eye12ProfileBatch8DepthMapE"></span><span id="_CPPv2N5mmind3eye12ProfileBatch8DepthMapE"></span><span class="target" id="classmmind_1_1eye_1_1_profile_batch_1a7975266eec469398046ff8475607fa1c"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DepthMap</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="batch_array.html#_CPPv4I0EN5mmind3eye10BatchArrayE" title="mmind::eye::BatchArray"><span class="n"><span class="pre">BatchArray</span></span></a><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">float</span></span><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye12ProfileBatch8DepthMapE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye12ProfileBatch20UntexturedPointCloudE">
+<span id="_CPPv3N5mmind3eye12ProfileBatch20UntexturedPointCloudE"></span><span id="_CPPv2N5mmind3eye12ProfileBatch20UntexturedPointCloudE"></span><span class="target" id="classmmind_1_1eye_1_1_profile_batch_1a0e8c25a9838881d9a87bdc94f535b944"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">UntexturedPointCloud</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="batch_array.html#_CPPv4I0EN5mmind3eye10BatchArrayE" title="mmind::eye::BatchArray"><span class="n"><span class="pre">BatchArray</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="../area_scan_3d_camera/frame_3d.html#_CPPv4N5mmind3eye8PointXYZE" title="mmind::eye::PointXYZ"><span class="n"><span class="pre">PointXYZ</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye12ProfileBatch20UntexturedPointCloudE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye12ProfileBatch10PointCloudE">
+<span id="_CPPv3N5mmind3eye12ProfileBatch10PointCloudE"></span><span id="_CPPv2N5mmind3eye12ProfileBatch10PointCloudE"></span><span class="target" id="classmmind_1_1eye_1_1_profile_batch_1abee49f54820780240200bce4ca52ac76"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PointCloud</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N5mmind3eye12ProfileBatch20UntexturedPointCloudE" title="mmind::eye::ProfileBatch::UntexturedPointCloud"><span class="n"><span class="pre">UntexturedPointCloud</span></span></a><a class="headerlink" href="#_CPPv4N5mmind3eye12ProfileBatch10PointCloudE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye12ProfileBatch18TexturedPointCloudE">
+<span id="_CPPv3N5mmind3eye12ProfileBatch18TexturedPointCloudE"></span><span id="_CPPv2N5mmind3eye12ProfileBatch18TexturedPointCloudE"></span><span class="target" id="classmmind_1_1eye_1_1_profile_batch_1a9102830cebde83fdac60db3c1921c015"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">TexturedPointCloud</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="batch_array.html#_CPPv4I0EN5mmind3eye10BatchArrayE" title="mmind::eye::BatchArray"><span class="n"><span class="pre">BatchArray</span></span></a><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">PointXYZI</span></span><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye12ProfileBatch18TexturedPointCloudE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye12ProfileBatch12ProfileBatchE6size_t">
+<span id="_CPPv3N5mmind3eye12ProfileBatch12ProfileBatchE6size_t"></span><span id="_CPPv2N5mmind3eye12ProfileBatch12ProfileBatchE6size_t"></span><span id="mmind::eye::ProfileBatch::ProfileBatch__s"></span><span class="target" id="classmmind_1_1eye_1_1_profile_batch_1a91dd9f95fa83746b0b9bf0c62db40f43"></span><span class="sig-name descname"><span class="n"><span class="pre">ProfileBatch</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">width</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye12ProfileBatch12ProfileBatchE6size_t" title="Link to this definition"></a><br /></dt>
+<dd><p>Constructor. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye12ProfileBatchD0Ev">
+<span id="_CPPv3N5mmind3eye12ProfileBatchD0Ev"></span><span id="_CPPv2N5mmind3eye12ProfileBatchD0Ev"></span><span id="mmind::eye::ProfileBatch::~ProfileBatch"></span><span class="target" id="classmmind_1_1eye_1_1_profile_batch_1a8235735460fe538fd5df48f6ae0b783e"></span><span class="sig-name descname"><span class="n"><span class="pre">~ProfileBatch</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">default</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye12ProfileBatchD0Ev" title="Link to this definition"></a><br /></dt>
+<dd><p>Default destructor. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye12ProfileBatch5widthEv">
+<span id="_CPPv3NK5mmind3eye12ProfileBatch5widthEv"></span><span id="_CPPv2NK5mmind3eye12ProfileBatch5widthEv"></span><span id="mmind::eye::ProfileBatch::widthC"></span><span class="target" id="classmmind_1_1eye_1_1_profile_batch_1ad0c9c1440c5974f8b38c2067f19e444b"></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">width</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye12ProfileBatch5widthEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the width of the <a class="reference internal" href="#classmmind_1_1eye_1_1_profile_batch"><span class="std std-ref">ProfileBatch</span></a> object (the number of data points per profile). </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye12ProfileBatch6heightEv">
+<span id="_CPPv3NK5mmind3eye12ProfileBatch6heightEv"></span><span id="_CPPv2NK5mmind3eye12ProfileBatch6heightEv"></span><span id="mmind::eye::ProfileBatch::heightC"></span><span class="target" id="classmmind_1_1eye_1_1_profile_batch_1ae43a759a9d64ab785d8e7d54da6bc00b"></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">height</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye12ProfileBatch6heightEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the height of the <a class="reference internal" href="#classmmind_1_1eye_1_1_profile_batch"><span class="std std-ref">ProfileBatch</span></a> object (the number of profiles in the batch). </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye12ProfileBatch11validHeightEv">
+<span id="_CPPv3NK5mmind3eye12ProfileBatch11validHeightEv"></span><span id="_CPPv2NK5mmind3eye12ProfileBatch11validHeightEv"></span><span id="mmind::eye::ProfileBatch::validHeightC"></span><span class="target" id="classmmind_1_1eye_1_1_profile_batch_1a7a558712a5a01cd876b2f3841b8db970"></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">validHeight</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye12ProfileBatch11validHeightEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the valid height of the <a class="reference internal" href="#classmmind_1_1eye_1_1_profile_batch"><span class="std std-ref">ProfileBatch</span></a> object (the number of profiles with valid intensity and depth data in the batch). </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye12ProfileBatch7isEmptyEv">
+<span id="_CPPv3NK5mmind3eye12ProfileBatch7isEmptyEv"></span><span id="_CPPv2NK5mmind3eye12ProfileBatch7isEmptyEv"></span><span id="mmind::eye::ProfileBatch::isEmptyC"></span><span class="target" id="classmmind_1_1eye_1_1_profile_batch_1a17044e44f8fb11b6efc0167af774b380"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">isEmpty</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye12ProfileBatch7isEmptyEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Checks if the <a class="reference internal" href="#classmmind_1_1eye_1_1_profile_batch"><span class="std std-ref">ProfileBatch</span></a> object has no elements. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye12ProfileBatch7reserveE6size_t">
+<span id="_CPPv3N5mmind3eye12ProfileBatch7reserveE6size_t"></span><span id="_CPPv2N5mmind3eye12ProfileBatch7reserveE6size_t"></span><span id="mmind::eye::ProfileBatch::reserve__s"></span><span class="target" id="classmmind_1_1eye_1_1_profile_batch_1a3403d62d1a0284f3bba91dad0807b672"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">reserve</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">height</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye12ProfileBatch7reserveE6size_t" title="Link to this definition"></a><br /></dt>
+<dd><p>Reserves the input height for the <a class="reference internal" href="#classmmind_1_1eye_1_1_profile_batch"><span class="std std-ref">ProfileBatch</span></a> object. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye12ProfileBatch6appendERK12ProfileBatch">
+<span id="_CPPv3N5mmind3eye12ProfileBatch6appendERK12ProfileBatch"></span><span id="_CPPv2N5mmind3eye12ProfileBatch6appendERK12ProfileBatch"></span><span id="mmind::eye::ProfileBatch::append__ProfileBatchCR"></span><span class="target" id="classmmind_1_1eye_1_1_profile_batch_1ae3fa7b7f7a3d0e8f4442b56e9f7ee26a"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">append</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N5mmind3eye12ProfileBatchE" title="mmind::eye::ProfileBatch"><span class="n"><span class="pre">ProfileBatch</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">batch</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye12ProfileBatch6appendERK12ProfileBatch" title="Link to this definition"></a><br /></dt>
+<dd><p>Appends the data of one <a class="reference internal" href="#classmmind_1_1eye_1_1_profile_batch"><span class="std std-ref">ProfileBatch</span></a> object to another. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye12ProfileBatch5clearEv">
+<span id="_CPPv3N5mmind3eye12ProfileBatch5clearEv"></span><span id="_CPPv2N5mmind3eye12ProfileBatch5clearEv"></span><span id="mmind::eye::ProfileBatch::clear"></span><span class="target" id="classmmind_1_1eye_1_1_profile_batch_1a7ea83cc0a2e17d09490fe730196c7ac3"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye12ProfileBatch5clearEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Clears the data in the <a class="reference internal" href="#classmmind_1_1eye_1_1_profile_batch"><span class="std std-ref">ProfileBatch</span></a> object. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye12ProfileBatch10getProfileE6size_t">
+<span id="_CPPv3NK5mmind3eye12ProfileBatch10getProfileE6size_t"></span><span id="_CPPv2NK5mmind3eye12ProfileBatch10getProfileE6size_t"></span><span id="mmind::eye::ProfileBatch::getProfile__sC"></span><span class="target" id="classmmind_1_1eye_1_1_profile_batch_1aefb7b38c6d8ff291a9e0cbdad5361e22"></span><a class="reference internal" href="#_CPPv4N5mmind3eye7ProfileE" title="mmind::eye::Profile"><span class="n"><span class="pre">Profile</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getProfile</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">profileIndex</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye12ProfileBatch10getProfileE6size_t" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets a profile in the batch by inputting the index of the profile. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye12ProfileBatch20getProfileIndexArrayEv">
+<span id="_CPPv3NK5mmind3eye12ProfileBatch20getProfileIndexArrayEv"></span><span id="_CPPv2NK5mmind3eye12ProfileBatch20getProfileIndexArrayEv"></span><span id="mmind::eye::ProfileBatch::getProfileIndexArrayC"></span><span class="target" id="classmmind_1_1eye_1_1_profile_batch_1aa89c3037b0a4a95495d3f7384b2491d1"></span><a class="reference internal" href="#_CPPv4N5mmind3eye12ProfileBatch17ProfileIndexArrayE" title="mmind::eye::ProfileBatch::ProfileIndexArray"><span class="n"><span class="pre">ProfileIndexArray</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getProfileIndexArray</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye12ProfileBatch20getProfileIndexArrayEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets an array of indices of all profiles in the batch. Each profile data corresponds to an index. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye12ProfileBatch15getEncoderArrayEv">
+<span id="_CPPv3NK5mmind3eye12ProfileBatch15getEncoderArrayEv"></span><span id="_CPPv2NK5mmind3eye12ProfileBatch15getEncoderArrayEv"></span><span id="mmind::eye::ProfileBatch::getEncoderArrayC"></span><span class="target" id="classmmind_1_1eye_1_1_profile_batch_1a2a0db2b3098ba0e5c62e8f32af1ae6e6"></span><a class="reference internal" href="#_CPPv4N5mmind3eye12ProfileBatch12EncoderArrayE" title="mmind::eye::ProfileBatch::EncoderArray"><span class="n"><span class="pre">EncoderArray</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getEncoderArray</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye12ProfileBatch15getEncoderArrayEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets an array of encoder values of all profiles in the batch. Each profile data corresponds to an encoder value. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye12ProfileBatch17getIntensityImageEv">
+<span id="_CPPv3NK5mmind3eye12ProfileBatch17getIntensityImageEv"></span><span id="_CPPv2NK5mmind3eye12ProfileBatch17getIntensityImageEv"></span><span id="mmind::eye::ProfileBatch::getIntensityImageC"></span><span class="target" id="classmmind_1_1eye_1_1_profile_batch_1a2c509151dd1f461c869a84c404241989"></span><a class="reference internal" href="#_CPPv4N5mmind3eye12ProfileBatch14IntensityImageE" title="mmind::eye::ProfileBatch::IntensityImage"><span class="n"><span class="pre">IntensityImage</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getIntensityImage</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye12ProfileBatch17getIntensityImageEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the intensity image data in the batch. The invalid data of intensity image is 0. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye12ProfileBatch11getDepthMapEv">
+<span id="_CPPv3NK5mmind3eye12ProfileBatch11getDepthMapEv"></span><span id="_CPPv2NK5mmind3eye12ProfileBatch11getDepthMapEv"></span><span id="mmind::eye::ProfileBatch::getDepthMapC"></span><span class="target" id="classmmind_1_1eye_1_1_profile_batch_1aeba614b02a18fad0e534bab68f6be972"></span><a class="reference internal" href="#_CPPv4N5mmind3eye12ProfileBatch8DepthMapE" title="mmind::eye::ProfileBatch::DepthMap"><span class="n"><span class="pre">DepthMap</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getDepthMap</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye12ProfileBatch11getDepthMapEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the depth map data in the batch. Each point in <a class="reference internal" href="#classmmind_1_1eye_1_1_profile_batch_1a7975266eec469398046ff8475607fa1c"><span class="std std-ref">DepthMap</span></a> contains the Z information in the laser profiler coordinate system. The depth data unit is mm, and invalid data is nan. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye12ProfileBatch23getUntexturedPointCloudEddbi14CoordinateUnit">
+<span id="_CPPv3NK5mmind3eye12ProfileBatch23getUntexturedPointCloudEddbi14CoordinateUnit"></span><span id="_CPPv2NK5mmind3eye12ProfileBatch23getUntexturedPointCloudEddbi14CoordinateUnit"></span><span id="mmind::eye::ProfileBatch::getUntexturedPointCloud__double.double.b.i.CoordinateUnitC"></span><span class="target" id="classmmind_1_1eye_1_1_profile_batch_1a50acf0920ed294f1df16953e0594de5c"></span><a class="reference internal" href="#_CPPv4N5mmind3eye12ProfileBatch20UntexturedPointCloudE" title="mmind::eye::ProfileBatch::UntexturedPointCloud"><span class="n"><span class="pre">UntexturedPointCloud</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getUntexturedPointCloud</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">xResolution</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">yResolution</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">useEncoderValues</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">triggerInterval</span></span>, <span class="n"><span class="pre">CoordinateUnit</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">coordinateUnit</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">CoordinateUnit</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Millimeter</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye12ProfileBatch23getUntexturedPointCloudEddbi14CoordinateUnit" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the untextured point cloud data in the batch. Each point in <a class="reference internal" href="#classmmind_1_1eye_1_1_profile_batch_1a0e8c25a9838881d9a87bdc94f535b944"><span class="std std-ref">UntexturedPointCloud</span></a> contains the X, Y, and Z information in the laser profiler coordinate system. The space of the X coordinate data is determined by the xResolution argument. The X coordinate data is determined by the column index. The space of the Y coordinate data is determined by yResolution argument. The Y coordinate data is determined by the encoder values if the useEncoderValues argument is set to true and row index otherwise. The depth data unit is mm, and invalid data is nan. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>xResolution</strong> – <strong>[in]</strong> determines the space of the X coordinate data. </p></li>
+<li><p><strong>yResolution</strong> – <strong>[in]</strong> determines the space of the Y coordinate data. </p></li>
+<li><p><strong>useEncoderValues</strong> – <strong>[in]</strong> determines whether to use the encoder values or row index as the data source for Y coordinate data. </p></li>
+<li><p><strong>triggerInterval</strong> – <strong>[in]</strong> trigger interval of the encoder values. </p></li>
+<li><p><strong>coordinateUnit</strong> – <strong>[in]</strong> the coordinate unit of the point cloud. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>See <a class="reference internal" href="#classmmind_1_1eye_1_1_profile_batch_1a0e8c25a9838881d9a87bdc94f535b944"><span class="std std-ref">UntexturedPointCloud</span></a> for details. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye12ProfileBatch21getTexturedPointCloudEddbi14CoordinateUnit">
+<span id="_CPPv3NK5mmind3eye12ProfileBatch21getTexturedPointCloudEddbi14CoordinateUnit"></span><span id="_CPPv2NK5mmind3eye12ProfileBatch21getTexturedPointCloudEddbi14CoordinateUnit"></span><span id="mmind::eye::ProfileBatch::getTexturedPointCloud__double.double.b.i.CoordinateUnitC"></span><span class="target" id="classmmind_1_1eye_1_1_profile_batch_1a4e67c86723d9a8dd7836e2fbd6cec3e6"></span><a class="reference internal" href="#_CPPv4N5mmind3eye12ProfileBatch18TexturedPointCloudE" title="mmind::eye::ProfileBatch::TexturedPointCloud"><span class="n"><span class="pre">TexturedPointCloud</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getTexturedPointCloud</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">xResolution</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">yResolution</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">useEncoderValues</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">triggerInterval</span></span>, <span class="n"><span class="pre">CoordinateUnit</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">coordinateUnit</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">CoordinateUnit</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Millimeter</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye12ProfileBatch21getTexturedPointCloudEddbi14CoordinateUnit" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the textured point cloud data in the batch. Each point in <a class="reference internal" href="#classmmind_1_1eye_1_1_profile_batch_1a9102830cebde83fdac60db3c1921c015"><span class="std std-ref">TexturedPointCloud</span></a> contains the X, Y, Z, and Intensity information in the laser profiler coordinate system. The space of the X coordinate data is determined by the xResolution argument. The X coordinate data is determined by the column index. The space of the Y coordinate data is determined by yResolution argument. The Y coordinate data is determined by the encoder values if the useEncoderValues argument is set to true and row index otherwise. The depth data unit is mm, and invalid data is nan. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>xResolution</strong> – <strong>[in]</strong> determines the space of the X coordinate data. </p></li>
+<li><p><strong>yResolution</strong> – <strong>[in]</strong> determines the space of the Y coordinate data. </p></li>
+<li><p><strong>useEncoderValues</strong> – <strong>[in]</strong> determines whether to use the encoder values or row index as the data source for Y coordinate data. </p></li>
+<li><p><strong>triggerInterval</strong> – <strong>[in]</strong> trigger interval of the encoder values. </p></li>
+<li><p><strong>coordinateUnit</strong> – <strong>[in]</strong> the coordinate unit of the point cloud. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>See <a class="reference internal" href="#classmmind_1_1eye_1_1_profile_batch_1a0e8c25a9838881d9a87bdc94f535b944"><span class="std std-ref">UntexturedPointCloud</span></a> for details. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye12ProfileBatch24saveUntexturedPointCloudEddbi10FileFormatRKNSt6stringE14CoordinateUnitb">
+<span id="_CPPv3NK5mmind3eye12ProfileBatch24saveUntexturedPointCloudEddbi10FileFormatRKNSt6stringE14CoordinateUnitb"></span><span id="_CPPv2NK5mmind3eye12ProfileBatch24saveUntexturedPointCloudEddbi10FileFormatRKNSt6stringE14CoordinateUnitb"></span><span id="mmind::eye::ProfileBatch::saveUntexturedPointCloud__double.double.b.i.FileFormat.ssCR.CoordinateUnit.bC"></span><span class="target" id="classmmind_1_1eye_1_1_profile_batch_1aa06974280295730ba6b8bae0a3bdf446"></span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">saveUntexturedPointCloud</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">xResolution</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">yResolution</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">useEncoderValues</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">triggerInterval</span></span>, <a class="reference internal" href="../area_scan_3d_camera/frame_3d.html#_CPPv4N5mmind3eye10FileFormatE" title="mmind::eye::FileFormat"><span class="n"><span class="pre">FileFormat</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">fileFormat</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">fileName</span></span>, <span class="n"><span class="pre">CoordinateUnit</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">coordinateUnit</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">CoordinateUnit</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Millimeter</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">isOrganized</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">false</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye12ProfileBatch24saveUntexturedPointCloudEddbi10FileFormatRKNSt6stringE14CoordinateUnitb" title="Link to this definition"></a><br /></dt>
+<dd><p>Saves the untextured point cloud data in the batch. Each point in <a class="reference internal" href="#classmmind_1_1eye_1_1_profile_batch_1a0e8c25a9838881d9a87bdc94f535b944"><span class="std std-ref">UntexturedPointCloud</span></a> contains the X, Y, and Z information in the laser profiler coordinate system. The space of the X coordinate data is determined by the xResolution argument. The X coordinate data is determined by the column index. The space of the Y coordinate data is determined by yResolution argument. The Y coordinate data is determined by the encoder values if the useEncoderValues argument is set to true and row index otherwise. The depth data unit is mm, and invalid data is nan. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>xResolution</strong> – <strong>[in]</strong> determines the space of the X coordinate data. </p></li>
+<li><p><strong>yResolution</strong> – <strong>[in]</strong> determines the space of the Y coordinate data. </p></li>
+<li><p><strong>useEncoderValues</strong> – <strong>[in]</strong> determines whether to use the encoder values or row index as the data source for Y coordinate data. </p></li>
+<li><p><strong>triggerInterval</strong> – <strong>[in]</strong> trigger interval of the encoder values. </p></li>
+<li><p><strong>fileFormat</strong> – <strong>[in]</strong> The format of the point cloud file. Possible values include PLY, PCD, and CSV. See <a class="reference internal" href="../area_scan_3d_camera/frame_3d.html#namespacemmind_1_1eye_1a00cfc64727c0eb762927fa398a7eb2bc"><span class="std std-ref">FileFormat</span></a> for details. </p></li>
+<li><p><strong>fileName</strong> – <strong>[in]</strong> The filename of the point cloud file. </p></li>
+<li><p><strong>coordinateUnit</strong> – <strong>[in]</strong> the coordinate unit of the point cloud. </p></li>
+<li><p><strong>isOrganized</strong> – <strong>[in]</strong> Whether the point cloud is organized. An organized point cloud saves all points in order, with invalid data as nan, and an unorganized point cloud saves only valid points. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a14548954a2a181ab4eda63eb2a391b5e"><span class="std std-ref">ErrorStatus::MMIND_STATUS_NO_DATA_ERROR</span></a> <a class="reference internal" href="#classmmind_1_1eye_1_1_profile_batch"><span class="std std-ref">ProfileBatch</span></a> is empty.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aee40cd0aac054dd2f9d22b58f00091ee"><span class="std std-ref">ErrorStatus::MMIND_STATUS_FILE_IO_ERROR</span></a> Error occurred while writing the point cloud file.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye12ProfileBatch22saveTexturedPointCloudEddbi10FileFormatRKNSt6stringE14CoordinateUnitb">
+<span id="_CPPv3NK5mmind3eye12ProfileBatch22saveTexturedPointCloudEddbi10FileFormatRKNSt6stringE14CoordinateUnitb"></span><span id="_CPPv2NK5mmind3eye12ProfileBatch22saveTexturedPointCloudEddbi10FileFormatRKNSt6stringE14CoordinateUnitb"></span><span id="mmind::eye::ProfileBatch::saveTexturedPointCloud__double.double.b.i.FileFormat.ssCR.CoordinateUnit.bC"></span><span class="target" id="classmmind_1_1eye_1_1_profile_batch_1ab28e3f531f2d2eec3cfc2513ef8f2667"></span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">saveTexturedPointCloud</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">xResolution</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">yResolution</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">useEncoderValues</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">triggerInterval</span></span>, <a class="reference internal" href="../area_scan_3d_camera/frame_3d.html#_CPPv4N5mmind3eye10FileFormatE" title="mmind::eye::FileFormat"><span class="n"><span class="pre">FileFormat</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">fileFormat</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">fileName</span></span>, <span class="n"><span class="pre">CoordinateUnit</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">coordinateUnit</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">CoordinateUnit</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Millimeter</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">isOrganized</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">false</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye12ProfileBatch22saveTexturedPointCloudEddbi10FileFormatRKNSt6stringE14CoordinateUnitb" title="Link to this definition"></a><br /></dt>
+<dd><p>Saves the textured point cloud data in the batch. Each point in <a class="reference internal" href="#classmmind_1_1eye_1_1_profile_batch_1a9102830cebde83fdac60db3c1921c015"><span class="std std-ref">TexturedPointCloud</span></a> contains the X, Y, Z, and Intensity information in the laser profiler coordinate system. The space of the X coordinate data is determined by the xResolution argument. The X coordinate data is determined by the column index. The space of the Y coordinate data is determined by yResolution argument. The Y coordinate data is determined by the encoder values if the useEncoderValues argument is set to true and row index otherwise. The depth data unit is mm, and invalid data is nan. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>xResolution</strong> – <strong>[in]</strong> determines the space of the X coordinate data. </p></li>
+<li><p><strong>yResolution</strong> – <strong>[in]</strong> determines the space of the Y coordinate data. </p></li>
+<li><p><strong>useEncoderValues</strong> – <strong>[in]</strong> determines whether to use the encoder values or row index as the data source for Y coordinate data. </p></li>
+<li><p><strong>triggerInterval</strong> – <strong>[in]</strong> trigger interval of the encoder values. </p></li>
+<li><p><strong>fileFormat</strong> – <strong>[in]</strong> The format of the point cloud file. Possible values include PLY, PCD, and CSV. See <a class="reference internal" href="../area_scan_3d_camera/frame_3d.html#namespacemmind_1_1eye_1a00cfc64727c0eb762927fa398a7eb2bc"><span class="std std-ref">FileFormat</span></a> for details. </p></li>
+<li><p><strong>fileName</strong> – <strong>[in]</strong> The filename of the point cloud file. </p></li>
+<li><p><strong>coordinateUnit</strong> – <strong>[in]</strong> the coordinate unit of the point cloud. </p></li>
+<li><p><strong>isOrganized</strong> – <strong>[in]</strong> Whether the point cloud is organized. An organized point cloud saves all points in order, with invalid data as nan, and an unorganized point cloud saves only valid points. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a14548954a2a181ab4eda63eb2a391b5e"><span class="std std-ref">ErrorStatus::MMIND_STATUS_NO_DATA_ERROR</span></a> <a class="reference internal" href="#classmmind_1_1eye_1_1_profile_batch"><span class="std std-ref">ProfileBatch</span></a> is empty.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aee40cd0aac054dd2f9d22b58f00091ee"><span class="std std-ref">ErrorStatus::MMIND_STATUS_FILE_IO_ERROR</span></a> Error occurred while writing the point cloud file.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye12ProfileBatch14getErrorStatusEv">
+<span id="_CPPv3NK5mmind3eye12ProfileBatch14getErrorStatusEv"></span><span id="_CPPv2NK5mmind3eye12ProfileBatch14getErrorStatusEv"></span><span id="mmind::eye::ProfileBatch::getErrorStatusC"></span><span class="target" id="classmmind_1_1eye_1_1_profile_batch_1ad1674cd853d4f675e172e73e75e2d9b4"></span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getErrorStatus</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye12ProfileBatch14getErrorStatusEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the error code and description of the function. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye12ProfileBatch7getFlagEv">
+<span id="_CPPv3NK5mmind3eye12ProfileBatch7getFlagEv"></span><span id="_CPPv2NK5mmind3eye12ProfileBatch7getFlagEv"></span><span id="mmind::eye::ProfileBatch::getFlagC"></span><span class="target" id="classmmind_1_1eye_1_1_profile_batch_1a304756c6777a96cab0d2f3e092b18dd4"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getFlag</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye12ProfileBatch7getFlagEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the flags of the <a class="reference internal" href="#classmmind_1_1eye_1_1_profile_batch"><span class="std std-ref">ProfileBatch</span></a> object. See <a class="reference internal" href="#classmmind_1_1eye_1_1_profile_batch_1ae9e6125e5631b590f660e755642e4170"><span class="std std-ref">BatchFlag</span></a> for details. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye12ProfileBatch9checkFlagE9BatchFlag">
+<span id="_CPPv3NK5mmind3eye12ProfileBatch9checkFlagE9BatchFlag"></span><span id="_CPPv2NK5mmind3eye12ProfileBatch9checkFlagE9BatchFlag"></span><span id="mmind::eye::ProfileBatch::checkFlag__BatchFlagC"></span><span class="target" id="classmmind_1_1eye_1_1_profile_batch_1a857dc489a98da4f0e2fba943ae9b6a53"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">checkFlag</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N5mmind3eye12ProfileBatch9BatchFlagE" title="mmind::eye::ProfileBatch::BatchFlag"><span class="n"><span class="pre">BatchFlag</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">flag</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye12ProfileBatch9checkFlagE9BatchFlag" title="Link to this definition"></a><br /></dt>
+<dd><p>Checks if the <a class="reference internal" href="#classmmind_1_1eye_1_1_profile_batch_1ae9e6125e5631b590f660e755642e4170"><span class="std std-ref">BatchFlag</span></a> value of the <a class="reference internal" href="#classmmind_1_1eye_1_1_profile_batch"><span class="std std-ref">ProfileBatch</span></a> object matches the input value. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye12ProfileBatch4flipEbb">
+<span id="_CPPv3N5mmind3eye12ProfileBatch4flipEbb"></span><span id="_CPPv2N5mmind3eye12ProfileBatch4flipEbb"></span><span id="mmind::eye::ProfileBatch::flip__b.b"></span><span class="target" id="classmmind_1_1eye_1_1_profile_batch_1afb218e1ba8140a7aafa626c8f7ba1ff4"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">flip</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">flipX</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">flipY</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye12ProfileBatch4flipEbb" title="Link to this definition"></a><br /></dt>
+<dd><p>Flips the <a class="reference internal" href="#classmmind_1_1eye_1_1_profile_batch"><span class="std std-ref">ProfileBatch</span></a> object. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>flipX</strong> – Whether to flip the intensity image and depth map round the X-axis. </p></li>
+<li><p><strong>flipY</strong> – Whether to flip the intensity image and depth map round the Y-axis. </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye12ProfileBatch24saveUntexturedPointCloudERK20UntexturedPointCloud10FileFormatRKNSt6stringEb14CoordinateUnit">
+<span id="_CPPv3N5mmind3eye12ProfileBatch24saveUntexturedPointCloudERK20UntexturedPointCloud10FileFormatRKNSt6stringEb14CoordinateUnit"></span><span id="_CPPv2N5mmind3eye12ProfileBatch24saveUntexturedPointCloudERK20UntexturedPointCloud10FileFormatRKNSt6stringEb14CoordinateUnit"></span><span id="mmind::eye::ProfileBatch::saveUntexturedPointCloud__UntexturedPointCloudCR.FileFormat.ssCR.b.CoordinateUnit"></span><span class="target" id="classmmind_1_1eye_1_1_profile_batch_1a4958be878b3488f26cffc9ca3b713b37"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">saveUntexturedPointCloud</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N5mmind3eye12ProfileBatch20UntexturedPointCloudE" title="mmind::eye::ProfileBatch::UntexturedPointCloud"><span class="n"><span class="pre">UntexturedPointCloud</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">pointCloud</span></span>, <a class="reference internal" href="../area_scan_3d_camera/frame_3d.html#_CPPv4N5mmind3eye10FileFormatE" title="mmind::eye::FileFormat"><span class="n"><span class="pre">FileFormat</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">fileFormat</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">fileName</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">isOrganized</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">false</span></span>, <span class="n"><span class="pre">CoordinateUnit</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">coordinateUnit</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">CoordinateUnit</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Millimeter</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye12ProfileBatch24saveUntexturedPointCloudERK20UntexturedPointCloud10FileFormatRKNSt6stringEb14CoordinateUnit" title="Link to this definition"></a><br /></dt>
+<dd><p>Saves the untextured point cloud data in the batch. Each point in <a class="reference internal" href="#classmmind_1_1eye_1_1_profile_batch_1a0e8c25a9838881d9a87bdc94f535b944"><span class="std std-ref">UntexturedPointCloud</span></a> contains the X, Y, and Z information in the laser profiler coordinate system. The depth data unit is mm, and invalid data is nan. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>pointCloud</strong> – <strong>[in]</strong> The point cloud to be saved. See <a class="reference internal" href="#classmmind_1_1eye_1_1_profile_batch_1a0e8c25a9838881d9a87bdc94f535b944"><span class="std std-ref">UntexturedPointCloud</span></a> for details. </p></li>
+<li><p><strong>fileFormat</strong> – <strong>[in]</strong> The format of the point cloud file. Possible values include PLY, PCD, and CSV. See <a class="reference internal" href="../area_scan_3d_camera/frame_3d.html#namespacemmind_1_1eye_1a00cfc64727c0eb762927fa398a7eb2bc"><span class="std std-ref">FileFormat</span></a> for details. </p></li>
+<li><p><strong>fileName</strong> – <strong>[in]</strong> The filename of the point cloud file. </p></li>
+<li><p><strong>isOrganized</strong> – <strong>[in]</strong> Whether the point cloud is organized. An organized point cloud saves all points in order, with invalid data as nan, and an unorganized point cloud saves only valid points. </p></li>
+<li><p><strong>coordinateUnit</strong> – <strong>[in]</strong> the coordinate unit of the point cloud. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a14548954a2a181ab4eda63eb2a391b5e"><span class="std std-ref">ErrorStatus::MMIND_STATUS_NO_DATA_ERROR</span></a> <a class="reference internal" href="#classmmind_1_1eye_1_1_profile_batch"><span class="std std-ref">ProfileBatch</span></a> is empty.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aee40cd0aac054dd2f9d22b58f00091ee"><span class="std std-ref">ErrorStatus::MMIND_STATUS_FILE_IO_ERROR</span></a> Error occurred while writing the point cloud file.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye12ProfileBatch22saveTexturedPointCloudERK18TexturedPointCloud10FileFormatRKNSt6stringEb14CoordinateUnit">
+<span id="_CPPv3N5mmind3eye12ProfileBatch22saveTexturedPointCloudERK18TexturedPointCloud10FileFormatRKNSt6stringEb14CoordinateUnit"></span><span id="_CPPv2N5mmind3eye12ProfileBatch22saveTexturedPointCloudERK18TexturedPointCloud10FileFormatRKNSt6stringEb14CoordinateUnit"></span><span id="mmind::eye::ProfileBatch::saveTexturedPointCloud__TexturedPointCloudCR.FileFormat.ssCR.b.CoordinateUnit"></span><span class="target" id="classmmind_1_1eye_1_1_profile_batch_1acc12398f205cf73a9ec58969e9595728"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">saveTexturedPointCloud</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N5mmind3eye12ProfileBatch18TexturedPointCloudE" title="mmind::eye::ProfileBatch::TexturedPointCloud"><span class="n"><span class="pre">TexturedPointCloud</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">pointCloud</span></span>, <a class="reference internal" href="#_CPPv4N5mmind3eye12ProfileBatch22saveTexturedPointCloudERK18TexturedPointCloud10FileFormatRKNSt6stringEb14CoordinateUnit" title="mmind::eye::ProfileBatch::saveTexturedPointCloud::FileFormat"><span class="n"><span class="pre">FileFormat</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">FileFormat</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">fileName</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">isOrganized</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">false</span></span>, <span class="n"><span class="pre">CoordinateUnit</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">coordinateUnit</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">CoordinateUnit</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Millimeter</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye12ProfileBatch22saveTexturedPointCloudERK18TexturedPointCloud10FileFormatRKNSt6stringEb14CoordinateUnit" title="Link to this definition"></a><br /></dt>
+<dd><p>Saves the textured point cloud data in the batch. Each point in <a class="reference internal" href="#classmmind_1_1eye_1_1_profile_batch_1a9102830cebde83fdac60db3c1921c015"><span class="std std-ref">TexturedPointCloud</span></a> contains the X, Y, Z, and Intensity information in the laser profiler coordinate system. The depth data unit is mm, and invalid data is nan. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>pointCloud</strong> – <strong>[in]</strong> The point cloud to be saved. See <a class="reference internal" href="#classmmind_1_1eye_1_1_profile_batch_1a9102830cebde83fdac60db3c1921c015"><span class="std std-ref">TexturedPointCloud</span></a> for details. </p></li>
+<li><p><strong>fileFormat</strong> – <strong>[in]</strong> The format of the point cloud file. Possible values include PLY, PCD, and CSV. See <a class="reference internal" href="../area_scan_3d_camera/frame_3d.html#namespacemmind_1_1eye_1a00cfc64727c0eb762927fa398a7eb2bc"><span class="std std-ref">FileFormat</span></a> for details. </p></li>
+<li><p><strong>fileName</strong> – <strong>[in]</strong> The filename of the point cloud file. </p></li>
+<li><p><strong>isOrganized</strong> – <strong>[in]</strong> Whether the point cloud is organized. An organized point cloud saves all points in order, with invalid data as nan, and an unorganized point cloud saves only valid points. </p></li>
+<li><p><strong>coordinateUnit</strong> – <strong>[in]</strong> the coordinate unit of the point cloud. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a14548954a2a181ab4eda63eb2a391b5e"><span class="std std-ref">ErrorStatus::MMIND_STATUS_NO_DATA_ERROR</span></a> <a class="reference internal" href="#classmmind_1_1eye_1_1_profile_batch"><span class="std std-ref">ProfileBatch</span></a> is empty.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aee40cd0aac054dd2f9d22b58f00091ee"><span class="std std-ref">ErrorStatus::MMIND_STATUS_FILE_IO_ERROR</span></a> Error occurred while writing the point cloud file.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="profiler_info.html" class="btn btn-neutral float-left" title="Profiler Info" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="batch_array.html" class="btn btn-neutral float-right" title="Batch Array" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

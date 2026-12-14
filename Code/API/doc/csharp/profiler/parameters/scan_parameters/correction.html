@@ -1,0 +1,282 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Correction Parameters &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../../../_static/favicon.ico"/>
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="Raw Image Parameters" href="../raw_image_parameters/index.html" />
+    <link rel="prev" title="Point Cloud Resolution Parameters" href="point_cloud_resolutions.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../../cpp/index.html">C++ Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../index.html">C# Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../area_scan_3d_camera/index.html">Industrial 3D Camera</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../index.html">3D Laser Profiler</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../../profiler.html">Profiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../virtual_profiler.html">Virtual Profiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../profiler_event.html">Profiler Event</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../profiler_info.html">Profiler Info</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../profile_data.html">Profile Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../batch_array.html">Batch Array</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../point_cloud_transformation.html">PointCloudTransformation</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../index.html">3D Laser Profiler Parameters</a><ul class="current">
+<li class="toctree-l4 current"><a class="reference internal" href="index.html">Scan Parameters</a><ul class="current">
+<li class="toctree-l5"><a class="reference internal" href="trigger_settings.html">Trigger Parameters</a></li>
+<li class="toctree-l5"><a class="reference internal" href="scan_settings.html">Scan Parameters</a></li>
+<li class="toctree-l5"><a class="reference internal" href="point_cloud_resolutions.html">Point Cloud Resolution Parameters</a></li>
+<li class="toctree-l5 current"><a class="current reference internal" href="#">Correction Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="../raw_image_parameters/index.html">Raw Image Parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../profile_extraction.html">Profile Extraction Parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../profile_processing.html">Profile Processing Parameters</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../samples/README.html">Mech-Eye API C# Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">C# Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">3D Laser Profiler</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">3D Laser Profiler Parameters</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Scan Parameters</a></li>
+      <li class="breadcrumb-item active">Correction Parameters</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="correction-parameters">
+<h1>Correction Parameters<a class="headerlink" href="#correction-parameters" title="Link to this heading"></a></h1>
+<dl class="cs namespace">
+<dt class="sig sig-object cs" id="namespace-MMind.Eye.Correction">
+<span class="target" id="namespace_m_mind_1_1_eye_1_1_correction"></span><em class="property"><span class="pre">namespace</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.Correction</span></span><a class="headerlink" href="#namespace-MMind.Eye.Correction" title="Link to this definition"></a></dt>
+<dd><dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.Correction.EnableHeightCorrection">
+<span class="target" id="class_m_mind_1_1_eye_1_1_correction_1_1_enable_height_correction"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">EnableHeightCorrection</span></span><a class="headerlink" href="#class-MMind.Eye.Correction.EnableHeightCorrection" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Correction.EnableHeightCorrection.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_correction_1_1_enable_height_correction_1aa476e21679c7cf34c483de5375b0414c"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“EnableHeightCorrection”</span><a class="headerlink" href="#var-MMind.Eye.Correction.EnableHeightCorrection.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Correction.EnableHeightCorrection.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_correction_1_1_enable_height_correction_1a749cd80b668e154478f839dbc01727be"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Enable</span> <span class="pre">this</span> <span class="pre">parameter</span> <span class="pre">to</span> <span class="pre">apply</span> <span class="pre">the</span> <span class="pre">height</span> <span class="pre">correction</span> <span class="pre">result</span> <span class="pre">to</span> <span class="pre">the</span> <span class="pre">profile.</span> <span class="pre">Acquire</span> <span class="pre">data</span> <span class="pre">again</span> <span class="pre">to</span> <span class="pre">see</span> <span class="pre">the</span> <span class="pre">effect.”</span><a class="headerlink" href="#var-MMind.Eye.Correction.EnableHeightCorrection.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Correction.EnableHeightCorrection.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_correction_1_1_enable_height_correction_1ab9cf51dfa8cd398c401240c62039b336"></span><a class="reference internal" href="../../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Bool</span><a class="headerlink" href="#var-MMind.Eye.Correction.EnableHeightCorrection.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.Correction.EnableTiltCorrection">
+<span class="target" id="class_m_mind_1_1_eye_1_1_correction_1_1_enable_tilt_correction"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">EnableTiltCorrection</span></span><a class="headerlink" href="#class-MMind.Eye.Correction.EnableTiltCorrection" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Correction.EnableTiltCorrection.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_correction_1_1_enable_tilt_correction_1af8a87efbf34916c1ad03a7fb96fad086"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“EnableTiltCorrection”</span><a class="headerlink" href="#var-MMind.Eye.Correction.EnableTiltCorrection.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Correction.EnableTiltCorrection.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_correction_1_1_enable_tilt_correction_1a699e7c40561b67c4068b824d2428ee16"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Enable</span> <span class="pre">this</span> <span class="pre">parameter</span> <span class="pre">to</span> <span class="pre">apply</span> <span class="pre">the</span> <span class="pre">tilt</span> <span class="pre">correction</span> <span class="pre">result</span> <span class="pre">to</span> <span class="pre">the</span> <span class="pre">profile.</span> <span class="pre">Acquire</span> <span class="pre">data</span> <span class="pre">again</span> <span class="pre">to</span> <span class="pre">see</span> <span class="pre">the</span> <span class="pre">effect.”</span><a class="headerlink" href="#var-MMind.Eye.Correction.EnableTiltCorrection.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Correction.EnableTiltCorrection.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_correction_1_1_enable_tilt_correction_1a20a6371ec7987820db7c428143fa6971"></span><a class="reference internal" href="../../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Bool</span><a class="headerlink" href="#var-MMind.Eye.Correction.EnableTiltCorrection.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.Correction.HeightCorrectionRatio">
+<span class="target" id="class_m_mind_1_1_eye_1_1_correction_1_1_height_correction_ratio"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">HeightCorrectionRatio</span></span><a class="headerlink" href="#class-MMind.Eye.Correction.HeightCorrectionRatio" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Correction.HeightCorrectionRatio.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_correction_1_1_height_correction_ratio_1a8397ddfaca106a65d4cb049a292f3110"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“HeightCorrectionRatio”</span><a class="headerlink" href="#var-MMind.Eye.Correction.HeightCorrectionRatio.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Correction.HeightCorrectionRatio.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_correction_1_1_height_correction_ratio_1a2b145a9726a651767d7da9a46eca8629"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Correct</span> <span class="pre">the</span> <span class="pre">Z</span> <span class="pre">values</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">profile.”</span><a class="headerlink" href="#var-MMind.Eye.Correction.HeightCorrectionRatio.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Correction.HeightCorrectionRatio.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_correction_1_1_height_correction_ratio_1a583538d53228baf27e8b20c6646aafb3"></span><a class="reference internal" href="../../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Float</span><a class="headerlink" href="#var-MMind.Eye.Correction.HeightCorrectionRatio.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Correction.HeightCorrectionRatio.RangeMin">
+<span class="target" id="class_m_mind_1_1_eye_1_1_correction_1_1_height_correction_ratio_1a62c1a86042b77ca20498b44b0b7d9ef5"></span><span class="pre">double</span> <span class="sig-name descname"><span class="pre">RangeMin</span></span> <span class="pre">=</span> <span class="pre">0.001</span><a class="headerlink" href="#var-MMind.Eye.Correction.HeightCorrectionRatio.RangeMin" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Correction.HeightCorrectionRatio.RangeMax">
+<span class="target" id="class_m_mind_1_1_eye_1_1_correction_1_1_height_correction_ratio_1a30075869cede384824627b4a55dc10d8"></span><span class="pre">double</span> <span class="sig-name descname"><span class="pre">RangeMax</span></span> <span class="pre">=</span> <span class="pre">8</span><a class="headerlink" href="#var-MMind.Eye.Correction.HeightCorrectionRatio.RangeMax" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Correction.HeightCorrectionRatio.DefaultValue">
+<span class="target" id="class_m_mind_1_1_eye_1_1_correction_1_1_height_correction_ratio_1aee9f007f0634c914e00d271812d28be4"></span><span class="pre">double</span> <span class="sig-name descname"><span class="pre">DefaultValue</span></span> <span class="pre">=</span> <span class="pre">1.0</span><a class="headerlink" href="#var-MMind.Eye.Correction.HeightCorrectionRatio.DefaultValue" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Correction.HeightCorrectionRatio.Step">
+<span class="target" id="class_m_mind_1_1_eye_1_1_correction_1_1_height_correction_ratio_1ad9e6dfb6eaa7b5fe50a33b3e69e78172"></span><span class="pre">double</span> <span class="sig-name descname"><span class="pre">Step</span></span> <span class="pre">=</span> <span class="pre">0.001</span><a class="headerlink" href="#var-MMind.Eye.Correction.HeightCorrectionRatio.Step" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.Correction.TiltCorrectionAngle">
+<span class="target" id="class_m_mind_1_1_eye_1_1_correction_1_1_tilt_correction_angle"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">TiltCorrectionAngle</span></span><a class="headerlink" href="#class-MMind.Eye.Correction.TiltCorrectionAngle" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Correction.TiltCorrectionAngle.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_correction_1_1_tilt_correction_angle_1a0126c35494498d9bd3dda42c3f28b728"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“TiltCorrectionAngle”</span><a class="headerlink" href="#var-MMind.Eye.Correction.TiltCorrectionAngle.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Correction.TiltCorrectionAngle.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_correction_1_1_tilt_correction_angle_1a16ae7eb91143b1d29576b8ba02cc588d"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Correct</span> <span class="pre">the</span> <span class="pre">tilt</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">profile</span> <span class="pre">around</span> <span class="pre">the</span> <span class="pre">Y-axis.”</span><a class="headerlink" href="#var-MMind.Eye.Correction.TiltCorrectionAngle.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Correction.TiltCorrectionAngle.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_correction_1_1_tilt_correction_angle_1a8430edf41f345b3c788f7a503b4aa70a"></span><a class="reference internal" href="../../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Float</span><a class="headerlink" href="#var-MMind.Eye.Correction.TiltCorrectionAngle.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Correction.TiltCorrectionAngle.Unit">
+<span class="target" id="class_m_mind_1_1_eye_1_1_correction_1_1_tilt_correction_angle_1a15ef0244ceca1b58521b2185f264c7dd"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Unit</span></span> <span class="pre">=</span> <span class="pre">“degree”</span><a class="headerlink" href="#var-MMind.Eye.Correction.TiltCorrectionAngle.Unit" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Correction.TiltCorrectionAngle.RangeMin">
+<span class="target" id="class_m_mind_1_1_eye_1_1_correction_1_1_tilt_correction_angle_1a412b274564073b121fa7fd435a787545"></span><span class="pre">double</span> <span class="sig-name descname"><span class="pre">RangeMin</span></span> <span class="pre">=</span> <span class="pre">-90</span><a class="headerlink" href="#var-MMind.Eye.Correction.TiltCorrectionAngle.RangeMin" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Correction.TiltCorrectionAngle.RangeMax">
+<span class="target" id="class_m_mind_1_1_eye_1_1_correction_1_1_tilt_correction_angle_1a94b4adfe4683872f5fb366333b1857ab"></span><span class="pre">double</span> <span class="sig-name descname"><span class="pre">RangeMax</span></span> <span class="pre">=</span> <span class="pre">90</span><a class="headerlink" href="#var-MMind.Eye.Correction.TiltCorrectionAngle.RangeMax" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Correction.TiltCorrectionAngle.Step">
+<span class="target" id="class_m_mind_1_1_eye_1_1_correction_1_1_tilt_correction_angle_1aef95d6cb7b34c8ac4de6dd02a838e8db"></span><span class="pre">double</span> <span class="sig-name descname"><span class="pre">Step</span></span> <span class="pre">=</span> <span class="pre">0.001</span><a class="headerlink" href="#var-MMind.Eye.Correction.TiltCorrectionAngle.Step" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="point_cloud_resolutions.html" class="btn btn-neutral float-left" title="Point Cloud Resolution Parameters" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../raw_image_parameters/index.html" class="btn btn-neutral float-right" title="Raw Image Parameters" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

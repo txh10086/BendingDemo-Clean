@@ -1,0 +1,238 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profiler Info &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Profile Data" href="profile_data.html" />
+    <link rel="prev" title="Profiler Event" href="profiler_event.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../cpp/index.html">C++ Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">C# Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../area_scan_3d_camera/index.html">Industrial 3D Camera</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">3D Laser Profiler</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="profiler.html">Profiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="virtual_profiler.html">Virtual Profiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="profiler_event.html">Profiler Event</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Profiler Info</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#class-MMind.Eye.ProfilerInfo"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::ProfilerInfo</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfilerInfo.ProfilerInfo"><code class="docutils literal notranslate"><span class="pre">ProfilerInfo()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#property-MMind.Eye.ProfilerInfo.Model"><code class="docutils literal notranslate"><span class="pre">Model</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#property-MMind.Eye.ProfilerInfo.DeviceName"><code class="docutils literal notranslate"><span class="pre">DeviceName</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#property-MMind.Eye.ProfilerInfo.ControllerSN"><code class="docutils literal notranslate"><span class="pre">ControllerSN</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#property-MMind.Eye.ProfilerInfo.SensorSN"><code class="docutils literal notranslate"><span class="pre">SensorSN</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#property-MMind.Eye.ProfilerInfo.HardwareVersion"><code class="docutils literal notranslate"><span class="pre">HardwareVersion</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#property-MMind.Eye.ProfilerInfo.FirmwareVersion"><code class="docutils literal notranslate"><span class="pre">FirmwareVersion</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#property-MMind.Eye.ProfilerInfo.IpAddress"><code class="docutils literal notranslate"><span class="pre">IpAddress</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#property-MMind.Eye.ProfilerInfo.SubnetMask"><code class="docutils literal notranslate"><span class="pre">SubnetMask</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#property-MMind.Eye.ProfilerInfo.IpAssignmentMethod"><code class="docutils literal notranslate"><span class="pre">IpAssignmentMethod</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#property-MMind.Eye.ProfilerInfo.Port"><code class="docutils literal notranslate"><span class="pre">Port</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#property-MMind.Eye.ProfilerInfo.Supported"><code class="docutils literal notranslate"><span class="pre">Supported</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#property-MMind.Eye.ProfilerInfo.LastSupportedVersion"><code class="docutils literal notranslate"><span class="pre">LastSupportedVersion</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="profile_data.html">Profile Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="batch_array.html">Batch Array</a></li>
+<li class="toctree-l3"><a class="reference internal" href="point_cloud_transformation.html">PointCloudTransformation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parameters/index.html">3D Laser Profiler Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/README.html">Mech-Eye API C# Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">C# Documentation</a></li>
+          <li class="breadcrumb-item"><a href="index.html">3D Laser Profiler</a></li>
+      <li class="breadcrumb-item active">Profiler Info</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="profiler-info">
+<h1>Profiler Info<a class="headerlink" href="#profiler-info" title="Link to this heading"></a></h1>
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.ProfilerInfo">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_info"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.ProfilerInfo</span></span><a class="headerlink" href="#class-MMind.Eye.ProfilerInfo" title="Link to this definition"></a></dt>
+<dd><p>Describes the laser profiler information. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfilerInfo.ProfilerInfo">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_info_1aed5be0fd8c9f277f10ed713a2b259a59"></span><span class="sig-name descname"><span class="pre">ProfilerInfo</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfilerInfo.ProfilerInfo" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.ProfilerInfo.Model">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_info_1afbf778bbd44a5340891b4e8cf0f43b79"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Model</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.ProfilerInfo.Model" title="Link to this definition"></a></dt>
+<dd><p>The laser profiler model. </p>
+</dd></dl>
+
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.ProfilerInfo.DeviceName">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_info_1a05512740689f32c8eaf343527217d919"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">DeviceName</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.ProfilerInfo.DeviceName" title="Link to this definition"></a></dt>
+<dd><p>The laser profiler’s device name, UTF-8 encoded. </p>
+</dd></dl>
+
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.ProfilerInfo.ControllerSN">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_info_1a0170d615c6b8d02af2a8b36689212a90"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">ControllerSN</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.ProfilerInfo.ControllerSN" title="Link to this definition"></a></dt>
+<dd><p>The controller serial number. </p>
+</dd></dl>
+
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.ProfilerInfo.SensorSN">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_info_1aea1c5bf9f83d76c77075c700baf2b133"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">SensorSN</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.ProfilerInfo.SensorSN" title="Link to this definition"></a></dt>
+<dd><p>The sensor serial number. </p>
+</dd></dl>
+
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.ProfilerInfo.HardwareVersion">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_info_1a39dd5f4a4df087ff54714116c8f8fa67"></span><a class="reference internal" href="../general/version.html#class-MMind.Eye.Version" title="C# class: MMind.Eye.Version"><span class="pre">Version</span></a> <span class="sig-name descname"><span class="pre">HardwareVersion</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.ProfilerInfo.HardwareVersion" title="Link to this definition"></a></dt>
+<dd><p>The version of the hardware. </p>
+</dd></dl>
+
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.ProfilerInfo.FirmwareVersion">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_info_1af055035d7e2ccb0686f61a59a1302ead"></span><a class="reference internal" href="../general/version.html#class-MMind.Eye.Version" title="C# class: MMind.Eye.Version"><span class="pre">Version</span></a> <span class="sig-name descname"><span class="pre">FirmwareVersion</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.ProfilerInfo.FirmwareVersion" title="Link to this definition"></a></dt>
+<dd><p>The version of the firmware. </p>
+</dd></dl>
+
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.ProfilerInfo.IpAddress">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_info_1a90db2472bffcfead8a82c9a6bdbe0f44"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">IpAddress</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.ProfilerInfo.IpAddress" title="Link to this definition"></a></dt>
+<dd><p>The IP address of the laser profiler. </p>
+</dd></dl>
+
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.ProfilerInfo.SubnetMask">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_info_1a75e9d85854d41427156395f013418d0a"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">SubnetMask</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.ProfilerInfo.SubnetMask" title="Link to this definition"></a></dt>
+<dd><p>The IP subnet mask of the laser profiler. </p>
+</dd></dl>
+
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.ProfilerInfo.IpAssignmentMethod">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_info_1acf712eda3dbb4438ca0f0010f3b5d782"></span><a class="reference internal" href="../general/common_types.html#enum-MMind.Eye.IpAssignmentMethod" title="C# enum: MMind.Eye.IpAssignmentMethod"><span class="pre">IpAssignmentMethod</span></a> <span class="sig-name descname"><span class="pre">IpAssignmentMethod</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.ProfilerInfo.IpAssignmentMethod" title="Link to this definition"></a></dt>
+<dd><p>The IP address assignment method of the laser profiler. </p>
+</dd></dl>
+
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.ProfilerInfo.Port">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_info_1ae12f18e5cd363a322eb94d7e6e8aaeee"></span><span class="pre">ushort</span> <span class="sig-name descname"><span class="pre">Port</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.ProfilerInfo.Port" title="Link to this definition"></a></dt>
+<dd><p>The laser profiler port. </p>
+</dd></dl>
+
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.ProfilerInfo.Supported">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_info_1a5fefa0b5342944ae37aa3aa814cba9a2"></span><span class="pre">bool</span> <span class="sig-name descname"><span class="pre">Supported</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.ProfilerInfo.Supported" title="Link to this definition"></a></dt>
+<dd><p>The support status of the laser profiler. </p>
+</dd></dl>
+
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.ProfilerInfo.LastSupportedVersion">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profiler_info_1a3b1dfdd151c07f02e30d0e812efc183a"></span><a class="reference internal" href="../general/version.html#class-MMind.Eye.Version" title="C# class: MMind.Eye.Version"><span class="pre">Version</span></a> <span class="sig-name descname"><span class="pre">LastSupportedVersion</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.ProfilerInfo.LastSupportedVersion" title="Link to this definition"></a></dt>
+<dd><p>The last supported version of the laser profiler. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="profiler_event.html" class="btn btn-neutral float-left" title="Profiler Event" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="profile_data.html" class="btn btn-neutral float-right" title="Profile Data" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

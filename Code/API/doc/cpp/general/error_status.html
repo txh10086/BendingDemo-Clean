@@ -1,0 +1,327 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Error Status &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Parameters" href="parameter.html" />
+    <link rel="prev" title="Common Types" href="common_types.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">C++ Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../area_scan_3d_camera/index.html">Industrial 3D Camera</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../profiler/index.html">3D Laser Profiler</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Shared Contents</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="array2d.html">Array 2D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="common_types.html">Common Types</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Error Status</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5mmind3eye11ErrorStatusE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::ErrorStatus</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye11ErrorStatus9ErrorCodeE"><code class="docutils literal notranslate"><span class="pre">ErrorCode</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye11ErrorStatus11ErrorStatusEv"><code class="docutils literal notranslate"><span class="pre">ErrorStatus()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye11ErrorStatus11ErrorStatusE9ErrorCodeRKNSt6stringE"><code class="docutils literal notranslate"><span class="pre">ErrorStatus()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye11ErrorStatus4isOKEv"><code class="docutils literal notranslate"><span class="pre">isOK()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye11ErrorStatus9errorCodeE"><code class="docutils literal notranslate"><span class="pre">errorCode</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye11ErrorStatus16errorDescriptionE"><code class="docutils literal notranslate"><span class="pre">errorDescription</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5mmind3eye9showErrorERKN5mmind3eye11ErrorStatusERKNSt6stringE"><code class="docutils literal notranslate"><span class="pre">showError()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="parameter.html">Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_set.html">User Set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="virtual_user_set.html">Virtual User Set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_set_manager.html">User Set Manager</a></li>
+<li class="toctree-l3"><a class="reference internal" href="version.html">Version</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/README.html">Mech-Eye API C++ Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../csharp/index.html">C# Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">C++ Documentation</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Shared Contents</a></li>
+      <li class="breadcrumb-item active">Error Status</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="error-status">
+<h1>Error Status<a class="headerlink" href="#error-status" title="Link to this heading"></a></h1>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11ErrorStatusE">
+<span id="_CPPv3N5mmind3eye11ErrorStatusE"></span><span id="_CPPv2N5mmind3eye11ErrorStatusE"></span><span id="mmind::eye::ErrorStatus"></span><span class="target" id="structmmind_1_1eye_1_1_error_status"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ErrorStatus</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11ErrorStatusE" title="Link to this definition"></a><br /></dt>
+<dd><p>Describes the types of errors. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cpp enum">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11ErrorStatus9ErrorCodeE">
+<span id="_CPPv3N5mmind3eye11ErrorStatus9ErrorCodeE"></span><span id="_CPPv2N5mmind3eye11ErrorStatus9ErrorCodeE"></span><span class="target" id="structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ErrorCode</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11ErrorStatus9ErrorCodeE" title="Link to this definition"></a><br /></dt>
+<dd><p>Describes the error codes. </p>
+<p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11ErrorStatus9ErrorCode20MMIND_STATUS_SUCCESSE">
+<span id="_CPPv3N5mmind3eye11ErrorStatus9ErrorCode20MMIND_STATUS_SUCCESSE"></span><span id="_CPPv2N5mmind3eye11ErrorStatus9ErrorCode20MMIND_STATUS_SUCCESSE"></span><span class="target" id="structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MMIND_STATUS_SUCCESS</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11ErrorStatus9ErrorCode20MMIND_STATUS_SUCCESSE" title="Link to this definition"></a><br /></dt>
+<dd><p>Success. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11ErrorStatus9ErrorCode27MMIND_STATUS_INVALID_DEVICEE">
+<span id="_CPPv3N5mmind3eye11ErrorStatus9ErrorCode27MMIND_STATUS_INVALID_DEVICEE"></span><span id="_CPPv2N5mmind3eye11ErrorStatus9ErrorCode27MMIND_STATUS_INVALID_DEVICEE"></span><span class="target" id="structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MMIND_STATUS_INVALID_DEVICE</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11ErrorStatus9ErrorCode27MMIND_STATUS_INVALID_DEVICEE" title="Link to this definition"></a><br /></dt>
+<dd><p>A <a class="reference internal" href="../area_scan_3d_camera/camera.html#classmmind_1_1eye_1_1_camera"><span class="std std-ref">Camera</span></a> or <a class="reference internal" href="../profiler/profiler.html#classmmind_1_1eye_1_1_profiler"><span class="std std-ref">Profiler</span></a> object not connected to an actual device is used, or an IP address of a non Mech-Eye device is input to the connect() method. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11ErrorStatus9ErrorCode27MMIND_STATUS_DEVICE_OFFLINEE">
+<span id="_CPPv3N5mmind3eye11ErrorStatus9ErrorCode27MMIND_STATUS_DEVICE_OFFLINEE"></span><span id="_CPPv2N5mmind3eye11ErrorStatus9ErrorCode27MMIND_STATUS_DEVICE_OFFLINEE"></span><span class="target" id="structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MMIND_STATUS_DEVICE_OFFLINE</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11ErrorStatus9ErrorCode27MMIND_STATUS_DEVICE_OFFLINEE" title="Link to this definition"></a><br /></dt>
+<dd><p>Device is offline. Network issue may be present. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11ErrorStatus9ErrorCode29MMIND_STATUS_NO_SUPPORT_ERRORE">
+<span id="_CPPv3N5mmind3eye11ErrorStatus9ErrorCode29MMIND_STATUS_NO_SUPPORT_ERRORE"></span><span id="_CPPv2N5mmind3eye11ErrorStatus9ErrorCode29MMIND_STATUS_NO_SUPPORT_ERRORE"></span><span class="target" id="structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a4680c8e9749cfebf1aaf70e0dac066da"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MMIND_STATUS_NO_SUPPORT_ERROR</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11ErrorStatus9ErrorCode29MMIND_STATUS_NO_SUPPORT_ERRORE" title="Link to this definition"></a><br /></dt>
+<dd><p>The operation is not supported. Possible reasons include: 1. The firmware version is inconsistent with the version of Mech-Eye API; 2. The device model does not provide the corresponding function. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11ErrorStatus9ErrorCode31MMIND_STATUS_OUT_OF_RANGE_ERRORE">
+<span id="_CPPv3N5mmind3eye11ErrorStatus9ErrorCode31MMIND_STATUS_OUT_OF_RANGE_ERRORE"></span><span id="_CPPv2N5mmind3eye11ErrorStatus9ErrorCode31MMIND_STATUS_OUT_OF_RANGE_ERRORE"></span><span class="target" id="structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a878bf6bc1d3a7e0ba2ef8bb9b02153f8"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MMIND_STATUS_OUT_OF_RANGE_ERROR</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11ErrorStatus9ErrorCode31MMIND_STATUS_OUT_OF_RANGE_ERRORE" title="Link to this definition"></a><br /></dt>
+<dd><p>The input device parameter value exceeds the settable value range. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11ErrorStatus9ErrorCode28MMIND_STATUS_PARAMETER_ERRORE">
+<span id="_CPPv3N5mmind3eye11ErrorStatus9ErrorCode28MMIND_STATUS_PARAMETER_ERRORE"></span><span id="_CPPv2N5mmind3eye11ErrorStatus9ErrorCode28MMIND_STATUS_PARAMETER_ERRORE"></span><span class="target" id="structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410ae9c9f0f737f607bb53b82c89345363f3"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MMIND_STATUS_PARAMETER_ERROR</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11ErrorStatus9ErrorCode28MMIND_STATUS_PARAMETER_ERRORE" title="Link to this definition"></a><br /></dt>
+<dd><p>The input device parameter name does not exist, or the data type of the device parameter does not match the method. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11ErrorStatus9ErrorCode26MMIND_STATUS_NO_DATA_ERRORE">
+<span id="_CPPv3N5mmind3eye11ErrorStatus9ErrorCode26MMIND_STATUS_NO_DATA_ERRORE"></span><span id="_CPPv2N5mmind3eye11ErrorStatus9ErrorCode26MMIND_STATUS_NO_DATA_ERRORE"></span><span class="target" id="structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a14548954a2a181ab4eda63eb2a391b5e"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MMIND_STATUS_NO_DATA_ERROR</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11ErrorStatus9ErrorCode26MMIND_STATUS_NO_DATA_ERRORE" title="Link to this definition"></a><br /></dt>
+<dd><p>The image data is empty. Some error may have occurred on the device. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11ErrorStatus9ErrorCode32MMIND_STATUS_INVALID_INPUT_ERRORE">
+<span id="_CPPv3N5mmind3eye11ErrorStatus9ErrorCode32MMIND_STATUS_INVALID_INPUT_ERRORE"></span><span id="_CPPv2N5mmind3eye11ErrorStatus9ErrorCode32MMIND_STATUS_INVALID_INPUT_ERRORE"></span><span class="target" id="structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a37540a1e2e8a874984adfadd5acf1c5c"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MMIND_STATUS_INVALID_INPUT_ERROR</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11ErrorStatus9ErrorCode32MMIND_STATUS_INVALID_INPUT_ERRORE" title="Link to this definition"></a><br /></dt>
+<dd><p>An invalid input not covered by other error types is provided, such as a nonexisting name of device user set. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11ErrorStatus9ErrorCode26MMIND_STATUS_FILE_IO_ERRORE">
+<span id="_CPPv3N5mmind3eye11ErrorStatus9ErrorCode26MMIND_STATUS_FILE_IO_ERRORE"></span><span id="_CPPv2N5mmind3eye11ErrorStatus9ErrorCode26MMIND_STATUS_FILE_IO_ERRORE"></span><span class="target" id="structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aee40cd0aac054dd2f9d22b58f00091ee"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MMIND_STATUS_FILE_IO_ERROR</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11ErrorStatus9ErrorCode26MMIND_STATUS_FILE_IO_ERRORE" title="Link to this definition"></a><br /></dt>
+<dd><p>An error occurred when an operation related to reading or writing a file was executed, such as invalid filename and incorrect file type. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11ErrorStatus9ErrorCode26MMIND_STATUS_TIMEOUT_ERRORE">
+<span id="_CPPv3N5mmind3eye11ErrorStatus9ErrorCode26MMIND_STATUS_TIMEOUT_ERRORE"></span><span id="_CPPv2N5mmind3eye11ErrorStatus9ErrorCode26MMIND_STATUS_TIMEOUT_ERRORE"></span><span class="target" id="structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MMIND_STATUS_TIMEOUT_ERROR</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11ErrorStatus9ErrorCode26MMIND_STATUS_TIMEOUT_ERRORE" title="Link to this definition"></a><br /></dt>
+<dd><p>The set timeout period exceeded when an operation such as connecting to the device and retrieving data was performed. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11ErrorStatus9ErrorCode41MMIND_HANDEYE_CALIBRATION_EXECUTION_ERRORE">
+<span id="_CPPv3N5mmind3eye11ErrorStatus9ErrorCode41MMIND_HANDEYE_CALIBRATION_EXECUTION_ERRORE"></span><span id="_CPPv2N5mmind3eye11ErrorStatus9ErrorCode41MMIND_HANDEYE_CALIBRATION_EXECUTION_ERRORE"></span><span class="target" id="structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aa8cdfc430c085ad310401780772a9a35"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MMIND_HANDEYE_CALIBRATION_EXECUTION_ERROR</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11ErrorStatus9ErrorCode41MMIND_HANDEYE_CALIBRATION_EXECUTION_ERRORE" title="Link to this definition"></a><br /></dt>
+<dd><p>An error occurred while executing the hand-eye calibration. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11ErrorStatus9ErrorCode29MMIND_STATUS_REPLY_WITH_ERRORE">
+<span id="_CPPv3N5mmind3eye11ErrorStatus9ErrorCode29MMIND_STATUS_REPLY_WITH_ERRORE"></span><span id="_CPPv2N5mmind3eye11ErrorStatus9ErrorCode29MMIND_STATUS_REPLY_WITH_ERRORE"></span><span class="target" id="structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a820986312f0cdefb5bc0c27d9c2ddc86"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MMIND_STATUS_REPLY_WITH_ERROR</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11ErrorStatus9ErrorCode29MMIND_STATUS_REPLY_WITH_ERRORE" title="Link to this definition"></a><br /></dt>
+<dd><p>The reply from the device contains errors. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11ErrorStatus9ErrorCode37MMIND_STATUS_ACQUISITION_TRIGGER_WAITE">
+<span id="_CPPv3N5mmind3eye11ErrorStatus9ErrorCode37MMIND_STATUS_ACQUISITION_TRIGGER_WAITE"></span><span id="_CPPv2N5mmind3eye11ErrorStatus9ErrorCode37MMIND_STATUS_ACQUISITION_TRIGGER_WAITE"></span><span class="target" id="structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410ae6cae81045d4ba51ea2f616ce24c0552"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MMIND_STATUS_ACQUISITION_TRIGGER_WAIT</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11ErrorStatus9ErrorCode37MMIND_STATUS_ACQUISITION_TRIGGER_WAITE" title="Link to this definition"></a><br /></dt>
+<dd><p>Data acquisition has not been started. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11ErrorStatus9ErrorCode24MMIND_STATUS_DEVICE_BUSYE">
+<span id="_CPPv3N5mmind3eye11ErrorStatus9ErrorCode24MMIND_STATUS_DEVICE_BUSYE"></span><span id="_CPPv2N5mmind3eye11ErrorStatus9ErrorCode24MMIND_STATUS_DEVICE_BUSYE"></span><span class="target" id="structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a67d68c0f20f7eb2feedf5f9cc52a73cc"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MMIND_STATUS_DEVICE_BUSY</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11ErrorStatus9ErrorCode24MMIND_STATUS_DEVICE_BUSYE" title="Link to this definition"></a><br /></dt>
+<dd><p>The callback function was registered again before the ongoing data acquisition stopped. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11ErrorStatus9ErrorCode33MMIND_STATUS_INVALID_CALLBACKFUNCE">
+<span id="_CPPv3N5mmind3eye11ErrorStatus9ErrorCode33MMIND_STATUS_INVALID_CALLBACKFUNCE"></span><span id="_CPPv2N5mmind3eye11ErrorStatus9ErrorCode33MMIND_STATUS_INVALID_CALLBACKFUNCE"></span><span class="target" id="structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a1b7487cb85910952b2246ad7ec8e1878"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MMIND_STATUS_INVALID_CALLBACKFUNC</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11ErrorStatus9ErrorCode33MMIND_STATUS_INVALID_CALLBACKFUNCE" title="Link to this definition"></a><br /></dt>
+<dd><p>The registered callback function is invalid. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11ErrorStatus9ErrorCode33MMIND_STATUS_RESPONSE_PARSE_ERRORE">
+<span id="_CPPv3N5mmind3eye11ErrorStatus9ErrorCode33MMIND_STATUS_RESPONSE_PARSE_ERRORE"></span><span id="_CPPv2N5mmind3eye11ErrorStatus9ErrorCode33MMIND_STATUS_RESPONSE_PARSE_ERRORE"></span><span class="target" id="structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410afe6a8c6bb3cc8b08aaceebcc969a5c94"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MMIND_STATUS_RESPONSE_PARSE_ERROR</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11ErrorStatus9ErrorCode33MMIND_STATUS_RESPONSE_PARSE_ERRORE" title="Link to this definition"></a><br /></dt>
+<dd><p>It is error to parse the response from device. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11ErrorStatus9ErrorCode39MMIND_STATUS_PROFILE_POST_PROCESS_ERRORE">
+<span id="_CPPv3N5mmind3eye11ErrorStatus9ErrorCode39MMIND_STATUS_PROFILE_POST_PROCESS_ERRORE"></span><span id="_CPPv2N5mmind3eye11ErrorStatus9ErrorCode39MMIND_STATUS_PROFILE_POST_PROCESS_ERRORE"></span><span class="target" id="structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410ab5459d93e5f43f57b6c4388ce29e8e3b"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MMIND_STATUS_PROFILE_POST_PROCESS_ERROR</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11ErrorStatus9ErrorCode39MMIND_STATUS_PROFILE_POST_PROCESS_ERRORE" title="Link to this definition"></a><br /></dt>
+<dd><p>An error occurred while profile post process. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11ErrorStatus9ErrorCode34MMIND_STATUS_MESSAGE_CHANNEL_ERRORE">
+<span id="_CPPv3N5mmind3eye11ErrorStatus9ErrorCode34MMIND_STATUS_MESSAGE_CHANNEL_ERRORE"></span><span id="_CPPv2N5mmind3eye11ErrorStatus9ErrorCode34MMIND_STATUS_MESSAGE_CHANNEL_ERRORE"></span><span class="target" id="structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410adfc84ade290f31282dc0a760b27c83c7"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MMIND_STATUS_MESSAGE_CHANNEL_ERROR</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11ErrorStatus9ErrorCode34MMIND_STATUS_MESSAGE_CHANNEL_ERRORE" title="Link to this definition"></a><br /></dt>
+<dd><p>An error occurred when the device was trying to establish/close the message channel. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11ErrorStatus9ErrorCode35MMIND_STATUS_DUPLICATE_REGISTRATIONE">
+<span id="_CPPv3N5mmind3eye11ErrorStatus9ErrorCode35MMIND_STATUS_DUPLICATE_REGISTRATIONE"></span><span id="_CPPv2N5mmind3eye11ErrorStatus9ErrorCode35MMIND_STATUS_DUPLICATE_REGISTRATIONE"></span><span class="target" id="structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a50e2b05f3ceeb3bfed385accb986b06a"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MMIND_STATUS_DUPLICATE_REGISTRATION</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11ErrorStatus9ErrorCode35MMIND_STATUS_DUPLICATE_REGISTRATIONE" title="Link to this definition"></a><br /></dt>
+<dd><p>A callback function for the specific event has already been registered. The same event cannot have more than one callback function registered simultaneously. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11ErrorStatus9ErrorCode38MMIND_STATUS_MESSAGE_CHANNEL_OCCUPPIEDE">
+<span id="_CPPv3N5mmind3eye11ErrorStatus9ErrorCode38MMIND_STATUS_MESSAGE_CHANNEL_OCCUPPIEDE"></span><span id="_CPPv2N5mmind3eye11ErrorStatus9ErrorCode38MMIND_STATUS_MESSAGE_CHANNEL_OCCUPPIEDE"></span><span class="target" id="structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a61241ddf5d38dde9a24638b67c5f13b3"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MMIND_STATUS_MESSAGE_CHANNEL_OCCUPPIED</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11ErrorStatus9ErrorCode38MMIND_STATUS_MESSAGE_CHANNEL_OCCUPPIEDE" title="Link to this definition"></a><br /></dt>
+<dd><p>Another client program has already established a message channel with the device. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11ErrorStatus9ErrorCode24MMIND_STATUS_BUFFER_FULLE">
+<span id="_CPPv3N5mmind3eye11ErrorStatus9ErrorCode24MMIND_STATUS_BUFFER_FULLE"></span><span id="_CPPv2N5mmind3eye11ErrorStatus9ErrorCode24MMIND_STATUS_BUFFER_FULLE"></span><span class="target" id="structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aebde54379a98ccc23154e3474bdc2b1b"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MMIND_STATUS_BUFFER_FULL</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11ErrorStatus9ErrorCode24MMIND_STATUS_BUFFER_FULLE" title="Link to this definition"></a><br /></dt>
+<dd><p>The image buffer is full. </p>
+</dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11ErrorStatus11ErrorStatusEv">
+<span id="_CPPv3N5mmind3eye11ErrorStatus11ErrorStatusEv"></span><span id="_CPPv2N5mmind3eye11ErrorStatus11ErrorStatusEv"></span><span id="mmind::eye::ErrorStatus::ErrorStatus"></span><span class="target" id="structmmind_1_1eye_1_1_error_status_1a4899f002c270832b954773dfc5d8569d"></span><span class="sig-name descname"><span class="n"><span class="pre">ErrorStatus</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">default</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11ErrorStatus11ErrorStatusEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Default constructor. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11ErrorStatus11ErrorStatusE9ErrorCodeRKNSt6stringE">
+<span id="_CPPv3N5mmind3eye11ErrorStatus11ErrorStatusE9ErrorCodeRKNSt6stringE"></span><span id="_CPPv2N5mmind3eye11ErrorStatus11ErrorStatusE9ErrorCodeRKNSt6stringE"></span><span id="mmind::eye::ErrorStatus::ErrorStatus__ErrorCode.ssCR"></span><span class="target" id="structmmind_1_1eye_1_1_error_status_1ae2d51f66c51b2047aca804b3d96cf7fe"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ErrorStatus</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N5mmind3eye11ErrorStatus9ErrorCodeE" title="mmind::eye::ErrorStatus::ErrorCode"><span class="n"><span class="pre">ErrorCode</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">code</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">message</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye11ErrorStatus11ErrorStatusE9ErrorCodeRKNSt6stringE" title="Link to this definition"></a><br /></dt>
+<dd><p>Constructor. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye11ErrorStatus4isOKEv">
+<span id="_CPPv3NK5mmind3eye11ErrorStatus4isOKEv"></span><span id="_CPPv2NK5mmind3eye11ErrorStatus4isOKEv"></span><span id="mmind::eye::ErrorStatus::isOKC"></span><span class="target" id="structmmind_1_1eye_1_1_error_status_1a5b2b2606330ab931230c46d11aa5643d"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">isOK</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye11ErrorStatus4isOKEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns true if the operation succeeded. </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11ErrorStatus9errorCodeE">
+<span id="_CPPv3N5mmind3eye11ErrorStatus9errorCodeE"></span><span id="_CPPv2N5mmind3eye11ErrorStatus9errorCodeE"></span><span id="mmind::eye::ErrorStatus::errorCode__ErrorCode"></span><span class="target" id="structmmind_1_1eye_1_1_error_status_1a68925e9d9a358cef6ba92c772572cfa9"></span><a class="reference internal" href="#_CPPv4N5mmind3eye11ErrorStatus9ErrorCodeE" title="mmind::eye::ErrorStatus::ErrorCode"><span class="n"><span class="pre">ErrorCode</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">errorCode</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><a class="reference internal" href="#_CPPv4N5mmind3eye11ErrorStatus9ErrorCode20MMIND_STATUS_SUCCESSE" title="mmind::eye::ErrorStatus::MMIND_STATUS_SUCCESS"><span class="n"><span class="pre">MMIND_STATUS_SUCCESS</span></span></a><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11ErrorStatus9errorCodeE" title="Link to this definition"></a><br /></dt>
+<dd><p>Error code. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11ErrorStatus16errorDescriptionE">
+<span id="_CPPv3N5mmind3eye11ErrorStatus16errorDescriptionE"></span><span id="_CPPv2N5mmind3eye11ErrorStatus16errorDescriptionE"></span><span id="mmind::eye::ErrorStatus::errorDescription__ss"></span><span class="target" id="structmmind_1_1eye_1_1_error_status_1a5371b6ada4266e0d241fda896e0d219b"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">errorDescription</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11ErrorStatus16errorDescriptionE" title="Link to this definition"></a><br /></dt>
+<dd><p>Detailed error message. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye9showErrorERKN5mmind3eye11ErrorStatusERKNSt6stringE">
+<span id="_CPPv3N5mmind3eye9showErrorERKN5mmind3eye11ErrorStatusERKNSt6stringE"></span><span id="_CPPv2N5mmind3eye9showErrorERKN5mmind3eye11ErrorStatusERKNSt6stringE"></span><span id="mmind::eye::showError__mmind::eye::ErrorStatusCR.ssCR"></span><span class="target" id="namespacemmind_1_1eye_1a97f4362e4e9bd431416e3fd03bf42c33"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">mmind</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">eye</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">showError</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">mmind</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">eye</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">status</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">successMessage</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye9showErrorERKN5mmind3eye11ErrorStatusERKNSt6stringE" title="Link to this definition"></a><br /></dt>
+<dd><p>Prints the error code and its description. </p>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="common_types.html" class="btn btn-neutral float-left" title="Common Types" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="parameter.html" class="btn btn-neutral float-right" title="Parameters" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

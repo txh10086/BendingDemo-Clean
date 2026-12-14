@@ -1,0 +1,644 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile Processing Parameters &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/favicon.ico"/>
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Shared Contents" href="../../general/index.html" />
+    <link rel="prev" title="Profile Extraction Parameters" href="profile_extraction.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../cpp/index.html">C++ Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">C# Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../area_scan_3d_camera/index.html">Industrial 3D Camera</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">3D Laser Profiler</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../profiler.html">Profiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../virtual_profiler.html">Virtual Profiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../profiler_event.html">Profiler Event</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../profiler_info.html">Profiler Info</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../profile_data.html">Profile Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../batch_array.html">Batch Array</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../point_cloud_transformation.html">PointCloudTransformation</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="index.html">3D Laser Profiler Parameters</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="scan_parameters/index.html">Scan Parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="raw_image_parameters/index.html">Raw Image Parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="profile_extraction.html">Profile Extraction Parameters</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Profile Processing Parameters</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#namespace-MMind.Eye.ProfileProcessing"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::ProfileProcessing</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#namespace-MMind.Eye.ProfileAlignment"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::ProfileAlignment</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#namespace-MMind.Eye.Filters"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::Filters</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../samples/README.html">Mech-Eye API C# Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">C# Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">3D Laser Profiler</a></li>
+          <li class="breadcrumb-item"><a href="index.html">3D Laser Profiler Parameters</a></li>
+      <li class="breadcrumb-item active">Profile Processing Parameters</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="profile-processing-parameters">
+<h1>Profile Processing Parameters<a class="headerlink" href="#profile-processing-parameters" title="Link to this heading"></a></h1>
+<dl class="cs namespace">
+<dt class="sig sig-object cs" id="namespace-MMind.Eye.ProfileProcessing">
+<span class="target" id="namespace_m_mind_1_1_eye_1_1_profile_processing"></span><em class="property"><span class="pre">namespace</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.ProfileProcessing</span></span><a class="headerlink" href="#namespace-MMind.Eye.ProfileProcessing" title="Link to this definition"></a></dt>
+<dd><dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.ProfileProcessing.EnableOutlierRemoval">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_enable_outlier_removal"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">EnableOutlierRemoval</span></span><a class="headerlink" href="#class-MMind.Eye.ProfileProcessing.EnableOutlierRemoval" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileProcessing.EnableOutlierRemoval.name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_enable_outlier_removal_1a914df1a0bcef4869a61f98ea0cab35c2"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">name</span></span> <span class="pre">=</span> <span class="pre">“EnableOutlierRemoval”</span><a class="headerlink" href="#var-MMind.Eye.ProfileProcessing.EnableOutlierRemoval.name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileProcessing.EnableOutlierRemoval.description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_enable_outlier_removal_1a83eadfd2c3b1b3679a02125a9a0e647f"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">description</span></span> <span class="pre">=</span> <span class="pre">“Enable</span> <span class="pre">this</span> <span class="pre">parameter</span> <span class="pre">to</span> <span class="pre">adjust</span> <span class="pre">and</span> <span class="pre">apply</span> <span class="pre">the</span> <span class="pre">outlier</span> <span class="pre">removal</span> <span class="pre">setting.</span> <span class="pre">Acquire</span> <span class="pre">data</span> <span class="pre">again</span> <span class="pre">to</span> <span class="pre">see</span> <span class="pre">the</span> <span class="pre">effect.”</span><a class="headerlink" href="#var-MMind.Eye.ProfileProcessing.EnableOutlierRemoval.description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileProcessing.EnableOutlierRemoval.type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_enable_outlier_removal_1a520939105c3e1de4a14783fe07e5ee74"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Bool</span><a class="headerlink" href="#var-MMind.Eye.ProfileProcessing.EnableOutlierRemoval.type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.ProfileProcessing.Filter">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_filter"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">Filter</span></span><a class="headerlink" href="#class-MMind.Eye.ProfileProcessing.Filter" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cs enum">
+<dt class="sig sig-object cs" id="enum-MMind.Eye.ProfileProcessing.Filter.Value">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_filter_1a6396e446f496332265043b8a20583f2f"></span><em class="property"><span class="pre">enum</span> </em><span class="sig-name descname"><span class="pre">Value</span></span><a class="headerlink" href="#enum-MMind.Eye.ProfileProcessing.Filter.Value" title="Link to this definition"></a></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ProfileProcessing.Filter.Value.None">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_filter_1a6396e446f496332265043b8a20583f2fa6adf97f83acf6453d4a6a4b1070f3754"></span><span class="sig-name descname"><span class="pre">None</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ProfileProcessing.Filter.Value.None" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ProfileProcessing.Filter.Value.Mean">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_filter_1a6396e446f496332265043b8a20583f2fa3d6c9ac08ada31c184094bbc67afe00d"></span><span class="sig-name descname"><span class="pre">Mean</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ProfileProcessing.Filter.Value.Mean" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ProfileProcessing.Filter.Value.Median">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_filter_1a6396e446f496332265043b8a20583f2fa66851a3adec6655a7bd563743e4a55a2"></span><span class="sig-name descname"><span class="pre">Median</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ProfileProcessing.Filter.Value.Median" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileProcessing.Filter.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_filter_1a3d366612de123193278056106e390489"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“Filter”</span><a class="headerlink" href="#var-MMind.Eye.ProfileProcessing.Filter.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileProcessing.Filter.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_filter_1a46201b97a3f2f75fa0cd09c0dbcef307"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Set</span> <span class="pre">the</span> <span class="pre">type</span> <span class="pre">of</span> <span class="pre">filters.</span> <span class="pre">Filtering</span> <span class="pre">the</span> <span class="pre">profile</span> <span class="pre">can</span> <span class="pre">reduce</span> <span class="pre">noise</span> <span class="pre">and</span> <span class="pre">smooth</span> <span class="pre">the</span> <span class="pre">profile.\nNone:</span> <span class="pre">does</span> <span class="pre">not</span> <span class="pre">perform</span> <span class="pre">filtering.</span> <span class="pre">Select</span> <span class="pre">this</span> <span class="pre">option</span> <span class="pre">when</span> <span class="pre">the</span> <span class="pre">profile</span> <span class="pre">does</span> <span class="pre">not</span> <span class="pre">contain</span> <span class="pre">noticeable</span> <span class="pre">noise.\nMean</span> <span class="pre">(edge</span> <span class="pre">preserving):</span> <span class="pre">performs</span> <span class="pre">mean</span> <span class="pre">filtering</span> <span class="pre">with</span> <span class="pre">edge</span> <span class="pre">preservation.</span> <span class="pre">Features</span> <span class="pre">with</span> <span class="pre">abrupt</span> <span class="pre">depth</span> <span class="pre">variations</span> <span class="pre">(such</span> <span class="pre">as</span> <span class="pre">object</span> <span class="pre">edges)</span> <span class="pre">are</span> <span class="pre">well</span> <span class="pre">preserved,</span> <span class="pre">but</span> <span class="pre">the</span> <span class="pre">smoothing</span> <span class="pre">effect</span> <span class="pre">around</span> <span class="pre">object</span> <span class="pre">edges</span> <span class="pre">is</span> <span class="pre">slightly</span> <span class="pre">worse.</span> <span class="pre">Suitable</span> <span class="pre">for</span> <span class="pre">objects</span> <span class="pre">that</span> <span class="pre">have</span> <span class="pre">features</span> <span class="pre">with</span> <span class="pre">abrupt</span> <span class="pre">depth</span> <span class="pre">variations.</span> <span class="pre">When</span> <span class="pre">selecting</span> <span class="pre">this</span> <span class="pre">option,</span> <span class="pre">set</span> <span class="pre">&quot;MeanFilterWindowSize&quot;.\nMedian:</span> <span class="pre">performs</span> <span class="pre">median</span> <span class="pre">filtering,</span> <span class="pre">suitable</span> <span class="pre">for</span> <span class="pre">reducing</span> <span class="pre">noise</span> <span class="pre">with</span> <span class="pre">depth</span> <span class="pre">values</span> <span class="pre">significantly</span> <span class="pre">different</span> <span class="pre">from</span> <span class="pre">surrounding</span> <span class="pre">points.</span> <span class="pre">When</span> <span class="pre">selecting</span> <span class="pre">this</span> <span class="pre">option,</span> <span class="pre">set</span> <span class="pre">&quot;MedianFilterWindowSize&quot;.”</span><a class="headerlink" href="#var-MMind.Eye.ProfileProcessing.Filter.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileProcessing.Filter.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_filter_1a65832961a96869767d78e44b3228d289"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Enum</span><a class="headerlink" href="#var-MMind.Eye.ProfileProcessing.Filter.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.ProfileProcessing.GapFilling">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_gap_filling"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">GapFilling</span></span><a class="headerlink" href="#class-MMind.Eye.ProfileProcessing.GapFilling" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileProcessing.GapFilling.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_gap_filling_1a31979416f8d7ec4c2ca2de060bd8706c"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“GapFilling”</span><a class="headerlink" href="#var-MMind.Eye.ProfileProcessing.GapFilling.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileProcessing.GapFilling.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_gap_filling_1ab420f1fbd3ab18abfa54a144c0c50ca3"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Set</span> <span class="pre">the</span> <span class="pre">size</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">gaps</span> <span class="pre">that</span> <span class="pre">can</span> <span class="pre">be</span> <span class="pre">filled</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">profile.\nWhen</span> <span class="pre">the</span> <span class="pre">number</span> <span class="pre">of</span> <span class="pre">consecutive</span> <span class="pre">data</span> <span class="pre">points</span> <span class="pre">in</span> <span class="pre">a</span> <span class="pre">gap</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">profile</span> <span class="pre">is</span> <span class="pre">no</span> <span class="pre">greater</span> <span class="pre">than</span> <span class="pre">this</span> <span class="pre">value,</span> <span class="pre">this</span> <span class="pre">gap</span> <span class="pre">will</span> <span class="pre">be</span> <span class="pre">filled.</span> <span class="pre">The</span> <span class="pre">data</span> <span class="pre">used</span> <span class="pre">for</span> <span class="pre">filling</span> <span class="pre">is</span> <span class="pre">calculated</span> <span class="pre">based</span> <span class="pre">on</span> <span class="pre">the</span> <span class="pre">difference</span> <span class="pre">between</span> <span class="pre">the</span> <span class="pre">two</span> <span class="pre">neighboring</span> <span class="pre">points</span> <span class="pre">(that</span> <span class="pre">is,</span> <span class="pre">based</span> <span class="pre">on</span> <span class="pre">linear</span> <span class="pre">interpolation).”</span><a class="headerlink" href="#var-MMind.Eye.ProfileProcessing.GapFilling.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileProcessing.GapFilling.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_gap_filling_1a3cb0fb14f5eb762df32ca3b4b37f8fc0"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Int</span><a class="headerlink" href="#var-MMind.Eye.ProfileProcessing.GapFilling.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.ProfileProcessing.GapFillingEdgePreservation">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_gap_filling_edge_preservation"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">GapFillingEdgePreservation</span></span><a class="headerlink" href="#class-MMind.Eye.ProfileProcessing.GapFillingEdgePreservation" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileProcessing.GapFillingEdgePreservation.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_gap_filling_edge_preservation_1a6a2fe751df1e6480a7d692b02da482cd"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“GapFillingEdgePreservation”</span><a class="headerlink" href="#var-MMind.Eye.ProfileProcessing.GapFillingEdgePreservation.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileProcessing.GapFillingEdgePreservation.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_gap_filling_edge_preservation_1adb3c533ab286d5db849a5ce7edfb9751"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Set</span> <span class="pre">the</span> <span class="pre">degree</span> <span class="pre">of</span> <span class="pre">preservation</span> <span class="pre">of</span> <span class="pre">object</span> <span class="pre">edges</span> <span class="pre">when</span> <span class="pre">filling</span> <span class="pre">gaps.\n\nIf</span> <span class="pre">you</span> <span class="pre">need</span> <span class="pre">to</span> <span class="pre">preserve</span> <span class="pre">features</span> <span class="pre">with</span> <span class="pre">abrupt</span> <span class="pre">depth</span> <span class="pre">variations,</span> <span class="pre">such</span> <span class="pre">as</span> <span class="pre">object</span> <span class="pre">edges,</span> <span class="pre">you</span> <span class="pre">can</span> <span class="pre">increase</span> <span class="pre">this</span> <span class="pre">parameter,</span> <span class="pre">but</span> <span class="pre">the</span> <span class="pre">amount</span> <span class="pre">of</span> <span class="pre">gaps</span> <span class="pre">being</span> <span class="pre">filled</span> <span class="pre">will</span> <span class="pre">decrease.”</span><a class="headerlink" href="#var-MMind.Eye.ProfileProcessing.GapFillingEdgePreservation.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileProcessing.GapFillingEdgePreservation.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_gap_filling_edge_preservation_1aa95274f10cd3f9bce55f950e0d4a8983"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Int</span><a class="headerlink" href="#var-MMind.Eye.ProfileProcessing.GapFillingEdgePreservation.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.ProfileProcessing.MeanFilterWindowSize">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_mean_filter_window_size"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">MeanFilterWindowSize</span></span><a class="headerlink" href="#class-MMind.Eye.ProfileProcessing.MeanFilterWindowSize" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cs enum">
+<dt class="sig sig-object cs" id="enum-MMind.Eye.ProfileProcessing.MeanFilterWindowSize.Value">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_mean_filter_window_size_1a64aa9a8c4b627dc2ef5d8a4f10bad7f8"></span><em class="property"><span class="pre">enum</span> </em><span class="sig-name descname"><span class="pre">Value</span></span><a class="headerlink" href="#enum-MMind.Eye.ProfileProcessing.MeanFilterWindowSize.Value" title="Link to this definition"></a></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ProfileProcessing.MeanFilterWindowSize.Value.WindowSize_2">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_mean_filter_window_size_1a64aa9a8c4b627dc2ef5d8a4f10bad7f8aadbacbe5bda9f9166140c1b8b9fd4195"></span><span class="sig-name descname"><span class="pre">WindowSize_2</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ProfileProcessing.MeanFilterWindowSize.Value.WindowSize_2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ProfileProcessing.MeanFilterWindowSize.Value.WindowSize_4">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_mean_filter_window_size_1a64aa9a8c4b627dc2ef5d8a4f10bad7f8a1dc2a76a2af57a317e0f165c06bcf5f3"></span><span class="sig-name descname"><span class="pre">WindowSize_4</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ProfileProcessing.MeanFilterWindowSize.Value.WindowSize_4" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ProfileProcessing.MeanFilterWindowSize.Value.WindowSize_8">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_mean_filter_window_size_1a64aa9a8c4b627dc2ef5d8a4f10bad7f8ac6be86d87316c9c9e70973454181c771"></span><span class="sig-name descname"><span class="pre">WindowSize_8</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ProfileProcessing.MeanFilterWindowSize.Value.WindowSize_8" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ProfileProcessing.MeanFilterWindowSize.Value.WindowSize_16">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_mean_filter_window_size_1a64aa9a8c4b627dc2ef5d8a4f10bad7f8a2bd26cbdbe7eb5f514ecc3f5e7bcf96d"></span><span class="sig-name descname"><span class="pre">WindowSize_16</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ProfileProcessing.MeanFilterWindowSize.Value.WindowSize_16" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ProfileProcessing.MeanFilterWindowSize.Value.WindowSize_32">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_mean_filter_window_size_1a64aa9a8c4b627dc2ef5d8a4f10bad7f8a7493c50752e10d93ce5c324767d90258"></span><span class="sig-name descname"><span class="pre">WindowSize_32</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ProfileProcessing.MeanFilterWindowSize.Value.WindowSize_32" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileProcessing.MeanFilterWindowSize.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_mean_filter_window_size_1a6fa7415223837fd622d5c6e8d8d0ef82"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“MeanFilterWindowSize”</span><a class="headerlink" href="#var-MMind.Eye.ProfileProcessing.MeanFilterWindowSize.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileProcessing.MeanFilterWindowSize.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_mean_filter_window_size_1ab28e4cee6c2db7fd1fa9831008a19b86"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Set</span> <span class="pre">the</span> <span class="pre">window</span> <span class="pre">size</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">mean</span> <span class="pre">filter.\nLarger</span> <span class="pre">window</span> <span class="pre">size</span> <span class="pre">results</span> <span class="pre">in</span> <span class="pre">higher</span> <span class="pre">intensity</span> <span class="pre">of</span> <span class="pre">smoothing</span> <span class="pre">but</span> <span class="pre">may</span> <span class="pre">also</span> <span class="pre">distort</span> <span class="pre">object</span> <span class="pre">features.\n\nNote:\n*</span> <span class="pre">&quot;MeanFilterWindowSize&quot;</span> <span class="pre">is</span> <span class="pre">unavailable</span> <span class="pre">when</span> <span class="pre">&quot;Filter&quot;</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">set</span> <span class="pre">to</span> <span class="pre">&quot;Mean&quot;.”</span><a class="headerlink" href="#var-MMind.Eye.ProfileProcessing.MeanFilterWindowSize.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileProcessing.MeanFilterWindowSize.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_mean_filter_window_size_1ad1882493d96ac204a58266ceecc3a77c"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Enum</span><a class="headerlink" href="#var-MMind.Eye.ProfileProcessing.MeanFilterWindowSize.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.ProfileProcessing.MedianFilterWindowSize">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_median_filter_window_size"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">MedianFilterWindowSize</span></span><a class="headerlink" href="#class-MMind.Eye.ProfileProcessing.MedianFilterWindowSize" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cs enum">
+<dt class="sig sig-object cs" id="enum-MMind.Eye.ProfileProcessing.MedianFilterWindowSize.Value">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_median_filter_window_size_1a5fe195dfb0211f06bee41173d752f8ce"></span><em class="property"><span class="pre">enum</span> </em><span class="sig-name descname"><span class="pre">Value</span></span><a class="headerlink" href="#enum-MMind.Eye.ProfileProcessing.MedianFilterWindowSize.Value" title="Link to this definition"></a></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ProfileProcessing.MedianFilterWindowSize.Value.WindowSize_3">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_median_filter_window_size_1a5fe195dfb0211f06bee41173d752f8ceacbe9d2abba8be5818cbf80f06e545b39"></span><span class="sig-name descname"><span class="pre">WindowSize_3</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ProfileProcessing.MedianFilterWindowSize.Value.WindowSize_3" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ProfileProcessing.MedianFilterWindowSize.Value.WindowSize_5">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_median_filter_window_size_1a5fe195dfb0211f06bee41173d752f8ceaa867afa24eb44d4bd6701dd0935b4474"></span><span class="sig-name descname"><span class="pre">WindowSize_5</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ProfileProcessing.MedianFilterWindowSize.Value.WindowSize_5" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ProfileProcessing.MedianFilterWindowSize.Value.WindowSize_7">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_median_filter_window_size_1a5fe195dfb0211f06bee41173d752f8cea7b2916f946f1e0bfc544571c28bceeb2"></span><span class="sig-name descname"><span class="pre">WindowSize_7</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ProfileProcessing.MedianFilterWindowSize.Value.WindowSize_7" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ProfileProcessing.MedianFilterWindowSize.Value.WindowSize_9">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_median_filter_window_size_1a5fe195dfb0211f06bee41173d752f8ceaad0a931d9f6d77b3e2a0ab3fadf184cd"></span><span class="sig-name descname"><span class="pre">WindowSize_9</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ProfileProcessing.MedianFilterWindowSize.Value.WindowSize_9" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileProcessing.MedianFilterWindowSize.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_median_filter_window_size_1a04cef0da83e43599503eb0faf3e69a87"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“MedianFilterWindowSize”</span><a class="headerlink" href="#var-MMind.Eye.ProfileProcessing.MedianFilterWindowSize.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileProcessing.MedianFilterWindowSize.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_median_filter_window_size_1a4d614743db74bc1b8ff91d4ee06f18a6"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Set</span> <span class="pre">the</span> <span class="pre">window</span> <span class="pre">size</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">median</span> <span class="pre">filter.\nLarger</span> <span class="pre">window</span> <span class="pre">size</span> <span class="pre">removes</span> <span class="pre">more</span> <span class="pre">noise.\n\nNote:\n*</span> <span class="pre">&quot;MedianFilterWindowSize&quot;</span> <span class="pre">is</span> <span class="pre">unavailable</span> <span class="pre">when</span> <span class="pre">&quot;Filter&quot;</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">set</span> <span class="pre">to</span> <span class="pre">&quot;Median&quot;.”</span><a class="headerlink" href="#var-MMind.Eye.ProfileProcessing.MedianFilterWindowSize.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileProcessing.MedianFilterWindowSize.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_median_filter_window_size_1a75a63c501bfe1a7bd8a9a14716b30ea9"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Enum</span><a class="headerlink" href="#var-MMind.Eye.ProfileProcessing.MedianFilterWindowSize.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.ProfileProcessing.OutlierRemovalIntensity">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_outlier_removal_intensity"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">OutlierRemovalIntensity</span></span><a class="headerlink" href="#class-MMind.Eye.ProfileProcessing.OutlierRemovalIntensity" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cs enum">
+<dt class="sig sig-object cs" id="enum-MMind.Eye.ProfileProcessing.OutlierRemovalIntensity.Value">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_outlier_removal_intensity_1adab6cd80df4d7091620215ae35f141d8"></span><em class="property"><span class="pre">enum</span> </em><span class="sig-name descname"><span class="pre">Value</span></span><a class="headerlink" href="#enum-MMind.Eye.ProfileProcessing.OutlierRemovalIntensity.Value" title="Link to this definition"></a></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ProfileProcessing.OutlierRemovalIntensity.Value.VeryLow">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_outlier_removal_intensity_1adab6cd80df4d7091620215ae35f141d8a89655e31f5f56a0f7860c4a85b7e9752"></span><span class="sig-name descname"><span class="pre">VeryLow</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ProfileProcessing.OutlierRemovalIntensity.Value.VeryLow" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ProfileProcessing.OutlierRemovalIntensity.Value.Low">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_outlier_removal_intensity_1adab6cd80df4d7091620215ae35f141d8a28d0edd045e05cf5af64e35ae0c4c6ef"></span><span class="sig-name descname"><span class="pre">Low</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ProfileProcessing.OutlierRemovalIntensity.Value.Low" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ProfileProcessing.OutlierRemovalIntensity.Value.Medium">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_outlier_removal_intensity_1adab6cd80df4d7091620215ae35f141d8a87f8a6ab85c9ced3702b4ea641ad4bb5"></span><span class="sig-name descname"><span class="pre">Medium</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ProfileProcessing.OutlierRemovalIntensity.Value.Medium" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ProfileProcessing.OutlierRemovalIntensity.Value.High">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_outlier_removal_intensity_1adab6cd80df4d7091620215ae35f141d8a655d20c1ca69519ca647684edbb2db35"></span><span class="sig-name descname"><span class="pre">High</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ProfileProcessing.OutlierRemovalIntensity.Value.High" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ProfileProcessing.OutlierRemovalIntensity.Value.VeryHigh">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_outlier_removal_intensity_1adab6cd80df4d7091620215ae35f141d8af0b44f10edcd3bdee6720430ac4111cd"></span><span class="sig-name descname"><span class="pre">VeryHigh</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ProfileProcessing.OutlierRemovalIntensity.Value.VeryHigh" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileProcessing.OutlierRemovalIntensity.name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_outlier_removal_intensity_1a39f177bcc1b3f662fabfd2f6a1ca6a55"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">name</span></span> <span class="pre">=</span> <span class="pre">“OutlierRemovalIntensity”</span><a class="headerlink" href="#var-MMind.Eye.ProfileProcessing.OutlierRemovalIntensity.name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileProcessing.OutlierRemovalIntensity.description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_outlier_removal_intensity_1a021b19c95bf1164a7686550f3d71cc6c"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">description</span></span> <span class="pre">=</span> <span class="pre">“Sets</span> <span class="pre">the</span> <span class="pre">intensity</span> <span class="pre">of</span> <span class="pre">outlier</span> <span class="pre">removal.\nHigher</span> <span class="pre">intensity</span> <span class="pre">removes</span> <span class="pre">more</span> <span class="pre">outliers</span> <span class="pre">but</span> <span class="pre">may</span> <span class="pre">also</span> <span class="pre">remove</span> <span class="pre">some</span> <span class="pre">object</span> <span class="pre">features.”</span><a class="headerlink" href="#var-MMind.Eye.ProfileProcessing.OutlierRemovalIntensity.description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileProcessing.OutlierRemovalIntensity.type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_outlier_removal_intensity_1ac5a8fee26e9bd6e8e7c74b468e53dc70"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Enum</span><a class="headerlink" href="#var-MMind.Eye.ProfileProcessing.OutlierRemovalIntensity.type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.ProfileProcessing.Resampling">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_resampling"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">Resampling</span></span><a class="headerlink" href="#class-MMind.Eye.ProfileProcessing.Resampling" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cs enum">
+<dt class="sig sig-object cs" id="enum-MMind.Eye.ProfileProcessing.Resampling.Value">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_resampling_1aadd12c19ce4a0de0cf2763caed1898ae"></span><em class="property"><span class="pre">enum</span> </em><span class="sig-name descname"><span class="pre">Value</span></span><a class="headerlink" href="#enum-MMind.Eye.ProfileProcessing.Resampling.Value" title="Link to this definition"></a></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ProfileProcessing.Resampling.Value.Nearest">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_resampling_1aadd12c19ce4a0de0cf2763caed1898aea60494f02d440f316319dd0fad40ad007"></span><span class="sig-name descname"><span class="pre">Nearest</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ProfileProcessing.Resampling.Value.Nearest" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ProfileProcessing.Resampling.Value.Farthest">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_resampling_1aadd12c19ce4a0de0cf2763caed1898aeaa9c048415b4a7ac134a962963ddb23cb"></span><span class="sig-name descname"><span class="pre">Farthest</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ProfileProcessing.Resampling.Value.Farthest" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileProcessing.Resampling.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_resampling_1afece62af94079d9eb7fb20ba111bea0d"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“Resampling”</span><a class="headerlink" href="#var-MMind.Eye.ProfileProcessing.Resampling.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileProcessing.Resampling.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_resampling_1ae1fecc200e9dda4d402ad2ffec779dfa"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Select</span> <span class="pre">the</span> <span class="pre">point</span> <span class="pre">to</span> <span class="pre">be</span> <span class="pre">retained</span> <span class="pre">during</span> <span class="pre">resampling.</span> <span class="pre">\nMultiple</span> <span class="pre">points</span> <span class="pre">with</span> <span class="pre">different</span> <span class="pre">Z</span> <span class="pre">values</span> <span class="pre">may</span> <span class="pre">exist</span> <span class="pre">at</span> <span class="pre">the</span> <span class="pre">same</span> <span class="pre">location</span> <span class="pre">on</span> <span class="pre">the</span> <span class="pre">X-axis.</span> <span class="pre">This</span> <span class="pre">parameter</span> <span class="pre">is</span> <span class="pre">used</span> <span class="pre">to</span> <span class="pre">select</span> <span class="pre">the</span> <span class="pre">point</span> <span class="pre">to</span> <span class="pre">be</span> <span class="pre">retained</span> <span class="pre">in</span> <span class="pre">such</span> <span class="pre">a</span> <span class="pre">situation.\n\nNearest:</span> <span class="pre">retains</span> <span class="pre">the</span> <span class="pre">point</span> <span class="pre">closest</span> <span class="pre">to</span> <span class="pre">the</span> <span class="pre">laser</span> <span class="pre">profiler.\nFarthest:</span> <span class="pre">retains</span> <span class="pre">the</span> <span class="pre">point</span> <span class="pre">farthest</span> <span class="pre">from</span> <span class="pre">the</span> <span class="pre">laser</span> <span class="pre">profiler.\nIf</span> <span class="pre">the</span> <span class="pre">needed</span> <span class="pre">feature</span> <span class="pre">is</span> <span class="pre">at</span> <span class="pre">the</span> <span class="pre">bottom</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">target</span> <span class="pre">object</span> <span class="pre">(such</span> <span class="pre">as</span> <span class="pre">the</span> <span class="pre">inner</span> <span class="pre">bottom</span> <span class="pre">of</span> <span class="pre">a</span> <span class="pre">cylindrical</span> <span class="pre">container),</span> <span class="pre">you</span> <span class="pre">can</span> <span class="pre">select</span> <span class="pre">&quot;Farthest&quot;”</span><a class="headerlink" href="#var-MMind.Eye.ProfileProcessing.Resampling.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileProcessing.Resampling.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_resampling_1ae7d64d4dae0fc53831c495f9918ff33b"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Enum</span><a class="headerlink" href="#var-MMind.Eye.ProfileProcessing.Resampling.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.ProfileProcessing.ResamplingEdgePreservation">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_resampling_edge_preservation"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">ResamplingEdgePreservation</span></span><a class="headerlink" href="#class-MMind.Eye.ProfileProcessing.ResamplingEdgePreservation" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileProcessing.ResamplingEdgePreservation.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_resampling_edge_preservation_1a0e3fa6c8beb40a0c44bcc7f567d3d253"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“ResamplingEdgePreservation”</span><a class="headerlink" href="#var-MMind.Eye.ProfileProcessing.ResamplingEdgePreservation.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileProcessing.ResamplingEdgePreservation.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_resampling_edge_preservation_1a484af96b45581e41ac3d36a5ee1bf6b8"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Set</span> <span class="pre">the</span> <span class="pre">degree</span> <span class="pre">of</span> <span class="pre">preservation</span> <span class="pre">of</span> <span class="pre">object</span> <span class="pre">edges</span> <span class="pre">during</span> <span class="pre">resampling.</span> <span class="pre">\nIf</span> <span class="pre">you</span> <span class="pre">need</span> <span class="pre">to</span> <span class="pre">preserve</span> <span class="pre">features</span> <span class="pre">with</span> <span class="pre">abrupt</span> <span class="pre">depth</span> <span class="pre">variations,</span> <span class="pre">such</span> <span class="pre">as</span> <span class="pre">object</span> <span class="pre">edges,</span> <span class="pre">you</span> <span class="pre">can</span> <span class="pre">increase</span> <span class="pre">this</span> <span class="pre">parameter.”</span><a class="headerlink" href="#var-MMind.Eye.ProfileProcessing.ResamplingEdgePreservation.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileProcessing.ResamplingEdgePreservation.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_processing_1_1_resampling_edge_preservation_1a47cc0cb331cf77f689ffbca57beb69a1"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Int</span><a class="headerlink" href="#var-MMind.Eye.ProfileProcessing.ResamplingEdgePreservation.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="cs namespace">
+<dt class="sig sig-object cs" id="namespace-MMind.Eye.ProfileAlignment">
+<span class="target" id="namespace_m_mind_1_1_eye_1_1_profile_alignment"></span><em class="property"><span class="pre">namespace</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.ProfileAlignment</span></span><a class="headerlink" href="#namespace-MMind.Eye.ProfileAlignment" title="Link to this definition"></a></dt>
+<dd><dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.ProfileAlignment.EnableXAxisAlignment">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_alignment_1_1_enable_x_axis_alignment"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">EnableXAxisAlignment</span></span><a class="headerlink" href="#class-MMind.Eye.ProfileAlignment.EnableXAxisAlignment" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileAlignment.EnableXAxisAlignment.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_alignment_1_1_enable_x_axis_alignment_1ab5079b3a297f3c630ad791a57227caa2"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“EnableXAxisAlignment”</span><a class="headerlink" href="#var-MMind.Eye.ProfileAlignment.EnableXAxisAlignment.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileAlignment.EnableXAxisAlignment.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_alignment_1_1_enable_x_axis_alignment_1a21f8bbdd8952c9287cd6969559f64e8b"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Set</span> <span class="pre">this</span> <span class="pre">parameter</span> <span class="pre">to</span> <span class="pre">apply</span> <span class="pre">the</span> <span class="pre">X-axis</span> <span class="pre">profile</span> <span class="pre">alignment</span> <span class="pre">settings.</span> <span class="pre">Acquire</span> <span class="pre">data</span> <span class="pre">again</span> <span class="pre">to</span> <span class="pre">see</span> <span class="pre">the</span> <span class="pre">effect.</span> <span class="pre">\nNOTE:</span> <span class="pre">The</span> <span class="pre">profile</span> <span class="pre">alignment</span> <span class="pre">function</span> <span class="pre">can</span> <span class="pre">only</span> <span class="pre">be</span> <span class="pre">applied</span> <span class="pre">after</span> <span class="pre">all</span> <span class="pre">profiles</span> <span class="pre">have</span> <span class="pre">been</span> <span class="pre">retrieved.</span> <span class="pre">Therefore,</span> <span class="pre">the</span> <span class="pre">profile</span> <span class="pre">data</span> <span class="pre">must</span> <span class="pre">be</span> <span class="pre">retrieved</span> <span class="pre">with</span> <span class="pre">a</span> <span class="pre">callback</span> <span class="pre">function</span> <span class="pre">instead</span> <span class="pre">of</span> <span class="pre">polling.”</span><a class="headerlink" href="#var-MMind.Eye.ProfileAlignment.EnableXAxisAlignment.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileAlignment.EnableXAxisAlignment.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_alignment_1_1_enable_x_axis_alignment_1a0e9f61cc6cec1f66ddb5d6600921fbc7"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Bool</span><a class="headerlink" href="#var-MMind.Eye.ProfileAlignment.EnableXAxisAlignment.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.ProfileAlignment.EnableZAxisAlignment">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_alignment_1_1_enable_z_axis_alignment"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">EnableZAxisAlignment</span></span><a class="headerlink" href="#class-MMind.Eye.ProfileAlignment.EnableZAxisAlignment" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileAlignment.EnableZAxisAlignment.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_alignment_1_1_enable_z_axis_alignment_1a0eb83149d8053c4211b49ddaf8940147"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“EnableZAxisAlignment”</span><a class="headerlink" href="#var-MMind.Eye.ProfileAlignment.EnableZAxisAlignment.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileAlignment.EnableZAxisAlignment.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_alignment_1_1_enable_z_axis_alignment_1ae039eb8d8e0139eaf498e5b58e91c42f"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Set</span> <span class="pre">this</span> <span class="pre">parameter</span> <span class="pre">to</span> <span class="pre">apply</span> <span class="pre">the</span> <span class="pre">Z-axis</span> <span class="pre">profile</span> <span class="pre">alignment</span> <span class="pre">settings.</span> <span class="pre">Acquire</span> <span class="pre">data</span> <span class="pre">again</span> <span class="pre">to</span> <span class="pre">see</span> <span class="pre">the</span> <span class="pre">effect.</span> <span class="pre">\nNOTE:</span> <span class="pre">The</span> <span class="pre">profile</span> <span class="pre">alignment</span> <span class="pre">function</span> <span class="pre">can</span> <span class="pre">only</span> <span class="pre">be</span> <span class="pre">applied</span> <span class="pre">after</span> <span class="pre">all</span> <span class="pre">profiles</span> <span class="pre">have</span> <span class="pre">been</span> <span class="pre">retrieved.</span> <span class="pre">Therefore,</span> <span class="pre">the</span> <span class="pre">profile</span> <span class="pre">data</span> <span class="pre">must</span> <span class="pre">be</span> <span class="pre">retrieved</span> <span class="pre">with</span> <span class="pre">a</span> <span class="pre">callback</span> <span class="pre">function</span> <span class="pre">instead</span> <span class="pre">of</span> <span class="pre">polling.”</span><a class="headerlink" href="#var-MMind.Eye.ProfileAlignment.EnableZAxisAlignment.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileAlignment.EnableZAxisAlignment.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_alignment_1_1_enable_z_axis_alignment_1a8db6c56b63f0757d0e9d63055af5928f"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Bool</span><a class="headerlink" href="#var-MMind.Eye.ProfileAlignment.EnableZAxisAlignment.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="cs namespace">
+<dt class="sig sig-object cs" id="namespace-MMind.Eye.Filters">
+<span class="target" id="namespace_m_mind_1_1_eye_1_1_filters"></span><em class="property"><span class="pre">namespace</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.Filters</span></span><a class="headerlink" href="#namespace-MMind.Eye.Filters" title="Link to this definition"></a></dt>
+<dd><dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.Filters.EnableBlindSpotFiltering">
+<span class="target" id="class_m_mind_1_1_eye_1_1_filters_1_1_enable_blind_spot_filtering"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">EnableBlindSpotFiltering</span></span><a class="headerlink" href="#class-MMind.Eye.Filters.EnableBlindSpotFiltering" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Filters.EnableBlindSpotFiltering.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_filters_1_1_enable_blind_spot_filtering_1a760e9bfdb3659978a87a9b96d47fc5e6"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“EnableBlindSpotFiltering”</span><a class="headerlink" href="#var-MMind.Eye.Filters.EnableBlindSpotFiltering.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Filters.EnableBlindSpotFiltering.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_filters_1_1_enable_blind_spot_filtering_1aaac548e80cb56f62ef60c138091b545b"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Check</span> <span class="pre">this</span> <span class="pre">parameter</span> <span class="pre">to</span> <span class="pre">apply</span> <span class="pre">the</span> <span class="pre">blind</span> <span class="pre">spot</span> <span class="pre">filtering</span> <span class="pre">settings.</span> <span class="pre">Acquire</span> <span class="pre">data</span> <span class="pre">again</span> <span class="pre">to</span> <span class="pre">see</span> <span class="pre">the</span> <span class="pre">effect.</span> <span class="pre">\nNOTE:</span> <span class="pre">The</span> <span class="pre">blind</span> <span class="pre">spot</span> <span class="pre">filtering</span> <span class="pre">function</span> <span class="pre">can</span> <span class="pre">only</span> <span class="pre">be</span> <span class="pre">applied</span> <span class="pre">after</span> <span class="pre">all</span> <span class="pre">profiles</span> <span class="pre">have</span> <span class="pre">been</span> <span class="pre">retrieved.</span> <span class="pre">Therefore,</span> <span class="pre">the</span> <span class="pre">profile</span> <span class="pre">data</span> <span class="pre">must</span> <span class="pre">be</span> <span class="pre">retrieved</span> <span class="pre">with</span> <span class="pre">a</span> <span class="pre">callback</span> <span class="pre">function</span> <span class="pre">instead</span> <span class="pre">of</span> <span class="pre">polling.”</span><a class="headerlink" href="#var-MMind.Eye.Filters.EnableBlindSpotFiltering.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Filters.EnableBlindSpotFiltering.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_filters_1_1_enable_blind_spot_filtering_1a49676cd83b404cbf7f5d16aa587b169c"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Bool</span><a class="headerlink" href="#var-MMind.Eye.Filters.EnableBlindSpotFiltering.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.Filters.EnableNoiseRemoval">
+<span class="target" id="class_m_mind_1_1_eye_1_1_filters_1_1_enable_noise_removal"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">EnableNoiseRemoval</span></span><a class="headerlink" href="#class-MMind.Eye.Filters.EnableNoiseRemoval" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Filters.EnableNoiseRemoval.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_filters_1_1_enable_noise_removal_1ab7ba82c9f547f158dac3aafe0699c883"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“EnableNoiseRemoval”</span><a class="headerlink" href="#var-MMind.Eye.Filters.EnableNoiseRemoval.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Filters.EnableNoiseRemoval.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_filters_1_1_enable_noise_removal_1a07f33a872b854a42d0cac2b8f538e930"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Check</span> <span class="pre">this</span> <span class="pre">parameter</span> <span class="pre">to</span> <span class="pre">adjust</span> <span class="pre">and</span> <span class="pre">apply</span> <span class="pre">the</span> <span class="pre">noise</span> <span class="pre">removal</span> <span class="pre">setting.</span> <span class="pre">Acquire</span> <span class="pre">data</span> <span class="pre">again</span> <span class="pre">to</span> <span class="pre">see</span> <span class="pre">the</span> <span class="pre">effect.</span> <span class="pre">\nNOTE:</span> <span class="pre">The</span> <span class="pre">noise</span> <span class="pre">removal</span> <span class="pre">function</span> <span class="pre">can</span> <span class="pre">only</span> <span class="pre">be</span> <span class="pre">applied</span> <span class="pre">after</span> <span class="pre">all</span> <span class="pre">profiles</span> <span class="pre">have</span> <span class="pre">been</span> <span class="pre">retrieved.</span> <span class="pre">Therefore,</span> <span class="pre">the</span> <span class="pre">profile</span> <span class="pre">data</span> <span class="pre">must</span> <span class="pre">be</span> <span class="pre">retrieved</span> <span class="pre">with</span> <span class="pre">a</span> <span class="pre">callback</span> <span class="pre">function</span> <span class="pre">instead</span> <span class="pre">of</span> <span class="pre">polling.”</span><a class="headerlink" href="#var-MMind.Eye.Filters.EnableNoiseRemoval.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Filters.EnableNoiseRemoval.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_filters_1_1_enable_noise_removal_1ae7e992edd33082e4592e092d3834fef3"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Bool</span><a class="headerlink" href="#var-MMind.Eye.Filters.EnableNoiseRemoval.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.Filters.NoiseRemovalIntensity">
+<span class="target" id="class_m_mind_1_1_eye_1_1_filters_1_1_noise_removal_intensity"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">NoiseRemovalIntensity</span></span><a class="headerlink" href="#class-MMind.Eye.Filters.NoiseRemovalIntensity" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cs enum">
+<dt class="sig sig-object cs" id="enum-MMind.Eye.Filters.NoiseRemovalIntensity.Value">
+<span class="target" id="class_m_mind_1_1_eye_1_1_filters_1_1_noise_removal_intensity_1afdabecc0db7ee361c9a395cd6b069e32"></span><em class="property"><span class="pre">enum</span> </em><span class="sig-name descname"><span class="pre">Value</span></span><a class="headerlink" href="#enum-MMind.Eye.Filters.NoiseRemovalIntensity.Value" title="Link to this definition"></a></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.Filters.NoiseRemovalIntensity.Value.Low">
+<span class="target" id="class_m_mind_1_1_eye_1_1_filters_1_1_noise_removal_intensity_1afdabecc0db7ee361c9a395cd6b069e32a28d0edd045e05cf5af64e35ae0c4c6ef"></span><span class="sig-name descname"><span class="pre">Low</span></span><a class="headerlink" href="#enumerator-MMind.Eye.Filters.NoiseRemovalIntensity.Value.Low" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.Filters.NoiseRemovalIntensity.Value.Medium">
+<span class="target" id="class_m_mind_1_1_eye_1_1_filters_1_1_noise_removal_intensity_1afdabecc0db7ee361c9a395cd6b069e32a87f8a6ab85c9ced3702b4ea641ad4bb5"></span><span class="sig-name descname"><span class="pre">Medium</span></span><a class="headerlink" href="#enumerator-MMind.Eye.Filters.NoiseRemovalIntensity.Value.Medium" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.Filters.NoiseRemovalIntensity.Value.High">
+<span class="target" id="class_m_mind_1_1_eye_1_1_filters_1_1_noise_removal_intensity_1afdabecc0db7ee361c9a395cd6b069e32a655d20c1ca69519ca647684edbb2db35"></span><span class="sig-name descname"><span class="pre">High</span></span><a class="headerlink" href="#enumerator-MMind.Eye.Filters.NoiseRemovalIntensity.Value.High" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Filters.NoiseRemovalIntensity.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_filters_1_1_noise_removal_intensity_1a83058e87fc277dfff1e25172ae6d1d23"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“NoiseRemovalIntensity”</span><a class="headerlink" href="#var-MMind.Eye.Filters.NoiseRemovalIntensity.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Filters.NoiseRemovalIntensity.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_filters_1_1_noise_removal_intensity_1a3a16715a3157725ab4ad5b5697511ff8"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Sets</span> <span class="pre">the</span> <span class="pre">intensity</span> <span class="pre">of</span> <span class="pre">noise</span> <span class="pre">removal.\n\nHigher</span> <span class="pre">intensity</span> <span class="pre">removes</span> <span class="pre">more</span> <span class="pre">noise</span> <span class="pre">but</span> <span class="pre">may</span> <span class="pre">also</span> <span class="pre">remove</span> <span class="pre">some</span> <span class="pre">object</span> <span class="pre">features.”</span><a class="headerlink" href="#var-MMind.Eye.Filters.NoiseRemovalIntensity.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Filters.NoiseRemovalIntensity.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_filters_1_1_noise_removal_intensity_1a949015cee84855bdf447e24a6d2c0dc6"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Enum</span><a class="headerlink" href="#var-MMind.Eye.Filters.NoiseRemovalIntensity.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="profile_extraction.html" class="btn btn-neutral float-left" title="Profile Extraction Parameters" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../../general/index.html" class="btn btn-neutral float-right" title="Shared Contents" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

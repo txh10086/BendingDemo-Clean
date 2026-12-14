@@ -1,0 +1,539 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TriggerWithExternalDeviceAndEncoder Sample &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../../../../_static/favicon.ico"/>
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" />
+    <link rel="next" title="TriggerWithExternalDeviceAndFixedRate Sample" href="../TriggerWithExternalDeviceAndFixedRate/README.html" />
+    <link rel="prev" title="TriggerNonStopAcquisition Sample" href="../TriggerNonStopAcquisition/README.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../../../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../../../cpp/index.html">C++ Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../../index.html">C# Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../../area_scan_3d_camera/index.html">Industrial 3D Camera</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../profiler/index.html">3D Laser Profiler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../../README.html">Mech-Eye API C# Samples</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../../../area_scan_3d_camera/README.html">C# Samples for Mech-Eye Industrial 3D Camera</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../../README.html">C# Samples for Mech-Eye 3D Laser Profiler</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../../Advanced/index.html">Advanced Samples</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="../index.html">Basic Samples</a><ul class="current">
+<li class="toctree-l5"><a class="reference internal" href="../TriggerNonStopAcquisition/README.html">TriggerNonStopAcquisition Sample</a></li>
+<li class="toctree-l5 current"><a class="current reference internal" href="#">TriggerWithExternalDeviceAndEncoder Sample</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../TriggerWithExternalDeviceAndFixedRate/README.html">TriggerWithExternalDeviceAndFixedRate Sample</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../TriggerWithSoftwareAndEncoder/README.html">TriggerWithSoftwareAndEncoder Sample</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../TriggerWithSoftwareAndFixedRate/README.html">TriggerWithSoftwareAndFixedRate Sample</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="../../Util/index.html">Util Samples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../README.html#sample-list">Sample List</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../README.html#build-the-samples">Build the Samples</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">C# Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../../../README.html">Mech-Eye API C# Samples</a></li>
+          <li class="breadcrumb-item"><a href="../../README.html">C# Samples for Mech-Eye 3D Laser Profiler</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Basic Samples</a></li>
+      <li class="breadcrumb-item active">TriggerWithExternalDeviceAndEncoder Sample</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="triggerwithexternaldeviceandencoder-sample">
+<h1>TriggerWithExternalDeviceAndEncoder Sample<a class="headerlink" href="#triggerwithexternaldeviceandencoder-sample" title="Link to this heading"></a></h1>
+<p>With this sample, you can acquire the profile data triggered with external device and encoder, generate and save the intensity image and depth map.</p>
+<p>If you have any questions or have anything to share, feel free to post on the <a class="reference external" href="https://community.mech-mind.com/">Mech-Mind Online Community</a>. The community also contains a <a class="reference external" href="https://community.mech-mind.com/c/mech-eye-sdk-development/19">specific category for development with Mech-Eye SDK</a>.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>/*
+With this sample, you can acquire the profile data triggered with external device and encoder, generate
+and save the intensity image and depth map.
+*/
+
+using System;
+using MMind.Eye;
+using Emgu.CV;
+using Emgu.CV.CvEnum;
+using System.Threading;
+using System.IO;
+using System.Text;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
+
+class TriggerWithExternalDeviceAndEncoder
+{
+    private static readonly Mutex mut = new Mutex();
+
+    private static void SetTimedExposure(UserSet userSet, int exposureTime)
+    {
+        // Set the &quot;Exposure Mode&quot; parameter to &quot;Timed&quot;
+        Utils.ShowError(userSet.SetEnumValue(
+            MMind.Eye.BrightnessSettings.ExposureMode.Name,
+            (int)MMind.Eye.BrightnessSettings.ExposureMode.Value.Timed));
+
+        // Set the &quot;Exposure Time&quot; parameter to {exposureTime} μs
+        Utils.ShowError(
+            userSet.SetIntValue(MMind.Eye.BrightnessSettings.ExposureTime.Name, exposureTime));
+    }
+
+    private static void SetHDRExposure(UserSet userSet, int exposureTime, double proportion1, double proportion2, double firstThreshold, double secondThreshold)
+    {
+        // Set the &quot;Exposure Mode&quot; parameter to &quot;HDR&quot;
+        Utils.ShowError(userSet.SetEnumValue(
+             MMind.Eye.BrightnessSettings.ExposureMode.Name,
+             (int)(MMind.Eye.BrightnessSettings.ExposureMode.Value.HDR)));
+
+        // Set the total exposure time to {exposureTime} μs
+        Utils.ShowError(userSet.SetIntValue(MMind.Eye.BrightnessSettings.ExposureTime.Name,
+        exposureTime));
+
+        // Set the proportion of the first exposure phase to {proportion1}%
+        Utils.ShowError(userSet.SetFloatValue(MMind.Eye.BrightnessSettings.HdrExposureTimeProportion1.Name, proportion1));
+
+        // Set the proportion of the first + second exposure phases to {proportion2}% (that is, the
+        // second exposure phase occupies {proportion2 - proportion1}%, and the third exposure phase
+        // occupies {100 - proportion2}% of the total exposure time)
+        Utils.ShowError(userSet.SetFloatValue(
+             MMind.Eye.BrightnessSettings.HdrExposureTimeProportion2.Name, proportion2));
+
+        // Set the first threshold to {firstThreshold}. This limits the maximum grayscale value to
+        // {firstThreshold} after the first exposure phase is completed.
+        Utils.ShowError(userSet.SetFloatValue(MMind.Eye.BrightnessSettings.HdrFirstThreshold​.Name,
+        firstThreshold));
+
+        // Set the second threshold to {secondThreshold}. This limits the maximum grayscale value to
+        // {secondThreshold} after the second exposure phase is completed.
+        Utils.ShowError(userSet.SetFloatValue(MMind.Eye.BrightnessSettings.HdrSecondThreshold.Name,
+        secondThreshold));
+    }
+
+    private static void SetEncoderTrigger(UserSet userSet, MMind.Eye.TriggerSettings.EncoderTriggerDirection.Value triggerDirection, MMind.Eye.TriggerSettings.EncoderTriggerSignalCountingMode.Value triggerSignalCountingMode, int triggerInterval, double encoderResolution)
+    {
+        // Set the &quot;Line Scan Trigger Source&quot; parameter to &quot;Encoder&quot;
+        Utils.ShowError(userSet.SetEnumValue(
+            MMind.Eye.TriggerSettings.LineScanTriggerSource.Name,
+            (int)(MMind.Eye.TriggerSettings.LineScanTriggerSource.Value.Encoder)));
+
+        // Set the (encoder) &quot;Trigger Direction&quot; parameter to &quot;Both&quot;
+        Utils.ShowError(userSet.SetEnumValue(
+            MMind.Eye.TriggerSettings.EncoderTriggerDirection.Name,
+            (int)(MMind.Eye.TriggerSettings.EncoderTriggerDirection.Value.Both)));
+
+        // Set the (encoder) &quot;Trigger Signal Counting Mode&quot; parameter to &quot;1×&quot;
+        Utils.ShowError(userSet.SetEnumValue(
+            MMind.Eye.TriggerSettings.EncoderTriggerSignalCountingMode.Name,
+            (int)(
+                MMind.Eye.TriggerSettings.EncoderTriggerSignalCountingMode.Value.Multiple_1)));
+
+        // Set the (encoder) &quot;Trigger Interval&quot; parameter to 10
+        Utils.ShowError(
+            userSet.SetIntValue(MMind.Eye.TriggerSettings.EncoderTriggerInterval.Name, 10));
+
+        // Set the &quot;Encoder Resolution&quot; parameter (unit: μm)
+        Utils.ShowError(
+            userSet.SetFloatValue(MMind.Eye.TriggerSettings.EncoderResolution.Name, encoderResolution));
+    }
+
+    private static void SetParameters(UserSet userSet)
+    {
+        // Set the &quot;Exposure Mode&quot; parameter to &quot;Timed&quot;
+        // Set the &quot;Exposure Time&quot; parameter to 100 μs
+        SetTimedExposure(userSet, 100);
+
+        /*You can also use the HDR exposure mode, in which the laser profiler exposes in three phases
+        while acquiring one profile. In this mode, you need to set the total exposure time, the
+        proportions of the three exposure phases, as well as the two thresholds of grayscale values. The
+        code for setting the relevant parameters for the HDR exposure mode is given in the following
+        comments.*/
+        // // Set the &quot;Exposure Mode&quot; parameter to &quot;HDR&quot;
+        // // Set the total exposure time to 100 μs
+        // // Set the proportion of the first exposure phase to 40%
+        // // Set the proportion of the first + second exposure phases to 80% (that is, the second
+        // // exposure phase occupies 40%, and the third exposure phase occupies 20% of the total
+        // // exposure
+        // // Set the first threshold to 10. This limits the maximum grayscale value to 10 after the
+        // // first exposure phase is completed.
+        // // Set the second threshold to 60. This limits the maximum grayscale value to 60 after the
+        // // second exposure phase is completed.
+        // SetHDRExposure(userSet, 100, 40, 80, 10, 60);
+
+        // // Enable outlier removal and adjust the outlier removal intensity.
+        // // Set the &quot;EnableOutlierRemoval&quot; parameter to true
+        // Utils.ShowError(
+        //   userSet.SetBoolValue(MMind.Eye.ProfileProcessing.EnableOutlierRemoval.name, true));
+        // // Set the &quot;OutlierRemovalIntensity&quot; parameter to &quot;VeryLow&quot;
+        // Utils.ShowError(userSet.SetEnumValue(MMind.Eye.ProfileProcessing.OutlierRemovalIntensity.name,
+        //    (int)MMind.Eye.ProfileProcessing.OutlierRemovalIntensity.Value.VeryLow));
+
+        // Set the &quot;Data Acquisition Trigger Source&quot; parameter to &quot;External&quot;
+        Utils.ShowError(userSet.SetEnumValue(
+            MMind.Eye.TriggerSettings.DataAcquisitionTriggerSource.Name,
+            (int)MMind.Eye.TriggerSettings.DataAcquisitionTriggerSource.Value.External));
+
+        // Set the &quot;Line Scan Trigger Source&quot; parameter to &quot;Encoder&quot;
+        // Set the (encoder) &quot;Trigger Direction&quot; parameter to &quot;Both&quot;
+        // Set the (encoder) &quot;Trigger Signal Counting Mode&quot; parameter to &quot;1×&quot;
+        // Set the (encoder) &quot;Trigger Interval&quot; parameter to 10
+        // Set the &quot;Encoder Resolution&quot; parameter to 5 μm
+        SetEncoderTrigger(userSet, MMind.Eye.TriggerSettings.EncoderTriggerDirection.Value.Both, MMind.Eye.TriggerSettings.EncoderTriggerSignalCountingMode.Value.Multiple_1, 10, 5);
+
+        // Set the &quot;Scan Line Count&quot; parameter (the number of lines to be scanned) to 1600
+        Utils.ShowError(
+            userSet.SetIntValue(MMind.Eye.ScanSettings.ScanLineCount.Name, 1600));
+
+        // Set the &quot;Laser Power&quot; parameter to 100
+        Utils.ShowError(userSet.SetIntValue(MMind.Eye.BrightnessSettings.LaserPower.Name, 100));
+        // Set the &quot;Analog Gain&quot; parameter models to &quot;Gain_2&quot;
+        Utils.ShowError(userSet.SetEnumValue(
+            MMind.Eye.BrightnessSettings.AnalogGain.Name,
+            (int)(MMind.Eye.BrightnessSettings.AnalogGain.Value.Gain_2)));
+        // Set the &quot;Digital Gain&quot; parameter to 0
+        Utils.ShowError(userSet.SetIntValue(MMind.Eye.BrightnessSettings.DigitalGain.Name, 0));
+
+
+        // Set the &quot;Minimum Grayscale Value&quot; parameter to 50
+        Utils.ShowError(
+            userSet.SetIntValue(MMind.Eye.ProfileExtraction.MinGrayscaleValue.Name, 50));
+        // Set the &quot;Minimum Laser Line Width&quot; parameter to 2
+        Utils.ShowError(
+            userSet.SetIntValue(MMind.Eye.ProfileExtraction.MinLaserLineWidth.Name, 2));
+        // Set the &quot;Maximum Laser Line Width&quot; parameter to 20
+        Utils.ShowError(
+            userSet.SetIntValue(MMind.Eye.ProfileExtraction.MaxLaserLineWidth.Name, 20));
+        // Set the &quot;Spot Selection&quot; parameter to &quot;Strongest&quot;
+        Utils.ShowError(userSet.SetEnumValue(
+            MMind.Eye.ProfileExtraction.SpotSelection.Name,
+            (int)(MMind.Eye.ProfileExtraction.SpotSelection.Value.Strongest)));
+
+        // This parameter is only effective for firmware 2.2.1 and below. For firmware 2.3.0 and above,
+        // adjustment of this parameter does not take effect.
+        // Set the &quot;Minimum Spot Intensity&quot; parameter to 51
+        Utils.ShowError(
+            userSet.SetIntValue(MMind.Eye.ProfileExtraction.MinSpotIntensity.Name, 51));
+        // This parameter is only effective for firmware 2.2.1 and below. For firmware 2.3.0 and above,
+        // adjustment of this parameter does not take effect.
+        // Set the &quot;Maximum Spot Intensity&quot; parameter to 205
+        Utils.ShowError(
+            userSet.SetIntValue(MMind.Eye.ProfileExtraction.MaxSpotIntensity.Name, 205));
+
+        /* Set the &quot;Gap Filling&quot; parameter to 16, which controls the size of the gaps that can be filled in the profile. 
+        When the number of consecutive data points in a gap in the profile is no greater than 16, this gap will be filled. */
+        Utils.ShowError(userSet.SetIntValue(MMind.Eye.ProfileProcessing.GapFilling.Name, 16));
+        /* Set the &quot;Filter&quot; parameter to &quot;Mean&quot;. 
+        The &quot;Mean Filter Window Size&quot; parameter needs to be set as well. 
+        This parameter controls the window size of mean filter. 
+        If the &quot;Filter&quot; parameter is set to &quot;Median&quot;, the &quot;Median Filter Window Size&quot; parameter needs to be set. 
+        This parameter controls the window size of median filter.*/
+        Utils.ShowError(userSet.SetEnumValue(
+            MMind.Eye.ProfileProcessing.Filter.Name,
+            (int)(MMind.Eye.ProfileProcessing.Filter.Value.Mean)));
+        // Set the &quot;Mean Filter Window Size&quot; parameter to 2
+        Utils.ShowError(userSet.SetEnumValue(
+            MMind.Eye.ProfileProcessing.MeanFilterWindowSize.Name,
+            (int)(
+                MMind.Eye.ProfileProcessing.MeanFilterWindowSize.Value.WindowSize_2)));
+    }
+
+    private static bool AcquireProfileData(Profiler profiler, ProfileBatch totalBatch, int captureLineCount, int dataWidth, bool isSoftwareTrigger)
+    {
+        /* Call startAcquisition() to enter the laser profiler into the acquisition ready status, and
+        then call triggerSoftware() to start the data acquisition (triggered by software).*/
+        Console.WriteLine(&quot;Start data acquisition.&quot;);
+        var status = profiler.StartAcquisition();
+        if (!status.IsOK())
+        {
+            Utils.ShowError(status);
+            return false;
+        }
+
+        if (isSoftwareTrigger)
+        {
+            status = profiler.TriggerSoftware();
+            if (!status.IsOK())
+            {
+                Utils.ShowError(status);
+                return false;
+            }
+        }
+
+        totalBatch.Clear();
+        totalBatch.Reserve((ulong)captureLineCount);
+        while (totalBatch.Height() &lt; (ulong)captureLineCount)
+        {
+            // Retrieve the profile data
+            var batch = new ProfileBatch((ulong)dataWidth);
+            status = profiler.RetrieveBatchData(ref batch);
+            if (status.IsOK())
+            {
+                if (!totalBatch.Append(batch))
+                    break;
+                Thread.Sleep(200);
+            }
+            else
+            {
+                Utils.ShowError(status);
+                return false;
+            }
+        }
+
+        Console.WriteLine(&quot;Stop data acquisition.&quot;);
+        status = profiler.StopAcquisition();
+        if (!status.IsOK())
+            Utils.ShowError(status);
+        return status.IsOK();
+    }
+
+    // Define the callback function for retrieving the profile data
+    private static void CallbackFunc(ref ProfileBatch batch, IntPtr pUser)
+    {
+        mut.WaitOne();
+        if (!batch.GetErrorStatus().IsOK())
+        {
+            Console.WriteLine(&quot;Error occurred during data acquisition&quot;);
+            Utils.ShowError(batch.GetErrorStatus());
+        }
+        GCHandle handle = GCHandle.FromIntPtr(pUser);
+        var outputBatch = (handle.Target as ProfileBatch);
+        outputBatch.Append(batch);
+        mut.ReleaseMutex();
+    }
+
+    private static bool AcquireProfileDataUsingCallback(Profiler profiler, ref ProfileBatch profileBatch, bool isSoftwareTrigger)
+    {
+        profileBatch.Clear();
+
+        // Set a large value for CallbackRetrievalTimeout
+        Utils.ShowError(profiler.CurrentUserSet().SetIntValue(MMind.Eye.ScanSettings.CallbackRetrievalTimeout.Name, 60000));
+
+        // Register the callback function
+        GCHandle handle = GCHandle.Alloc(profileBatch);
+        IntPtr param = (IntPtr)handle;
+        var status = profiler.RegisterAcquisitionCallback(CallbackFunc, param);
+        if (!status.IsOK())
+        {
+            Utils.ShowError(status);
+            return false;
+        }
+
+        // Call the startAcquisition to take the laser profiler into the data acquisition status
+        // Start data acquisition
+        Console.WriteLine(&quot;Start data acquisition!&quot;);
+        status = profiler.StartAcquisition();
+        if (!status.IsOK())
+        {
+            Utils.ShowError(status);
+            return false;
+        }
+
+
+        // Call the triggerSoftware to start capturing a frame
+        if (isSoftwareTrigger)
+        {
+            status = profiler.TriggerSoftware();
+            if (!status.IsOK())
+            {
+                Utils.ShowError(status);
+                return false;
+            }
+        }
+
+        while (true)
+        {
+            mut.WaitOne();
+            if (profileBatch.Height() == 0)
+            {
+                mut.ReleaseMutex();
+                Thread.Sleep(500);
+            }
+            else
+            {
+                mut.ReleaseMutex();
+                break;
+            }
+        }
+
+        Console.WriteLine(&quot;Stop data acquisition.&quot;);
+        status = profiler.StopAcquisition();
+        if (!status.IsOK())
+            Utils.ShowError(status);
+        return status.IsOK();
+    }
+
+    private static void SaveMap(MMind.Eye.ProfileBatch batch, string path)
+    {
+        if (batch.IsEmpty())
+        {
+            Console.WriteLine(&quot;The depth map cannot be saved because the batch does not contain any profile data.&quot;);
+            return;
+        }
+        var depth = batch.GetDepthMap();
+        Mat depth32F = new Mat(unchecked((int)depth.Height()), unchecked((int)depth.Width()), DepthType.Cv32F, 1, depth.Data(), unchecked((int)depth.Width()) * 4);
+        CvInvoke.Imwrite(path, depth32F);
+    }
+
+    static int Main()
+    {
+        var profiler = new Profiler();
+        if (!Utils.FindAndConnect(ref profiler))
+        {
+            Console.ReadKey();
+            return -1;
+        }
+
+        if (!Utils.ConfirmCapture())
+        {
+            profiler.Disconnect();
+            Console.ReadKey();
+            return 0;
+        }
+
+        var userSet = profiler.CurrentUserSet();
+
+        SetParameters(userSet);
+
+        int dataWidth = 0;
+        // Get the number of data points in each profile
+        Utils.ShowError(userSet.GetIntValue(MMind.Eye.ScanSettings.DataPointsPerProfile.Name,
+                                             ref dataWidth));
+        int captureLineCount = 0;
+        // Get the current value of the &quot;Scan Line Count&quot; parameter
+        userSet.GetIntValue(MMind.Eye.ScanSettings.ScanLineCount.Name,
+                                   ref captureLineCount);
+
+        // Define a ProfileBatch object to store the profile data
+        var profileBatch = new ProfileBatch((ulong)dataWidth);
+
+        int dataAcquisitionTriggerSource = 0;
+        Utils.ShowError(userSet.GetEnumValue(MMind.Eye.TriggerSettings.DataAcquisitionTriggerSource.Name, ref dataAcquisitionTriggerSource));
+        bool isSoftwareTrigger = dataAcquisitionTriggerSource == (int)MMind.Eye.TriggerSettings.DataAcquisitionTriggerSource.Value.Software;
+
+        // // Acquire profile data without using callback
+        //if (!AcquireProfileData(profiler, profileBatch, captureLineCount, dataWidth, isSoftwareTrigger))
+        //return -1;
+
+        // Acquire the profile data using the callback function
+        if (!AcquireProfileDataUsingCallback(profiler, ref profileBatch, isSoftwareTrigger))
+            return -1;
+
+        if (profileBatch.CheckFlag(ProfileBatch.BatchFlag.Incomplete))
+            Console.WriteLine(&quot;Part of the batch&#39;s data is lost, the number of valid profiles is: {0}&quot;, profileBatch.ValidHeight());
+
+        Console.WriteLine(&quot;Save the depth map and the intensity image.&quot;);
+        SaveMap(profileBatch, &quot;Depth.tiff&quot;);
+        // profileBatch.GetDepthMap().Save(&quot;Depth.tiff&quot;); // Using member function to save the depth map as 4-channels of 8 bits per pixel image.
+        profileBatch.GetIntensityImage().Save(&quot;Intensity.png&quot;);
+
+        // Uncomment the following line to save a virtual device file using the ProfileBatch profileBatch
+        // acquired.
+        // var filePath = &quot;test.mraw&quot;;
+        // byte[] utf16Bytes = Encoding.Unicode.GetBytes(filePath);
+        // byte[] utf8Bytes = Encoding.Convert(Encoding.Unicode, Encoding.UTF8, utf16Bytes);
+        // var utf8Path = Encoding.Default.GetString(utf8Bytes);
+        // Utils.ShowError(profiler.SaveVirtualDeviceFile(ref profileBatch, utf8Path));
+
+        // Disconnect from the laser profiler
+        profiler.Disconnect();
+        Console.WriteLine(&quot;Disconnected from the profiler successfully.&quot;);
+        Console.WriteLine(&quot;Press any key to exit ...&quot;);
+        Console.ReadKey();
+        return 0;
+    }
+}
+</pre></div>
+</div>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../TriggerNonStopAcquisition/README.html" class="btn btn-neutral float-left" title="TriggerNonStopAcquisition Sample" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../TriggerWithExternalDeviceAndFixedRate/README.html" class="btn btn-neutral float-right" title="TriggerWithExternalDeviceAndFixedRate Sample" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

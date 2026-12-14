@@ -1,0 +1,1344 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile Data &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="PointCloudTransformation" href="point_cloud_transformation.html" />
+    <link rel="prev" title="Profiler Info" href="profiler_info.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../cpp/index.html">C++ Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../csharp/index.html">C# Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Python Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../area_scan_3d_camera/index.html">Industrial 3D Camera</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">3D Laser Profiler</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="profiler.html">Profiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="virtual_profiler.html">Virtual Profiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="profiler_event.html">Profiler Event</a></li>
+<li class="toctree-l3"><a class="reference internal" href="profiler_info.html">Profiler Info</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Profile Data</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#init__"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#width"><code class="docutils literal notranslate"><span class="pre">width()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#height"><code class="docutils literal notranslate"><span class="pre">height()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#set_height"><code class="docutils literal notranslate"><span class="pre">set_height()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#capacity"><code class="docutils literal notranslate"><span class="pre">capacity()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#is_empty"><code class="docutils literal notranslate"><span class="pre">is_empty()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reserve"><code class="docutils literal notranslate"><span class="pre">reserve()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#append"><code class="docutils literal notranslate"><span class="pre">append()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#data"><code class="docutils literal notranslate"><span class="pre">data()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#at"><code class="docutils literal notranslate"><span class="pre">at()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#clone"><code class="docutils literal notranslate"><span class="pre">clone()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#clear"><code class="docutils literal notranslate"><span class="pre">clear()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#flip"><code class="docutils literal notranslate"><span class="pre">flip()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#getitem__"><code class="docutils literal notranslate"><span class="pre">__getitem__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#thisown"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id1"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id2"><code class="docutils literal notranslate"><span class="pre">width()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id3"><code class="docutils literal notranslate"><span class="pre">height()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id4"><code class="docutils literal notranslate"><span class="pre">set_height()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id5"><code class="docutils literal notranslate"><span class="pre">capacity()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id6"><code class="docutils literal notranslate"><span class="pre">is_empty()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id7"><code class="docutils literal notranslate"><span class="pre">reserve()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id8"><code class="docutils literal notranslate"><span class="pre">append()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id9"><code class="docutils literal notranslate"><span class="pre">data()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id10"><code class="docutils literal notranslate"><span class="pre">at()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id11"><code class="docutils literal notranslate"><span class="pre">clone()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id12"><code class="docutils literal notranslate"><span class="pre">clear()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id13"><code class="docutils literal notranslate"><span class="pre">flip()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id14"><code class="docutils literal notranslate"><span class="pre">__getitem__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id0"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id16"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id17"><code class="docutils literal notranslate"><span class="pre">width()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id18"><code class="docutils literal notranslate"><span class="pre">height()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id19"><code class="docutils literal notranslate"><span class="pre">set_height()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id20"><code class="docutils literal notranslate"><span class="pre">capacity()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id21"><code class="docutils literal notranslate"><span class="pre">is_empty()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id22"><code class="docutils literal notranslate"><span class="pre">reserve()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id23"><code class="docutils literal notranslate"><span class="pre">append()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id24"><code class="docutils literal notranslate"><span class="pre">data()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id25"><code class="docutils literal notranslate"><span class="pre">at()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id26"><code class="docutils literal notranslate"><span class="pre">clone()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id27"><code class="docutils literal notranslate"><span class="pre">clear()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id28"><code class="docutils literal notranslate"><span class="pre">flip()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id29"><code class="docutils literal notranslate"><span class="pre">__getitem__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id15"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id31"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id32"><code class="docutils literal notranslate"><span class="pre">width()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id33"><code class="docutils literal notranslate"><span class="pre">height()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id34"><code class="docutils literal notranslate"><span class="pre">set_height()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id35"><code class="docutils literal notranslate"><span class="pre">capacity()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id36"><code class="docutils literal notranslate"><span class="pre">is_empty()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id37"><code class="docutils literal notranslate"><span class="pre">reserve()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id38"><code class="docutils literal notranslate"><span class="pre">append()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id39"><code class="docutils literal notranslate"><span class="pre">data()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id40"><code class="docutils literal notranslate"><span class="pre">at()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id41"><code class="docutils literal notranslate"><span class="pre">clone()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id42"><code class="docutils literal notranslate"><span class="pre">clear()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id43"><code class="docutils literal notranslate"><span class="pre">flip()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id44"><code class="docutils literal notranslate"><span class="pre">__getitem__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id30"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id46"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id47"><code class="docutils literal notranslate"><span class="pre">width()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id48"><code class="docutils literal notranslate"><span class="pre">height()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id49"><code class="docutils literal notranslate"><span class="pre">set_height()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id50"><code class="docutils literal notranslate"><span class="pre">capacity()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id51"><code class="docutils literal notranslate"><span class="pre">is_empty()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id52"><code class="docutils literal notranslate"><span class="pre">reserve()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id53"><code class="docutils literal notranslate"><span class="pre">append()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vertices"><code class="docutils literal notranslate"><span class="pre">vertices()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#intensities"><code class="docutils literal notranslate"><span class="pre">intensities()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id54"><code class="docutils literal notranslate"><span class="pre">at()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id55"><code class="docutils literal notranslate"><span class="pre">clone()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id56"><code class="docutils literal notranslate"><span class="pre">clear()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id57"><code class="docutils literal notranslate"><span class="pre">flip()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id58"><code class="docutils literal notranslate"><span class="pre">__getitem__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id45"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id60"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id59"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#profile_index"><code class="docutils literal notranslate"><span class="pre">profile_index</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#encoder"><code class="docutils literal notranslate"><span class="pre">encoder</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#intensity"><code class="docutils literal notranslate"><span class="pre">intensity</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#depth"><code class="docutils literal notranslate"><span class="pre">depth</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id62"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id63"><code class="docutils literal notranslate"><span class="pre">width()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id64"><code class="docutils literal notranslate"><span class="pre">height()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#valid_height"><code class="docutils literal notranslate"><span class="pre">valid_height()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id65"><code class="docutils literal notranslate"><span class="pre">is_empty()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id66"><code class="docutils literal notranslate"><span class="pre">reserve()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id67"><code class="docutils literal notranslate"><span class="pre">append()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id68"><code class="docutils literal notranslate"><span class="pre">clear()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#get_profile"><code class="docutils literal notranslate"><span class="pre">get_profile()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#get_profile_index_array"><code class="docutils literal notranslate"><span class="pre">get_profile_index_array()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#get_encoder_array"><code class="docutils literal notranslate"><span class="pre">get_encoder_array()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#get_intensity_image"><code class="docutils literal notranslate"><span class="pre">get_intensity_image()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#get_depth_map"><code class="docutils literal notranslate"><span class="pre">get_depth_map()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#get_untextured_point_cloud"><code class="docutils literal notranslate"><span class="pre">get_untextured_point_cloud()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#get_textured_point_cloud"><code class="docutils literal notranslate"><span class="pre">get_textured_point_cloud()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#save_untextured_point_cloud"><code class="docutils literal notranslate"><span class="pre">save_untextured_point_cloud()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#save_textured_point_cloud"><code class="docutils literal notranslate"><span class="pre">save_textured_point_cloud()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#get_error_status"><code class="docutils literal notranslate"><span class="pre">get_error_status()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#get_flag"><code class="docutils literal notranslate"><span class="pre">get_flag()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#check_flag"><code class="docutils literal notranslate"><span class="pre">check_flag()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id69"><code class="docutils literal notranslate"><span class="pre">flip()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id61"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#save_untextured_point_cloud_static"><code class="docutils literal notranslate"><span class="pre">save_untextured_point_cloud_static()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#save_textured_point_cloud_static"><code class="docutils literal notranslate"><span class="pre">save_textured_point_cloud_static()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#BatchFlag_Success"><code class="docutils literal notranslate"><span class="pre">BatchFlag_Success</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#BatchFlag_Incomplete"><code class="docutils literal notranslate"><span class="pre">BatchFlag_Incomplete</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="point_cloud_transformation.html">PointCloudTransformation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parameters/index.html">3D Laser Profiler Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/README.html">Mech-Eye API Python Samples</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Python Documentation</a></li>
+          <li class="breadcrumb-item"><a href="index.html">3D Laser Profiler</a></li>
+      <li class="breadcrumb-item active">Profile Data</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="profile-data">
+<h1>Profile Data<a class="headerlink" href="#profile-data" title="Link to this heading"></a></h1>
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="target" id="classmecheye_1_1profiler_1_1_batch_array_uint"></span><span class="sig-name descname"><span class="pre">mecheye.profiler.BatchArrayUint</span> <span class="pre">:</span> <span class="pre">public</span> <span class="pre">object</span></span></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Represents</span> <span class="n">the</span> <span class="n">data</span> <span class="n">struct</span> <span class="n">of</span> <span class="n">the</span> <span class="n">profile</span> <span class="n">data</span><span class="o">.</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="init__">
+<span class="target" id="classmecheye_1_1profiler_1_1_batch_array_uint_1a0d6a572ee9f7684fd6ab4d095d0e9dde"></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#init__" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Describes</span> <span class="n">a</span> <span class="n">constructor</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="width">
+<span class="target" id="classmecheye_1_1profiler_1_1_batch_array_uint_1a00a2f66a5dd03b5e922d5fa27e5750b3"></span><span class="sig-name descname"><span class="pre">width</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#width" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Returns</span> <span class="n">the</span> <span class="n">width</span> <span class="n">of</span> <span class="n">the</span> <span class="n">BatchArray</span> <span class="nb">object</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="height">
+<span class="target" id="classmecheye_1_1profiler_1_1_batch_array_uint_1a09fc1dbd2e0f48f7ee9b69232f81f931"></span><span class="sig-name descname"><span class="pre">height</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#height" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Returns</span> <span class="n">the</span> <span class="n">height</span> <span class="n">of</span> <span class="n">the</span> <span class="n">BatchArray</span> <span class="nb">object</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="set_height">
+<span class="target" id="classmecheye_1_1profiler_1_1_batch_array_uint_1a62bc0c5d66d058f042e95fb73ec2da4d"></span><span class="sig-name descname"><span class="pre">set_height</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#set_height" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Sets</span> <span class="n">the</span> <span class="n">height</span> <span class="n">of</span> <span class="n">the</span> <span class="n">BatchArray</span> <span class="nb">object</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="capacity">
+<span class="target" id="classmecheye_1_1profiler_1_1_batch_array_uint_1aa761e227686a5380f119820346ef66c8"></span><span class="sig-name descname"><span class="pre">capacity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#capacity" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="n">Returns</span> <span class="n">the</span> <span class="n">size</span> <span class="n">of</span> <span class="n">the</span> <span class="n">storage</span> <span class="n">space</span> <span class="n">currently</span> <span class="n">allocated</span> <span class="k">for</span> <span class="n">the</span> <span class="n">BatchArray</span> <span class="nb">object</span><span class="p">,</span>
+    <span class="n">expressed</span> <span class="ow">in</span> <span class="n">number</span> <span class="n">of</span> <span class="n">lines</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="is_empty">
+<span class="target" id="classmecheye_1_1profiler_1_1_batch_array_uint_1a16029b899bc0463e1514068ab3e85705"></span><span class="sig-name descname"><span class="pre">is_empty</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#is_empty" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Returns</span> <span class="n">true</span> <span class="k">if</span> <span class="n">the</span> <span class="n">BatchArray</span> <span class="nb">object</span> <span class="n">has</span> <span class="n">no</span> <span class="n">elements</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="reserve">
+<span class="target" id="classmecheye_1_1profiler_1_1_batch_array_uint_1a8eb14805d7f8ad0c0645779965eca617"></span><span class="sig-name descname"><span class="pre">reserve</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#reserve" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="n">Requests</span> <span class="k">for</span> <span class="n">enough</span> <span class="n">capacity</span> <span class="n">of</span> <span class="n">the</span> <span class="n">BatchArray</span> <span class="nb">object</span> <span class="n">to</span> <span class="n">contain</span>
+    <span class="n">the</span> <span class="n">number</span> <span class="n">of</span> <span class="n">lines</span> <span class="n">corresponding</span> <span class="n">to</span> <span class="n">the</span> <span class="n">height</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="append">
+<span class="target" id="classmecheye_1_1profiler_1_1_batch_array_uint_1a84d4edc4e3bc1523e850322f0cc9e5c0"></span><span class="sig-name descname"><span class="pre">append</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#append" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Appends</span> <span class="n">the</span> <span class="n">data</span> <span class="n">variable</span> <span class="n">onto</span> <span class="n">the</span> <span class="n">end</span> <span class="n">of</span> <span class="n">this</span> <span class="n">BatchArray</span> <span class="nb">object</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="data">
+<span class="target" id="classmecheye_1_1profiler_1_1_batch_array_uint_1a0c099bdb73b3b591eb01866d0769d972"></span><span class="sig-name descname"><span class="pre">data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#data" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="at">
+<span class="target" id="classmecheye_1_1profiler_1_1_batch_array_uint_1a24459f90fa2d5c52fbb18045dcf14e3b"></span><span class="sig-name descname"><span class="pre">at</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">row</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">col</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#at" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="n">Returns</span> <span class="n">an</span> <span class="n">element</span> <span class="n">reference</span> <span class="n">to</span> <span class="n">the</span> <span class="n">specified</span> <span class="n">row</span> <span class="ow">and</span> <span class="n">column</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">the</span> <span class="n">BatchArray</span>
+    <span class="nb">object</span><span class="o">.</span>
+    <span class="p">:</span><span class="nb">type</span> <span class="n">row</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="p">:</span><span class="n">param</span> <span class="n">row</span><span class="p">:</span> <span class="n">Index</span> <span class="n">along</span> <span class="n">the</span> <span class="n">height</span> <span class="n">dimension</span><span class="o">.</span> <span class="n">An</span> <span class="n">exception</span> <span class="ow">is</span> <span class="n">thrown</span> <span class="k">if</span> <span class="n">the</span> <span class="nb">input</span> <span class="n">row</span>
+        <span class="ow">is</span> <span class="n">greater</span> <span class="n">than</span> <span class="s1">&#39;width&#39;</span><span class="o">.</span>
+    <span class="p">:</span><span class="nb">type</span> <span class="n">col</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="p">:</span><span class="n">param</span> <span class="n">col</span><span class="p">:</span> <span class="n">Index</span> <span class="n">along</span> <span class="n">the</span> <span class="n">width</span> <span class="n">dimension</span><span class="o">.</span> <span class="n">An</span> <span class="n">exception</span> <span class="ow">is</span> <span class="n">thrown</span> <span class="k">if</span> <span class="n">the</span> <span class="nb">input</span> <span class="n">col</span>
+        <span class="ow">is</span> <span class="n">greater</span> <span class="n">than</span> <span class="s1">&#39;height&#39;</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="clone">
+<span class="target" id="classmecheye_1_1profiler_1_1_batch_array_uint_1a7a67711e568164623e345ffd2ccd97f8"></span><span class="sig-name descname"><span class="pre">clone</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#clone" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Creates</span> <span class="n">a</span> <span class="n">deep</span> <span class="n">copy</span> <span class="n">of</span> <span class="n">the</span> <span class="n">BatchArray</span> <span class="nb">object</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="clear">
+<span class="target" id="classmecheye_1_1profiler_1_1_batch_array_uint_1a4e2370b524040eced8b31294f52756ab"></span><span class="sig-name descname"><span class="pre">clear</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#clear" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Clears</span> <span class="n">the</span> <span class="n">data</span> <span class="n">of</span> <span class="n">the</span> <span class="n">BatchArray</span> <span class="nb">object</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="flip">
+<span class="target" id="classmecheye_1_1profiler_1_1_batch_array_uint_1a6cf015981d3864bcff152d50cea140aa"></span><span class="sig-name descname"><span class="pre">flip</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flipX</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flipY</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#flip" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="n">Flips</span> <span class="n">the</span> <span class="n">BatchArray</span> <span class="nb">object</span><span class="o">.</span>
+    <span class="p">:</span><span class="nb">type</span> <span class="n">flipX</span><span class="p">:</span> <span class="n">boolean</span>
+    <span class="p">:</span><span class="n">param</span> <span class="n">flipX</span><span class="p">:</span> <span class="n">Whether</span> <span class="n">to</span> <span class="n">flip</span> <span class="n">the</span> <span class="n">BatchArray</span> <span class="nb">object</span> <span class="n">around</span> <span class="n">the</span> <span class="n">X</span><span class="o">-</span><span class="n">axis</span>
+    <span class="p">:</span><span class="nb">type</span> <span class="n">flipY</span><span class="p">:</span> <span class="n">boolean</span>
+    <span class="p">:</span><span class="n">param</span> <span class="n">flipY</span><span class="p">:</span> <span class="n">Whether</span> <span class="n">to</span> <span class="n">flip</span> <span class="n">the</span> <span class="n">BatchArray</span> <span class="nb">object</span> <span class="n">around</span> <span class="n">the</span> <span class="n">Y</span><span class="o">-</span><span class="n">axis</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="getitem__">
+<span class="target" id="classmecheye_1_1profiler_1_1_batch_array_uint_1ae1d0c5edb2824f581c2088e5b31f737e"></span><span class="sig-name descname"><span class="pre">__getitem__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#getitem__" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="fm">__getitem__</span><span class="p">(</span><span class="n">BatchArrayUint</span> <span class="bp">self</span><span class="p">,</span> <span class="n">size_t</span> <span class="n">n</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">unsigned</span> <span class="nb">int</span> <span class="o">&amp;</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="thisown">
+<span class="target" id="classmecheye_1_1profiler_1_1_batch_array_uint_1a246827a0c567e530cf8bbc855bbd8627"></span><span class="sig-name descname"><span class="pre">thisown</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(lambda</span> <span class="pre">x:</span> <span class="pre">x.this.own(),</span> <span class="pre">lambda</span> <span class="pre">x,</span> <span class="pre">v:</span> <span class="pre">x.this.own(v),</span> <span class="pre">doc=&quot;The</span> <span class="pre">membership</span> <span class="pre">flag&quot;)</span></em><a class="headerlink" href="#thisown" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="target" id="classmecheye_1_1profiler_1_1_intensity_image"></span><span class="sig-name descname"><span class="pre">mecheye.profiler.IntensityImage</span> <span class="pre">:</span> <span class="pre">public</span> <span class="pre">object</span></span></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Represents</span> <span class="n">the</span> <span class="n">data</span> <span class="n">struct</span> <span class="n">of</span> <span class="n">the</span> <span class="n">profile</span> <span class="n">data</span><span class="o">.</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="id1">
+<span class="target" id="classmecheye_1_1profiler_1_1_intensity_image_1af022c1af65a456de1a509a9fcf8c236a"></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id1" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Describes</span> <span class="n">a</span> <span class="n">constructor</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id2">
+<span class="target" id="classmecheye_1_1profiler_1_1_intensity_image_1a363d9ccaac6111957c296d5b29808868"></span><span class="sig-name descname"><span class="pre">width</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id2" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Returns</span> <span class="n">the</span> <span class="n">width</span> <span class="n">of</span> <span class="n">the</span> <span class="n">BatchArray</span> <span class="nb">object</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id3">
+<span class="target" id="classmecheye_1_1profiler_1_1_intensity_image_1a4c18c108aeec9ef37d07465ad2d12dc3"></span><span class="sig-name descname"><span class="pre">height</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id3" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Returns</span> <span class="n">the</span> <span class="n">height</span> <span class="n">of</span> <span class="n">the</span> <span class="n">BatchArray</span> <span class="nb">object</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id4">
+<span class="target" id="classmecheye_1_1profiler_1_1_intensity_image_1a38d768e2a7be6ed3bb72c19420b06cec"></span><span class="sig-name descname"><span class="pre">set_height</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id4" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Sets</span> <span class="n">the</span> <span class="n">height</span> <span class="n">of</span> <span class="n">the</span> <span class="n">BatchArray</span> <span class="nb">object</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id5">
+<span class="target" id="classmecheye_1_1profiler_1_1_intensity_image_1a377687fb06b251d7ba9cfe2d4c0b8050"></span><span class="sig-name descname"><span class="pre">capacity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id5" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="n">Returns</span> <span class="n">the</span> <span class="n">size</span> <span class="n">of</span> <span class="n">the</span> <span class="n">storage</span> <span class="n">space</span> <span class="n">currently</span> <span class="n">allocated</span> <span class="k">for</span> <span class="n">the</span> <span class="n">BatchArray</span> <span class="nb">object</span><span class="p">,</span>
+    <span class="n">expressed</span> <span class="ow">in</span> <span class="n">number</span> <span class="n">of</span> <span class="n">lines</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id6">
+<span class="target" id="classmecheye_1_1profiler_1_1_intensity_image_1adbf39782c7e98ace0a78c4bf49aeed09"></span><span class="sig-name descname"><span class="pre">is_empty</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id6" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Returns</span> <span class="n">true</span> <span class="k">if</span> <span class="n">the</span> <span class="n">BatchArray</span> <span class="nb">object</span> <span class="n">has</span> <span class="n">no</span> <span class="n">elements</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id7">
+<span class="target" id="classmecheye_1_1profiler_1_1_intensity_image_1abaaa6ae7f41346bdfc46935229862aa8"></span><span class="sig-name descname"><span class="pre">reserve</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id7" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="n">Requests</span> <span class="k">for</span> <span class="n">enough</span> <span class="n">capacity</span> <span class="n">of</span> <span class="n">the</span> <span class="n">BatchArray</span> <span class="nb">object</span> <span class="n">to</span> <span class="n">contain</span>
+    <span class="n">the</span> <span class="n">number</span> <span class="n">of</span> <span class="n">lines</span> <span class="n">corresponding</span> <span class="n">to</span> <span class="n">the</span> <span class="n">height</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id8">
+<span class="target" id="classmecheye_1_1profiler_1_1_intensity_image_1a759b24c5d895562ffe0cd09256f3f108"></span><span class="sig-name descname"><span class="pre">append</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id8" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Appends</span> <span class="n">the</span> <span class="n">data</span> <span class="n">variable</span> <span class="n">onto</span> <span class="n">the</span> <span class="n">end</span> <span class="n">of</span> <span class="n">this</span> <span class="n">BatchArray</span> <span class="nb">object</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id9">
+<span class="target" id="classmecheye_1_1profiler_1_1_intensity_image_1ac10ed92f7b1c0c7ea046c1fad5b0db7d"></span><span class="sig-name descname"><span class="pre">data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id9" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id10">
+<span class="target" id="classmecheye_1_1profiler_1_1_intensity_image_1afdb4b1c7d6707a55dc35e06c0ae0d2e5"></span><span class="sig-name descname"><span class="pre">at</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">row</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">col</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id10" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="n">Returns</span> <span class="n">an</span> <span class="n">element</span> <span class="n">reference</span> <span class="n">to</span> <span class="n">the</span> <span class="n">specified</span> <span class="n">row</span> <span class="ow">and</span> <span class="n">column</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">the</span> <span class="n">BatchArray</span>
+    <span class="nb">object</span><span class="o">.</span>
+    <span class="p">:</span><span class="nb">type</span> <span class="n">row</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="p">:</span><span class="n">param</span> <span class="n">row</span><span class="p">:</span> <span class="n">Index</span> <span class="n">along</span> <span class="n">the</span> <span class="n">height</span> <span class="n">dimension</span><span class="o">.</span> <span class="n">An</span> <span class="n">exception</span> <span class="ow">is</span> <span class="n">thrown</span> <span class="k">if</span> <span class="n">the</span> <span class="nb">input</span> <span class="n">row</span>
+        <span class="ow">is</span> <span class="n">greater</span> <span class="n">than</span> <span class="s1">&#39;width&#39;</span><span class="o">.</span>
+    <span class="p">:</span><span class="nb">type</span> <span class="n">col</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="p">:</span><span class="n">param</span> <span class="n">col</span><span class="p">:</span> <span class="n">Index</span> <span class="n">along</span> <span class="n">the</span> <span class="n">width</span> <span class="n">dimension</span><span class="o">.</span> <span class="n">An</span> <span class="n">exception</span> <span class="ow">is</span> <span class="n">thrown</span> <span class="k">if</span> <span class="n">the</span> <span class="nb">input</span> <span class="n">col</span>
+        <span class="ow">is</span> <span class="n">greater</span> <span class="n">than</span> <span class="s1">&#39;height&#39;</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id11">
+<span class="target" id="classmecheye_1_1profiler_1_1_intensity_image_1a4792ea0db2fb629f2e15cd81baac541f"></span><span class="sig-name descname"><span class="pre">clone</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id11" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Creates</span> <span class="n">a</span> <span class="n">deep</span> <span class="n">copy</span> <span class="n">of</span> <span class="n">the</span> <span class="n">BatchArray</span> <span class="nb">object</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id12">
+<span class="target" id="classmecheye_1_1profiler_1_1_intensity_image_1a1040391502282f331d22a8a29c249715"></span><span class="sig-name descname"><span class="pre">clear</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id12" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Clears</span> <span class="n">the</span> <span class="n">data</span> <span class="n">of</span> <span class="n">the</span> <span class="n">BatchArray</span> <span class="nb">object</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id13">
+<span class="target" id="classmecheye_1_1profiler_1_1_intensity_image_1ad1199195c57ae223da7361276773e294"></span><span class="sig-name descname"><span class="pre">flip</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flipX</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flipY</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id13" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="n">Flips</span> <span class="n">the</span> <span class="n">BatchArray</span> <span class="nb">object</span><span class="o">.</span>
+    <span class="p">:</span><span class="nb">type</span> <span class="n">flipX</span><span class="p">:</span> <span class="n">boolean</span>
+    <span class="p">:</span><span class="n">param</span> <span class="n">flipX</span><span class="p">:</span> <span class="n">Whether</span> <span class="n">to</span> <span class="n">flip</span> <span class="n">the</span> <span class="n">BatchArray</span> <span class="nb">object</span> <span class="n">around</span> <span class="n">the</span> <span class="n">X</span><span class="o">-</span><span class="n">axis</span>
+    <span class="p">:</span><span class="nb">type</span> <span class="n">flipY</span><span class="p">:</span> <span class="n">boolean</span>
+    <span class="p">:</span><span class="n">param</span> <span class="n">flipY</span><span class="p">:</span> <span class="n">Whether</span> <span class="n">to</span> <span class="n">flip</span> <span class="n">the</span> <span class="n">BatchArray</span> <span class="nb">object</span> <span class="n">around</span> <span class="n">the</span> <span class="n">Y</span><span class="o">-</span><span class="n">axis</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id14">
+<span class="target" id="classmecheye_1_1profiler_1_1_intensity_image_1a8c8995857b2003d33794f9e875e815c1"></span><span class="sig-name descname"><span class="pre">__getitem__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id14" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="fm">__getitem__</span><span class="p">(</span><span class="n">IntensityImage</span> <span class="bp">self</span><span class="p">,</span> <span class="n">size_t</span> <span class="n">n</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">unsigned</span> <span class="n">char</span> <span class="o">&amp;</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="id0">
+<span class="target" id="classmecheye_1_1profiler_1_1_intensity_image_1a85b544534813e66bb12e1098b75feebe"></span><span class="sig-name descname"><span class="pre">thisown</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(lambda</span> <span class="pre">x:</span> <span class="pre">x.this.own(),</span> <span class="pre">lambda</span> <span class="pre">x,</span> <span class="pre">v:</span> <span class="pre">x.this.own(v),</span> <span class="pre">doc=&quot;The</span> <span class="pre">membership</span> <span class="pre">flag&quot;)</span></em><a class="headerlink" href="#id0" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="target" id="classmecheye_1_1profiler_1_1_profile_depth_map"></span><span class="sig-name descname"><span class="pre">mecheye.profiler.ProfileDepthMap</span> <span class="pre">:</span> <span class="pre">public</span> <span class="pre">object</span></span></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Represents</span> <span class="n">the</span> <span class="n">data</span> <span class="n">struct</span> <span class="n">of</span> <span class="n">the</span> <span class="n">profile</span> <span class="n">data</span><span class="o">.</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="id16">
+<span class="target" id="classmecheye_1_1profiler_1_1_profile_depth_map_1a9e59ca93bb372ce5f277b4a68319141d"></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id16" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Describes</span> <span class="n">a</span> <span class="n">constructor</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id17">
+<span class="target" id="classmecheye_1_1profiler_1_1_profile_depth_map_1a0c6c3135f35afd3dc5267744513ba66b"></span><span class="sig-name descname"><span class="pre">width</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id17" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Returns</span> <span class="n">the</span> <span class="n">width</span> <span class="n">of</span> <span class="n">the</span> <span class="n">BatchArray</span> <span class="nb">object</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id18">
+<span class="target" id="classmecheye_1_1profiler_1_1_profile_depth_map_1ad85a1c37e94482a11620aa4588982c9a"></span><span class="sig-name descname"><span class="pre">height</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id18" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Returns</span> <span class="n">the</span> <span class="n">height</span> <span class="n">of</span> <span class="n">the</span> <span class="n">BatchArray</span> <span class="nb">object</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id19">
+<span class="target" id="classmecheye_1_1profiler_1_1_profile_depth_map_1ac87d0ff423bf536944832a0c3fc854d0"></span><span class="sig-name descname"><span class="pre">set_height</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id19" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Sets</span> <span class="n">the</span> <span class="n">height</span> <span class="n">of</span> <span class="n">the</span> <span class="n">BatchArray</span> <span class="nb">object</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id20">
+<span class="target" id="classmecheye_1_1profiler_1_1_profile_depth_map_1a041740bfead981da4f1641d34a402e0b"></span><span class="sig-name descname"><span class="pre">capacity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id20" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="n">Returns</span> <span class="n">the</span> <span class="n">size</span> <span class="n">of</span> <span class="n">the</span> <span class="n">storage</span> <span class="n">space</span> <span class="n">currently</span> <span class="n">allocated</span> <span class="k">for</span> <span class="n">the</span> <span class="n">BatchArray</span> <span class="nb">object</span><span class="p">,</span>
+    <span class="n">expressed</span> <span class="ow">in</span> <span class="n">number</span> <span class="n">of</span> <span class="n">lines</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id21">
+<span class="target" id="classmecheye_1_1profiler_1_1_profile_depth_map_1a14f59592ee2e49e394b274b92054faf1"></span><span class="sig-name descname"><span class="pre">is_empty</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id21" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Returns</span> <span class="n">true</span> <span class="k">if</span> <span class="n">the</span> <span class="n">BatchArray</span> <span class="nb">object</span> <span class="n">has</span> <span class="n">no</span> <span class="n">elements</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id22">
+<span class="target" id="classmecheye_1_1profiler_1_1_profile_depth_map_1a24277f045485d246ee4c2fe6b9cbec49"></span><span class="sig-name descname"><span class="pre">reserve</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id22" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="n">Requests</span> <span class="k">for</span> <span class="n">enough</span> <span class="n">capacity</span> <span class="n">of</span> <span class="n">the</span> <span class="n">BatchArray</span> <span class="nb">object</span> <span class="n">to</span> <span class="n">contain</span>
+    <span class="n">the</span> <span class="n">number</span> <span class="n">of</span> <span class="n">lines</span> <span class="n">corresponding</span> <span class="n">to</span> <span class="n">the</span> <span class="n">height</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id23">
+<span class="target" id="classmecheye_1_1profiler_1_1_profile_depth_map_1a06760992811ed5eea159df5546efd662"></span><span class="sig-name descname"><span class="pre">append</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id23" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Appends</span> <span class="n">the</span> <span class="n">data</span> <span class="n">variable</span> <span class="n">onto</span> <span class="n">the</span> <span class="n">end</span> <span class="n">of</span> <span class="n">this</span> <span class="n">BatchArray</span> <span class="nb">object</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id24">
+<span class="target" id="classmecheye_1_1profiler_1_1_profile_depth_map_1a7c6c91b986127c83dc0de27eed0063e6"></span><span class="sig-name descname"><span class="pre">data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id24" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id25">
+<span class="target" id="classmecheye_1_1profiler_1_1_profile_depth_map_1a029b0565e434ec4f10e1c2658462c016"></span><span class="sig-name descname"><span class="pre">at</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">row</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">col</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id25" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="n">Returns</span> <span class="n">an</span> <span class="n">element</span> <span class="n">reference</span> <span class="n">to</span> <span class="n">the</span> <span class="n">specified</span> <span class="n">row</span> <span class="ow">and</span> <span class="n">column</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">the</span> <span class="n">BatchArray</span>
+    <span class="nb">object</span><span class="o">.</span>
+    <span class="p">:</span><span class="nb">type</span> <span class="n">row</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="p">:</span><span class="n">param</span> <span class="n">row</span><span class="p">:</span> <span class="n">Index</span> <span class="n">along</span> <span class="n">the</span> <span class="n">height</span> <span class="n">dimension</span><span class="o">.</span> <span class="n">An</span> <span class="n">exception</span> <span class="ow">is</span> <span class="n">thrown</span> <span class="k">if</span> <span class="n">the</span> <span class="nb">input</span> <span class="n">row</span>
+        <span class="ow">is</span> <span class="n">greater</span> <span class="n">than</span> <span class="s1">&#39;width&#39;</span><span class="o">.</span>
+    <span class="p">:</span><span class="nb">type</span> <span class="n">col</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="p">:</span><span class="n">param</span> <span class="n">col</span><span class="p">:</span> <span class="n">Index</span> <span class="n">along</span> <span class="n">the</span> <span class="n">width</span> <span class="n">dimension</span><span class="o">.</span> <span class="n">An</span> <span class="n">exception</span> <span class="ow">is</span> <span class="n">thrown</span> <span class="k">if</span> <span class="n">the</span> <span class="nb">input</span> <span class="n">col</span>
+        <span class="ow">is</span> <span class="n">greater</span> <span class="n">than</span> <span class="s1">&#39;height&#39;</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id26">
+<span class="target" id="classmecheye_1_1profiler_1_1_profile_depth_map_1a07dacbe3aef77cc09b5461a8a50ec74b"></span><span class="sig-name descname"><span class="pre">clone</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id26" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Creates</span> <span class="n">a</span> <span class="n">deep</span> <span class="n">copy</span> <span class="n">of</span> <span class="n">the</span> <span class="n">BatchArray</span> <span class="nb">object</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id27">
+<span class="target" id="classmecheye_1_1profiler_1_1_profile_depth_map_1a37807ebd641072db5d53633194ceb83d"></span><span class="sig-name descname"><span class="pre">clear</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id27" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Clears</span> <span class="n">the</span> <span class="n">data</span> <span class="n">of</span> <span class="n">the</span> <span class="n">BatchArray</span> <span class="nb">object</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id28">
+<span class="target" id="classmecheye_1_1profiler_1_1_profile_depth_map_1a9878165766858766b01d87f36ddf9e51"></span><span class="sig-name descname"><span class="pre">flip</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flipX</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flipY</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id28" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="n">Flips</span> <span class="n">the</span> <span class="n">BatchArray</span> <span class="nb">object</span><span class="o">.</span>
+    <span class="p">:</span><span class="nb">type</span> <span class="n">flipX</span><span class="p">:</span> <span class="n">boolean</span>
+    <span class="p">:</span><span class="n">param</span> <span class="n">flipX</span><span class="p">:</span> <span class="n">Whether</span> <span class="n">to</span> <span class="n">flip</span> <span class="n">the</span> <span class="n">BatchArray</span> <span class="nb">object</span> <span class="n">around</span> <span class="n">the</span> <span class="n">X</span><span class="o">-</span><span class="n">axis</span>
+    <span class="p">:</span><span class="nb">type</span> <span class="n">flipY</span><span class="p">:</span> <span class="n">boolean</span>
+    <span class="p">:</span><span class="n">param</span> <span class="n">flipY</span><span class="p">:</span> <span class="n">Whether</span> <span class="n">to</span> <span class="n">flip</span> <span class="n">the</span> <span class="n">BatchArray</span> <span class="nb">object</span> <span class="n">around</span> <span class="n">the</span> <span class="n">Y</span><span class="o">-</span><span class="n">axis</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id29">
+<span class="target" id="classmecheye_1_1profiler_1_1_profile_depth_map_1ac6f999ecb0a8d0d0255b18b460a2cb7a"></span><span class="sig-name descname"><span class="pre">__getitem__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id29" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="fm">__getitem__</span><span class="p">(</span><span class="n">ProfileDepthMap</span> <span class="bp">self</span><span class="p">,</span> <span class="n">size_t</span> <span class="n">n</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span> <span class="o">&amp;</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="id15">
+<span class="target" id="classmecheye_1_1profiler_1_1_profile_depth_map_1ab881f52876690823ac194e3e4ddb4311"></span><span class="sig-name descname"><span class="pre">thisown</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(lambda</span> <span class="pre">x:</span> <span class="pre">x.this.own(),</span> <span class="pre">lambda</span> <span class="pre">x,</span> <span class="pre">v:</span> <span class="pre">x.this.own(v),</span> <span class="pre">doc=&quot;The</span> <span class="pre">membership</span> <span class="pre">flag&quot;)</span></em><a class="headerlink" href="#id15" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="target" id="classmecheye_1_1profiler_1_1_untextured_point_cloud"></span><span class="sig-name descname"><span class="pre">mecheye.profiler.UntexturedPointCloud</span> <span class="pre">:</span> <span class="pre">public</span> <span class="pre">object</span></span></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Represents</span> <span class="n">the</span> <span class="n">data</span> <span class="n">struct</span> <span class="n">of</span> <span class="n">the</span> <span class="n">profile</span> <span class="n">data</span><span class="o">.</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="id31">
+<span class="target" id="classmecheye_1_1profiler_1_1_untextured_point_cloud_1a6a00925e4db051c03486af123b69c00c"></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id31" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Describes</span> <span class="n">a</span> <span class="n">constructor</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id32">
+<span class="target" id="classmecheye_1_1profiler_1_1_untextured_point_cloud_1a385d1043e6eb5330ae7e011efff64d66"></span><span class="sig-name descname"><span class="pre">width</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id32" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Returns</span> <span class="n">the</span> <span class="n">width</span> <span class="n">of</span> <span class="n">the</span> <span class="n">BatchArray</span> <span class="nb">object</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id33">
+<span class="target" id="classmecheye_1_1profiler_1_1_untextured_point_cloud_1a623fb32333976f268e05b67cadcd3fd9"></span><span class="sig-name descname"><span class="pre">height</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id33" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Returns</span> <span class="n">the</span> <span class="n">height</span> <span class="n">of</span> <span class="n">the</span> <span class="n">BatchArray</span> <span class="nb">object</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id34">
+<span class="target" id="classmecheye_1_1profiler_1_1_untextured_point_cloud_1a9c4c690514f16b7469ffea1d6a91d318"></span><span class="sig-name descname"><span class="pre">set_height</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id34" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Sets</span> <span class="n">the</span> <span class="n">height</span> <span class="n">of</span> <span class="n">the</span> <span class="n">BatchArray</span> <span class="nb">object</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id35">
+<span class="target" id="classmecheye_1_1profiler_1_1_untextured_point_cloud_1ab251e781f62fa08089fac70a53810473"></span><span class="sig-name descname"><span class="pre">capacity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id35" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="n">Returns</span> <span class="n">the</span> <span class="n">size</span> <span class="n">of</span> <span class="n">the</span> <span class="n">storage</span> <span class="n">space</span> <span class="n">currently</span> <span class="n">allocated</span> <span class="k">for</span> <span class="n">the</span> <span class="n">BatchArray</span> <span class="nb">object</span><span class="p">,</span>
+    <span class="n">expressed</span> <span class="ow">in</span> <span class="n">number</span> <span class="n">of</span> <span class="n">lines</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id36">
+<span class="target" id="classmecheye_1_1profiler_1_1_untextured_point_cloud_1aa448972f6d22d7b4b23469edba900fa2"></span><span class="sig-name descname"><span class="pre">is_empty</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id36" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Returns</span> <span class="n">true</span> <span class="k">if</span> <span class="n">the</span> <span class="n">BatchArray</span> <span class="nb">object</span> <span class="n">has</span> <span class="n">no</span> <span class="n">elements</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id37">
+<span class="target" id="classmecheye_1_1profiler_1_1_untextured_point_cloud_1a5f3fd56dd1edcb65eec1a9883343ad26"></span><span class="sig-name descname"><span class="pre">reserve</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id37" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="n">Requests</span> <span class="k">for</span> <span class="n">enough</span> <span class="n">capacity</span> <span class="n">of</span> <span class="n">the</span> <span class="n">BatchArray</span> <span class="nb">object</span> <span class="n">to</span> <span class="n">contain</span>
+    <span class="n">the</span> <span class="n">number</span> <span class="n">of</span> <span class="n">lines</span> <span class="n">corresponding</span> <span class="n">to</span> <span class="n">the</span> <span class="n">height</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id38">
+<span class="target" id="classmecheye_1_1profiler_1_1_untextured_point_cloud_1a5ae3a917e114f0f1e31176ef54a0e3e2"></span><span class="sig-name descname"><span class="pre">append</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id38" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Appends</span> <span class="n">the</span> <span class="n">data</span> <span class="n">variable</span> <span class="n">onto</span> <span class="n">the</span> <span class="n">end</span> <span class="n">of</span> <span class="n">this</span> <span class="n">BatchArray</span> <span class="nb">object</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id39">
+<span class="target" id="classmecheye_1_1profiler_1_1_untextured_point_cloud_1a7889c621a293fb683d67296c220460f9"></span><span class="sig-name descname"><span class="pre">data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id39" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id40">
+<span class="target" id="classmecheye_1_1profiler_1_1_untextured_point_cloud_1a048154d617637ce8ca8321299061dd33"></span><span class="sig-name descname"><span class="pre">at</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">row</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">col</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id40" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="n">Returns</span> <span class="n">an</span> <span class="n">element</span> <span class="n">reference</span> <span class="n">to</span> <span class="n">the</span> <span class="n">specified</span> <span class="n">row</span> <span class="ow">and</span> <span class="n">column</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">the</span> <span class="n">BatchArray</span>
+    <span class="nb">object</span><span class="o">.</span>
+    <span class="p">:</span><span class="nb">type</span> <span class="n">row</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="p">:</span><span class="n">param</span> <span class="n">row</span><span class="p">:</span> <span class="n">Index</span> <span class="n">along</span> <span class="n">the</span> <span class="n">height</span> <span class="n">dimension</span><span class="o">.</span> <span class="n">An</span> <span class="n">exception</span> <span class="ow">is</span> <span class="n">thrown</span> <span class="k">if</span> <span class="n">the</span> <span class="nb">input</span> <span class="n">row</span>
+        <span class="ow">is</span> <span class="n">greater</span> <span class="n">than</span> <span class="s1">&#39;width&#39;</span><span class="o">.</span>
+    <span class="p">:</span><span class="nb">type</span> <span class="n">col</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="p">:</span><span class="n">param</span> <span class="n">col</span><span class="p">:</span> <span class="n">Index</span> <span class="n">along</span> <span class="n">the</span> <span class="n">width</span> <span class="n">dimension</span><span class="o">.</span> <span class="n">An</span> <span class="n">exception</span> <span class="ow">is</span> <span class="n">thrown</span> <span class="k">if</span> <span class="n">the</span> <span class="nb">input</span> <span class="n">col</span>
+        <span class="ow">is</span> <span class="n">greater</span> <span class="n">than</span> <span class="s1">&#39;height&#39;</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id41">
+<span class="target" id="classmecheye_1_1profiler_1_1_untextured_point_cloud_1aa8c5bd24a78fadb43fe66775f59d3193"></span><span class="sig-name descname"><span class="pre">clone</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id41" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Creates</span> <span class="n">a</span> <span class="n">deep</span> <span class="n">copy</span> <span class="n">of</span> <span class="n">the</span> <span class="n">BatchArray</span> <span class="nb">object</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id42">
+<span class="target" id="classmecheye_1_1profiler_1_1_untextured_point_cloud_1a3125af0f767c141fc898f748bd6b08a7"></span><span class="sig-name descname"><span class="pre">clear</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id42" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Clears</span> <span class="n">the</span> <span class="n">data</span> <span class="n">of</span> <span class="n">the</span> <span class="n">BatchArray</span> <span class="nb">object</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id43">
+<span class="target" id="classmecheye_1_1profiler_1_1_untextured_point_cloud_1a0f7d113a95d6588cc663175358a62bea"></span><span class="sig-name descname"><span class="pre">flip</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flipX</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flipY</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id43" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="n">Flips</span> <span class="n">the</span> <span class="n">BatchArray</span> <span class="nb">object</span><span class="o">.</span>
+    <span class="p">:</span><span class="nb">type</span> <span class="n">flipX</span><span class="p">:</span> <span class="n">boolean</span>
+    <span class="p">:</span><span class="n">param</span> <span class="n">flipX</span><span class="p">:</span> <span class="n">Whether</span> <span class="n">to</span> <span class="n">flip</span> <span class="n">the</span> <span class="n">BatchArray</span> <span class="nb">object</span> <span class="n">around</span> <span class="n">the</span> <span class="n">X</span><span class="o">-</span><span class="n">axis</span>
+    <span class="p">:</span><span class="nb">type</span> <span class="n">flipY</span><span class="p">:</span> <span class="n">boolean</span>
+    <span class="p">:</span><span class="n">param</span> <span class="n">flipY</span><span class="p">:</span> <span class="n">Whether</span> <span class="n">to</span> <span class="n">flip</span> <span class="n">the</span> <span class="n">BatchArray</span> <span class="nb">object</span> <span class="n">around</span> <span class="n">the</span> <span class="n">Y</span><span class="o">-</span><span class="n">axis</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id44">
+<span class="target" id="classmecheye_1_1profiler_1_1_untextured_point_cloud_1acff55219e12a3f7464d9cc777b214a3d"></span><span class="sig-name descname"><span class="pre">__getitem__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id44" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="fm">__getitem__</span><span class="p">(</span><span class="n">UntexturedPointCloud</span> <span class="bp">self</span><span class="p">,</span> <span class="n">size_t</span> <span class="n">n</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PointXYZ</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="id30">
+<span class="target" id="classmecheye_1_1profiler_1_1_untextured_point_cloud_1ab0156576dfca030772a9b827ffe02d99"></span><span class="sig-name descname"><span class="pre">thisown</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(lambda</span> <span class="pre">x:</span> <span class="pre">x.this.own(),</span> <span class="pre">lambda</span> <span class="pre">x,</span> <span class="pre">v:</span> <span class="pre">x.this.own(v),</span> <span class="pre">doc=&quot;The</span> <span class="pre">membership</span> <span class="pre">flag&quot;)</span></em><a class="headerlink" href="#id30" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="target" id="classmecheye_1_1profiler_1_1_textured_point_cloud"></span><span class="sig-name descname"><span class="pre">mecheye.profiler.TexturedPointCloud</span> <span class="pre">:</span> <span class="pre">public</span> <span class="pre">object</span></span></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Represents</span> <span class="n">the</span> <span class="n">data</span> <span class="n">struct</span> <span class="n">of</span> <span class="n">the</span> <span class="n">profile</span> <span class="n">data</span><span class="o">.</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="id46">
+<span class="target" id="classmecheye_1_1profiler_1_1_textured_point_cloud_1aa632daee2205aedf4d1b58227b2036cb"></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id46" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Describes</span> <span class="n">a</span> <span class="n">constructor</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id47">
+<span class="target" id="classmecheye_1_1profiler_1_1_textured_point_cloud_1a75ea07ea115abda95424328b5f6a8eed"></span><span class="sig-name descname"><span class="pre">width</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id47" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Returns</span> <span class="n">the</span> <span class="n">width</span> <span class="n">of</span> <span class="n">the</span> <span class="n">BatchArray</span> <span class="nb">object</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id48">
+<span class="target" id="classmecheye_1_1profiler_1_1_textured_point_cloud_1a2220965fcc691b433ffa674bb31d20ce"></span><span class="sig-name descname"><span class="pre">height</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id48" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Returns</span> <span class="n">the</span> <span class="n">height</span> <span class="n">of</span> <span class="n">the</span> <span class="n">BatchArray</span> <span class="nb">object</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id49">
+<span class="target" id="classmecheye_1_1profiler_1_1_textured_point_cloud_1a71bccf2ee5fab93c2e41e772db02280c"></span><span class="sig-name descname"><span class="pre">set_height</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id49" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Sets</span> <span class="n">the</span> <span class="n">height</span> <span class="n">of</span> <span class="n">the</span> <span class="n">BatchArray</span> <span class="nb">object</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id50">
+<span class="target" id="classmecheye_1_1profiler_1_1_textured_point_cloud_1af9a57f0de1b09e23257790b78beed225"></span><span class="sig-name descname"><span class="pre">capacity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id50" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="n">Returns</span> <span class="n">the</span> <span class="n">size</span> <span class="n">of</span> <span class="n">the</span> <span class="n">storage</span> <span class="n">space</span> <span class="n">currently</span> <span class="n">allocated</span> <span class="k">for</span> <span class="n">the</span> <span class="n">BatchArray</span> <span class="nb">object</span><span class="p">,</span>
+    <span class="n">expressed</span> <span class="ow">in</span> <span class="n">number</span> <span class="n">of</span> <span class="n">lines</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id51">
+<span class="target" id="classmecheye_1_1profiler_1_1_textured_point_cloud_1a75f31bc747264abb1e7fc91ba6518e56"></span><span class="sig-name descname"><span class="pre">is_empty</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id51" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Returns</span> <span class="n">true</span> <span class="k">if</span> <span class="n">the</span> <span class="n">BatchArray</span> <span class="nb">object</span> <span class="n">has</span> <span class="n">no</span> <span class="n">elements</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id52">
+<span class="target" id="classmecheye_1_1profiler_1_1_textured_point_cloud_1a243be825b8f5f058146a0e947a0a1973"></span><span class="sig-name descname"><span class="pre">reserve</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id52" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="n">Requests</span> <span class="k">for</span> <span class="n">enough</span> <span class="n">capacity</span> <span class="n">of</span> <span class="n">the</span> <span class="n">BatchArray</span> <span class="nb">object</span> <span class="n">to</span> <span class="n">contain</span>
+    <span class="n">the</span> <span class="n">number</span> <span class="n">of</span> <span class="n">lines</span> <span class="n">corresponding</span> <span class="n">to</span> <span class="n">the</span> <span class="n">height</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id53">
+<span class="target" id="classmecheye_1_1profiler_1_1_textured_point_cloud_1aa4b478074e90cbd766cfddb50c3e254c"></span><span class="sig-name descname"><span class="pre">append</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id53" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Appends</span> <span class="n">the</span> <span class="n">data</span> <span class="n">variable</span> <span class="n">onto</span> <span class="n">the</span> <span class="n">end</span> <span class="n">of</span> <span class="n">this</span> <span class="n">BatchArray</span> <span class="nb">object</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vertices">
+<span class="target" id="classmecheye_1_1profiler_1_1_textured_point_cloud_1a4bcc4109a39cf12ba6920b35dc7740e4"></span><span class="sig-name descname"><span class="pre">vertices</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#vertices" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="intensities">
+<span class="target" id="classmecheye_1_1profiler_1_1_textured_point_cloud_1a8c58bb2870189b8f678e2c453194e832"></span><span class="sig-name descname"><span class="pre">intensities</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#intensities" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id54">
+<span class="target" id="classmecheye_1_1profiler_1_1_textured_point_cloud_1ab55edd6adba979591221b4e29af3ebe5"></span><span class="sig-name descname"><span class="pre">at</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">row</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">col</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id54" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="n">Returns</span> <span class="n">an</span> <span class="n">element</span> <span class="n">reference</span> <span class="n">to</span> <span class="n">the</span> <span class="n">specified</span> <span class="n">row</span> <span class="ow">and</span> <span class="n">column</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">the</span> <span class="n">BatchArray</span>
+    <span class="nb">object</span><span class="o">.</span>
+    <span class="p">:</span><span class="nb">type</span> <span class="n">row</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="p">:</span><span class="n">param</span> <span class="n">row</span><span class="p">:</span> <span class="n">Index</span> <span class="n">along</span> <span class="n">the</span> <span class="n">height</span> <span class="n">dimension</span><span class="o">.</span> <span class="n">An</span> <span class="n">exception</span> <span class="ow">is</span> <span class="n">thrown</span> <span class="k">if</span> <span class="n">the</span> <span class="nb">input</span> <span class="n">row</span>
+        <span class="ow">is</span> <span class="n">greater</span> <span class="n">than</span> <span class="s1">&#39;width&#39;</span><span class="o">.</span>
+    <span class="p">:</span><span class="nb">type</span> <span class="n">col</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="p">:</span><span class="n">param</span> <span class="n">col</span><span class="p">:</span> <span class="n">Index</span> <span class="n">along</span> <span class="n">the</span> <span class="n">width</span> <span class="n">dimension</span><span class="o">.</span> <span class="n">An</span> <span class="n">exception</span> <span class="ow">is</span> <span class="n">thrown</span> <span class="k">if</span> <span class="n">the</span> <span class="nb">input</span> <span class="n">col</span>
+        <span class="ow">is</span> <span class="n">greater</span> <span class="n">than</span> <span class="s1">&#39;height&#39;</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id55">
+<span class="target" id="classmecheye_1_1profiler_1_1_textured_point_cloud_1a1acec0c7abbff6dcd09b39fbc7237108"></span><span class="sig-name descname"><span class="pre">clone</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id55" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Creates</span> <span class="n">a</span> <span class="n">deep</span> <span class="n">copy</span> <span class="n">of</span> <span class="n">the</span> <span class="n">BatchArray</span> <span class="nb">object</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id56">
+<span class="target" id="classmecheye_1_1profiler_1_1_textured_point_cloud_1acfd5704483093d1c951e93fd5095d6a1"></span><span class="sig-name descname"><span class="pre">clear</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id56" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Clears</span> <span class="n">the</span> <span class="n">data</span> <span class="n">of</span> <span class="n">the</span> <span class="n">BatchArray</span> <span class="nb">object</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id57">
+<span class="target" id="classmecheye_1_1profiler_1_1_textured_point_cloud_1ab7eee5bd7f8ba6f9fbd2e9da29b2387a"></span><span class="sig-name descname"><span class="pre">flip</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flipX</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flipY</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id57" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="n">Flips</span> <span class="n">the</span> <span class="n">BatchArray</span> <span class="nb">object</span><span class="o">.</span>
+    <span class="p">:</span><span class="nb">type</span> <span class="n">flipX</span><span class="p">:</span> <span class="n">boolean</span>
+    <span class="p">:</span><span class="n">param</span> <span class="n">flipX</span><span class="p">:</span> <span class="n">Whether</span> <span class="n">to</span> <span class="n">flip</span> <span class="n">the</span> <span class="n">BatchArray</span> <span class="nb">object</span> <span class="n">around</span> <span class="n">the</span> <span class="n">X</span><span class="o">-</span><span class="n">axis</span>
+    <span class="p">:</span><span class="nb">type</span> <span class="n">flipY</span><span class="p">:</span> <span class="n">boolean</span>
+    <span class="p">:</span><span class="n">param</span> <span class="n">flipY</span><span class="p">:</span> <span class="n">Whether</span> <span class="n">to</span> <span class="n">flip</span> <span class="n">the</span> <span class="n">BatchArray</span> <span class="nb">object</span> <span class="n">around</span> <span class="n">the</span> <span class="n">Y</span><span class="o">-</span><span class="n">axis</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id58">
+<span class="target" id="classmecheye_1_1profiler_1_1_textured_point_cloud_1a9f0499220e9814177cb348d06a71f720"></span><span class="sig-name descname"><span class="pre">__getitem__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id58" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="fm">__getitem__</span><span class="p">(</span><span class="n">TexturedPointCloud</span> <span class="bp">self</span><span class="p">,</span> <span class="n">size_t</span> <span class="n">n</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PointXYZI</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="id45">
+<span class="target" id="classmecheye_1_1profiler_1_1_textured_point_cloud_1a1c4e2f03b88283171aa11b9ef619375f"></span><span class="sig-name descname"><span class="pre">thisown</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(lambda</span> <span class="pre">x:</span> <span class="pre">x.this.own(),</span> <span class="pre">lambda</span> <span class="pre">x,</span> <span class="pre">v:</span> <span class="pre">x.this.own(v),</span> <span class="pre">doc=&quot;The</span> <span class="pre">membership</span> <span class="pre">flag&quot;)</span></em><a class="headerlink" href="#id45" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="target" id="classmecheye_1_1profiler_1_1_profile"></span><span class="sig-name descname"><span class="pre">mecheye.profiler.Profile</span> <span class="pre">:</span> <span class="pre">public</span> <span class="pre">object</span></span></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Describes</span> <span class="n">a</span> <span class="n">single</span> <span class="n">profile</span><span class="o">.</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="id60">
+<span class="target" id="classmecheye_1_1profiler_1_1_profile_1acd1bee4ffe70b69d47331b15ad576ff5"></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id60" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="fm">__init__</span><span class="p">(</span><span class="n">Profile</span> <span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Profile</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="id59">
+<span class="target" id="classmecheye_1_1profiler_1_1_profile_1a418ca8c50a49e8b5362d7a3c001c67cb"></span><span class="sig-name descname"><span class="pre">thisown</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(lambda</span> <span class="pre">x:</span> <span class="pre">x.this.own(),</span> <span class="pre">lambda</span> <span class="pre">x,</span> <span class="pre">v:</span> <span class="pre">x.this.own(v),</span> <span class="pre">doc=&quot;The</span> <span class="pre">membership</span> <span class="pre">flag&quot;)</span></em><a class="headerlink" href="#id59" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="profile_index">
+<span class="target" id="classmecheye_1_1profiler_1_1_profile_1a932f92d6ed0e40359070ef12298f55e9"></span><span class="sig-name descname"><span class="pre">profile_index</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(_profiler.Profile_profile_index_get,</span> <span class="pre">_profiler.Profile_profile_index_set,</span> <span class="pre">doc=)</span></em><a class="headerlink" href="#profile_index" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="encoder">
+<span class="target" id="classmecheye_1_1profiler_1_1_profile_1a1e8ba08ea750744efc751e63ef4e6413"></span><span class="sig-name descname"><span class="pre">encoder</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(_profiler.Profile_encoder_get,</span> <span class="pre">_profiler.Profile_encoder_set,</span> <span class="pre">doc=)</span></em><a class="headerlink" href="#encoder" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="intensity">
+<span class="target" id="classmecheye_1_1profiler_1_1_profile_1ac30f6e73e66ddfb0e4a9dbd637801143"></span><span class="sig-name descname"><span class="pre">intensity</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(_profiler.Profile_intensity_get,</span> <span class="pre">_profiler.Profile_intensity_set,</span> <span class="pre">doc=)</span></em><a class="headerlink" href="#intensity" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="depth">
+<span class="target" id="classmecheye_1_1profiler_1_1_profile_1a007e5b302c6a36b4e28235843cdaa0b4"></span><span class="sig-name descname"><span class="pre">depth</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(_profiler.Profile_depth_get,</span> <span class="pre">_profiler.Profile_depth_set,</span> <span class="pre">doc=)</span></em><a class="headerlink" href="#depth" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="target" id="classmecheye_1_1profiler_1_1_profile_batch"></span><span class="sig-name descname"><span class="pre">mecheye.profiler.ProfileBatch</span> <span class="pre">:</span> <span class="pre">public</span> <span class="pre">object</span></span></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Represents</span> <span class="n">a</span> <span class="n">batch</span> <span class="n">of</span> <span class="n">profiles</span><span class="p">,</span> <span class="n">which</span> <span class="n">can</span> <span class="n">be</span> <span class="n">obtained</span> <span class="n">by</span> <span class="n">calling</span>
+<span class="n">Profiler</span><span class="o">.</span><span class="n">retrieveBatchData</span><span class="p">()</span><span class="o">.</span> <span class="n">It</span> <span class="n">contains</span> <span class="n">four</span> <span class="n">elements</span> <span class="n">of</span> <span class="n">profile</span> <span class="n">index</span><span class="p">,</span> <span class="n">encoder</span> <span class="n">value</span><span class="p">,</span>
+<span class="n">intensity</span> <span class="n">image</span><span class="p">,</span> <span class="ow">and</span> <span class="n">depth</span> <span class="nb">map</span><span class="o">.</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="id62">
+<span class="target" id="classmecheye_1_1profiler_1_1_profile_batch_1a6c808e910ddd85d0ad4272860df365e4"></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id62" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Constructor</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id63">
+<span class="target" id="classmecheye_1_1profiler_1_1_profile_batch_1a26ff04172a35088cf052e673882b2686"></span><span class="sig-name descname"><span class="pre">width</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id63" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Returns</span> <span class="n">the</span> <span class="n">width</span> <span class="n">of</span> <span class="n">the</span> <span class="n">ProfileBatch</span> <span class="nb">object</span> <span class="p">(</span><span class="n">the</span> <span class="n">number</span> <span class="n">of</span> <span class="n">data</span> <span class="n">points</span> <span class="n">per</span> <span class="n">profile</span><span class="p">)</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id64">
+<span class="target" id="classmecheye_1_1profiler_1_1_profile_batch_1a1dfca0034dc7ffba4652523fb6281e90"></span><span class="sig-name descname"><span class="pre">height</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id64" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Returns</span> <span class="n">the</span> <span class="n">height</span> <span class="n">of</span> <span class="n">the</span> <span class="n">ProfileBatch</span> <span class="nb">object</span> <span class="p">(</span><span class="n">the</span> <span class="n">number</span> <span class="n">of</span> <span class="n">profiles</span> <span class="ow">in</span> <span class="n">the</span> <span class="n">batch</span><span class="p">)</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="valid_height">
+<span class="target" id="classmecheye_1_1profiler_1_1_profile_batch_1aaebc08131488ffcc1e8c57438e7882a5"></span><span class="sig-name descname"><span class="pre">valid_height</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#valid_height" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="n">Returns</span> <span class="n">the</span> <span class="n">valid</span> <span class="n">height</span> <span class="n">of</span> <span class="n">the</span> <span class="n">ProfileBatch</span> <span class="nb">object</span> <span class="p">(</span><span class="n">the</span> <span class="n">number</span> <span class="n">of</span> <span class="n">profiles</span> <span class="k">with</span>
+    <span class="n">valid</span> <span class="n">intensity</span> <span class="ow">and</span> <span class="n">depth</span> <span class="n">data</span> <span class="ow">in</span> <span class="n">the</span> <span class="n">batch</span><span class="p">)</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id65">
+<span class="target" id="classmecheye_1_1profiler_1_1_profile_batch_1a84ed740f0b025ffefd885e9fc696aee0"></span><span class="sig-name descname"><span class="pre">is_empty</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id65" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Checks</span> <span class="k">if</span> <span class="n">the</span> <span class="n">ProfileBatch</span> <span class="nb">object</span> <span class="n">has</span> <span class="n">no</span> <span class="n">elements</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id66">
+<span class="target" id="classmecheye_1_1profiler_1_1_profile_batch_1a1d0e2c35d16fc79d5d02698828139750"></span><span class="sig-name descname"><span class="pre">reserve</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id66" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Reserves</span> <span class="n">the</span> <span class="nb">input</span> <span class="n">height</span> <span class="k">for</span> <span class="n">the</span> <span class="n">ProfileBatch</span> <span class="nb">object</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id67">
+<span class="target" id="classmecheye_1_1profiler_1_1_profile_batch_1ac6dafe38bd1559f8cc9accf82c66d4c5"></span><span class="sig-name descname"><span class="pre">append</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">batch</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id67" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Appends</span> <span class="n">the</span> <span class="n">data</span> <span class="n">of</span> <span class="n">one</span> <span class="n">ProfileBatch</span> <span class="nb">object</span> <span class="n">to</span> <span class="n">another</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id68">
+<span class="target" id="classmecheye_1_1profiler_1_1_profile_batch_1a77f4aed341fcfbbd44f485392e65c294"></span><span class="sig-name descname"><span class="pre">clear</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id68" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Clears</span> <span class="n">the</span> <span class="n">data</span> <span class="ow">in</span> <span class="n">the</span> <span class="n">ProfileBatch</span> <span class="nb">object</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="get_profile">
+<span class="target" id="classmecheye_1_1profiler_1_1_profile_batch_1ae07ec514b9215681b2c7aa773f0f61de"></span><span class="sig-name descname"><span class="pre">get_profile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">profileIndex</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#get_profile" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Gets</span> <span class="n">a</span> <span class="n">profile</span> <span class="ow">in</span> <span class="n">the</span> <span class="n">batch</span> <span class="n">by</span> <span class="n">inputting</span> <span class="n">the</span> <span class="n">index</span> <span class="n">of</span> <span class="n">the</span> <span class="n">profile</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="get_profile_index_array">
+<span class="target" id="classmecheye_1_1profiler_1_1_profile_batch_1acf561d7892709eadba1ebc292f8753eb"></span><span class="sig-name descname"><span class="pre">get_profile_index_array</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#get_profile_index_array" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="n">Gets</span> <span class="n">an</span> <span class="n">array</span> <span class="n">of</span> <span class="n">indices</span> <span class="n">of</span> <span class="nb">all</span> <span class="n">profiles</span> <span class="ow">in</span> <span class="n">the</span> <span class="n">batch</span><span class="o">.</span> <span class="n">Each</span> <span class="n">profile</span> <span class="n">data</span> <span class="n">corresponds</span>
+    <span class="n">to</span> <span class="n">an</span> <span class="n">index</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="get_encoder_array">
+<span class="target" id="classmecheye_1_1profiler_1_1_profile_batch_1a310fff11ad3464dc4f86de90a142d78d"></span><span class="sig-name descname"><span class="pre">get_encoder_array</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#get_encoder_array" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="n">Gets</span> <span class="n">an</span> <span class="n">array</span> <span class="n">of</span> <span class="n">encoder</span> <span class="n">values</span> <span class="n">of</span> <span class="nb">all</span> <span class="n">profiles</span> <span class="ow">in</span> <span class="n">the</span> <span class="n">batch</span><span class="o">.</span> <span class="n">Each</span> <span class="n">profile</span> <span class="n">data</span>
+    <span class="n">corresponds</span> <span class="n">to</span> <span class="n">an</span> <span class="n">encoder</span> <span class="n">value</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="get_intensity_image">
+<span class="target" id="classmecheye_1_1profiler_1_1_profile_batch_1ada14e3b658d7bc0a52588ae26f275076"></span><span class="sig-name descname"><span class="pre">get_intensity_image</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#get_intensity_image" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Gets</span> <span class="n">the</span> <span class="n">intensity</span> <span class="n">image</span> <span class="n">data</span> <span class="ow">in</span> <span class="n">the</span> <span class="n">batch</span><span class="o">.</span> <span class="n">The</span> <span class="n">invalid</span> <span class="n">data</span> <span class="n">of</span> <span class="n">intensity</span> <span class="n">image</span> <span class="ow">is</span> <span class="mf">0.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="get_depth_map">
+<span class="target" id="classmecheye_1_1profiler_1_1_profile_batch_1a4d5e6c1332cd04c9eab0e2906aaedd1f"></span><span class="sig-name descname"><span class="pre">get_depth_map</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#get_depth_map" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="n">Gets</span> <span class="n">the</span> <span class="n">depth</span> <span class="nb">map</span> <span class="n">data</span> <span class="ow">in</span> <span class="n">the</span> <span class="n">batch</span><span class="o">.</span> <span class="n">Each</span> <span class="n">point</span> <span class="ow">in</span> <span class="n">DepthMap</span> <span class="n">contains</span> <span class="n">the</span> <span class="n">Z</span>
+    <span class="n">information</span> <span class="ow">in</span> <span class="n">the</span> <span class="n">laser</span> <span class="n">profiler</span> <span class="n">coordinate</span> <span class="n">system</span><span class="o">.</span> <span class="n">The</span> <span class="n">depth</span> <span class="n">data</span> <span class="n">unit</span> <span class="ow">is</span> <span class="n">mm</span><span class="p">,</span> <span class="ow">and</span> <span class="n">invalid</span>
+    <span class="n">data</span> <span class="ow">is</span> <span class="n">nan</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="get_untextured_point_cloud">
+<span class="target" id="classmecheye_1_1profiler_1_1_profile_batch_1ad31dca974ffc9eed01ad57a7ba86449c"></span><span class="sig-name descname"><span class="pre">get_untextured_point_cloud</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#get_untextured_point_cloud" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    Gets the untextured point cloud data in the batch. Each point in UntexturedPointCloud
+    contains the X, Y, and Z information in the laser profiler coordinate system. The space of
+    the X coordinate data is determined by the xResolution argument. The X coordinate data is
+    determined by the column index. The space of the Y coordinate data is determined by
+    yResolution argument. The Y coordinate data is determined by the encoder values if the
+    useEncoderValues argument is set to true and row index otherwise. The depth data unit is mm,
+    and invalid data is nan.
+    :param [in]: xResolution determines the space of the X coordinate data.
+    :param [in]: yResolution determines the space of the Y coordinate data.
+    :param [in]: useEncoderValues determines whether to use the encoder values or row index as the
+        data source for Y coordinate data.
+    :param [in]: triggerInterval trigger interval of the encoder values.
+    :param [in]: coordinateUnit the coordinate unit of the point cloud.
+    :rtype: :py:class:`UntexturedPointCloud`
+    :return: See &#39;UntexturedPointCloud&#39; for details.
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="get_textured_point_cloud">
+<span class="target" id="classmecheye_1_1profiler_1_1_profile_batch_1af6ab09b77d4e5eecda08c078a61df506"></span><span class="sig-name descname"><span class="pre">get_textured_point_cloud</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#get_textured_point_cloud" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    Gets the textured point cloud data in the batch. Each point in TexturedPointCloud
+    contains the X, Y, Z, and Intensity information in the laser profiler coordinate system. The
+    space of the X coordinate data is determined by the xResolution argument. The X coordinate
+    data is determined by the column index. The space of the Y coordinate data is determined by
+    yResolution argument. The Y coordinate data is determined by the encoder values if the
+    useEncoderValues argument is set to true and row index otherwise. The depth data unit is mm,
+    and invalid data is nan.
+    :param [in]: xResolution determines the space of the X coordinate data.
+    :param [in]: yResolution determines the space of the Y coordinate data.
+    :param [in]: useEncoderValues determines whether to use the encoder values or row index as the
+        data source for Y coordinate data.
+    :param [in]: triggerInterval trigger interval of the encoder values.
+    :param [in]: coordinateUnit the coordinate unit of the point cloud.
+    :rtype: :py:class:`TexturedPointCloud`
+    :return: See &#39;UntexturedPointCloud&#39; for details.
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="save_untextured_point_cloud">
+<span class="target" id="classmecheye_1_1profiler_1_1_profile_batch_1ab186cbe8f105f61a091c979abdbb33ca"></span><span class="sig-name descname"><span class="pre">save_untextured_point_cloud</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#save_untextured_point_cloud" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    Saves the untextured point cloud data in the batch. Each point in UntexturedPointCloud
+    contains the X, Y, and Z information in the laser profiler coordinate system. The space of
+    the X coordinate data is determined by the xResolution argument. The X coordinate data is
+    determined by the column index. The space of the Y coordinate data is determined by
+    yResolution argument. The Y coordinate data is determined by the encoder values if the
+    useEncoderValues argument is set to true and row index otherwise. The depth data unit is mm,
+    and invalid data is nan.
+    :param [in]: xResolution determines the space of the X coordinate data.
+    :param [in]: yResolution determines the space of the Y coordinate data.
+    :param [in]: useEncoderValues determines whether to use the encoder values or row index as the
+        data source for Y coordinate data.
+    :param [in]: triggerInterval trigger interval of the encoder values.
+    :param [in]: fileFormat The format of the point cloud file. Possible values include PLY, PCD,
+        and CSV. See &#39;FileFormat&#39; for details.
+    :param [in]: fileName The filename of the point cloud file.
+    :param [in]: coordinateUnit the coordinate unit of the point cloud.
+    :param [in]: isOrganized Whether the point cloud is organized. An organized point cloud saves
+        all points in order, with invalid data as nan, and an unorganized point cloud saves only
+        valid points.
+    :rtype: :py:class:`ErrorStatus`
+    :return: 
+         &#39;ErrorStatus.MMIND_STATUS_SUCCESS&#39; Success.
+
+         &#39;ErrorStatus.MMIND_STATUS_NO_DATA_ERROR&#39; &#39;ProfileBatch&#39; is empty.
+
+         &#39;ErrorStatus.MMIND_STATUS_FILE_IO_ERROR&#39; Error occurred while writing the point cloud
+        file.
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="save_textured_point_cloud">
+<span class="target" id="classmecheye_1_1profiler_1_1_profile_batch_1ac418d62abf474b414177e2a697a6cf20"></span><span class="sig-name descname"><span class="pre">save_textured_point_cloud</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#save_textured_point_cloud" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    Saves the textured point cloud data in the batch. Each point in TexturedPointCloud
+    contains the X, Y, Z, and Intensity information in the laser profiler coordinate system. The
+    space of the X coordinate data is determined by the xResolution argument. The X coordinate
+    data is determined by the column index. The space of the Y coordinate data is determined by
+    yResolution argument. The Y coordinate data is determined by the encoder values if the
+    useEncoderValues argument is set to true and row index otherwise. The depth data unit is mm,
+    and invalid data is nan.
+    :param [in]: xResolution determines the space of the X coordinate data.
+    :param [in]: yResolution determines the space of the Y coordinate data.
+    :param [in]: useEncoderValues determines whether to use the encoder values or row index as the
+        data source for Y coordinate data.
+    :param [in]: triggerInterval trigger interval of the encoder values.
+    :param [in]: fileFormat The format of the point cloud file. Possible values include PLY, PCD,
+        and CSV. See &#39;FileFormat&#39; for details.
+    :param [in]: fileName The filename of the point cloud file.
+    :param [in]: coordinateUnit the coordinate unit of the point cloud.
+    :param [in]: isOrganized Whether the point cloud is organized. An organized point cloud saves
+        all points in order, with invalid data as nan, and an unorganized point cloud saves only
+        valid points.
+    :rtype: :py:class:`ErrorStatus`
+    :return: 
+         &#39;ErrorStatus.MMIND_STATUS_SUCCESS&#39; Success.
+
+         &#39;ErrorStatus.MMIND_STATUS_NO_DATA_ERROR&#39; &#39;ProfileBatch&#39; is empty.
+
+         &#39;ErrorStatus.MMIND_STATUS_FILE_IO_ERROR&#39; Error occurred while writing the point cloud
+        file.
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="get_error_status">
+<span class="target" id="classmecheye_1_1profiler_1_1_profile_batch_1a9a7c29fc964bdcd557da0db2a6568298"></span><span class="sig-name descname"><span class="pre">get_error_status</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#get_error_status" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Gets</span> <span class="n">the</span> <span class="n">error</span> <span class="n">code</span> <span class="ow">and</span> <span class="n">description</span> <span class="n">of</span> <span class="n">the</span> <span class="n">function</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="get_flag">
+<span class="target" id="classmecheye_1_1profiler_1_1_profile_batch_1ad2d09ea5bea7e739b3de1e5356ccbba2"></span><span class="sig-name descname"><span class="pre">get_flag</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#get_flag" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Gets</span> <span class="n">the</span> <span class="n">flags</span> <span class="n">of</span> <span class="n">the</span> <span class="n">ProfileBatch</span> <span class="nb">object</span><span class="o">.</span> <span class="n">See</span> <span class="s1">&#39;BatchFlag&#39;</span> <span class="k">for</span> <span class="n">details</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="check_flag">
+<span class="target" id="classmecheye_1_1profiler_1_1_profile_batch_1a411c39d32a109948244ff437e1828436"></span><span class="sig-name descname"><span class="pre">check_flag</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flag</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#check_flag" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Checks</span> <span class="k">if</span> <span class="n">the</span> <span class="s1">&#39;BatchFlag&#39;</span> <span class="n">value</span> <span class="n">of</span> <span class="n">the</span> <span class="n">ProfileBatch</span> <span class="nb">object</span> <span class="n">matches</span> <span class="n">the</span> <span class="nb">input</span> <span class="n">value</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id69">
+<span class="target" id="classmecheye_1_1profiler_1_1_profile_batch_1a0701ce6b0ddd3447a5fb83d16239821c"></span><span class="sig-name descname"><span class="pre">flip</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flipX</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flipY</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id69" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="n">Flips</span> <span class="n">the</span> <span class="n">ProfileBatch</span> <span class="nb">object</span><span class="o">.</span>
+    <span class="p">:</span><span class="nb">type</span> <span class="n">flipX</span><span class="p">:</span> <span class="n">boolean</span>
+    <span class="p">:</span><span class="n">param</span> <span class="n">flipX</span><span class="p">:</span> <span class="n">Whether</span> <span class="n">to</span> <span class="n">flip</span> <span class="n">the</span> <span class="n">intensity</span> <span class="n">image</span> <span class="ow">and</span> <span class="n">depth</span> <span class="nb">map</span> <span class="nb">round</span> <span class="n">the</span> <span class="n">X</span><span class="o">-</span><span class="n">axis</span><span class="o">.</span>
+    <span class="p">:</span><span class="nb">type</span> <span class="n">flipY</span><span class="p">:</span> <span class="n">boolean</span>
+    <span class="p">:</span><span class="n">param</span> <span class="n">flipY</span><span class="p">:</span> <span class="n">Whether</span> <span class="n">to</span> <span class="n">flip</span> <span class="n">the</span> <span class="n">intensity</span> <span class="n">image</span> <span class="ow">and</span> <span class="n">depth</span> <span class="nb">map</span> <span class="nb">round</span> <span class="n">the</span> <span class="n">Y</span><span class="o">-</span><span class="n">axis</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="id61">
+<span class="target" id="classmecheye_1_1profiler_1_1_profile_batch_1a64003c4af3a11ff151fcfe3a224adbbc"></span><span class="sig-name descname"><span class="pre">thisown</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(lambda</span> <span class="pre">x:</span> <span class="pre">x.this.own(),</span> <span class="pre">lambda</span> <span class="pre">x,</span> <span class="pre">v:</span> <span class="pre">x.this.own(v),</span> <span class="pre">doc=&quot;The</span> <span class="pre">membership</span> <span class="pre">flag&quot;)</span></em><a class="headerlink" href="#id61" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="save_untextured_point_cloud_static">
+<span class="target" id="classmecheye_1_1profiler_1_1_profile_batch_1acac795137782abb78e8ad47299b9f783"></span><span class="sig-name descname"><span class="pre">save_untextured_point_cloud_static</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#save_untextured_point_cloud_static" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    Saves the untextured point cloud data in the batch. Each point in UntexturedPointCloud
+    contains the X, Y, and Z information in the laser profiler coordinate system. The depth data
+    unit is mm, and invalid data is nan.
+    :param [in]: pointCloud The point cloud to be saved. See &#39;UntexturedPointCloud&#39; for
+        details.
+    :param [in]: fileFormat The format of the point cloud file. Possible values include PLY, PCD,
+        and CSV. See &#39;FileFormat&#39; for details.
+    :param [in]: fileName The filename of the point cloud file.
+    :param [in]: isOrganized Whether the point cloud is organized. An organized point cloud saves
+        all points in order, with invalid data as nan, and an unorganized point cloud saves only
+        valid points.
+    :param [in]: coordinateUnit the coordinate unit of the point cloud.
+    :rtype: :py:class:`ErrorStatus`
+    :return: 
+         &#39;ErrorStatus.MMIND_STATUS_SUCCESS&#39; Success.
+
+         &#39;ErrorStatus.MMIND_STATUS_NO_DATA_ERROR&#39; &#39;ProfileBatch&#39; is empty.
+
+         &#39;ErrorStatus.MMIND_STATUS_FILE_IO_ERROR&#39; Error occurred while writing the point cloud
+        file.
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="save_textured_point_cloud_static">
+<span class="target" id="classmecheye_1_1profiler_1_1_profile_batch_1a7b0d25c5038fea64fc22a60499efdf87"></span><span class="sig-name descname"><span class="pre">save_textured_point_cloud_static</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#save_textured_point_cloud_static" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    Saves the textured point cloud data in the batch. Each point in TexturedPointCloud
+    contains the X, Y, Z, and Intensity information in the laser profiler coordinate system. The
+    depth data unit is mm, and invalid data is nan.
+    :param [in]: pointCloud The point cloud to be saved. See &#39;TexturedPointCloud&#39; for details.
+    :param [in]: fileFormat The format of the point cloud file. Possible values include PLY, PCD,
+        and CSV. See &#39;FileFormat&#39; for details.
+    :param [in]: fileName The filename of the point cloud file.
+    :param [in]: isOrganized Whether the point cloud is organized. An organized point cloud saves
+        all points in order, with invalid data as nan, and an unorganized point cloud saves only
+        valid points.
+    :param [in]: coordinateUnit the coordinate unit of the point cloud.
+    :rtype: :py:class:`ErrorStatus`
+    :return: 
+         &#39;ErrorStatus.MMIND_STATUS_SUCCESS&#39; Success.
+
+         &#39;ErrorStatus.MMIND_STATUS_NO_DATA_ERROR&#39; &#39;ProfileBatch&#39; is empty.
+
+         &#39;ErrorStatus.MMIND_STATUS_FILE_IO_ERROR&#39; Error occurred while writing the point cloud
+        file.
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="BatchFlag_Success">
+<span class="target" id="classmecheye_1_1profiler_1_1_profile_batch_1a032128fee79c7bcca556bf4ead17c251"></span><span class="sig-name descname"><span class="pre">BatchFlag_Success</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.ProfileBatch_BatchFlag_Success</span></em><a class="headerlink" href="#BatchFlag_Success" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="BatchFlag_Incomplete">
+<span class="target" id="classmecheye_1_1profiler_1_1_profile_batch_1ac97153c17f48e01231e5b1d57bf03413"></span><span class="sig-name descname"><span class="pre">BatchFlag_Incomplete</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_profiler.ProfileBatch_BatchFlag_Incomplete</span></em><a class="headerlink" href="#BatchFlag_Incomplete" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="profiler_info.html" class="btn btn-neutral float-left" title="Profiler Info" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="point_cloud_transformation.html" class="btn btn-neutral float-right" title="PointCloudTransformation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

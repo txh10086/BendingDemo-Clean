@@ -1,0 +1,462 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calibration Samples &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../../../_static/favicon.ico"/>
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="Util Samples" href="../util/index.html" />
+    <link rel="prev" title="Basic Samples" href="../basic/index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../../cpp/index.html">C++ Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../csharp/index.html">C# Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../index.html">Python Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../area_scan_3d_camera/index.html">Industrial 3D Camera</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../profiler/index.html">3D Laser Profiler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../README.html">Mech-Eye API Python Samples</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../README.html">Python Samples for Mech-Eye Industrial 3D Camera</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../advanced/index.html">Advanced Samples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../basic/index.html">Basic Samples</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Calibration Samples</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#hand-eye-calibration-py">hand_eye_calibration.py</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="../util/index.html">Util Samples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../README.html#sample-list">Sample List</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../README.html#run-the-samples">Run the Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../profiler/README.html">Python Samples for Mech-Eye 3D Laser Profiler</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Python Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../../README.html">Mech-Eye API Python Samples</a></li>
+          <li class="breadcrumb-item"><a href="../README.html">Python Samples for Mech-Eye Industrial 3D Camera</a></li>
+      <li class="breadcrumb-item active">Calibration Samples</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="calibration-samples">
+<h1>Calibration Samples<a class="headerlink" href="#calibration-samples" title="Link to this heading"></a></h1>
+<section id="hand-eye-calibration-py">
+<h2>hand_eye_calibration.py<a class="headerlink" href="#hand-eye-calibration-py" title="Link to this heading"></a></h2>
+<blockquote>
+<div><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># With this sample, you can perform hand-eye calibration and obtain the extrinsic parameters.</span>
+<span class="c1"># This document contains instructions for building the sample program and using the sample program to</span>
+<span class="c1"># complete hand-eye calibration.</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">cv2</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">sin</span><span class="p">,</span> <span class="n">cos</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.shared</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.area_scan_3d_camera</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mecheye.area_scan_3d_camera_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">find_and_connect</span><span class="p">,</span> <span class="n">confirm_capture_3d</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">get_input_int</span><span class="p">(</span><span class="nb">min</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">max</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">warning_message</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">user_input</span> <span class="o">=</span> <span class="nb">input</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">user_input</span><span class="o">.</span><span class="n">isdigit</span><span class="p">()</span> <span class="ow">and</span> <span class="nb">min</span> <span class="o">&lt;=</span> <span class="nb">int</span><span class="p">(</span><span class="n">user_input</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="nb">max</span><span class="p">:</span>
+            <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">user_input</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">warning_message</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">get_input_float</span><span class="p">():</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">user_input</span> <span class="o">=</span> <span class="nb">input</span><span class="p">()</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">user_input</span><span class="p">)</span>
+        <span class="k">except</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Please enter a number.&quot;</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">show_and_save_image</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">file_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">window_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">image</span><span class="o">.</span><span class="n">is_empty</span><span class="p">():</span>
+        <span class="k">return</span>
+    <span class="c1"># cv2.namedWindow(window_name, 0)</span>
+    <span class="c1"># cv2.resizeWindow(window_name, int(image.width() /</span>
+    <span class="c1">#                  2), int(image.height() / 2))</span>
+    <span class="c1"># cv2.imshow(window_name, image.data())</span>
+    <span class="c1"># print(&quot;Press any key to close the image&quot;)</span>
+    <span class="c1"># cv2.waitKey(0)</span>
+    <span class="c1"># cv2.destroyAllWindows()</span>
+    <span class="n">cv2</span><span class="o">.</span><span class="n">imwrite</span><span class="p">(</span><span class="n">file_name</span><span class="p">,</span> <span class="n">image</span><span class="o">.</span><span class="n">data</span><span class="p">())</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Save the image to file&quot;</span><span class="p">,</span> <span class="n">file_name</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">save_extrinsic_parameters</span><span class="p">(</span><span class="n">extrinsic_parameters</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+    <span class="c1"># Generate a timestamped file name</span>
+    <span class="n">curr_time</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">localtime</span><span class="p">()</span>
+    <span class="n">file_name</span> <span class="o">=</span> <span class="s2">&quot;ExtrinsicParameters</span><span class="si">{:04d}{:02d}{:02d}{:02d}{:02d}{:02d}</span><span class="s2">.txt&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+        <span class="n">curr_time</span><span class="o">.</span><span class="n">tm_year</span><span class="p">,</span> <span class="n">curr_time</span><span class="o">.</span><span class="n">tm_mon</span><span class="p">,</span> <span class="n">curr_time</span><span class="o">.</span><span class="n">tm_mday</span><span class="p">,</span>
+        <span class="n">curr_time</span><span class="o">.</span><span class="n">tm_hour</span><span class="p">,</span> <span class="n">curr_time</span><span class="o">.</span><span class="n">tm_min</span><span class="p">,</span> <span class="n">curr_time</span><span class="o">.</span><span class="n">tm_sec</span>
+    <span class="p">)</span>
+
+    <span class="c1"># Write the extrinsic parameters to the file</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">file_name</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">out_file</span><span class="p">:</span>
+        <span class="n">out_file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;ExtrinsicParameters:</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">out_file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">extrinsic_parameters</span><span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Save result in file </span><span class="si">{</span><span class="n">file_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">HandEyeCalibrationSample</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">camera</span> <span class="o">=</span> <span class="n">Camera</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">calibration</span> <span class="o">=</span> <span class="n">HandEyeCalibration</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">input_calib_type</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Enter the number that represents the camera mounting method.&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;1: eye-in-hand&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;2: eye-to-hand&quot;</span><span class="p">)</span>
+        <span class="n">input_type</span> <span class="o">=</span> <span class="n">get_input_int</span><span class="p">(</span>
+            <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">&quot;Unknown calibrateType, please enter correct calibrateType number.&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">input_type</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">mounting_mode</span> <span class="o">=</span> <span class="n">HandEyeCalibration</span><span class="o">.</span><span class="n">CameraMountingMode_EyeInHand</span>
+        <span class="k">elif</span> <span class="n">input_type</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">mounting_mode</span> <span class="o">=</span> <span class="n">HandEyeCalibration</span><span class="o">.</span><span class="n">CameraMountingMode_EyeToHand</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">input_board_type</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Enter the number that represent the model of your calibration board (the model is labeled on the calibration board)&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;1: BDB-5</span><span class="se">\n</span><span class="s2">2:BDB-6</span><span class="se">\n</span><span class="s2">3:BDB-7&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;4: CGB-020</span><span class="se">\n</span><span class="s2">5: CGB-035</span><span class="se">\n</span><span class="s2">6: CGB-050&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;7: OCB-005</span><span class="se">\n</span><span class="s2">8: OCB-010</span><span class="se">\n</span><span class="s2">9: OCB-015</span><span class="se">\n</span><span class="s2">10: OCB-020&quot;</span><span class="p">)</span>
+        <span class="n">input_type</span> <span class="o">=</span> <span class="n">get_input_int</span><span class="p">(</span>
+            <span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="s2">&quot;Unknown boardType, please enter correct boardType number.&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">input_type</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">board_model</span> <span class="o">=</span> <span class="n">HandEyeCalibration</span><span class="o">.</span><span class="n">CalibrationBoardModel_BDB_5</span>
+        <span class="k">elif</span> <span class="n">input_type</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">board_model</span> <span class="o">=</span> <span class="n">HandEyeCalibration</span><span class="o">.</span><span class="n">CalibrationBoardModel_BDB_6</span>
+        <span class="k">elif</span> <span class="n">input_type</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">board_model</span> <span class="o">=</span> <span class="n">HandEyeCalibration</span><span class="o">.</span><span class="n">CalibrationBoardModel_BDB_7</span>
+        <span class="k">elif</span> <span class="n">input_type</span> <span class="o">==</span> <span class="mi">4</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">board_model</span> <span class="o">=</span> <span class="n">HandEyeCalibration</span><span class="o">.</span><span class="n">CalibrationBoardModel_CGB_20</span>
+        <span class="k">elif</span> <span class="n">input_type</span> <span class="o">==</span> <span class="mi">5</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">board_model</span> <span class="o">=</span> <span class="n">HandEyeCalibration</span><span class="o">.</span><span class="n">CalibrationBoardModel_CGB_35</span>
+        <span class="k">elif</span> <span class="n">input_type</span> <span class="o">==</span> <span class="mi">6</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">board_model</span> <span class="o">=</span> <span class="n">HandEyeCalibration</span><span class="o">.</span><span class="n">CalibrationBoardModel_CGB_50</span>
+        <span class="k">elif</span> <span class="n">input_type</span> <span class="o">==</span> <span class="mi">7</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">board_model</span> <span class="o">=</span> <span class="n">HandEyeCalibration</span><span class="o">.</span><span class="n">CalibrationBoardModel_OCB_5</span>
+        <span class="k">elif</span> <span class="n">input_type</span> <span class="o">==</span> <span class="mi">8</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">board_model</span> <span class="o">=</span> <span class="n">HandEyeCalibration</span><span class="o">.</span><span class="n">CalibrationBoardModel_OCB_10</span>
+        <span class="k">elif</span> <span class="n">input_type</span> <span class="o">==</span> <span class="mi">9</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">board_model</span> <span class="o">=</span> <span class="n">HandEyeCalibration</span><span class="o">.</span><span class="n">CalibrationBoardModel_OCB_15</span>
+        <span class="k">elif</span> <span class="n">input_type</span> <span class="o">==</span> <span class="mi">10</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">board_model</span> <span class="o">=</span> <span class="n">HandEyeCalibration</span><span class="o">.</span><span class="n">CalibrationBoardModel_OCB_20</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">input_euler_type</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span>
+            <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Enter the number that represents the Euler angle convention of your robot.&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;1: Z-Y&#39;-X&#39;&#39; (intrinsic rotations) : the intrinsic rotations are known as: yaw, pitch and roll&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;2: Z-Y&#39;-Z&#39;&#39;/OAT (intrinsic rotations) &quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;3: X-Y&#39;-Z&#39;&#39;(intrinsic rotations) &quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;4: Z-X&#39;-Z&#39;&#39; (intrinsic rotations) &quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;5: X-Y-Z/WPR (extrinsic rotations) &quot;</span><span class="p">)</span>
+        <span class="n">input_type</span> <span class="o">=</span> <span class="n">get_input_int</span><span class="p">(</span>
+            <span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="s2">&quot;Unknown eulerType, please enter correct eulerType number.&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">euler_type_code</span> <span class="o">=</span> <span class="n">input_type</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">input_command</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Enter the letter that represents the action you want to perform.&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;P: obtain the original 2D image&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;T: obtain the 2D image with feature recognition result&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;A: enter the current robot pose&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;C: calculate extrinsic parameters&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;F: obtain the first corner of current image&quot;</span><span class="p">)</span>
+        <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="n">user_input</span> <span class="o">=</span> <span class="nb">input</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">user_input</span> <span class="o">==</span> <span class="s2">&quot;P&quot;</span> <span class="ow">or</span> <span class="n">user_input</span> <span class="o">==</span> <span class="s2">&quot;p&quot;</span><span class="p">:</span>
+                <span class="k">return</span> <span class="s2">&quot;P&quot;</span>
+            <span class="k">elif</span> <span class="n">user_input</span> <span class="o">==</span> <span class="s2">&quot;T&quot;</span> <span class="ow">or</span> <span class="n">user_input</span> <span class="o">==</span> <span class="s2">&quot;t&quot;</span><span class="p">:</span>
+                <span class="k">return</span> <span class="s2">&quot;T&quot;</span>
+            <span class="k">elif</span> <span class="n">user_input</span> <span class="o">==</span> <span class="s2">&quot;A&quot;</span> <span class="ow">or</span> <span class="n">user_input</span> <span class="o">==</span> <span class="s2">&quot;a&quot;</span><span class="p">:</span>
+                <span class="k">return</span> <span class="s2">&quot;A&quot;</span>
+            <span class="k">elif</span> <span class="n">user_input</span> <span class="o">==</span> <span class="s2">&quot;C&quot;</span> <span class="ow">or</span> <span class="n">user_input</span> <span class="o">==</span> <span class="s2">&quot;c&quot;</span><span class="p">:</span>
+                <span class="k">return</span> <span class="s2">&quot;C&quot;</span>
+            <span class="k">elif</span> <span class="n">user_input</span> <span class="o">==</span> <span class="s2">&quot;F&quot;</span> <span class="ow">or</span> <span class="n">user_input</span> <span class="o">==</span> <span class="s2">&quot;f&quot;</span><span class="p">:</span>
+                <span class="k">return</span> <span class="s2">&quot;F&quot;</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Unknown command, please enter correct command type&quot;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">euler_to_quad</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">a1</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pose_r1</span> <span class="o">*</span> <span class="n">PI</span> <span class="o">/</span> <span class="mi">180</span> <span class="o">/</span> <span class="mi">2</span>
+        <span class="n">a2</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pose_r2</span> <span class="o">*</span> <span class="n">PI</span> <span class="o">/</span> <span class="mi">180</span> <span class="o">/</span> <span class="mi">2</span>
+        <span class="n">a3</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pose_r3</span> <span class="o">*</span> <span class="n">PI</span> <span class="o">/</span> <span class="mi">180</span> <span class="o">/</span> <span class="mi">2</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">euler_type_code</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>  <span class="c1"># Z-Y&#39;-X&#39;&#39;</span>
+            <span class="n">quad_w</span> <span class="o">=</span> <span class="n">sin</span><span class="p">(</span><span class="n">a1</span><span class="p">)</span> <span class="o">*</span> <span class="n">sin</span><span class="p">(</span><span class="n">a2</span><span class="p">)</span> <span class="o">*</span> <span class="n">sin</span><span class="p">(</span><span class="n">a3</span><span class="p">)</span> <span class="o">+</span> <span class="n">cos</span><span class="p">(</span><span class="n">a1</span><span class="p">)</span> <span class="o">*</span> <span class="n">cos</span><span class="p">(</span><span class="n">a2</span><span class="p">)</span> <span class="o">*</span> <span class="n">cos</span><span class="p">(</span><span class="n">a3</span><span class="p">)</span>
+            <span class="n">quad_x</span> <span class="o">=</span> <span class="o">-</span><span class="n">sin</span><span class="p">(</span><span class="n">a1</span><span class="p">)</span> <span class="o">*</span> <span class="n">sin</span><span class="p">(</span><span class="n">a2</span><span class="p">)</span> <span class="o">*</span> <span class="n">cos</span><span class="p">(</span><span class="n">a3</span><span class="p">)</span> <span class="o">+</span> <span class="n">sin</span><span class="p">(</span><span class="n">a3</span><span class="p">)</span> <span class="o">*</span> <span class="n">cos</span><span class="p">(</span><span class="n">a1</span><span class="p">)</span> <span class="o">*</span> <span class="n">cos</span><span class="p">(</span><span class="n">a2</span><span class="p">)</span>
+            <span class="n">quad_y</span> <span class="o">=</span> <span class="n">sin</span><span class="p">(</span><span class="n">a1</span><span class="p">)</span> <span class="o">*</span> <span class="n">sin</span><span class="p">(</span><span class="n">a3</span><span class="p">)</span> <span class="o">*</span> <span class="n">cos</span><span class="p">(</span><span class="n">a2</span><span class="p">)</span> <span class="o">+</span> <span class="n">sin</span><span class="p">(</span><span class="n">a2</span><span class="p">)</span> <span class="o">*</span> <span class="n">cos</span><span class="p">(</span><span class="n">a1</span><span class="p">)</span> <span class="o">*</span> <span class="n">cos</span><span class="p">(</span><span class="n">a3</span><span class="p">)</span>
+            <span class="n">quad_z</span> <span class="o">=</span> <span class="n">sin</span><span class="p">(</span><span class="n">a1</span><span class="p">)</span> <span class="o">*</span> <span class="n">cos</span><span class="p">(</span><span class="n">a2</span><span class="p">)</span> <span class="o">*</span> <span class="n">cos</span><span class="p">(</span><span class="n">a3</span><span class="p">)</span> <span class="o">-</span> <span class="n">sin</span><span class="p">(</span><span class="n">a2</span><span class="p">)</span> <span class="o">*</span> <span class="n">sin</span><span class="p">(</span><span class="n">a3</span><span class="p">)</span> <span class="o">*</span> <span class="n">cos</span><span class="p">(</span><span class="n">a1</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">euler_type_code</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>  <span class="c1"># Z-Y&#39;-Z&#39;&#39;</span>
+            <span class="n">quad_w</span> <span class="o">=</span> <span class="n">cos</span><span class="p">(</span><span class="n">a2</span><span class="p">)</span> <span class="o">*</span> <span class="n">cos</span><span class="p">(</span><span class="n">a1</span> <span class="o">+</span> <span class="n">a3</span><span class="p">)</span>
+            <span class="n">quad_x</span> <span class="o">=</span> <span class="o">-</span><span class="n">sin</span><span class="p">(</span><span class="n">a2</span><span class="p">)</span> <span class="o">*</span> <span class="n">sin</span><span class="p">(</span><span class="n">a1</span> <span class="o">-</span> <span class="n">a3</span><span class="p">)</span>
+            <span class="n">quad_y</span> <span class="o">=</span> <span class="n">sin</span><span class="p">(</span><span class="n">a2</span><span class="p">)</span> <span class="o">*</span> <span class="n">cos</span><span class="p">(</span><span class="n">a1</span> <span class="o">-</span> <span class="n">a3</span><span class="p">)</span>
+            <span class="n">quad_z</span> <span class="o">=</span> <span class="n">cos</span><span class="p">(</span><span class="n">a2</span><span class="p">)</span> <span class="o">*</span> <span class="n">sin</span><span class="p">(</span><span class="n">a1</span> <span class="o">+</span> <span class="n">a3</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">euler_type_code</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>  <span class="c1"># X-Y&#39;-Z&#39;&#39;</span>
+            <span class="n">quad_w</span> <span class="o">=</span> <span class="o">-</span><span class="n">sin</span><span class="p">(</span><span class="n">a1</span><span class="p">)</span> <span class="o">*</span> <span class="n">sin</span><span class="p">(</span><span class="n">a2</span><span class="p">)</span> <span class="o">*</span> <span class="n">sin</span><span class="p">(</span><span class="n">a3</span><span class="p">)</span> <span class="o">+</span> <span class="n">cos</span><span class="p">(</span><span class="n">a1</span><span class="p">)</span> <span class="o">*</span> <span class="n">cos</span><span class="p">(</span><span class="n">a2</span><span class="p">)</span> <span class="o">*</span> <span class="n">cos</span><span class="p">(</span><span class="n">a3</span><span class="p">)</span>
+            <span class="n">quad_x</span> <span class="o">=</span> <span class="n">sin</span><span class="p">(</span><span class="n">a1</span><span class="p">)</span> <span class="o">*</span> <span class="n">cos</span><span class="p">(</span><span class="n">a2</span><span class="p">)</span> <span class="o">*</span> <span class="n">cos</span><span class="p">(</span><span class="n">a3</span><span class="p">)</span> <span class="o">+</span> <span class="n">sin</span><span class="p">(</span><span class="n">a2</span><span class="p">)</span> <span class="o">*</span> <span class="n">sin</span><span class="p">(</span><span class="n">a3</span><span class="p">)</span> <span class="o">*</span> <span class="n">cos</span><span class="p">(</span><span class="n">a1</span><span class="p">)</span>
+            <span class="n">quad_y</span> <span class="o">=</span> <span class="o">-</span><span class="n">sin</span><span class="p">(</span><span class="n">a1</span><span class="p">)</span> <span class="o">*</span> <span class="n">sin</span><span class="p">(</span><span class="n">a3</span><span class="p">)</span> <span class="o">*</span> <span class="n">cos</span><span class="p">(</span><span class="n">a2</span><span class="p">)</span> <span class="o">+</span> <span class="n">sin</span><span class="p">(</span><span class="n">a2</span><span class="p">)</span> <span class="o">*</span> <span class="n">cos</span><span class="p">(</span><span class="n">a1</span><span class="p">)</span> <span class="o">*</span> <span class="n">cos</span><span class="p">(</span><span class="n">a3</span><span class="p">)</span>
+            <span class="n">quad_z</span> <span class="o">=</span> <span class="n">sin</span><span class="p">(</span><span class="n">a1</span><span class="p">)</span> <span class="o">*</span> <span class="n">sin</span><span class="p">(</span><span class="n">a2</span><span class="p">)</span> <span class="o">*</span> <span class="n">cos</span><span class="p">(</span><span class="n">a3</span><span class="p">)</span> <span class="o">+</span> <span class="n">sin</span><span class="p">(</span><span class="n">a3</span><span class="p">)</span> <span class="o">*</span> <span class="n">cos</span><span class="p">(</span><span class="n">a1</span><span class="p">)</span> <span class="o">*</span> <span class="n">cos</span><span class="p">(</span><span class="n">a2</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">euler_type_code</span> <span class="o">==</span> <span class="mi">4</span><span class="p">:</span>  <span class="c1"># Z-X&#39;-Z&#39;&#39;</span>
+            <span class="n">quad_w</span> <span class="o">=</span> <span class="n">cos</span><span class="p">(</span><span class="n">a2</span><span class="p">)</span> <span class="o">*</span> <span class="n">cos</span><span class="p">(</span><span class="n">a1</span> <span class="o">+</span> <span class="n">a3</span><span class="p">)</span>
+            <span class="n">quad_x</span> <span class="o">=</span> <span class="n">sin</span><span class="p">(</span><span class="n">a2</span><span class="p">)</span> <span class="o">*</span> <span class="n">cos</span><span class="p">(</span><span class="n">a1</span> <span class="o">-</span> <span class="n">a3</span><span class="p">)</span>
+            <span class="n">quad_y</span> <span class="o">=</span> <span class="n">sin</span><span class="p">(</span><span class="n">a2</span><span class="p">)</span> <span class="o">*</span> <span class="n">sin</span><span class="p">(</span><span class="n">a1</span> <span class="o">-</span> <span class="n">a3</span><span class="p">)</span>
+            <span class="n">quad_z</span> <span class="o">=</span> <span class="n">cos</span><span class="p">(</span><span class="n">a2</span><span class="p">)</span> <span class="o">*</span> <span class="n">sin</span><span class="p">(</span><span class="n">a1</span> <span class="o">+</span> <span class="n">a3</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">euler_type_code</span> <span class="o">==</span> <span class="mi">5</span><span class="p">:</span>  <span class="c1"># X-Y-Z</span>
+            <span class="n">a1</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pose_r3</span> <span class="o">*</span> <span class="n">PI</span> <span class="o">/</span> <span class="mi">180</span> <span class="o">/</span> <span class="mi">2</span>
+            <span class="n">a3</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pose_r1</span> <span class="o">*</span> <span class="n">PI</span> <span class="o">/</span> <span class="mi">180</span> <span class="o">/</span> <span class="mi">2</span>
+            <span class="n">quad_w</span> <span class="o">=</span> <span class="n">sin</span><span class="p">(</span><span class="n">a1</span><span class="p">)</span> <span class="o">*</span> <span class="n">sin</span><span class="p">(</span><span class="n">a2</span><span class="p">)</span> <span class="o">*</span> <span class="n">sin</span><span class="p">(</span><span class="n">a3</span><span class="p">)</span> <span class="o">+</span> <span class="n">cos</span><span class="p">(</span><span class="n">a1</span><span class="p">)</span> <span class="o">*</span> <span class="n">cos</span><span class="p">(</span><span class="n">a2</span><span class="p">)</span> <span class="o">*</span> <span class="n">cos</span><span class="p">(</span><span class="n">a3</span><span class="p">)</span>
+            <span class="n">quad_x</span> <span class="o">=</span> <span class="o">-</span><span class="n">sin</span><span class="p">(</span><span class="n">a1</span><span class="p">)</span> <span class="o">*</span> <span class="n">sin</span><span class="p">(</span><span class="n">a2</span><span class="p">)</span> <span class="o">*</span> <span class="n">cos</span><span class="p">(</span><span class="n">a3</span><span class="p">)</span> <span class="o">+</span> <span class="n">sin</span><span class="p">(</span><span class="n">a3</span><span class="p">)</span> <span class="o">*</span> <span class="n">cos</span><span class="p">(</span><span class="n">a1</span><span class="p">)</span> <span class="o">*</span> <span class="n">cos</span><span class="p">(</span><span class="n">a2</span><span class="p">)</span>
+            <span class="n">quad_y</span> <span class="o">=</span> <span class="n">sin</span><span class="p">(</span><span class="n">a1</span><span class="p">)</span> <span class="o">*</span> <span class="n">sin</span><span class="p">(</span><span class="n">a3</span><span class="p">)</span> <span class="o">*</span> <span class="n">cos</span><span class="p">(</span><span class="n">a2</span><span class="p">)</span> <span class="o">+</span> <span class="n">sin</span><span class="p">(</span><span class="n">a2</span><span class="p">)</span> <span class="o">*</span> <span class="n">cos</span><span class="p">(</span><span class="n">a1</span><span class="p">)</span> <span class="o">*</span> <span class="n">cos</span><span class="p">(</span><span class="n">a3</span><span class="p">)</span>
+            <span class="n">quad_z</span> <span class="o">=</span> <span class="n">sin</span><span class="p">(</span><span class="n">a1</span><span class="p">)</span> <span class="o">*</span> <span class="n">cos</span><span class="p">(</span><span class="n">a2</span><span class="p">)</span> <span class="o">*</span> <span class="n">cos</span><span class="p">(</span><span class="n">a3</span><span class="p">)</span> <span class="o">-</span> <span class="n">sin</span><span class="p">(</span><span class="n">a2</span><span class="p">)</span> <span class="o">*</span> <span class="n">sin</span><span class="p">(</span><span class="n">a3</span><span class="p">)</span> <span class="o">*</span> <span class="n">cos</span><span class="p">(</span><span class="n">a1</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">The entered pose is:&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pose_x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pose_y</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pose_z</span><span class="p">,</span>
+              <span class="bp">self</span><span class="o">.</span><span class="n">pose_r1</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pose_r2</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pose_r3</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39;,&#39;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;The converted pose (Euler angles --&gt; quaternions) is: &quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pose_x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pose_y</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pose_z</span><span class="p">,</span>
+              <span class="n">quad_w</span><span class="p">,</span> <span class="n">quad_x</span><span class="p">,</span> <span class="n">quad_y</span><span class="p">,</span> <span class="n">quad_z</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39;,&#39;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">HandEyeTransformation</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pose_x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pose_y</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pose_z</span><span class="p">,</span> <span class="n">quad_w</span><span class="p">,</span> <span class="n">quad_x</span><span class="p">,</span> <span class="n">quad_y</span><span class="p">,</span> <span class="n">quad_z</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">input_robot_pose</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Enter the X translational component of the robot pose (in mm): &quot;</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">pose_x</span> <span class="o">=</span> <span class="n">get_input_float</span><span class="p">()</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Enter the Y translational component of the robot pose (in mm): &quot;</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">pose_y</span> <span class="o">=</span> <span class="n">get_input_float</span><span class="p">()</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Enter the Z translational component of the robot pose (in mm): &quot;</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">pose_z</span> <span class="o">=</span> <span class="n">get_input_float</span><span class="p">()</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">euler_type_code</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>  <span class="c1"># Prompts for Z-Y&#39;-X&#39;&#39; Euler angles</span>
+                <span class="nb">print</span><span class="p">(</span>
+                    <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Enter the Z rotational component of the robot pose (in degrees): &quot;</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">pose_r1</span> <span class="o">=</span> <span class="n">get_input_float</span><span class="p">()</span>
+                <span class="nb">print</span><span class="p">(</span>
+                    <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Enter the Y&#39; rotational component of the robot pose (in degrees): &quot;</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">pose_r2</span> <span class="o">=</span> <span class="n">get_input_float</span><span class="p">()</span>
+                <span class="nb">print</span><span class="p">(</span>
+                    <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Enter the X&#39;&#39; rotational component of the robot pose (in degrees): &quot;</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">pose_r3</span> <span class="o">=</span> <span class="n">get_input_float</span><span class="p">()</span>
+            <span class="c1"># Prompts for Z-Y&#39;-Z&#39;&#39; (OAT) Euler angles</span>
+            <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">euler_type_code</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span>
+                    <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Enter the Z(O) rotational component of the robot pose (in degrees): &quot;</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">pose_r1</span> <span class="o">=</span> <span class="n">get_input_float</span><span class="p">()</span>
+                <span class="nb">print</span><span class="p">(</span>
+                    <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Enter the Y&#39;(A) rotational component of the robot pose (in degrees): &quot;</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">pose_r2</span> <span class="o">=</span> <span class="n">get_input_float</span><span class="p">()</span>
+                <span class="nb">print</span><span class="p">(</span>
+                    <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Enter the Z&#39;&#39;(T) rotational component of the robot pose (in degrees): &quot;</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">pose_r3</span> <span class="o">=</span> <span class="n">get_input_float</span><span class="p">()</span>
+            <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">euler_type_code</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>  <span class="c1"># Prompts for X-Y&#39;-Z&#39;&#39; Euler angles</span>
+                <span class="nb">print</span><span class="p">(</span>
+                    <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Enter the X rotational component of the robot pose (in degrees): &quot;</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">pose_r1</span> <span class="o">=</span> <span class="n">get_input_float</span><span class="p">()</span>
+                <span class="nb">print</span><span class="p">(</span>
+                    <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Enter the Y&#39; rotational component of the robot pose (in degrees): &quot;</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">pose_r2</span> <span class="o">=</span> <span class="n">get_input_float</span><span class="p">()</span>
+                <span class="nb">print</span><span class="p">(</span>
+                    <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Enter the Z&#39;&#39; rotational component of the robot pose (in degrees): &quot;</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">pose_r3</span> <span class="o">=</span> <span class="n">get_input_float</span><span class="p">()</span>
+            <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">euler_type_code</span> <span class="o">==</span> <span class="mi">4</span><span class="p">:</span>  <span class="c1"># Prompts for Z-X&#39;-Z&#39;&#39; Euler angles</span>
+                <span class="nb">print</span><span class="p">(</span>
+                    <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Enter the Z rotational component of the robot pose (in degrees): &quot;</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">pose_r1</span> <span class="o">=</span> <span class="n">get_input_float</span><span class="p">()</span>
+                <span class="nb">print</span><span class="p">(</span>
+                    <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Enter the X&#39; rotational component of the robot pose (in degrees): &quot;</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">pose_r2</span> <span class="o">=</span> <span class="n">get_input_float</span><span class="p">()</span>
+                <span class="nb">print</span><span class="p">(</span>
+                    <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Enter the Z&#39;&#39; rotational component of the robot pose (in degrees): &quot;</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">pose_r3</span> <span class="o">=</span> <span class="n">get_input_float</span><span class="p">()</span>
+            <span class="c1"># Prompts for X-Y-Z (WPR) Euler angles</span>
+            <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">euler_type_code</span> <span class="o">==</span> <span class="mi">5</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span>
+                    <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Enter the X rotational component of the robot pose (in degrees): &quot;</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">pose_r1</span> <span class="o">=</span> <span class="n">get_input_float</span><span class="p">()</span>
+                <span class="nb">print</span><span class="p">(</span>
+                    <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Enter the Y rotational component of the robot pose (in degrees): &quot;</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">pose_r2</span> <span class="o">=</span> <span class="n">get_input_float</span><span class="p">()</span>
+                <span class="nb">print</span><span class="p">(</span>
+                    <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Enter the Z rotational component of the robot pose (in degrees): &quot;</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">pose_r3</span> <span class="o">=</span> <span class="n">get_input_float</span><span class="p">()</span>
+            <span class="n">robot_pose</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">euler_to_quad</span><span class="p">()</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;The current pose index is&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pose_index</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span>
+                <span class="s2">&quot;If the above pose is correct, enter y; otherwise, press any key to enter the pose again.&quot;</span><span class="p">)</span>
+            <span class="n">user_input</span> <span class="o">=</span> <span class="nb">input</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">user_input</span> <span class="o">==</span> <span class="s2">&quot;y&quot;</span> <span class="ow">or</span> <span class="n">user_input</span> <span class="o">==</span> <span class="s2">&quot;Y&quot;</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">robot_pose</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Enter the pose again:&quot;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">calibrate</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">******************************************************************************&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Extrinsic parameter calculation requires at least 15 robot poses.&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span>
+            <span class="s2">&quot;During the hand-eye calibration, please make sure you enter enough robot poses&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;at which the feature detection of the 2D image is successful.&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span>
+            <span class="s2">&quot;******************************************************************************&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pose_index</span> <span class="o">=</span> <span class="mi">1</span>
+        <span class="n">camera_to_base</span> <span class="o">=</span> <span class="n">HandEyeTransformation</span><span class="p">()</span>
+        <span class="n">calibrate</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="k">while</span> <span class="ow">not</span> <span class="n">calibrate</span><span class="p">:</span>
+            <span class="n">command</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">input_command</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">command</span> <span class="o">==</span> <span class="s2">&quot;P&quot;</span><span class="p">:</span>  <span class="c1"># Obtain the original 2D image</span>
+                <span class="n">frame_2d</span> <span class="o">=</span> <span class="n">Frame2D</span><span class="p">()</span>
+                <span class="n">show_error</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">capture_2d</span><span class="p">(</span><span class="n">frame_2d</span><span class="p">))</span>
+                <span class="n">show_and_save_image</span><span class="p">(</span><span class="n">frame_2d</span><span class="o">.</span><span class="n">get_color_image</span><span class="p">(</span>
+                <span class="p">),</span> <span class="n">file_name</span><span class="o">=</span><span class="s2">&quot;Original2DImage_&quot;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pose_index</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&quot;.png&quot;</span><span class="p">,</span> <span class="n">window_name</span><span class="o">=</span><span class="s2">&quot;Original 2D Image&quot;</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="n">command</span> <span class="o">==</span> <span class="s2">&quot;T&quot;</span><span class="p">:</span>  <span class="c1"># Obtain the 2D image with feature point recognition results.</span>
+                <span class="n">frame_3d</span> <span class="o">=</span> <span class="n">Frame3D</span><span class="p">()</span>
+                <span class="n">show_error</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">capture_3d</span><span class="p">(</span><span class="n">frame_3d</span><span class="p">))</span>
+                <span class="n">show_and_save_image</span><span class="p">(</span><span class="n">frame_3d</span><span class="o">.</span><span class="n">get_depth_map</span><span class="p">(</span>
+                <span class="p">),</span> <span class="n">file_name</span><span class="o">=</span><span class="s2">&quot;DepthMap_&quot;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pose_index</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&quot;.tiff&quot;</span><span class="p">,</span> <span class="n">window_name</span><span class="o">=</span><span class="s2">&quot;Depth&quot;</span><span class="p">)</span>
+                <span class="n">color_image</span> <span class="o">=</span> <span class="n">Color2DImage</span><span class="p">()</span>
+                <span class="n">show_error</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">calibration</span><span class="o">.</span><span class="n">test_recognition</span><span class="p">(</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="p">,</span> <span class="n">color_image</span><span class="p">))</span>
+                <span class="n">show_and_save_image</span><span class="p">(</span><span class="n">color_image</span><span class="p">,</span> <span class="n">file_name</span><span class="o">=</span><span class="s2">&quot;FeatureRecognitionResultForTest_&quot;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">pose_index</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&quot;.png&quot;</span><span class="p">,</span> <span class="n">window_name</span><span class="o">=</span><span class="s2">&quot;Feature Recognition Result For Test&quot;</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="n">command</span> <span class="o">==</span> <span class="s2">&quot;A&quot;</span><span class="p">:</span>  <span class="c1"># Input the current robot pose. The unit of the translational component is mm, and the unit of the Euler angles is degrees.</span>
+                <span class="n">robot_pose</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">input_robot_pose</span><span class="p">()</span>
+                <span class="n">color_image</span> <span class="o">=</span> <span class="n">Color2DImage</span><span class="p">()</span>
+                <span class="n">error_status</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">calibration</span><span class="o">.</span><span class="n">add_pose_and_detect</span><span class="p">(</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="p">,</span> <span class="n">robot_pose</span><span class="p">,</span> <span class="n">color_image</span><span class="p">)</span>
+                <span class="n">show_error</span><span class="p">(</span><span class="n">error_status</span><span class="p">)</span>
+                <span class="n">show_and_save_image</span><span class="p">(</span><span class="n">color_image</span><span class="p">,</span> <span class="n">file_name</span><span class="o">=</span><span class="s2">&quot;FeatureRecognitionResult_&quot;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">pose_index</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&quot;.png&quot;</span><span class="p">,</span> <span class="n">window_name</span><span class="o">=</span><span class="s2">&quot;Feature Recognition Result&quot;</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">error_status</span><span class="o">.</span><span class="n">is_ok</span><span class="p">():</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">pose_index</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pose_index</span> <span class="o">+</span> <span class="mi">1</span>
+            <span class="k">elif</span> <span class="n">command</span> <span class="o">==</span> <span class="s2">&quot;C&quot;</span><span class="p">:</span>  <span class="c1"># Calculate extrinsic parameters.</span>
+                <span class="n">calibrate</span> <span class="o">=</span> <span class="kc">True</span>
+                <span class="n">error_status</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">calibration</span><span class="o">.</span><span class="n">calculate_extrinsics</span><span class="p">(</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="p">,</span> <span class="n">camera_to_base</span><span class="p">)</span>
+                <span class="n">show_error</span><span class="p">(</span><span class="n">error_status</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">error_status</span><span class="o">.</span><span class="n">is_ok</span><span class="p">():</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;The extrinsic parameters are:&quot;</span><span class="p">)</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="n">camera_to_base</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
+                    <span class="n">save_extrinsic_parameters</span><span class="p">(</span><span class="n">camera_to_base</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
+            <span class="k">elif</span> <span class="n">command</span> <span class="o">==</span> <span class="s2">&quot;F&quot;</span><span class="p">:</span>  
+                <span class="n">corner</span> <span class="o">=</span> <span class="n">PointXYZ</span><span class="p">()</span> 
+                <span class="n">error_status</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">calibration</span><span class="o">.</span><span class="n">extract_current_image_first_corner</span><span class="p">(</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="p">,</span> <span class="n">corner</span><span class="p">)</span>
+                <span class="n">show_error</span><span class="p">(</span><span class="n">error_status</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">error_status</span><span class="o">.</span><span class="n">is_ok</span><span class="p">():</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;The first corner is: </span><span class="si">{</span><span class="n">corner</span><span class="o">.</span><span class="n">x</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">corner</span><span class="o">.</span><span class="n">y</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">corner</span><span class="o">.</span><span class="n">z</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">find_and_connect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="p">):</span>
+            <span class="k">return</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">input_calib_type</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">input_board_type</span><span class="p">()</span>
+        <span class="n">show_error</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">calibration</span><span class="o">.</span><span class="n">initialize_calibration</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">mounting_mode</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">board_model</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">input_euler_type</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">calibrate</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">disconnect</span><span class="p">()</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Disconnected from the camera successfully.&quot;</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">HandEyeCalibrationSample</span><span class="p">()</span>
+    <span class="n">a</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../basic/index.html" class="btn btn-neutral float-left" title="Basic Samples" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../util/index.html" class="btn btn-neutral float-right" title="Util Samples" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

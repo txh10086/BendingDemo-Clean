@@ -1,0 +1,693 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profiler &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Virtual Profiler" href="virtual_profiler.html" />
+    <link rel="prev" title="3D Laser Profiler" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">C++ Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../area_scan_3d_camera/index.html">Industrial 3D Camera</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">3D Laser Profiler</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Profiler</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5mmind3eye14OutputLineGPIOE"><code class="docutils literal notranslate"><span class="pre">OutputLineGPIO</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye14OutputLineGPIO6Line21E"><code class="docutils literal notranslate"><span class="pre">Line21</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye14OutputLineGPIO6Line22E"><code class="docutils literal notranslate"><span class="pre">Line22</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye14OutputLineGPIO6Line23E"><code class="docutils literal notranslate"><span class="pre">Line23</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye14OutputLineGPIO6Line24E"><code class="docutils literal notranslate"><span class="pre">Line24</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye14OutputLineGPIO6Line25E"><code class="docutils literal notranslate"><span class="pre">Line25</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye14OutputLineGPIO6Line26E"><code class="docutils literal notranslate"><span class="pre">Line26</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye14OutputLineGPIO6Line27E"><code class="docutils literal notranslate"><span class="pre">Line27</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye14OutputLineGPIO6Line28E"><code class="docutils literal notranslate"><span class="pre">Line28</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5mmind3eye11OutputLevelE"><code class="docutils literal notranslate"><span class="pre">OutputLevel</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye11OutputLevel3LowE"><code class="docutils literal notranslate"><span class="pre">Low</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye11OutputLevel4HighE"><code class="docutils literal notranslate"><span class="pre">High</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5mmind3eye17AcquisitionStatusE"><code class="docutils literal notranslate"><span class="pre">AcquisitionStatus</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye17AcquisitionStatus22AcquisitionTriggerWaitE"><code class="docutils literal notranslate"><span class="pre">AcquisitionTriggerWait</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye17AcquisitionStatus17AcquisitionActiveE"><code class="docutils literal notranslate"><span class="pre">AcquisitionActive</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye17AcquisitionStatus16FrameTriggerWaitE"><code class="docutils literal notranslate"><span class="pre">FrameTriggerWait</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye17AcquisitionStatus11FrameActiveE"><code class="docutils literal notranslate"><span class="pre">FrameActive</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5mmind3eye8ProfilerE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::Profiler</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye8Profiler19AcquisitionCallbackE"><code class="docutils literal notranslate"><span class="pre">AcquisitionCallback</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye8Profiler8ProfilerEv"><code class="docutils literal notranslate"><span class="pre">Profiler()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye8ProfilerD0Ev"><code class="docutils literal notranslate"><span class="pre">~Profiler()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye8Profiler8ProfilerERK8Profiler"><code class="docutils literal notranslate"><span class="pre">Profiler()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye8ProfileraSERK8Profiler"><code class="docutils literal notranslate"><span class="pre">operator=()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye8Profiler7connectERK12ProfilerInfoj"><code class="docutils literal notranslate"><span class="pre">connect()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye8Profiler21saveVirtualDeviceFileERK12ProfileBatchRKNSt6stringE"><code class="docutils literal notranslate"><span class="pre">saveVirtualDeviceFile()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye8Profiler7connectERKNSt6stringEj"><code class="docutils literal notranslate"><span class="pre">connect()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye8Profiler10disconnectEv"><code class="docutils literal notranslate"><span class="pre">disconnect()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye8Profiler20setHeartbeatIntervalEj"><code class="docutils literal notranslate"><span class="pre">setHeartbeatInterval()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye8Profiler15getProfilerInfoER12ProfilerInfo"><code class="docutils literal notranslate"><span class="pre">getProfilerInfo()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye8Profiler17getProfilerStatusER14ProfilerStatus"><code class="docutils literal notranslate"><span class="pre">getProfilerStatus()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye8Profiler14userSetManagerEv"><code class="docutils literal notranslate"><span class="pre">userSetManager()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye8Profiler14currentUserSetEv"><code class="docutils literal notranslate"><span class="pre">currentUserSet()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye8Profiler17retrieveBatchDataER12ProfileBatchi"><code class="docutils literal notranslate"><span class="pre">retrieveBatchData()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye8Profiler15triggerSoftwareEv"><code class="docutils literal notranslate"><span class="pre">triggerSoftware()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye8Profiler27registerAcquisitionCallbackERKN8Profiler19AcquisitionCallbackEPv"><code class="docutils literal notranslate"><span class="pre">registerAcquisitionCallback()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye8Profiler16startAcquisitionEv"><code class="docutils literal notranslate"><span class="pre">startAcquisition()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye8Profiler15stopAcquisitionEv"><code class="docutils literal notranslate"><span class="pre">stopAcquisition()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye8Profiler16setOutputForGPIOE14OutputLineGPIO11OutputLeveli"><code class="docutils literal notranslate"><span class="pre">setOutputForGPIO()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye8Profiler20getAcquisitionStatusER17AcquisitionStatus"><code class="docutils literal notranslate"><span class="pre">getAcquisitionStatus()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye8Profiler17discoverProfilersEj"><code class="docutils literal notranslate"><span class="pre">discoverProfilers()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="virtual_profiler.html">Virtual Profiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="profiler_event.html">Profiler Event</a></li>
+<li class="toctree-l3"><a class="reference internal" href="profiler_info.html">Profiler Info</a></li>
+<li class="toctree-l3"><a class="reference internal" href="profile_data.html">Profile Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="batch_array.html">Batch Array</a></li>
+<li class="toctree-l3"><a class="reference internal" href="point_cloud_transformation.html">PointCloudTransformation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parameters/index.html">3D Laser Profiler Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/README.html">Mech-Eye API C++ Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../csharp/index.html">C# Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">C++ Documentation</a></li>
+          <li class="breadcrumb-item"><a href="index.html">3D Laser Profiler</a></li>
+      <li class="breadcrumb-item active">Profiler</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="profiler">
+<h1>Profiler<a class="headerlink" href="#profiler" title="Link to this heading"></a></h1>
+<dl class="cpp enum-class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye14OutputLineGPIOE">
+<span id="_CPPv3N5mmind3eye14OutputLineGPIOE"></span><span id="_CPPv2N5mmind3eye14OutputLineGPIOE"></span><span class="target" id="namespacemmind_1_1eye_1ac9b75c8b3cfb83229c1d2fa39d613c86"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">mmind</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">eye</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">OutputLineGPIO</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye14OutputLineGPIOE" title="Link to this definition"></a><br /></dt>
+<dd><p>Describes the types of output lines of GPIO. </p>
+<p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye14OutputLineGPIO6Line21E">
+<span id="_CPPv3N5mmind3eye14OutputLineGPIO6Line21E"></span><span id="_CPPv2N5mmind3eye14OutputLineGPIO6Line21E"></span><span class="target" id="namespacemmind_1_1eye_1ac9b75c8b3cfb83229c1d2fa39d613c86acc06877a356907dfb182a8e6e3017480"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Line21</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye14OutputLineGPIO6Line21E" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye14OutputLineGPIO6Line22E">
+<span id="_CPPv3N5mmind3eye14OutputLineGPIO6Line22E"></span><span id="_CPPv2N5mmind3eye14OutputLineGPIO6Line22E"></span><span class="target" id="namespacemmind_1_1eye_1ac9b75c8b3cfb83229c1d2fa39d613c86a7961e622a0c848522a3bd0972cdeaa62"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Line22</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye14OutputLineGPIO6Line22E" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye14OutputLineGPIO6Line23E">
+<span id="_CPPv3N5mmind3eye14OutputLineGPIO6Line23E"></span><span id="_CPPv2N5mmind3eye14OutputLineGPIO6Line23E"></span><span class="target" id="namespacemmind_1_1eye_1ac9b75c8b3cfb83229c1d2fa39d613c86a8860f3bcbba0a46db1f94997ef0da225"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Line23</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye14OutputLineGPIO6Line23E" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye14OutputLineGPIO6Line24E">
+<span id="_CPPv3N5mmind3eye14OutputLineGPIO6Line24E"></span><span id="_CPPv2N5mmind3eye14OutputLineGPIO6Line24E"></span><span class="target" id="namespacemmind_1_1eye_1ac9b75c8b3cfb83229c1d2fa39d613c86a5787f4bbe8821d2d1d5b3ee68668d240"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Line24</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye14OutputLineGPIO6Line24E" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye14OutputLineGPIO6Line25E">
+<span id="_CPPv3N5mmind3eye14OutputLineGPIO6Line25E"></span><span id="_CPPv2N5mmind3eye14OutputLineGPIO6Line25E"></span><span class="target" id="namespacemmind_1_1eye_1ac9b75c8b3cfb83229c1d2fa39d613c86aa755de643acf4eea8e06782783b8a437"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Line25</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye14OutputLineGPIO6Line25E" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye14OutputLineGPIO6Line26E">
+<span id="_CPPv3N5mmind3eye14OutputLineGPIO6Line26E"></span><span id="_CPPv2N5mmind3eye14OutputLineGPIO6Line26E"></span><span class="target" id="namespacemmind_1_1eye_1ac9b75c8b3cfb83229c1d2fa39d613c86acdb1283786d0f8ffe03e5412f1b377f7"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Line26</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye14OutputLineGPIO6Line26E" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye14OutputLineGPIO6Line27E">
+<span id="_CPPv3N5mmind3eye14OutputLineGPIO6Line27E"></span><span id="_CPPv2N5mmind3eye14OutputLineGPIO6Line27E"></span><span class="target" id="namespacemmind_1_1eye_1ac9b75c8b3cfb83229c1d2fa39d613c86a1ef1dcb3dd1bcfbb6a8f2c58ee23fe41"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Line27</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye14OutputLineGPIO6Line27E" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye14OutputLineGPIO6Line28E">
+<span id="_CPPv3N5mmind3eye14OutputLineGPIO6Line28E"></span><span id="_CPPv2N5mmind3eye14OutputLineGPIO6Line28E"></span><span class="target" id="namespacemmind_1_1eye_1ac9b75c8b3cfb83229c1d2fa39d613c86a8c6773121bf822cabb213902effbcf9f"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Line28</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye14OutputLineGPIO6Line28E" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="cpp enum-class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11OutputLevelE">
+<span id="_CPPv3N5mmind3eye11OutputLevelE"></span><span id="_CPPv2N5mmind3eye11OutputLevelE"></span><span class="target" id="namespacemmind_1_1eye_1a41cd1e5b547cb056d584005222c06cf6"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">mmind</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">eye</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">OutputLevel</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11OutputLevelE" title="Link to this definition"></a><br /></dt>
+<dd><p>Describes the types of output levels of GPIO. </p>
+<p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11OutputLevel3LowE">
+<span id="_CPPv3N5mmind3eye11OutputLevel3LowE"></span><span id="_CPPv2N5mmind3eye11OutputLevel3LowE"></span><span class="target" id="namespacemmind_1_1eye_1a41cd1e5b547cb056d584005222c06cf6a28d0edd045e05cf5af64e35ae0c4c6ef"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Low</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11OutputLevel3LowE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11OutputLevel4HighE">
+<span id="_CPPv3N5mmind3eye11OutputLevel4HighE"></span><span id="_CPPv2N5mmind3eye11OutputLevel4HighE"></span><span class="target" id="namespacemmind_1_1eye_1a41cd1e5b547cb056d584005222c06cf6a655d20c1ca69519ca647684edbb2db35"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">High</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11OutputLevel4HighE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="cpp enum-class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye17AcquisitionStatusE">
+<span id="_CPPv3N5mmind3eye17AcquisitionStatusE"></span><span id="_CPPv2N5mmind3eye17AcquisitionStatusE"></span><span class="target" id="namespacemmind_1_1eye_1a317a1f1449c2fb1788e9e6695c891424"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">mmind</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">eye</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">AcquisitionStatus</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye17AcquisitionStatusE" title="Link to this definition"></a><br /></dt>
+<dd><p>Describes the types of acquisition status. </p>
+<p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye17AcquisitionStatus22AcquisitionTriggerWaitE">
+<span id="_CPPv3N5mmind3eye17AcquisitionStatus22AcquisitionTriggerWaitE"></span><span id="_CPPv2N5mmind3eye17AcquisitionStatus22AcquisitionTriggerWaitE"></span><span class="target" id="namespacemmind_1_1eye_1a317a1f1449c2fb1788e9e6695c891424acb941e24e35843fd3ccd4b082487a7c1"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">AcquisitionTriggerWait</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye17AcquisitionStatus22AcquisitionTriggerWaitE" title="Link to this definition"></a><br /></dt>
+<dd><p><a class="reference internal" href="#classmmind_1_1eye_1_1_profiler_1aea8d680514bd908633d1c08dff646d5d"><span class="std std-ref">Profiler::startAcquisition</span></a> not called. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye17AcquisitionStatus17AcquisitionActiveE">
+<span id="_CPPv3N5mmind3eye17AcquisitionStatus17AcquisitionActiveE"></span><span id="_CPPv2N5mmind3eye17AcquisitionStatus17AcquisitionActiveE"></span><span class="target" id="namespacemmind_1_1eye_1a317a1f1449c2fb1788e9e6695c891424a0c8751197e3548f13344064b44f3a932"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">AcquisitionActive</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye17AcquisitionStatus17AcquisitionActiveE" title="Link to this definition"></a><br /></dt>
+<dd><p><a class="reference internal" href="#classmmind_1_1eye_1_1_profiler_1aea8d680514bd908633d1c08dff646d5d"><span class="std std-ref">Profiler::startAcquisition</span></a> called. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye17AcquisitionStatus16FrameTriggerWaitE">
+<span id="_CPPv3N5mmind3eye17AcquisitionStatus16FrameTriggerWaitE"></span><span id="_CPPv2N5mmind3eye17AcquisitionStatus16FrameTriggerWaitE"></span><span class="target" id="namespacemmind_1_1eye_1a317a1f1449c2fb1788e9e6695c891424a1ea2de85b0164c78462a6c1a1b21b4f5"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">FrameTriggerWait</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye17AcquisitionStatus16FrameTriggerWaitE" title="Link to this definition"></a><br /></dt>
+<dd><p><a class="reference internal" href="#classmmind_1_1eye_1_1_profiler_1a6e7f34f5988aea98590c3377f2c827ca"><span class="std std-ref">Profiler::triggerSoftware</span></a> not called or GPIO input frame start signal not received. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye17AcquisitionStatus11FrameActiveE">
+<span id="_CPPv3N5mmind3eye17AcquisitionStatus11FrameActiveE"></span><span id="_CPPv2N5mmind3eye17AcquisitionStatus11FrameActiveE"></span><span class="target" id="namespacemmind_1_1eye_1a317a1f1449c2fb1788e9e6695c891424adae47b2e0ad793f9e25f0fe46bd180d5"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">FrameActive</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye17AcquisitionStatus11FrameActiveE" title="Link to this definition"></a><br /></dt>
+<dd><p><a class="reference internal" href="#classmmind_1_1eye_1_1_profiler_1a6e7f34f5988aea98590c3377f2c827ca"><span class="std std-ref">Profiler::triggerSoftware</span></a> called or GPIO input frame start signal received. </p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye8ProfilerE">
+<span id="_CPPv3N5mmind3eye8ProfilerE"></span><span id="_CPPv2N5mmind3eye8ProfilerE"></span><span id="mmind::eye::Profiler"></span><span class="target" id="classmmind_1_1eye_1_1_profiler"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Profiler</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye8ProfilerE" title="Link to this definition"></a><br /></dt>
+<dd><p>Operates the laser profiler. Use <a class="reference internal" href="#classmmind_1_1eye_1_1_profiler_1ac6b1af7399e5afdff9d1079d0f310296"><span class="std std-ref">Profiler::connect</span></a> to connect an available laser profiler, retrieve profile data, configure parameters and so on. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye8Profiler19AcquisitionCallbackE">
+<span id="_CPPv3N5mmind3eye8Profiler19AcquisitionCallbackE"></span><span id="_CPPv2N5mmind3eye8Profiler19AcquisitionCallbackE"></span><span class="target" id="classmmind_1_1eye_1_1_profiler_1a0249f918bbdbff238d6d773750adfe5f"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">AcquisitionCallback</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">function</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">void</span></span><span class="p"><span class="pre">(</span></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="profile_data.html#_CPPv4N5mmind3eye12ProfileBatchE" title="mmind::eye::ProfileBatch"><span class="n"><span class="pre">ProfileBatch</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n"><span class="pre">batch</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">pUser</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye8Profiler19AcquisitionCallbackE" title="Link to this definition"></a><br /></dt>
+<dd><p>The type of callback function. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param batch<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> The retrieved data of multiple profiles. See <a class="reference internal" href="profile_data.html#classmmind_1_1eye_1_1_profile_batch"><span class="std std-ref">ProfileBatch</span></a> for details. </p>
+</dd>
+<dt class="field-even">Param pUser<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> The user data pointer. </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye8Profiler8ProfilerEv">
+<span id="_CPPv3N5mmind3eye8Profiler8ProfilerEv"></span><span id="_CPPv2N5mmind3eye8Profiler8ProfilerEv"></span><span id="mmind::eye::Profiler::Profiler"></span><span class="target" id="classmmind_1_1eye_1_1_profiler_1ac905dc51a2ef08fa44acdddf8e9a63e4"></span><span class="sig-name descname"><span class="n"><span class="pre">Profiler</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye8Profiler8ProfilerEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Constructor. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye8ProfilerD0Ev">
+<span id="_CPPv3N5mmind3eye8ProfilerD0Ev"></span><span id="_CPPv2N5mmind3eye8ProfilerD0Ev"></span><span id="mmind::eye::Profiler::~Profiler"></span><span class="target" id="classmmind_1_1eye_1_1_profiler_1a67d02e0b4f810239fde8401d292fd7ef"></span><span class="sig-name descname"><span class="n"><span class="pre">~Profiler</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye8ProfilerD0Ev" title="Link to this definition"></a><br /></dt>
+<dd><p>Destructor. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye8Profiler8ProfilerERK8Profiler">
+<span id="_CPPv3N5mmind3eye8Profiler8ProfilerERK8Profiler"></span><span id="_CPPv2N5mmind3eye8Profiler8ProfilerERK8Profiler"></span><span id="mmind::eye::Profiler::Profiler__ProfilerCR"></span><span class="target" id="classmmind_1_1eye_1_1_profiler_1a3a74bd78be335e0561016b702822ae9e"></span><span class="sig-name descname"><span class="n"><span class="pre">Profiler</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N5mmind3eye8Profiler8ProfilerERK8Profiler" title="mmind::eye::Profiler::Profiler"><span class="n"><span class="pre">Profiler</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">other</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye8Profiler8ProfilerERK8Profiler" title="Link to this definition"></a><br /></dt>
+<dd><p>Copy constructor. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye8ProfileraSERK8Profiler">
+<span id="_CPPv3N5mmind3eye8ProfileraSERK8Profiler"></span><span id="_CPPv2N5mmind3eye8ProfileraSERK8Profiler"></span><span id="mmind::eye::Profiler::assign-operator__ProfilerCR"></span><span class="target" id="classmmind_1_1eye_1_1_profiler_1aefdbd318b80be06d3b34820739d98d7e"></span><a class="reference internal" href="#_CPPv4N5mmind3eye8ProfilerE" title="mmind::eye::Profiler"><span class="n"><span class="pre">Profiler</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">=</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N5mmind3eye8ProfilerE" title="mmind::eye::Profiler"><span class="n"><span class="pre">Profiler</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">other</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye8ProfileraSERK8Profiler" title="Link to this definition"></a><br /></dt>
+<dd><p>Copy assignment. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye8Profiler7connectERK12ProfilerInfoj">
+<span id="_CPPv3N5mmind3eye8Profiler7connectERK12ProfilerInfoj"></span><span id="_CPPv2N5mmind3eye8Profiler7connectERK12ProfilerInfoj"></span><span id="mmind::eye::Profiler::connect__ProfilerInfoCR.unsigned-i"></span><span class="target" id="classmmind_1_1eye_1_1_profiler_1ac6b1af7399e5afdff9d1079d0f310296"></span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">connect</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="profiler_info.html#_CPPv4N5mmind3eye12ProfilerInfoE" title="mmind::eye::ProfilerInfo"><span class="n"><span class="pre">ProfilerInfo</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">info</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">timeoutMs</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">5000</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye8Profiler7connectERK12ProfilerInfoj" title="Link to this definition"></a><br /></dt>
+<dd><p>Connects to a laser profiler via <a class="reference internal" href="profiler_info.html#structmmind_1_1eye_1_1_profiler_info"><span class="std std-ref">ProfilerInfo</span></a>. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>info</strong> – <strong>[in]</strong> Laser profiler information. Use <a class="reference internal" href="#classmmind_1_1eye_1_1_profiler_1ae73d577e94b9fca0978fae49122d1d55"><span class="std std-ref">Profiler::discoverProfilers</span></a> to find all available laser profilers. </p></li>
+<li><p><strong>timeoutMs</strong> – <strong>[in]</strong> The timeout for connecting a laser profiler(ms). If the execution time of the connecting process is greater than the timeout, the function will immediately return <a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a>. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a37540a1e2e8a874984adfadd5acf1c5c"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_INPUT_ERROR</span></a> IP address format error.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> IP address not corresponding to an available device.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a4680c8e9749cfebf1aaf70e0dac066da"><span class="std std-ref">ErrorStatus::MMIND_STATUS_NO_SUPPORT_ERROR</span></a> Laser profiler model or firmware version not supported.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye8Profiler21saveVirtualDeviceFileERK12ProfileBatchRKNSt6stringE">
+<span id="_CPPv3N5mmind3eye8Profiler21saveVirtualDeviceFileERK12ProfileBatchRKNSt6stringE"></span><span id="_CPPv2N5mmind3eye8Profiler21saveVirtualDeviceFileERK12ProfileBatchRKNSt6stringE"></span><span id="mmind::eye::Profiler::saveVirtualDeviceFile__ProfileBatchCR.ssCR"></span><span class="target" id="classmmind_1_1eye_1_1_profiler_1ac4cbabc72849b7d2b13a6a4de5f75c57"></span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">saveVirtualDeviceFile</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="profile_data.html#_CPPv4N5mmind3eye12ProfileBatchE" title="mmind::eye::ProfileBatch"><span class="n"><span class="pre">ProfileBatch</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">data</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">fileName</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye8Profiler21saveVirtualDeviceFileERK12ProfileBatchRKNSt6stringE" title="Link to this definition"></a><br /></dt>
+<dd><p>Saves the acquired <a class="reference internal" href="profile_data.html#classmmind_1_1eye_1_1_profile_batch"><span class="std std-ref">ProfileBatch</span></a> data, <a class="reference internal" href="../general/parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> s, and <a class="reference internal" href="profiler_info.html#structmmind_1_1eye_1_1_profiler_info"><span class="std std-ref">ProfilerInfo</span></a> in an MRAW format file that can be loaded as a <a class="reference internal" href="virtual_profiler.html#classmmind_1_1eye_1_1_virtual_profiler"><span class="std std-ref">VirtualProfiler</span></a>. </p>
+<p><p> </p>
+<p> </p>
+<p> </p>
+</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Depending on the parameter settings and amount of data to be saved, it may take up to a few minutes to save the virtual device file.Please ensure that the file name is encoded in UTF-8 format. </p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>data</strong> – The acquired <a class="reference internal" href="profile_data.html#classmmind_1_1eye_1_1_profile_batch"><span class="std std-ref">ProfileBatch</span></a> data to be saved. </p></li>
+<li><p><strong>fileName</strong> – The name of the MRAW file to be saved. You can add a path before the name to specify the path for saving the file. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid laser profiler handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> Laser profiler disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410afe6a8c6bb3cc8b08aaceebcc969a5c94"><span class="std std-ref">ErrorStatus::MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Parse response error.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a820986312f0cdefb5bc0c27d9c2ddc86"><span class="std std-ref">ErrorStatus::MMIND_STATUS_REPLY_WITH_ERROR</span></a> There are errors in reply.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aee40cd0aac054dd2f9d22b58f00091ee"><span class="std std-ref">ErrorStatus::MMIND_STATUS_FILE_IO_ERROR</span></a> Failed to create the virtual device file.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye8Profiler7connectERKNSt6stringEj">
+<span id="_CPPv3N5mmind3eye8Profiler7connectERKNSt6stringEj"></span><span id="_CPPv2N5mmind3eye8Profiler7connectERKNSt6stringEj"></span><span id="mmind::eye::Profiler::connect__ssCR.unsigned-i"></span><span class="target" id="classmmind_1_1eye_1_1_profiler_1ac13b9830dd10f87b7c508fd1de31bb7e"></span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">connect</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">ipAddress</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">timeoutMs</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">5000</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye8Profiler7connectERKNSt6stringEj" title="Link to this definition"></a><br /></dt>
+<dd><p>Connects to a laser profiler via IP address. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ipAddress</strong> – <strong>[in]</strong> Valid IP address of the laser profiler, e.g. in “100.100.1.1” format. </p></li>
+<li><p><strong>timeoutMs</strong> – <strong>[in]</strong> The timeout for connecting a laser profiler (ms). If the execution time of the connecting process is greater than the timeout, the function will immediately return <a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a>. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a37540a1e2e8a874984adfadd5acf1c5c"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_INPUT_ERROR</span></a> IP address format error.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> IP address not corresponding to an available device.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a4680c8e9749cfebf1aaf70e0dac066da"><span class="std std-ref">ErrorStatus::MMIND_STATUS_NO_SUPPORT_ERROR</span></a> Laser profiler model or firmware version not supported.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye8Profiler10disconnectEv">
+<span id="_CPPv3N5mmind3eye8Profiler10disconnectEv"></span><span id="_CPPv2N5mmind3eye8Profiler10disconnectEv"></span><span id="mmind::eye::Profiler::disconnect"></span><span class="target" id="classmmind_1_1eye_1_1_profiler_1a1f23c8c68e04e68c29f21beb287dfc8c"></span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">disconnect</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye8Profiler10disconnectEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Disconnects from the current laser profiler and releases the associated resources. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid laser profiler handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410afe6a8c6bb3cc8b08aaceebcc969a5c94"><span class="std std-ref">ErrorStatus::MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Parse Response error.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a820986312f0cdefb5bc0c27d9c2ddc86"><span class="std std-ref">ErrorStatus::MMIND_STATUS_REPLY_WITH_ERROR</span></a> There are errors in reply.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> Laser profiler disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye8Profiler20setHeartbeatIntervalEj">
+<span id="_CPPv3N5mmind3eye8Profiler20setHeartbeatIntervalEj"></span><span id="_CPPv2N5mmind3eye8Profiler20setHeartbeatIntervalEj"></span><span id="mmind::eye::Profiler::setHeartbeatInterval__unsigned-i"></span><span class="target" id="classmmind_1_1eye_1_1_profiler_1a219ac57b6c47ff238fe215625108a61c"></span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setHeartbeatInterval</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">intervalMs</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye8Profiler20setHeartbeatIntervalEj" title="Link to this definition"></a><br /></dt>
+<dd><p>Sets the time interval at which the client sends periodic heartbeat messages to the profiler side. The default time interval is 10s. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>timeIntervalMs</strong> – <strong>[in]</strong> The time interval for periodic sending heartbeat messages in milliseconds. The valid setting range is from 1s to 3600s. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid profiler handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> <a class="reference internal" href="#classmmind_1_1eye_1_1_profiler"><span class="std std-ref">Profiler</span></a> disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a878bf6bc1d3a7e0ba2ef8bb9b02153f8"><span class="std std-ref">ErrorStatus::MMIND_STATUS_OUT_OF_RANGE_ERROR</span></a> Invalid parameter input.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye8Profiler15getProfilerInfoER12ProfilerInfo">
+<span id="_CPPv3NK5mmind3eye8Profiler15getProfilerInfoER12ProfilerInfo"></span><span id="_CPPv2NK5mmind3eye8Profiler15getProfilerInfoER12ProfilerInfo"></span><span id="mmind::eye::Profiler::getProfilerInfo__ProfilerInfoRC"></span><span class="target" id="classmmind_1_1eye_1_1_profiler_1aa95014efa99d07da5ee73febebcd97d4"></span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getProfilerInfo</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="profiler_info.html#_CPPv4N5mmind3eye12ProfilerInfoE" title="mmind::eye::ProfilerInfo"><span class="n"><span class="pre">ProfilerInfo</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">info</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye8Profiler15getProfilerInfoER12ProfilerInfo" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the basic information of the laser profiler, such as model, serial number, firmware version, and IP setting, etc. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>See</strong> – <strong>[out]</strong> <a class="reference internal" href="profiler_info.html#structmmind_1_1eye_1_1_profiler_info"><span class="std std-ref">ProfilerInfo</span></a> for details. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid laser profiler handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> Laser profiler disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye8Profiler17getProfilerStatusER14ProfilerStatus">
+<span id="_CPPv3NK5mmind3eye8Profiler17getProfilerStatusER14ProfilerStatus"></span><span id="_CPPv2NK5mmind3eye8Profiler17getProfilerStatusER14ProfilerStatus"></span><span id="mmind::eye::Profiler::getProfilerStatus__ProfilerStatusRC"></span><span class="target" id="classmmind_1_1eye_1_1_profiler_1a2540a5c7ecff3c3d707ee320761ce590"></span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getProfilerStatus</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">ProfilerStatus</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">status</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye8Profiler17getProfilerStatusER14ProfilerStatus" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets various statuses of the laser profiler. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>See</strong> – <strong>[out]</strong> ProfilerStatus for details. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid profiler handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> <a class="reference internal" href="#classmmind_1_1eye_1_1_profiler"><span class="std std-ref">Profiler</span></a> disconnected.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye8Profiler14userSetManagerEv">
+<span id="_CPPv3N5mmind3eye8Profiler14userSetManagerEv"></span><span id="_CPPv2N5mmind3eye8Profiler14userSetManagerEv"></span><span id="mmind::eye::Profiler::userSetManager"></span><span class="target" id="classmmind_1_1eye_1_1_profiler_1a1ac023d8067925de61173d25d8af3b7f"></span><a class="reference internal" href="../general/user_set_manager.html#_CPPv4N5mmind3eye14UserSetManagerE" title="mmind::eye::UserSetManager"><span class="n"><span class="pre">UserSetManager</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">userSetManager</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye8Profiler14userSetManagerEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the <a class="reference internal" href="../general/user_set_manager.html#classmmind_1_1eye_1_1_user_set_manager"><span class="std std-ref">UserSetManager</span></a> of the laser profiler. <a class="reference internal" href="../general/user_set_manager.html#classmmind_1_1eye_1_1_user_set_manager"><span class="std std-ref">UserSetManager</span></a> provides various operations to manage all user set saved in the laser profiler, including adding and deleting the user set and selecting the user set currently in effect. It is also available to save all user set details to a json file and read a json file to load user set details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>See <a class="reference internal" href="../general/user_set_manager.html#classmmind_1_1eye_1_1_user_set_manager"><span class="std std-ref">UserSetManager</span></a> for details. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye8Profiler14currentUserSetEv">
+<span id="_CPPv3N5mmind3eye8Profiler14currentUserSetEv"></span><span id="_CPPv2N5mmind3eye8Profiler14currentUserSetEv"></span><span id="mmind::eye::Profiler::currentUserSet"></span><span class="target" id="classmmind_1_1eye_1_1_profiler_1a4051535441896d0f4f6ac2eccd646cfb"></span><a class="reference internal" href="../general/user_set.html#_CPPv4N5mmind3eye7UserSetE" title="mmind::eye::UserSet"><span class="n"><span class="pre">UserSet</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">currentUserSet</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye8Profiler14currentUserSetEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the <a class="reference internal" href="../general/user_set.html#classmmind_1_1eye_1_1_user_set"><span class="std std-ref">UserSet</span></a> currently in effect of the laser profiler. <a class="reference internal" href="../general/user_set.html#classmmind_1_1eye_1_1_user_set"><span class="std std-ref">UserSet</span></a> can access all available parameters of the laser profiler related to profile data acquisition. <a class="reference internal" href="../general/user_set.html#classmmind_1_1eye_1_1_user_set"><span class="std std-ref">UserSet</span></a> can also directly set and get parameters instead of using <a class="reference internal" href="../general/parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> interface. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>See <a class="reference internal" href="../general/user_set.html#classmmind_1_1eye_1_1_user_set"><span class="std std-ref">UserSet</span></a> for details. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye8Profiler17retrieveBatchDataER12ProfileBatchi">
+<span id="_CPPv3NK5mmind3eye8Profiler17retrieveBatchDataER12ProfileBatchi"></span><span id="_CPPv2NK5mmind3eye8Profiler17retrieveBatchDataER12ProfileBatchi"></span><span id="mmind::eye::Profiler::retrieveBatchData__ProfileBatchR.iC"></span><span class="target" id="classmmind_1_1eye_1_1_profiler_1a07f7fcaa2b15f7d9620c69f5f119cc4f"></span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">retrieveBatchData</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="profile_data.html#_CPPv4N5mmind3eye12ProfileBatchE" title="mmind::eye::ProfileBatch"><span class="n"><span class="pre">ProfileBatch</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">batch</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">timeoutMs</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">4000</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye8Profiler17retrieveBatchDataER12ProfileBatchi" title="Link to this definition"></a><br /></dt>
+<dd><p>Retrieves a batch of the profiles. There are two ways to retrieve profile data, by polling or callback. This method is only used with the polling method. The number of profiles contained in a batch varies depending on the scan rate and the rate at which this method is called. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>batch</strong> – <strong>[out]</strong> The retrieving result, it contains information including profile index, encoder value intensity image, and depth data. See <a class="reference internal" href="profile_data.html#classmmind_1_1eye_1_1_profile_batch"><span class="std std-ref">ProfileBatch</span></a> for details. </p></li>
+<li><p><strong>timeoutMs</strong> – <strong>[in]</strong> The timeout for capturing in milliseconds. If the execution time of the capturing process is greater than the timeout, the function will immediately return <a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a>. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid laser profiler handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> Laser profiler disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a14548954a2a181ab4eda63eb2a391b5e"><span class="std std-ref">ErrorStatus::MMIND_STATUS_NO_DATA_ERROR</span></a> No profile data obtained. Some error may have occurred on the laser profiler.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410ae6cae81045d4ba51ea2f616ce24c0552"><span class="std std-ref">ErrorStatus::MMIND_STATUS_ACQUISITION_TRIGGER_WAIT</span></a> Acquisition not started or stopped.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye8Profiler15triggerSoftwareEv">
+<span id="_CPPv3N5mmind3eye8Profiler15triggerSoftwareEv"></span><span id="_CPPv2N5mmind3eye8Profiler15triggerSoftwareEv"></span><span id="mmind::eye::Profiler::triggerSoftware"></span><span class="target" id="classmmind_1_1eye_1_1_profiler_1a6e7f34f5988aea98590c3377f2c827ca"></span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">triggerSoftware</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye8Profiler15triggerSoftwareEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Sends a software signal to trigger data acquisition. This method is used when no external signals are input to trigger data acquisition and must be called after <a class="reference internal" href="#classmmind_1_1eye_1_1_profiler_1aea8d680514bd908633d1c08dff646d5d"><span class="std std-ref">startAcquisition</span></a>. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid laser profiler handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> Laser profiler disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410afe6a8c6bb3cc8b08aaceebcc969a5c94"><span class="std std-ref">ErrorStatus::MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Parse response error.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a820986312f0cdefb5bc0c27d9c2ddc86"><span class="std std-ref">ErrorStatus::MMIND_STATUS_REPLY_WITH_ERROR</span></a> There are errors in reply.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye8Profiler27registerAcquisitionCallbackERKN8Profiler19AcquisitionCallbackEPv">
+<span id="_CPPv3N5mmind3eye8Profiler27registerAcquisitionCallbackERKN8Profiler19AcquisitionCallbackEPv"></span><span id="_CPPv2N5mmind3eye8Profiler27registerAcquisitionCallbackERKN8Profiler19AcquisitionCallbackEPv"></span><span id="mmind::eye::Profiler::registerAcquisitionCallback__Profiler::AcquisitionCallbackCR.voidP"></span><span class="target" id="classmmind_1_1eye_1_1_profiler_1a1025b8d1aeae7cce2c0d9ffb312204e6"></span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">registerAcquisitionCallback</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N5mmind3eye8ProfilerE" title="mmind::eye::Profiler"><span class="n"><span class="pre">Profiler</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N5mmind3eye8Profiler19AcquisitionCallbackE" title="mmind::eye::Profiler::AcquisitionCallback"><span class="n"><span class="pre">AcquisitionCallback</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">func</span></span>, <span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">pUser</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye8Profiler27registerAcquisitionCallbackERKN8Profiler19AcquisitionCallbackEPv" title="Link to this definition"></a><br /></dt>
+<dd><p>Registers the callback function for data acquisition. There are two ways to retrieve profile data, by polling or callback. This method is only used with the callback method. This method must be called after <a class="reference internal" href="#classmmind_1_1eye_1_1_profiler_1ac6b1af7399e5afdff9d1079d0f310296"><span class="std std-ref">connect</span></a> and before <a class="reference internal" href="#classmmind_1_1eye_1_1_profiler_1aea8d680514bd908633d1c08dff646d5d"><span class="std std-ref">startAcquisition</span></a>. If the laser profiler is in acquisition ready status, <a class="reference internal" href="#classmmind_1_1eye_1_1_profiler_1ab89df11dbc17de206cf38e00c7903c73"><span class="std std-ref">stopAcquisition</span></a> should be called before registering a different callback function. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>func</strong> – <strong>[in]</strong> The callback function to be registered. When the number of retrieved profiles equals to the set value of ScanLineCount, the callback function will be executed. See <a class="reference internal" href="#classmmind_1_1eye_1_1_profiler_1a0249f918bbdbff238d6d773750adfe5f"><span class="std std-ref">AcquisitionCallback</span></a> for details. </p></li>
+<li><p><strong>pUser</strong> – <strong>[out]</strong> The user data pointer. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid laser profiler handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a1b7487cb85910952b2246ad7ec8e1878"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_CALLBACKFUNC</span></a> Invalid callback function.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a67d68c0f20f7eb2feedf5f9cc52a73cc"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_BUSY</span></a> The callback function registration is executed again before data acquisition is stopped.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye8Profiler16startAcquisitionEv">
+<span id="_CPPv3N5mmind3eye8Profiler16startAcquisitionEv"></span><span id="_CPPv2N5mmind3eye8Profiler16startAcquisitionEv"></span><span id="mmind::eye::Profiler::startAcquisition"></span><span class="target" id="classmmind_1_1eye_1_1_profiler_1aea8d680514bd908633d1c08dff646d5d"></span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">startAcquisition</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye8Profiler16startAcquisitionEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Enters the laser profiler into the acquisition ready status, where it can accept trigger signals for scanning. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid laser profiler handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> Laser profiler disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410afe6a8c6bb3cc8b08aaceebcc969a5c94"><span class="std std-ref">ErrorStatus::MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Parse response error.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a820986312f0cdefb5bc0c27d9c2ddc86"><span class="std std-ref">ErrorStatus::MMIND_STATUS_REPLY_WITH_ERROR</span></a> There are errors in reply.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye8Profiler15stopAcquisitionEv">
+<span id="_CPPv3N5mmind3eye8Profiler15stopAcquisitionEv"></span><span id="_CPPv2N5mmind3eye8Profiler15stopAcquisitionEv"></span><span id="mmind::eye::Profiler::stopAcquisition"></span><span class="target" id="classmmind_1_1eye_1_1_profiler_1ab89df11dbc17de206cf38e00c7903c73"></span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">stopAcquisition</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye8Profiler15stopAcquisitionEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Exits the laser profiler from the acquisition ready status to avoid accidental triggering of scanning. If a callback function is being executed when this method is called, this method is not executed until the execution of the callback function is finished. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid laser profiler handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> Laser profiler disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410afe6a8c6bb3cc8b08aaceebcc969a5c94"><span class="std std-ref">ErrorStatus::MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Parse response error.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a820986312f0cdefb5bc0c27d9c2ddc86"><span class="std std-ref">ErrorStatus::MMIND_STATUS_REPLY_WITH_ERROR</span></a> There are errors in reply.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye8Profiler16setOutputForGPIOE14OutputLineGPIO11OutputLeveli">
+<span id="_CPPv3N5mmind3eye8Profiler16setOutputForGPIOE14OutputLineGPIO11OutputLeveli"></span><span id="_CPPv2N5mmind3eye8Profiler16setOutputForGPIOE14OutputLineGPIO11OutputLeveli"></span><span id="mmind::eye::Profiler::setOutputForGPIO__OutputLineGPIO.OutputLevel.i"></span><span class="target" id="classmmind_1_1eye_1_1_profiler_1a698ceac7e037a679fb5bae75124c641e"></span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setOutputForGPIO</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N5mmind3eye14OutputLineGPIOE" title="mmind::eye::OutputLineGPIO"><span class="n"><span class="pre">OutputLineGPIO</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">outputLine</span></span>, <a class="reference internal" href="#_CPPv4N5mmind3eye11OutputLevelE" title="mmind::eye::OutputLevel"><span class="n"><span class="pre">OutputLevel</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">holdTimeMs</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="o"><span class="pre">-</span></span><span class="m"><span class="pre">1</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye8Profiler16setOutputForGPIOE14OutputLineGPIO11OutputLeveli" title="Link to this definition"></a><br /></dt>
+<dd><p>Sets controller GPIO output value. </p>
+<p><p> </p>
+<p> </p>
+<p> </p>
+<p> </p>
+<p> </p>
+</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This parameter is only available on profilers with firmware version &gt;= v2.5.0. </p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When setting</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>holdTimeMs</strong> – Use this parameter to pull down the GPO after certain amount of time when setting <a class="reference internal" href="#namespacemmind_1_1eye_1a41cd1e5b547cb056d584005222c06cf6"><span class="std std-ref">OutputLevel</span></a> to High. -1 means do not pull down. </p></li>
+<li><p><strong>holdTimeMs</strong> – for several times, the last setting will be valid. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid laser profiler handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> Laser profiler disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a4680c8e9749cfebf1aaf70e0dac066da"><span class="std std-ref">ErrorStatus::MMIND_STATUS_NO_SUPPORT_ERROR</span></a> <a class="reference internal" href="../general/parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> holdTimeMs is not supported.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410afe6a8c6bb3cc8b08aaceebcc969a5c94"><span class="std std-ref">ErrorStatus::MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Parse response error.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a820986312f0cdefb5bc0c27d9c2ddc86"><span class="std std-ref">ErrorStatus::MMIND_STATUS_REPLY_WITH_ERROR</span></a> There are errors in reply.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye8Profiler20getAcquisitionStatusER17AcquisitionStatus">
+<span id="_CPPv3N5mmind3eye8Profiler20getAcquisitionStatusER17AcquisitionStatus"></span><span id="_CPPv2N5mmind3eye8Profiler20getAcquisitionStatusER17AcquisitionStatus"></span><span id="mmind::eye::Profiler::getAcquisitionStatus__AcquisitionStatusR"></span><span class="target" id="classmmind_1_1eye_1_1_profiler_1a700331de50770ee38060ab33828a08a1"></span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getAcquisitionStatus</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N5mmind3eye17AcquisitionStatusE" title="mmind::eye::AcquisitionStatus"><span class="n"><span class="pre">AcquisitionStatus</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">status</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye8Profiler20getAcquisitionStatusER17AcquisitionStatus" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the acquisition status. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid laser profiler handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> Laser profiler disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a234aebf56970e4ddbadf6220197533e0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410afe6a8c6bb3cc8b08aaceebcc969a5c94"><span class="std std-ref">ErrorStatus::MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Parse response error.<p> ErrorStatus.MMIND_STATUS_REPLY_WITH_ERROR: There are errors in reply.</p>
+<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye8Profiler17discoverProfilersEj">
+<span id="_CPPv3N5mmind3eye8Profiler17discoverProfilersEj"></span><span id="_CPPv2N5mmind3eye8Profiler17discoverProfilersEj"></span><span id="mmind::eye::Profiler::discoverProfilers__unsigned-i"></span><span class="target" id="classmmind_1_1eye_1_1_profiler_1ae73d577e94b9fca0978fae49122d1d55"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="profiler_info.html#_CPPv4N5mmind3eye12ProfilerInfoE" title="mmind::eye::ProfilerInfo"><span class="n"><span class="pre">ProfilerInfo</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">discoverProfilers</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">timeoutMs</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">5000</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye8Profiler17discoverProfilersEj" title="Link to this definition"></a><br /></dt>
+<dd><p>Discovers all available laser profilers and returns the list of information of all available laser profilers. If a laser profiler is not successfully discovered, please check the network connection and indicator lights on the laser profiler. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>timeoutMs</strong> – <strong>[in]</strong> The timeout period (in ms) for discovering laser profilers. If no laser profilers are discovered after the timeout period has passed, this method returns an empty list. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The list of information of all available laser profilers. </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="3D Laser Profiler" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="virtual_profiler.html" class="btn btn-neutral float-right" title="Virtual Profiler" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

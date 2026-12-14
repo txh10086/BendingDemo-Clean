@@ -1,0 +1,487 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile Extraction Parameters &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/favicon.ico"/>
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Profile Processing Parameters" href="profile_processing.html" />
+    <link rel="prev" title="Z Direction ROI Parameters" href="raw_image_parameters/z_direction_roi.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../cpp/index.html">C++ Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">C# Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../area_scan_3d_camera/index.html">Industrial 3D Camera</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">3D Laser Profiler</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../profiler.html">Profiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../virtual_profiler.html">Virtual Profiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../profiler_event.html">Profiler Event</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../profiler_info.html">Profiler Info</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../profile_data.html">Profile Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../batch_array.html">Batch Array</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../point_cloud_transformation.html">PointCloudTransformation</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="index.html">3D Laser Profiler Parameters</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="scan_parameters/index.html">Scan Parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="raw_image_parameters/index.html">Raw Image Parameters</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Profile Extraction Parameters</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#namespace-MMind.Eye.ProfileExtraction"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::ProfileExtraction</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="profile_processing.html">Profile Processing Parameters</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../samples/README.html">Mech-Eye API C# Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">C# Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">3D Laser Profiler</a></li>
+          <li class="breadcrumb-item"><a href="index.html">3D Laser Profiler Parameters</a></li>
+      <li class="breadcrumb-item active">Profile Extraction Parameters</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="profile-extraction-parameters">
+<h1>Profile Extraction Parameters<a class="headerlink" href="#profile-extraction-parameters" title="Link to this heading"></a></h1>
+<dl class="cs namespace">
+<dt class="sig sig-object cs" id="namespace-MMind.Eye.ProfileExtraction">
+<span class="target" id="namespace_m_mind_1_1_eye_1_1_profile_extraction"></span><em class="property"><span class="pre">namespace</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.ProfileExtraction</span></span><a class="headerlink" href="#namespace-MMind.Eye.ProfileExtraction" title="Link to this definition"></a></dt>
+<dd><dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.ProfileExtraction.BrightnessAdjustment">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_brightness_adjustment"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">BrightnessAdjustment</span></span><a class="headerlink" href="#class-MMind.Eye.ProfileExtraction.BrightnessAdjustment" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cs enum">
+<dt class="sig sig-object cs" id="enum-MMind.Eye.ProfileExtraction.BrightnessAdjustment.Value">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_brightness_adjustment_1ad3e27d25ccb9bcabd71608e6bb1d0da5"></span><em class="property"><span class="pre">enum</span> </em><span class="sig-name descname"><span class="pre">Value</span></span><a class="headerlink" href="#enum-MMind.Eye.ProfileExtraction.BrightnessAdjustment.Value" title="Link to this definition"></a></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ProfileExtraction.BrightnessAdjustment.Value.Scale_0_5_0">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_brightness_adjustment_1ad3e27d25ccb9bcabd71608e6bb1d0da5a639f43038dd617702b67e8d7b7c6769c"></span><span class="sig-name descname"><span class="pre">Scale_0_5_0</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ProfileExtraction.BrightnessAdjustment.Value.Scale_0_5_0" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ProfileExtraction.BrightnessAdjustment.Value.Scale_0_7_5">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_brightness_adjustment_1ad3e27d25ccb9bcabd71608e6bb1d0da5a2948fb748e9b5466d1fdf3112876a419"></span><span class="sig-name descname"><span class="pre">Scale_0_7_5</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ProfileExtraction.BrightnessAdjustment.Value.Scale_0_7_5" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ProfileExtraction.BrightnessAdjustment.Value.Scale_1_0_0">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_brightness_adjustment_1ad3e27d25ccb9bcabd71608e6bb1d0da5a5b28ba904c1fcc76bdf715220761a411"></span><span class="sig-name descname"><span class="pre">Scale_1_0_0</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ProfileExtraction.BrightnessAdjustment.Value.Scale_1_0_0" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ProfileExtraction.BrightnessAdjustment.Value.Scale_1_5_0">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_brightness_adjustment_1ad3e27d25ccb9bcabd71608e6bb1d0da5a6b8f8b3aae1f2beba5dbf2aa9a6e9cbd"></span><span class="sig-name descname"><span class="pre">Scale_1_5_0</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ProfileExtraction.BrightnessAdjustment.Value.Scale_1_5_0" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ProfileExtraction.BrightnessAdjustment.Value.Scale_2_0_0">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_brightness_adjustment_1ad3e27d25ccb9bcabd71608e6bb1d0da5ab666464ecf6d8848670a49cedc9b0bec"></span><span class="sig-name descname"><span class="pre">Scale_2_0_0</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ProfileExtraction.BrightnessAdjustment.Value.Scale_2_0_0" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileExtraction.BrightnessAdjustment.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_brightness_adjustment_1a196ec02a27277aff001ff911c7c76e45"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“BrightnessAdjustment”</span><a class="headerlink" href="#var-MMind.Eye.ProfileExtraction.BrightnessAdjustment.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileExtraction.BrightnessAdjustment.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_brightness_adjustment_1abd6e92996c1b25a6d620427e9e8b3cac"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Adjusts</span> <span class="pre">the</span> <span class="pre">brightness</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">intensity</span> <span class="pre">image.</span> <span class="pre">A</span> <span class="pre">greater</span> <span class="pre">value</span> <span class="pre">of</span> <span class="pre">this</span> <span class="pre">parameter</span> <span class="pre">results</span> <span class="pre">in</span> <span class="pre">a</span> <span class="pre">brighter</span> <span class="pre">intensity</span> <span class="pre">image.</span> <span class="pre">The</span> <span class="pre">initial</span> <span class="pre">brightness</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">intensity</span> <span class="pre">image</span> <span class="pre">is</span> <span class="pre">Scale_1_0_0.”</span><a class="headerlink" href="#var-MMind.Eye.ProfileExtraction.BrightnessAdjustment.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileExtraction.BrightnessAdjustment.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_brightness_adjustment_1a7291c0c984141316094510728f677846"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Enum</span><a class="headerlink" href="#var-MMind.Eye.ProfileExtraction.BrightnessAdjustment.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.ProfileExtraction.EdgeSelection">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_edge_selection"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">EdgeSelection</span></span><a class="headerlink" href="#class-MMind.Eye.ProfileExtraction.EdgeSelection" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cs enum">
+<dt class="sig sig-object cs" id="enum-MMind.Eye.ProfileExtraction.EdgeSelection.Value">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_edge_selection_1a161600b49ff86b9bd07eab450547c18b"></span><em class="property"><span class="pre">enum</span> </em><span class="sig-name descname"><span class="pre">Value</span></span><a class="headerlink" href="#enum-MMind.Eye.ProfileExtraction.EdgeSelection.Value" title="Link to this definition"></a></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ProfileExtraction.EdgeSelection.Value.Center">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_edge_selection_1a161600b49ff86b9bd07eab450547c18ba4f1f6016fc9f3f2353c0cc7c67b292bd"></span><span class="sig-name descname"><span class="pre">Center</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ProfileExtraction.EdgeSelection.Value.Center" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ProfileExtraction.EdgeSelection.Value.TopEdge">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_edge_selection_1a161600b49ff86b9bd07eab450547c18ba83460dfc5755c343d135e23067c19e99"></span><span class="sig-name descname"><span class="pre">TopEdge</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ProfileExtraction.EdgeSelection.Value.TopEdge" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ProfileExtraction.EdgeSelection.Value.BottomEdge">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_edge_selection_1a161600b49ff86b9bd07eab450547c18ba738defaa689a0286acdbff5a48223d42"></span><span class="sig-name descname"><span class="pre">BottomEdge</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ProfileExtraction.EdgeSelection.Value.BottomEdge" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileExtraction.EdgeSelection.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_edge_selection_1aa0cbdb44efc1d101fce082109e0bb544"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“EdgeSelection”</span><a class="headerlink" href="#var-MMind.Eye.ProfileExtraction.EdgeSelection.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileExtraction.EdgeSelection.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_edge_selection_1aba184b770f72fe73c477c9bad5d70437"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Select</span> <span class="pre">the</span> <span class="pre">location</span> <span class="pre">for</span> <span class="pre">extracting</span> <span class="pre">the</span> <span class="pre">profile</span> <span class="pre">in</span> <span class="pre">each</span> <span class="pre">laser</span> <span class="pre">line.\nTop</span> <span class="pre">edge:</span> <span class="pre">extracts</span> <span class="pre">the</span> <span class="pre">profile</span> <span class="pre">from</span> <span class="pre">the</span> <span class="pre">top</span> <span class="pre">edge</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">laser</span> <span class="pre">line.\nCenter:</span> <span class="pre">extracts</span> <span class="pre">the</span> <span class="pre">profile</span> <span class="pre">from</span> <span class="pre">the</span> <span class="pre">center</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">laser</span> <span class="pre">line.\nBottom</span> <span class="pre">edge:</span> <span class="pre">extracts</span> <span class="pre">the</span> <span class="pre">profile</span> <span class="pre">from</span> <span class="pre">the</span> <span class="pre">bottom</span> <span class="pre">edge</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">laser</span> <span class="pre">line.\nIf</span> <span class="pre">the</span> <span class="pre">target</span> <span class="pre">object</span> <span class="pre">is</span> <span class="pre">a</span> <span class="pre">transparent/translucent</span> <span class="pre">object,</span> <span class="pre">such</span> <span class="pre">as</span> <span class="pre">glue,</span> <span class="pre">you</span> <span class="pre">can</span> <span class="pre">select</span> <span class="pre">&quot;Top</span> <span class="pre">edge&quot;.”</span><a class="headerlink" href="#var-MMind.Eye.ProfileExtraction.EdgeSelection.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileExtraction.EdgeSelection.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_edge_selection_1a1ff7c3de4209b2c18ba6d593a30af2a4"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Enum</span><a class="headerlink" href="#var-MMind.Eye.ProfileExtraction.EdgeSelection.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.ProfileExtraction.ExtractionSensitivityMode">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_extraction_sensitivity_mode"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">ExtractionSensitivityMode</span></span><a class="headerlink" href="#class-MMind.Eye.ProfileExtraction.ExtractionSensitivityMode" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cs enum">
+<dt class="sig sig-object cs" id="enum-MMind.Eye.ProfileExtraction.ExtractionSensitivityMode.Value">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_extraction_sensitivity_mode_1a8ae311d37661b67a2483a3b90ba59b38"></span><em class="property"><span class="pre">enum</span> </em><span class="sig-name descname"><span class="pre">Value</span></span><a class="headerlink" href="#enum-MMind.Eye.ProfileExtraction.ExtractionSensitivityMode.Value" title="Link to this definition"></a></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ProfileExtraction.ExtractionSensitivityMode.Value.Stable">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_extraction_sensitivity_mode_1a8ae311d37661b67a2483a3b90ba59b38afa3aff3c185c6dc7754235f397c2099a"></span><span class="sig-name descname"><span class="pre">Stable</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ProfileExtraction.ExtractionSensitivityMode.Value.Stable" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ProfileExtraction.ExtractionSensitivityMode.Value.Balanced">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_extraction_sensitivity_mode_1a8ae311d37661b67a2483a3b90ba59b38ac6589f5236c0c434d0c63dc5f9a856f2"></span><span class="sig-name descname"><span class="pre">Balanced</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ProfileExtraction.ExtractionSensitivityMode.Value.Balanced" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ProfileExtraction.ExtractionSensitivityMode.Value.Sensitive">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_extraction_sensitivity_mode_1a8ae311d37661b67a2483a3b90ba59b38a8f21fcdc233ba4078679ca628453d06b"></span><span class="sig-name descname"><span class="pre">Sensitive</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ProfileExtraction.ExtractionSensitivityMode.Value.Sensitive" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileExtraction.ExtractionSensitivityMode.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_extraction_sensitivity_mode_1af3983d53aabd70c1e6c911bd7187e354"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“ExtractionSensitivityMode”</span><a class="headerlink" href="#var-MMind.Eye.ProfileExtraction.ExtractionSensitivityMode.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileExtraction.ExtractionSensitivityMode.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_extraction_sensitivity_mode_1a52167b6d096506d340927b848da8cca4"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Sets</span> <span class="pre">the</span> <span class="pre">sensitivity</span> <span class="pre">to</span> <span class="pre">fine</span> <span class="pre">variations</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">laser</span> <span class="pre">lines.\n\nThe</span> <span class="pre">Stable</span> <span class="pre">mode</span> <span class="pre">delivers</span> <span class="pre">higher</span> <span class="pre">point</span> <span class="pre">cloud</span> <span class="pre">quality.\nThe</span> <span class="pre">Balanced</span> <span class="pre">mode</span> <span class="pre">offers</span> <span class="pre">a</span> <span class="pre">good</span> <span class="pre">compromise</span> <span class="pre">between</span> <span class="pre">point</span> <span class="pre">cloud</span> <span class="pre">quality</span> <span class="pre">and</span> <span class="pre">responsiveness</span> <span class="pre">to</span> <span class="pre">laser</span> <span class="pre">line</span> <span class="pre">details\nThe</span> <span class="pre">Sensitive</span> <span class="pre">mode</span> <span class="pre">improves</span> <span class="pre">detection</span> <span class="pre">of</span> <span class="pre">narrower</span> <span class="pre">and</span> <span class="pre">closely</span> <span class="pre">spaced</span> <span class="pre">laser</span> <span class="pre">lines,</span> <span class="pre">and</span> <span class="pre">is</span> <span class="pre">more</span> <span class="pre">effective</span> <span class="pre">at</span> <span class="pre">distinguishing</span> <span class="pre">overlapping</span> <span class="pre">laser</span> <span class="pre">lines.</span>&#160; <span class="pre">However,</span> <span class="pre">it</span> <span class="pre">might</span> <span class="pre">cause</span> <span class="pre">depth</span> <span class="pre">fluctuations</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">point</span> <span class="pre">cloud.\n\nWhen</span> <span class="pre">the</span> <span class="pre">&quot;EdgeSelection&quot;</span> <span class="pre">parameter</span> <span class="pre">is</span> <span class="pre">set</span> <span class="pre">to</span> <span class="pre">&quot;TopEdge&quot;</span> <span class="pre">or</span> <span class="pre">&quot;BottomEdge&quot;,</span> <span class="pre">setting</span> <span class="pre">this</span> <span class="pre">parameter</span> <span class="pre">value</span> <span class="pre">to</span> <span class="pre">&quot;Sensitive&quot;</span> <span class="pre">allows</span> <span class="pre">the</span> <span class="pre">extracted</span> <span class="pre">profile</span> <span class="pre">to</span> <span class="pre">be</span> <span class="pre">closer</span> <span class="pre">to</span> <span class="pre">the</span> <span class="pre">edge</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">laser</span> <span class="pre">line.”</span><a class="headerlink" href="#var-MMind.Eye.ProfileExtraction.ExtractionSensitivityMode.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileExtraction.ExtractionSensitivityMode.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_extraction_sensitivity_mode_1a4a2314e6a556a8296d18cf92e809e758"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Enum</span><a class="headerlink" href="#var-MMind.Eye.ProfileExtraction.ExtractionSensitivityMode.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.ProfileExtraction.MaxLaserLineWidth">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_max_laser_line_width"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">MaxLaserLineWidth</span></span><a class="headerlink" href="#class-MMind.Eye.ProfileExtraction.MaxLaserLineWidth" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileExtraction.MaxLaserLineWidth.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_max_laser_line_width_1aa4257d35e7cca05b06ff179a5c25171b"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“MaxLaserLineWidth”</span><a class="headerlink" href="#var-MMind.Eye.ProfileExtraction.MaxLaserLineWidth.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileExtraction.MaxLaserLineWidth.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_max_laser_line_width_1a29af63634321251d3685621cde19c703"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Set</span> <span class="pre">the</span> <span class="pre">maximum</span> <span class="pre">width</span> <span class="pre">for</span> <span class="pre">the</span> <span class="pre">laser</span> <span class="pre">lines.</span> <span class="pre">If</span> <span class="pre">the</span> <span class="pre">width</span> <span class="pre">of</span> <span class="pre">a</span> <span class="pre">pixel</span> <span class="pre">column</span> <span class="pre">in</span> <span class="pre">a</span> <span class="pre">laser</span> <span class="pre">line</span> <span class="pre">is</span> <span class="pre">greater</span> <span class="pre">than</span> <span class="pre">this</span> <span class="pre">value,</span> <span class="pre">this</span> <span class="pre">pixel</span> <span class="pre">column</span> <span class="pre">in</span> <span class="pre">this</span> <span class="pre">laser</span> <span class="pre">line</span> <span class="pre">does</span> <span class="pre">not</span> <span class="pre">participate</span> <span class="pre">in</span> <span class="pre">profile</span> <span class="pre">extraction.\nLaser</span> <span class="pre">line</span> <span class="pre">width</span> <span class="pre">is</span> <span class="pre">a</span> <span class="pre">property</span> <span class="pre">of</span> <span class="pre">each</span> <span class="pre">pixel</span> <span class="pre">column</span> <span class="pre">in</span> <span class="pre">a</span> <span class="pre">laser</span> <span class="pre">line.</span> <span class="pre">It</span> <span class="pre">is</span> <span class="pre">equal</span> <span class="pre">to</span> <span class="pre">the</span> <span class="pre">number</span> <span class="pre">of</span> <span class="pre">valid</span> <span class="pre">pixels</span> <span class="pre">in</span> <span class="pre">such</span> <span class="pre">a</span> <span class="pre">pixel</span> <span class="pre">column.\nSetting</span> <span class="pre">appropriate</span> <span class="pre">minimum</span> <span class="pre">and</span> <span class="pre">maximum</span> <span class="pre">widths</span> <span class="pre">can</span> <span class="pre">exclude</span> <span class="pre">the</span> <span class="pre">laser</span> <span class="pre">lines</span> <span class="pre">produced</span> <span class="pre">by</span> <span class="pre">stray</span> <span class="pre">light</span> <span class="pre">or</span> <span class="pre">interreflection,</span> <span class="pre">which</span> <span class="pre">are</span> <span class="pre">usually</span> <span class="pre">too</span> <span class="pre">wide</span> <span class="pre">or</span> <span class="pre">too</span> <span class="pre">narrow.”</span><a class="headerlink" href="#var-MMind.Eye.ProfileExtraction.MaxLaserLineWidth.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileExtraction.MaxLaserLineWidth.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_max_laser_line_width_1a21325a7497169e924c95de12b9182d31"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Int</span><a class="headerlink" href="#var-MMind.Eye.ProfileExtraction.MaxLaserLineWidth.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.ProfileExtraction.MaxSpotIntensity">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_max_spot_intensity"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">MaxSpotIntensity</span></span><a class="headerlink" href="#class-MMind.Eye.ProfileExtraction.MaxSpotIntensity" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileExtraction.MaxSpotIntensity.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_max_spot_intensity_1ae41e7613082a530bcada8f1a5a44ab61"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“MaxSpotIntensity”</span><a class="headerlink" href="#var-MMind.Eye.ProfileExtraction.MaxSpotIntensity.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileExtraction.MaxSpotIntensity.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_max_spot_intensity_1a39fdbd0cdfc8a911ae2580f32c866ff2"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“This</span> <span class="pre">parameter</span> <span class="pre">is</span> <span class="pre">only</span> <span class="pre">effective</span> <span class="pre">for</span> <span class="pre">firmware</span> <span class="pre">2.2.1</span> <span class="pre">and</span> <span class="pre">below.</span> <span class="pre">For</span> <span class="pre">firmware</span> <span class="pre">2.3.0</span> <span class="pre">and</span> <span class="pre">above,</span> <span class="pre">adjustment</span> <span class="pre">of</span> <span class="pre">this</span> <span class="pre">parameter</span> <span class="pre">does</span> <span class="pre">not</span> <span class="pre">take</span> <span class="pre">effect.</span> <span class="pre">Set</span> <span class="pre">the</span> <span class="pre">maximum</span> <span class="pre">intensity</span> <span class="pre">for</span> <span class="pre">the</span> <span class="pre">spots.</span> <span class="pre">Spots</span> <span class="pre">with</span> <span class="pre">intensity</span> <span class="pre">values</span> <span class="pre">greater</span> <span class="pre">than</span> <span class="pre">this</span> <span class="pre">value</span> <span class="pre">will</span> <span class="pre">be</span> <span class="pre">excluded.</span> <span class="pre">The</span> <span class="pre">intensity</span> <span class="pre">of</span> <span class="pre">a</span> <span class="pre">spot</span> <span class="pre">is</span> <span class="pre">the</span> <span class="pre">average</span> <span class="pre">grayscale</span> <span class="pre">value</span> <span class="pre">of</span> <span class="pre">all</span> <span class="pre">the</span> <span class="pre">valid</span> <span class="pre">pixels</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">pixel</span> <span class="pre">column</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">laser</span> <span class="pre">line.\nSetting</span> <span class="pre">an</span> <span class="pre">appropriate</span> <span class="pre">maximum</span> <span class="pre">intensity</span> <span class="pre">can</span> <span class="pre">remove</span> <span class="pre">abnormally</span> <span class="pre">bright</span> <span class="pre">spots</span> <span class="pre">produced</span> <span class="pre">by</span> <span class="pre">specular</span> <span class="pre">reflection.</span> <span class="pre">\n\nNote:</span> <span class="pre">The</span> <span class="pre">minimum</span> <span class="pre">value</span> <span class="pre">of</span> <span class="pre">&quot;Max</span> <span class="pre">Spot</span> <span class="pre">Intensity&quot;</span> <span class="pre">is</span> <span class="pre">affected</span> <span class="pre">by</span> <span class="pre">&quot;Min</span> <span class="pre">Grayscale</span> <span class="pre">Value&quot;.”</span><a class="headerlink" href="#var-MMind.Eye.ProfileExtraction.MaxSpotIntensity.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileExtraction.MaxSpotIntensity.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_max_spot_intensity_1aa41eb47670cb3e6ce7c238ecc2664741"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Int</span><a class="headerlink" href="#var-MMind.Eye.ProfileExtraction.MaxSpotIntensity.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.ProfileExtraction.MinGrayscaleValue">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_min_grayscale_value"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">MinGrayscaleValue</span></span><a class="headerlink" href="#class-MMind.Eye.ProfileExtraction.MinGrayscaleValue" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileExtraction.MinGrayscaleValue.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_min_grayscale_value_1a65a8164d56df0bb22359a3993d2e9110"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“MinGrayscaleValue”</span><a class="headerlink" href="#var-MMind.Eye.ProfileExtraction.MinGrayscaleValue.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileExtraction.MinGrayscaleValue.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_min_grayscale_value_1aff59de02a7231b1263309968fa5c0144"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Set</span> <span class="pre">the</span> <span class="pre">minimum</span> <span class="pre">grayscale</span> <span class="pre">value</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">valid</span> <span class="pre">pixels</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">raw</span> <span class="pre">image.</span> <span class="pre">Pixels</span> <span class="pre">with</span> <span class="pre">grayscale</span> <span class="pre">values</span> <span class="pre">smaller</span> <span class="pre">than</span> <span class="pre">this</span> <span class="pre">value</span> <span class="pre">will</span> <span class="pre">not</span> <span class="pre">participate</span> <span class="pre">in</span> <span class="pre">profile</span> <span class="pre">extraction.</span> <span class="pre">\n\nNote:</span> <span class="pre">\n*</span> <span class="pre">The</span> <span class="pre">minimum</span> <span class="pre">value</span> <span class="pre">of</span> <span class="pre">&quot;Min</span> <span class="pre">Grayscale</span> <span class="pre">Value&quot;</span> <span class="pre">is</span> <span class="pre">affected</span> <span class="pre">by</span> <span class="pre">&quot;Digital</span> <span class="pre">Gain&quot;.”</span><a class="headerlink" href="#var-MMind.Eye.ProfileExtraction.MinGrayscaleValue.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileExtraction.MinGrayscaleValue.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_min_grayscale_value_1a7a64bab89e1f0c3787234bd1bcda1000"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Int</span><a class="headerlink" href="#var-MMind.Eye.ProfileExtraction.MinGrayscaleValue.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.ProfileExtraction.MinLaserLineWidth">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_min_laser_line_width"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">MinLaserLineWidth</span></span><a class="headerlink" href="#class-MMind.Eye.ProfileExtraction.MinLaserLineWidth" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileExtraction.MinLaserLineWidth.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_min_laser_line_width_1a7049e056fa091031b40715e5f324d6aa"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“MinLaserLineWidth”</span><a class="headerlink" href="#var-MMind.Eye.ProfileExtraction.MinLaserLineWidth.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileExtraction.MinLaserLineWidth.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_min_laser_line_width_1a38c077a3be5978493c0febdb2c1b3be8"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Set</span> <span class="pre">the</span> <span class="pre">minimum</span> <span class="pre">width</span> <span class="pre">for</span> <span class="pre">the</span> <span class="pre">laser</span> <span class="pre">lines.</span> <span class="pre">If</span> <span class="pre">the</span> <span class="pre">width</span> <span class="pre">of</span> <span class="pre">a</span> <span class="pre">pixel</span> <span class="pre">column</span> <span class="pre">in</span> <span class="pre">a</span> <span class="pre">laser</span> <span class="pre">line</span> <span class="pre">is</span> <span class="pre">smaller</span> <span class="pre">than</span> <span class="pre">this</span> <span class="pre">value,</span> <span class="pre">this</span> <span class="pre">pixel</span> <span class="pre">column</span> <span class="pre">in</span> <span class="pre">this</span> <span class="pre">laser</span> <span class="pre">line</span> <span class="pre">does</span> <span class="pre">not</span> <span class="pre">participate</span> <span class="pre">in</span> <span class="pre">profile</span> <span class="pre">extraction.\nLaser</span> <span class="pre">line</span> <span class="pre">width</span> <span class="pre">is</span> <span class="pre">a</span> <span class="pre">property</span> <span class="pre">of</span> <span class="pre">each</span> <span class="pre">pixel</span> <span class="pre">column</span> <span class="pre">in</span> <span class="pre">a</span> <span class="pre">laser</span> <span class="pre">line.</span> <span class="pre">It</span> <span class="pre">is</span> <span class="pre">equal</span> <span class="pre">to</span> <span class="pre">the</span> <span class="pre">number</span> <span class="pre">of</span> <span class="pre">valid</span> <span class="pre">pixels</span> <span class="pre">in</span> <span class="pre">such</span> <span class="pre">a</span> <span class="pre">pixel</span> <span class="pre">column.\nSetting</span> <span class="pre">appropriate</span> <span class="pre">minimum</span> <span class="pre">and</span> <span class="pre">maximum</span> <span class="pre">widths</span> <span class="pre">can</span> <span class="pre">exclude</span> <span class="pre">the</span> <span class="pre">laser</span> <span class="pre">lines</span> <span class="pre">produced</span> <span class="pre">by</span> <span class="pre">stray</span> <span class="pre">light</span> <span class="pre">or</span> <span class="pre">interreflection,</span> <span class="pre">which</span> <span class="pre">are</span> <span class="pre">usually</span> <span class="pre">too</span> <span class="pre">wide</span> <span class="pre">or</span> <span class="pre">too</span> <span class="pre">narrow.”</span><a class="headerlink" href="#var-MMind.Eye.ProfileExtraction.MinLaserLineWidth.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileExtraction.MinLaserLineWidth.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_min_laser_line_width_1af1bcabd07b18a6c75682c8c52c80e0a5"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Int</span><a class="headerlink" href="#var-MMind.Eye.ProfileExtraction.MinLaserLineWidth.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.ProfileExtraction.MinSharpness">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_min_sharpness"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">MinSharpness</span></span><a class="headerlink" href="#class-MMind.Eye.ProfileExtraction.MinSharpness" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileExtraction.MinSharpness.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_min_sharpness_1a1787a1fc17861d4ea7d0f4548a972a6a"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“MinSharpness”</span><a class="headerlink" href="#var-MMind.Eye.ProfileExtraction.MinSharpness.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileExtraction.MinSharpness.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_min_sharpness_1aa217790d8b6e25e3fb247f01041c9549"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Set</span> <span class="pre">the</span> <span class="pre">minimum</span> <span class="pre">sharpness</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">laser</span> <span class="pre">lines.</span> <span class="pre">Sharpness</span> <span class="pre">is</span> <span class="pre">the</span> <span class="pre">clearness</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">edges</span> <span class="pre">of</span> <span class="pre">a</span> <span class="pre">laser</span> <span class="pre">line.</span> <span class="pre">Increasing</span> <span class="pre">this</span> <span class="pre">parameter</span> <span class="pre">can</span> <span class="pre">exclude</span> <span class="pre">the</span> <span class="pre">laser</span> <span class="pre">lines</span> <span class="pre">produced</span> <span class="pre">by</span> <span class="pre">stray</span> <span class="pre">light</span> <span class="pre">or</span> <span class="pre">interreflection,</span> <span class="pre">which</span> <span class="pre">are</span> <span class="pre">usually</span> <span class="pre">too</span> <span class="pre">dark</span> <span class="pre">and</span> <span class="pre">blurry.”</span><a class="headerlink" href="#var-MMind.Eye.ProfileExtraction.MinSharpness.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileExtraction.MinSharpness.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_min_sharpness_1a3df5c1dbed3e74ec432327de773d22b8"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Int</span><a class="headerlink" href="#var-MMind.Eye.ProfileExtraction.MinSharpness.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.ProfileExtraction.MinSpotIntensity">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_min_spot_intensity"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">MinSpotIntensity</span></span><a class="headerlink" href="#class-MMind.Eye.ProfileExtraction.MinSpotIntensity" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileExtraction.MinSpotIntensity.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_min_spot_intensity_1af328054248f6a6beaaf15c1098a14ff1"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“MinSpotIntensity”</span><a class="headerlink" href="#var-MMind.Eye.ProfileExtraction.MinSpotIntensity.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileExtraction.MinSpotIntensity.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_min_spot_intensity_1a4e433831e223dc4066d2f98288ccbbda"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“This</span> <span class="pre">parameter</span> <span class="pre">is</span> <span class="pre">only</span> <span class="pre">effective</span> <span class="pre">for</span> <span class="pre">firmware</span> <span class="pre">2.2.1</span> <span class="pre">and</span> <span class="pre">below.</span> <span class="pre">For</span> <span class="pre">firmware</span> <span class="pre">2.3.0</span> <span class="pre">and</span> <span class="pre">above,</span> <span class="pre">adjustment</span> <span class="pre">of</span> <span class="pre">this</span> <span class="pre">parameter</span> <span class="pre">does</span> <span class="pre">not</span> <span class="pre">take</span> <span class="pre">effect.</span> <span class="pre">Set</span> <span class="pre">the</span> <span class="pre">minimum</span> <span class="pre">intensity</span> <span class="pre">for</span> <span class="pre">the</span> <span class="pre">spots.</span> <span class="pre">Spots</span> <span class="pre">with</span> <span class="pre">intensity</span> <span class="pre">values</span> <span class="pre">smaller</span> <span class="pre">than</span> <span class="pre">this</span> <span class="pre">value</span> <span class="pre">will</span> <span class="pre">be</span> <span class="pre">excluded.</span> <span class="pre">The</span> <span class="pre">intensity</span> <span class="pre">of</span> <span class="pre">a</span> <span class="pre">spot</span> <span class="pre">is</span> <span class="pre">the</span> <span class="pre">average</span> <span class="pre">grayscale</span> <span class="pre">value</span> <span class="pre">of</span> <span class="pre">all</span> <span class="pre">the</span> <span class="pre">valid</span> <span class="pre">pixels</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">pixel</span> <span class="pre">column</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">laser</span> <span class="pre">line.\nThe</span> <span class="pre">spots</span> <span class="pre">of</span> <span class="pre">laser</span> <span class="pre">lines</span> <span class="pre">produced</span> <span class="pre">by</span> <span class="pre">stray</span> <span class="pre">light</span> <span class="pre">or</span> <span class="pre">interreflection</span> <span class="pre">usually</span> <span class="pre">have</span> <span class="pre">low</span> <span class="pre">intensities.</span> <span class="pre">Setting</span> <span class="pre">an</span> <span class="pre">appropriate</span> <span class="pre">minimum</span> <span class="pre">intensity</span> <span class="pre">can</span> <span class="pre">remove</span> <span class="pre">these</span> <span class="pre">spots.</span> <span class="pre">\n\nNote:</span> <span class="pre">The</span> <span class="pre">minimum</span> <span class="pre">value</span> <span class="pre">of</span> <span class="pre">&quot;Min</span> <span class="pre">Spot</span> <span class="pre">Intensity&quot;</span> <span class="pre">is</span> <span class="pre">affected</span> <span class="pre">by</span> <span class="pre">&quot;Min</span> <span class="pre">Grayscale</span> <span class="pre">Value&quot;.”</span><a class="headerlink" href="#var-MMind.Eye.ProfileExtraction.MinSpotIntensity.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileExtraction.MinSpotIntensity.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_min_spot_intensity_1add0a5173a28efaa5976158d6ef10940e"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Int</span><a class="headerlink" href="#var-MMind.Eye.ProfileExtraction.MinSpotIntensity.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.ProfileExtraction.SpotSelection">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_spot_selection"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">SpotSelection</span></span><a class="headerlink" href="#class-MMind.Eye.ProfileExtraction.SpotSelection" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cs enum">
+<dt class="sig sig-object cs" id="enum-MMind.Eye.ProfileExtraction.SpotSelection.Value">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_spot_selection_1a82cc613744d6bd9513128bb358150e43"></span><em class="property"><span class="pre">enum</span> </em><span class="sig-name descname"><span class="pre">Value</span></span><a class="headerlink" href="#enum-MMind.Eye.ProfileExtraction.SpotSelection.Value" title="Link to this definition"></a></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ProfileExtraction.SpotSelection.Value.Strongest">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_spot_selection_1a82cc613744d6bd9513128bb358150e43ada1d569c5bad0cd874e498597871cbef"></span><span class="sig-name descname"><span class="pre">Strongest</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ProfileExtraction.SpotSelection.Value.Strongest" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ProfileExtraction.SpotSelection.Value.Nearest">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_spot_selection_1a82cc613744d6bd9513128bb358150e43a60494f02d440f316319dd0fad40ad007"></span><span class="sig-name descname"><span class="pre">Nearest</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ProfileExtraction.SpotSelection.Value.Nearest" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ProfileExtraction.SpotSelection.Value.Farthest">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_spot_selection_1a82cc613744d6bd9513128bb358150e43aa9c048415b4a7ac134a962963ddb23cb"></span><span class="sig-name descname"><span class="pre">Farthest</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ProfileExtraction.SpotSelection.Value.Farthest" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ProfileExtraction.SpotSelection.Value.Invalid">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_spot_selection_1a82cc613744d6bd9513128bb358150e43a4bbb8f967da6d1a610596d7257179c2b"></span><span class="sig-name descname"><span class="pre">Invalid</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ProfileExtraction.SpotSelection.Value.Invalid" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileExtraction.SpotSelection.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_spot_selection_1a25b1d12dcb1e4051b2d1cac24cde14ee"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“SpotSelection”</span><a class="headerlink" href="#var-MMind.Eye.ProfileExtraction.SpotSelection.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileExtraction.SpotSelection.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_spot_selection_1a3470bac4931062ca51f765418c5a9bed"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“If</span> <span class="pre">a</span> <span class="pre">pixel</span> <span class="pre">column</span> <span class="pre">contains</span> <span class="pre">multiple</span> <span class="pre">laser</span> <span class="pre">lines,</span> <span class="pre">the</span> <span class="pre">laser</span> <span class="pre">line</span> <span class="pre">used</span> <span class="pre">for</span> <span class="pre">profile</span> <span class="pre">extraction</span> <span class="pre">is</span> <span class="pre">selected</span> <span class="pre">according</span> <span class="pre">to</span> <span class="pre">the</span> <span class="pre">value</span> <span class="pre">of</span> <span class="pre">this</span> <span class="pre">parameter.\nStrongest:</span> <span class="pre">selects</span> <span class="pre">the</span> <span class="pre">laser</span> <span class="pre">line</span> <span class="pre">with</span> <span class="pre">the</span> <span class="pre">highest</span> <span class="pre">intensity</span> <span class="pre">for</span> <span class="pre">profile</span> <span class="pre">extraction.\nNearest:</span> <span class="pre">selects</span> <span class="pre">the</span> <span class="pre">laser</span> <span class="pre">line</span> <span class="pre">closest</span> <span class="pre">to</span> <span class="pre">the</span> <span class="pre">laser</span> <span class="pre">profiler</span> <span class="pre">for</span> <span class="pre">profile</span> <span class="pre">extraction.\nFarthest:</span> <span class="pre">selects</span> <span class="pre">the</span> <span class="pre">laser</span> <span class="pre">line</span> <span class="pre">farthest</span> <span class="pre">from</span> <span class="pre">the</span> <span class="pre">laser</span> <span class="pre">profiler</span> <span class="pre">for</span> <span class="pre">profile</span> <span class="pre">extraction.\nInvalid:</span> <span class="pre">regards</span> <span class="pre">the</span> <span class="pre">pixel</span> <span class="pre">column</span> <span class="pre">as</span> <span class="pre">invalid.</span> <span class="pre">The</span> <span class="pre">profile</span> <span class="pre">therefore</span> <span class="pre">has</span> <span class="pre">a</span> <span class="pre">gap.</span> <span class="pre">Usually</span> <span class="pre">used</span> <span class="pre">for</span> <span class="pre">complex</span> <span class="pre">situations</span> <span class="pre">where</span> <span class="pre">selection</span> <span class="pre">is</span> <span class="pre">difficult</span> <span class="pre">to</span> <span class="pre">make.”</span><a class="headerlink" href="#var-MMind.Eye.ProfileExtraction.SpotSelection.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.ProfileExtraction.SpotSelection.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_extraction_1_1_spot_selection_1a60d0c378b36f097967e160bb969c623c"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Enum</span><a class="headerlink" href="#var-MMind.Eye.ProfileExtraction.SpotSelection.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="raw_image_parameters/z_direction_roi.html" class="btn btn-neutral float-left" title="Z Direction ROI Parameters" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="profile_processing.html" class="btn btn-neutral float-right" title="Profile Processing Parameters" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

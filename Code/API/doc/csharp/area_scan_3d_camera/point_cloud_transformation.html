@@ -1,0 +1,252 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PointCloudTransformation &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Industrial 3D Camera Parameters" href="parameters/index.html" />
+    <link rel="prev" title="Mapping2DToDepth" href="mapping_2d_to_depth.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../cpp/index.html">C++ Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">C# Documentation</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Industrial 3D Camera</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="camera.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="camera_event.html">Camera Event</a></li>
+<li class="toctree-l3"><a class="reference internal" href="camera_properties.html">Camera Properties</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_2d.html">Frame2D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_3d.html">Frame3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_2d_and_3d.html">Frame2DAnd3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hand_eye_calibration.html">Hand-Eye Calibration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mapping_2d_to_depth.html">Mapping2DToDepth</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">PointCloudTransformation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#class-MMind.Eye.PointCloudTransformationForCamera"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::PointCloudTransformationForCamera</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.PointCloudTransformationForCamera.TransformPointCloud"><code class="docutils literal notranslate"><span class="pre">TransformPointCloud()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.PointCloudTransformationForCamera.TransformPointCloudWithNormals"><code class="docutils literal notranslate"><span class="pre">TransformPointCloudWithNormals()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.PointCloudTransformationForCamera.TransformTexturedPointCloud"><code class="docutils literal notranslate"><span class="pre">TransformTexturedPointCloud()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.PointCloudTransformationForCamera.TransformTexturedPointCloudWithNormals"><code class="docutils literal notranslate"><span class="pre">TransformTexturedPointCloudWithNormals()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.PointCloudTransformationForCamera.GetTransformationParams"><code class="docutils literal notranslate"><span class="pre">GetTransformationParams()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="parameters/index.html">Industrial 3D Camera Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../profiler/index.html">3D Laser Profiler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/README.html">Mech-Eye API C# Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">C# Documentation</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Industrial 3D Camera</a></li>
+      <li class="breadcrumb-item active">PointCloudTransformation</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="pointcloudtransformation">
+<h1>PointCloudTransformation<a class="headerlink" href="#pointcloudtransformation" title="Link to this heading"></a></h1>
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.PointCloudTransformationForCamera">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_transformation_for_camera"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.PointCloudTransformationForCamera</span></span><a class="headerlink" href="#class-MMind.Eye.PointCloudTransformationForCamera" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.PointCloudTransformationForCamera.TransformPointCloud">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_transformation_for_camera_1adee577df3e3867d2a412aab8a8e4c2f6"></span><a class="reference internal" href="frame_3d.html#class-MMind.Eye.UntexturedPointCloud" title="C# class: MMind.Eye.UntexturedPointCloud"><span class="pre">UntexturedPointCloud</span></a> <span class="sig-name descname"><span class="pre">TransformPointCloud</span></span> <span class="sig-paren">(</span><a class="reference internal" href="../general/common_types.html#struct-MMind.Eye.FrameTransformation" title="C# struct: MMind.Eye.FrameTransformation"><span class="pre">FrameTransformation</span></a> <em><span class="pre">coordinateTransformation</span></em>, <a class="reference internal" href="frame_3d.html#class-MMind.Eye.UntexturedPointCloud" title="C# class: MMind.Eye.UntexturedPointCloud"><span class="pre">UntexturedPointCloud</span></a> <em><span class="pre">originalPointCloud</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.PointCloudTransformationForCamera.TransformPointCloud" title="Link to this definition"></a></dt>
+<dd><p>Transforms the reference frame of a point cloud. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<p>This method must be called after <a class="reference internal" href="camera.html#class_m_mind_1_1_eye_1_1_camera_1ae5a2c05e2c356c4bfa58e46b77744d9e"><span class="std std-ref">MMind.Eye.Camera.Capture3D</span></a> and <a class="reference internal" href="frame_3d.html#class_m_mind_1_1_eye_1_1_frame3_d_1a5496d50fc1e2f637707fa7c12c1d6c77"><span class="std std-ref">MMind.Eye.Frame3D.GetUntexturedPointCloud</span></a> so that the <a class="reference internal" href="frame_3d.html#class_m_mind_1_1_eye_1_1_untextured_point_cloud"><span class="std std-ref">MMind.Eye.UntexturedPointCloud</span></a> data is available. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param coordinateTransformation<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The rigid body transformations from the original reference frame to the new reference frame. Refer to <a class="reference internal" href="../general/common_types.html#struct_m_mind_1_1_eye_1_1_frame_transformation"><span class="std std-ref">MMind.Eye.FrameTransformation</span></a> for details.</p>
+</dd>
+<dt class="field-even">Param originalPointCloud<span class="colon">:</span></dt>
+<dd class="field-even"><p>The <a class="reference internal" href="frame_3d.html#class_m_mind_1_1_eye_1_1_untextured_point_cloud"><span class="std std-ref">MMind.Eye.UntexturedPointCloud</span></a> whose reference frame is to be transformed.</p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The <a class="reference internal" href="frame_3d.html#class_m_mind_1_1_eye_1_1_untextured_point_cloud"><span class="std std-ref">MMind.Eye.UntexturedPointCloud</span></a> after reference frame transformation.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.PointCloudTransformationForCamera.TransformPointCloudWithNormals">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_transformation_for_camera_1a938c18e567106cb511fbc6d0e28e3a50"></span><a class="reference internal" href="frame_3d.html#class-MMind.Eye.UntexturedPointCloudWithNormals" title="C# class: MMind.Eye.UntexturedPointCloudWithNormals"><span class="pre">UntexturedPointCloudWithNormals</span></a> <span class="sig-name descname"><span class="pre">TransformPointCloudWithNormals</span></span> <span class="sig-paren">(</span><a class="reference internal" href="../general/common_types.html#struct-MMind.Eye.FrameTransformation" title="C# struct: MMind.Eye.FrameTransformation"><span class="pre">FrameTransformation</span></a> <em><span class="pre">coordinateTransformation</span></em>, <a class="reference internal" href="frame_3d.html#class-MMind.Eye.UntexturedPointCloud" title="C# class: MMind.Eye.UntexturedPointCloud"><span class="pre">UntexturedPointCloud</span></a> <em><span class="pre">originalPointCloud</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.PointCloudTransformationForCamera.TransformPointCloudWithNormals" title="Link to this definition"></a></dt>
+<dd><p>Transforms the reference frame of a point cloud with normals. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<p>This method must be called after <a class="reference internal" href="camera.html#class_m_mind_1_1_eye_1_1_camera_1ae5a2c05e2c356c4bfa58e46b77744d9e"><span class="std std-ref">MMind.Eye.Camera.Capture3D</span></a> and <a class="reference internal" href="frame_3d.html#class_m_mind_1_1_eye_1_1_frame3_d_1a5496d50fc1e2f637707fa7c12c1d6c77"><span class="std std-ref">MMind.Eye.Frame3D.GetUntexturedPointCloud</span></a> so that the <a class="reference internal" href="frame_3d.html#class_m_mind_1_1_eye_1_1_untextured_point_cloud"><span class="std std-ref">MMind.Eye.UntexturedPointCloud</span></a> data is available. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param coordinateTransformation<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The rigid body transformations from the original reference frame to the new reference frame. Refer to <a class="reference internal" href="../general/common_types.html#struct_m_mind_1_1_eye_1_1_frame_transformation"><span class="std std-ref">MMind.Eye.FrameTransformation</span></a> for details.</p>
+</dd>
+<dt class="field-even">Param originalPointCloud<span class="colon">:</span></dt>
+<dd class="field-even"><p>The <a class="reference internal" href="frame_3d.html#class_m_mind_1_1_eye_1_1_untextured_point_cloud"><span class="std std-ref">MMind.Eye.UntexturedPointCloud</span></a> whose reference frame is to be transformed.</p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The <a class="reference internal" href="frame_3d.html#class_m_mind_1_1_eye_1_1_untextured_point_cloud_with_normals"><span class="std std-ref">MMind.Eye.UntexturedPointCloudWithNormals</span></a> after reference frame transformation.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.PointCloudTransformationForCamera.TransformTexturedPointCloud">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_transformation_for_camera_1af8bd95ae7cf3a2838dbb11cf21179852"></span><a class="reference internal" href="frame_2d_and_3d.html#class-MMind.Eye.TexturedPointCloud" title="C# class: MMind.Eye.TexturedPointCloud"><span class="pre">TexturedPointCloud</span></a> <span class="sig-name descname"><span class="pre">TransformTexturedPointCloud</span></span> <span class="sig-paren">(</span><a class="reference internal" href="../general/common_types.html#struct-MMind.Eye.FrameTransformation" title="C# struct: MMind.Eye.FrameTransformation"><span class="pre">FrameTransformation</span></a> <em><span class="pre">coordinateTransformation</span></em>, <a class="reference internal" href="frame_2d_and_3d.html#class-MMind.Eye.TexturedPointCloud" title="C# class: MMind.Eye.TexturedPointCloud"><span class="pre">TexturedPointCloud</span></a> <em><span class="pre">originalTexturedPointCloud</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.PointCloudTransformationForCamera.TransformTexturedPointCloud" title="Link to this definition"></a></dt>
+<dd><p>Transforms the reference frame of a textured point cloud. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<p>This method must be called after <a class="reference internal" href="camera.html#class_m_mind_1_1_eye_1_1_camera_1aa765e0da465a8df1256b196f155a2158"><span class="std std-ref">MMind.Eye.Camera.Capture2DAnd3D</span></a> and <a class="reference internal" href="frame_2d_and_3d.html#class_m_mind_1_1_eye_1_1_frame2_d_and3_d_1a5d8aeee71c85898a7ba036babe1b1679"><span class="std std-ref">MMind.Eye.Frame2DAnd3D.GetTexturedPointCloud</span></a> so that the <a class="reference internal" href="frame_2d_and_3d.html#class_m_mind_1_1_eye_1_1_textured_point_cloud"><span class="std std-ref">MMind.Eye.TexturedPointCloud</span></a> data is available. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param coordinateTransformation<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The rigid body transformations from the original reference frame to the new reference frame. Refer to <a class="reference internal" href="../general/common_types.html#struct_m_mind_1_1_eye_1_1_frame_transformation"><span class="std std-ref">MMind.Eye.FrameTransformation</span></a> for details.</p>
+</dd>
+<dt class="field-even">Param originalTexturedPointCloud<span class="colon">:</span></dt>
+<dd class="field-even"><p>The <a class="reference internal" href="frame_2d_and_3d.html#class_m_mind_1_1_eye_1_1_textured_point_cloud"><span class="std std-ref">MMind.Eye.TexturedPointCloud</span></a> whose reference frame is to be transformed.</p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The <a class="reference internal" href="frame_2d_and_3d.html#class_m_mind_1_1_eye_1_1_textured_point_cloud"><span class="std std-ref">MMind.Eye.TexturedPointCloud</span></a> after reference frame transformation.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.PointCloudTransformationForCamera.TransformTexturedPointCloudWithNormals">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_transformation_for_camera_1a15a159f96f54f00b07d6d110e979be35"></span><a class="reference internal" href="frame_2d_and_3d.html#class-MMind.Eye.TexturedPointCloudWithNormals" title="C# class: MMind.Eye.TexturedPointCloudWithNormals"><span class="pre">TexturedPointCloudWithNormals</span></a> <span class="sig-name descname"><span class="pre">TransformTexturedPointCloudWithNormals</span></span> <span class="sig-paren">(</span><a class="reference internal" href="../general/common_types.html#struct-MMind.Eye.FrameTransformation" title="C# struct: MMind.Eye.FrameTransformation"><span class="pre">FrameTransformation</span></a> <em><span class="pre">coordinateTransformation</span></em>, <a class="reference internal" href="frame_2d_and_3d.html#class-MMind.Eye.TexturedPointCloud" title="C# class: MMind.Eye.TexturedPointCloud"><span class="pre">TexturedPointCloud</span></a> <em><span class="pre">originalTexturedPointCloud</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.PointCloudTransformationForCamera.TransformTexturedPointCloudWithNormals" title="Link to this definition"></a></dt>
+<dd><p>Transforms the reference frame of a textured point cloud with normals. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<p>This method must be called after <a class="reference internal" href="camera.html#class_m_mind_1_1_eye_1_1_camera_1aa765e0da465a8df1256b196f155a2158"><span class="std std-ref">MMind.Eye.Camera.Capture2DAnd3D</span></a> and <a class="reference internal" href="frame_2d_and_3d.html#class_m_mind_1_1_eye_1_1_frame2_d_and3_d_1a5d8aeee71c85898a7ba036babe1b1679"><span class="std std-ref">MMind.Eye.Frame2DAnd3D.GetTexturedPointCloud</span></a> so that the<a class="reference internal" href="frame_2d_and_3d.html#class_m_mind_1_1_eye_1_1_textured_point_cloud"><span class="std std-ref">MMind.Eye.TexturedPointCloud</span></a> data is available. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param coordinateTransformation<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The rigid body transformations from the original reference frame to the new reference frame. Refer to <a class="reference internal" href="../general/common_types.html#struct_m_mind_1_1_eye_1_1_frame_transformation"><span class="std std-ref">MMind.Eye.FrameTransformation</span></a> for details.</p>
+</dd>
+<dt class="field-even">Param originalTexturedPointCloud<span class="colon">:</span></dt>
+<dd class="field-even"><p>The <a class="reference internal" href="frame_2d_and_3d.html#class_m_mind_1_1_eye_1_1_textured_point_cloud"><span class="std std-ref">MMind.Eye.TexturedPointCloud</span></a> whose reference frame is to be transformed.</p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The <a class="reference internal" href="frame_2d_and_3d.html#class_m_mind_1_1_eye_1_1_textured_point_cloud_with_normals"><span class="std std-ref">MMind.Eye.TexturedPointCloudWithNormals</span></a> after reference frame transformation.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.PointCloudTransformationForCamera.GetTransformationParams">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_transformation_for_camera_1a82a781490560f906d1a301f49680ba34"></span><a class="reference internal" href="../general/common_types.html#struct-MMind.Eye.FrameTransformation" title="C# struct: MMind.Eye.FrameTransformation"><span class="pre">FrameTransformation</span></a> <span class="sig-name descname"><span class="pre">GetTransformationParams</span></span> <span class="sig-paren">(</span><a class="reference internal" href="camera.html#class-MMind.Eye.Camera" title="C# class: MMind.Eye.Camera"><span class="pre">Camera</span></a> <em><span class="pre">camera</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.PointCloudTransformationForCamera.GetTransformationParams" title="Link to this definition"></a></dt>
+<dd><p>Obtains the rigid body transformations of the custom reference frame of a camera. The custom reference frame can be adjusted using the “Custom Reference Frame” tool in Mech-Eye Viewer. The rigid body transformations are automatically calculated after the settings in this tool have been applied. The “Custom Reference Frame” tool is recommended as the GUI allows you to adjust the reference frame easily and conveniently. Alternatively, you can use the rotation and translation methods in <a class="reference internal" href="../general/common_types.html#struct_m_mind_1_1_eye_1_1_frame_transformation"><span class="std std-ref">MMind.Eye.FrameTransformation</span></a> to define the transformations manually. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param camera<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The camera handle, See<a class="reference internal" href="camera.html#class_m_mind_1_1_eye_1_1_camera"><span class="std std-ref">MMind.Eye.Camera</span></a> for details.</p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p>The rigid body transformations from the camera reference frame to the custom reference frame. Refer to<a class="reference internal" href="../general/common_types.html#struct_m_mind_1_1_eye_1_1_frame_transformation"><span class="std std-ref">MMind.Eye.FrameTransformation</span></a>for more details.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="mapping_2d_to_depth.html" class="btn btn-neutral float-left" title="Mapping2DToDepth" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="parameters/index.html" class="btn btn-neutral float-right" title="Industrial 3D Camera Parameters" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

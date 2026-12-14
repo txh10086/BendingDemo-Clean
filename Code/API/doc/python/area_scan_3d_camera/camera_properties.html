@@ -1,0 +1,613 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Camera Properties &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Frame2D" href="frame_2d.html" />
+    <link rel="prev" title="Camera Event" href="camera_event.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../cpp/index.html">C++ Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../csharp/index.html">C# Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Python Documentation</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Industrial 3D Camera</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="camera.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="camera_event.html">Camera Event</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Camera Properties</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#init__"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#thisown"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#model"><code class="docutils literal notranslate"><span class="pre">model</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#device_name"><code class="docutils literal notranslate"><span class="pre">device_name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#serial_number"><code class="docutils literal notranslate"><span class="pre">serial_number</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#platform"><code class="docutils literal notranslate"><span class="pre">platform</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#hardware_version"><code class="docutils literal notranslate"><span class="pre">hardware_version</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#firmware_version"><code class="docutils literal notranslate"><span class="pre">firmware_version</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ip_address"><code class="docutils literal notranslate"><span class="pre">ip_address</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#subnet_mask"><code class="docutils literal notranslate"><span class="pre">subnet_mask</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ip_assignment_method"><code class="docutils literal notranslate"><span class="pre">ip_assignment_method</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#port"><code class="docutils literal notranslate"><span class="pre">port</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#supported"><code class="docutils literal notranslate"><span class="pre">supported</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#last_supported_version"><code class="docutils literal notranslate"><span class="pre">last_supported_version</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id1"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id0"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#k1"><code class="docutils literal notranslate"><span class="pre">k1</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#k2"><code class="docutils literal notranslate"><span class="pre">k2</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#p1"><code class="docutils literal notranslate"><span class="pre">p1</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#p2"><code class="docutils literal notranslate"><span class="pre">p2</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#k3"><code class="docutils literal notranslate"><span class="pre">k3</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id3"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id2"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#fx"><code class="docutils literal notranslate"><span class="pre">fx</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#fy"><code class="docutils literal notranslate"><span class="pre">fy</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#cx"><code class="docutils literal notranslate"><span class="pre">cx</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#cy"><code class="docutils literal notranslate"><span class="pre">cy</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id5"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id4"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#camera_distortion"><code class="docutils literal notranslate"><span class="pre">camera_distortion</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#camera_matrix"><code class="docutils literal notranslate"><span class="pre">camera_matrix</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id7"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id6"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#rotation"><code class="docutils literal notranslate"><span class="pre">rotation</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#translation"><code class="docutils literal notranslate"><span class="pre">translation</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id9"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id8"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#cpu_temperature"><code class="docutils literal notranslate"><span class="pre">cpu_temperature</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#projector_temperature"><code class="docutils literal notranslate"><span class="pre">projector_temperature</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id11"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id10"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#temperature"><code class="docutils literal notranslate"><span class="pre">temperature</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id13"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id12"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#texture"><code class="docutils literal notranslate"><span class="pre">texture</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#depth"><code class="docutils literal notranslate"><span class="pre">depth</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#depth_to_texture"><code class="docutils literal notranslate"><span class="pre">depth_to_texture</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id17"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id14"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id15"><code class="docutils literal notranslate"><span class="pre">texture</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id16"><code class="docutils literal notranslate"><span class="pre">depth</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mecheye.area_scan_3d_camera.ColorTypeOf2DCamera_Monochrome"><code class="docutils literal notranslate"><span class="pre">ColorTypeOf2DCamera_Monochrome</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mecheye.area_scan_3d_camera.ColorTypeOf2DCamera_Color"><code class="docutils literal notranslate"><span class="pre">ColorTypeOf2DCamera_Color</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mecheye.area_scan_3d_camera.ColorTypeOf2DCamera_Undefined"><code class="docutils literal notranslate"><span class="pre">ColorTypeOf2DCamera_Undefined</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="frame_2d.html">Frame2D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_3d.html">Frame3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_2d_and_3d.html">Frame2DAnd3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hand_eye_calibration.html">Hand-Eye Calibration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="point_cloud_transformation.html">PointCloudTransformation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parameters/index.html">Industrial 3D Camera Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../profiler/index.html">3D Laser Profiler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/README.html">Mech-Eye API Python Samples</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Python Documentation</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Industrial 3D Camera</a></li>
+      <li class="breadcrumb-item active">Camera Properties</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="camera-properties">
+<h1>Camera Properties<a class="headerlink" href="#camera-properties" title="Link to this heading"></a></h1>
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_info"></span><span class="sig-name descname"><span class="pre">mecheye.area_scan_3d_camera.CameraInfo</span> <span class="pre">:</span> <span class="pre">public</span> <span class="pre">object</span></span></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Defines</span> <span class="n">the</span> <span class="n">camera</span> <span class="n">information</span><span class="o">.</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="init__">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_info_1ac55661d9fa1fddec351612051fc94706"></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#init__" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="fm">__init__</span><span class="p">(</span><span class="n">CameraInfo</span> <span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CameraInfo</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="thisown">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_info_1a9bb02c60a04942439984162a8bff0691"></span><span class="sig-name descname"><span class="pre">thisown</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(lambda</span> <span class="pre">x:</span> <span class="pre">x.this.own(),</span> <span class="pre">lambda</span> <span class="pre">x,</span> <span class="pre">v:</span> <span class="pre">x.this.own(v),</span> <span class="pre">doc=&quot;The</span> <span class="pre">membership</span> <span class="pre">flag&quot;)</span></em><a class="headerlink" href="#thisown" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="model">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_info_1a80b1e9ff744a666dabf5f64c248ff005"></span><span class="sig-name descname"><span class="pre">model</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(_area_scan_3d_camera.CameraInfo_model_get,</span> <span class="pre">_area_scan_3d_camera.CameraInfo_model_set,</span> <span class="pre">doc=)</span></em><a class="headerlink" href="#model" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="device_name">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_info_1a3267d435d3e34740f2dc7a66b778954e"></span><span class="sig-name descname"><span class="pre">device_name</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(_area_scan_3d_camera.CameraInfo_device_name_get,</span> <span class="pre">_area_scan_3d_camera.CameraInfo_device_name_set,</span> <span class="pre">doc=)</span></em><a class="headerlink" href="#device_name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="serial_number">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_info_1ae85eb59045f271bcde65c8bccf5a5757"></span><span class="sig-name descname"><span class="pre">serial_number</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(_area_scan_3d_camera.CameraInfo_serial_number_get,</span> <span class="pre">_area_scan_3d_camera.CameraInfo_serial_number_set,</span> <span class="pre">doc=)</span></em><a class="headerlink" href="#serial_number" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="platform">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_info_1ad66a76f0add771261310fec1d302c17c"></span><span class="sig-name descname"><span class="pre">platform</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(_area_scan_3d_camera.CameraInfo_platform_get,</span> <span class="pre">_area_scan_3d_camera.CameraInfo_platform_set,</span> <span class="pre">doc=)</span></em><a class="headerlink" href="#platform" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="hardware_version">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_info_1a1a2b37730facd061557cd25083da8644"></span><span class="sig-name descname"><span class="pre">hardware_version</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(_area_scan_3d_camera.CameraInfo_hardware_version_get,</span> <span class="pre">_area_scan_3d_camera.CameraInfo_hardware_version_set,</span> <span class="pre">doc=)</span></em><a class="headerlink" href="#hardware_version" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="firmware_version">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_info_1a8dc2568b2d6f65a1b2bf0732f40fc8fe"></span><span class="sig-name descname"><span class="pre">firmware_version</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(_area_scan_3d_camera.CameraInfo_firmware_version_get,</span> <span class="pre">_area_scan_3d_camera.CameraInfo_firmware_version_set,</span> <span class="pre">doc=)</span></em><a class="headerlink" href="#firmware_version" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="ip_address">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_info_1a840ad96ad38c8356671103a40c0bd118"></span><span class="sig-name descname"><span class="pre">ip_address</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(_area_scan_3d_camera.CameraInfo_ip_address_get,</span> <span class="pre">_area_scan_3d_camera.CameraInfo_ip_address_set,</span> <span class="pre">doc=)</span></em><a class="headerlink" href="#ip_address" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="subnet_mask">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_info_1ae1dbfa9a00457f37ce38dac56e8265d8"></span><span class="sig-name descname"><span class="pre">subnet_mask</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(_area_scan_3d_camera.CameraInfo_subnet_mask_get,</span> <span class="pre">_area_scan_3d_camera.CameraInfo_subnet_mask_set,</span> <span class="pre">doc=)</span></em><a class="headerlink" href="#subnet_mask" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="ip_assignment_method">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_info_1ad3f70272513833fb2ccfe8ecb01dc84c"></span><span class="sig-name descname"><span class="pre">ip_assignment_method</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(_area_scan_3d_camera.CameraInfo_ip_assignment_method_get,</span> <span class="pre">_area_scan_3d_camera.CameraInfo_ip_assignment_method_set,</span> <span class="pre">doc=)</span></em><a class="headerlink" href="#ip_assignment_method" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="port">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_info_1a3ee2977d9b5b9829f0b0cbf680564bdf"></span><span class="sig-name descname"><span class="pre">port</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(_area_scan_3d_camera.CameraInfo_port_get,</span> <span class="pre">_area_scan_3d_camera.CameraInfo_port_set,</span> <span class="pre">doc=)</span></em><a class="headerlink" href="#port" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="supported">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_info_1a00577abcc7956e65bd9ead2344676090"></span><span class="sig-name descname"><span class="pre">supported</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(_area_scan_3d_camera.CameraInfo_supported_get,</span> <span class="pre">_area_scan_3d_camera.CameraInfo_supported_set,</span> <span class="pre">doc=)</span></em><a class="headerlink" href="#supported" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="last_supported_version">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_info_1a2118eef34ff628e03f088261c65ae06e"></span><span class="sig-name descname"><span class="pre">last_supported_version</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(_area_scan_3d_camera.CameraInfo_last_supported_version_get,</span> <span class="pre">_area_scan_3d_camera.CameraInfo_last_supported_version_set,</span> <span class="pre">doc=)</span></em><a class="headerlink" href="#last_supported_version" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_distortion"></span><span class="sig-name descname"><span class="pre">mecheye.area_scan_3d_camera.CameraDistortion</span> <span class="pre">:</span> <span class="pre">public</span> <span class="pre">object</span></span></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Describes</span> <span class="n">the</span> <span class="n">distortion</span> <span class="n">parameters</span><span class="o">.</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="id1">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_distortion_1acc2fde6a76a9d3f0277edffaaf4af7ee"></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id1" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="fm">__init__</span><span class="p">(</span><span class="n">CameraDistortion</span> <span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CameraDistortion</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="id0">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_distortion_1a0953555ef807a5d97c28e76ff8ee1d44"></span><span class="sig-name descname"><span class="pre">thisown</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(lambda</span> <span class="pre">x:</span> <span class="pre">x.this.own(),</span> <span class="pre">lambda</span> <span class="pre">x,</span> <span class="pre">v:</span> <span class="pre">x.this.own(v),</span> <span class="pre">doc=&quot;The</span> <span class="pre">membership</span> <span class="pre">flag&quot;)</span></em><a class="headerlink" href="#id0" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="k1">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_distortion_1a440931d8b34cd22bccfae85acaf3d64f"></span><span class="sig-name descname"><span class="pre">k1</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(_area_scan_3d_camera.CameraDistortion_k1_get,</span> <span class="pre">_area_scan_3d_camera.CameraDistortion_k1_set,</span> <span class="pre">doc=)</span></em><a class="headerlink" href="#k1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="k2">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_distortion_1af1b8e7ddc9786150942c666ca5c52f90"></span><span class="sig-name descname"><span class="pre">k2</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(_area_scan_3d_camera.CameraDistortion_k2_get,</span> <span class="pre">_area_scan_3d_camera.CameraDistortion_k2_set,</span> <span class="pre">doc=)</span></em><a class="headerlink" href="#k2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="p1">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_distortion_1aafaf81c1f2591c8b0eb2f210de7a7e06"></span><span class="sig-name descname"><span class="pre">p1</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(_area_scan_3d_camera.CameraDistortion_p1_get,</span> <span class="pre">_area_scan_3d_camera.CameraDistortion_p1_set,</span> <span class="pre">doc=)</span></em><a class="headerlink" href="#p1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="p2">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_distortion_1a160dbccb23aab17d950cc2c176b9ff18"></span><span class="sig-name descname"><span class="pre">p2</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(_area_scan_3d_camera.CameraDistortion_p2_get,</span> <span class="pre">_area_scan_3d_camera.CameraDistortion_p2_set,</span> <span class="pre">doc=)</span></em><a class="headerlink" href="#p2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="k3">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_distortion_1a89b158bd29cdec008fd93ca79c52d5fc"></span><span class="sig-name descname"><span class="pre">k3</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(_area_scan_3d_camera.CameraDistortion_k3_get,</span> <span class="pre">_area_scan_3d_camera.CameraDistortion_k3_set,</span> <span class="pre">doc=)</span></em><a class="headerlink" href="#k3" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_matrix"></span><span class="sig-name descname"><span class="pre">mecheye.area_scan_3d_camera.CameraMatrix</span> <span class="pre">:</span> <span class="pre">public</span> <span class="pre">object</span></span></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Describes</span> <span class="n">the</span> <span class="n">camera</span> <span class="n">intrinsic</span> <span class="n">parameter</span> <span class="n">matrix</span><span class="o">.</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="id3">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_matrix_1a85ee9af6de8f4145f1fdca48c06883d0"></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id3" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="fm">__init__</span><span class="p">(</span><span class="n">CameraMatrix</span> <span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CameraMatrix</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="id2">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_matrix_1aa0ebfc031f61560216ab16d37dfe1424"></span><span class="sig-name descname"><span class="pre">thisown</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(lambda</span> <span class="pre">x:</span> <span class="pre">x.this.own(),</span> <span class="pre">lambda</span> <span class="pre">x,</span> <span class="pre">v:</span> <span class="pre">x.this.own(v),</span> <span class="pre">doc=&quot;The</span> <span class="pre">membership</span> <span class="pre">flag&quot;)</span></em><a class="headerlink" href="#id2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="fx">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_matrix_1a45646a1ac2b1b0259c1f44bb6a1e2864"></span><span class="sig-name descname"><span class="pre">fx</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(_area_scan_3d_camera.CameraMatrix_fx_get,</span> <span class="pre">_area_scan_3d_camera.CameraMatrix_fx_set,</span> <span class="pre">doc=)</span></em><a class="headerlink" href="#fx" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="fy">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_matrix_1ab5791c7c2516b2f9536f3e26747810b1"></span><span class="sig-name descname"><span class="pre">fy</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(_area_scan_3d_camera.CameraMatrix_fy_get,</span> <span class="pre">_area_scan_3d_camera.CameraMatrix_fy_set,</span> <span class="pre">doc=)</span></em><a class="headerlink" href="#fy" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="cx">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_matrix_1a562c510a2ab39438575532b542be1236"></span><span class="sig-name descname"><span class="pre">cx</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(_area_scan_3d_camera.CameraMatrix_cx_get,</span> <span class="pre">_area_scan_3d_camera.CameraMatrix_cx_set,</span> <span class="pre">doc=)</span></em><a class="headerlink" href="#cx" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="cy">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_matrix_1aea364b13398dbccae4e5077cd9131207"></span><span class="sig-name descname"><span class="pre">cy</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(_area_scan_3d_camera.CameraMatrix_cy_get,</span> <span class="pre">_area_scan_3d_camera.CameraMatrix_cy_set,</span> <span class="pre">doc=)</span></em><a class="headerlink" href="#cy" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_intrinsics2_d_camera"></span><span class="sig-name descname"><span class="pre">mecheye.area_scan_3d_camera.Intrinsics2DCamera</span> <span class="pre">:</span> <span class="pre">public</span> <span class="pre">object</span></span></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Describes</span> <span class="n">the</span> <span class="n">intrinsic</span> <span class="n">parameters</span> <span class="n">of</span> <span class="n">the</span> <span class="mi">2</span><span class="n">D</span> <span class="n">camera</span> <span class="ow">in</span> <span class="n">the</span> <span class="mi">3</span><span class="n">D</span> <span class="n">camera</span> <span class="n">based</span> <span class="n">on</span> <span class="n">the</span> <span class="n">pinhole</span>
+<span class="n">camera</span> <span class="n">model</span><span class="p">,</span> <span class="n">including</span> <span class="n">the</span> <span class="n">camera</span> <span class="n">matrix</span> <span class="ow">and</span> <span class="n">camera</span> <span class="n">distortion</span> <span class="n">parameters</span><span class="o">.</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="id5">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_intrinsics2_d_camera_1a5af0b5d561053abb6f1bbe6d8f51a38b"></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id5" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="fm">__init__</span><span class="p">(</span><span class="n">Intrinsics2DCamera</span> <span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Intrinsics2DCamera</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="id4">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_intrinsics2_d_camera_1a1b7631d28e1f6ec789f3ef86b9d6d55a"></span><span class="sig-name descname"><span class="pre">thisown</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(lambda</span> <span class="pre">x:</span> <span class="pre">x.this.own(),</span> <span class="pre">lambda</span> <span class="pre">x,</span> <span class="pre">v:</span> <span class="pre">x.this.own(v),</span> <span class="pre">doc=&quot;The</span> <span class="pre">membership</span> <span class="pre">flag&quot;)</span></em><a class="headerlink" href="#id4" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="camera_distortion">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_intrinsics2_d_camera_1a8ba7bd3672e27fee758140a727aa15f1"></span><span class="sig-name descname"><span class="pre">camera_distortion</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(_area_scan_3d_camera.Intrinsics2DCamera_camera_distortion_get,</span> <span class="pre">_area_scan_3d_camera.Intrinsics2DCamera_camera_distortion_set,</span> <span class="pre">doc=)</span></em><a class="headerlink" href="#camera_distortion" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="camera_matrix">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_intrinsics2_d_camera_1a7cc702bbddb06b3b05334dd012f4eb5a"></span><span class="sig-name descname"><span class="pre">camera_matrix</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(_area_scan_3d_camera.Intrinsics2DCamera_camera_matrix_get,</span> <span class="pre">_area_scan_3d_camera.Intrinsics2DCamera_camera_matrix_set,</span> <span class="pre">doc=)</span></em><a class="headerlink" href="#camera_matrix" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_transformation"></span><span class="sig-name descname"><span class="pre">mecheye.area_scan_3d_camera.Transformation</span> <span class="pre">:</span> <span class="pre">public</span> <span class="pre">object</span></span></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Proxy</span> <span class="n">of</span> <span class="n">C</span><span class="o">++</span> <span class="n">WrappedTransformation</span> <span class="n">class</span><span class="o">.</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="id7">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_transformation_1a559ea5fde57aaa1fc701e138f1f462e0"></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id7" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="fm">__init__</span><span class="p">(</span><span class="n">Transformation</span> <span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Transformation</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="id6">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_transformation_1a62583fe6fb6d0818a81c98a84715c6a6"></span><span class="sig-name descname"><span class="pre">thisown</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(lambda</span> <span class="pre">x:</span> <span class="pre">x.this.own(),</span> <span class="pre">lambda</span> <span class="pre">x,</span> <span class="pre">v:</span> <span class="pre">x.this.own(v),</span> <span class="pre">doc=&quot;The</span> <span class="pre">membership</span> <span class="pre">flag&quot;)</span></em><a class="headerlink" href="#id6" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="rotation">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_transformation_1ae2627b02d33ec064e98b3e20e8148993"></span><span class="sig-name descname"><span class="pre">rotation</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(_area_scan_3d_camera.Transformation_rotation_get,</span> <span class="pre">_area_scan_3d_camera.Transformation_rotation_set,</span> <span class="pre">doc=)</span></em><a class="headerlink" href="#rotation" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="translation">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_transformation_1a390602dc467b6d0b40222013da3afacc"></span><span class="sig-name descname"><span class="pre">translation</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(_area_scan_3d_camera.Transformation_translation_get,</span> <span class="pre">_area_scan_3d_camera.Transformation_translation_set,</span> <span class="pre">doc=)</span></em><a class="headerlink" href="#translation" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_device_temperature"></span><span class="sig-name descname"><span class="pre">mecheye.area_scan_3d_camera.DeviceTemperature</span> <span class="pre">:</span> <span class="pre">public</span> <span class="pre">object</span></span></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Describes</span> <span class="n">the</span> <span class="n">device</span> <span class="n">temperatures</span><span class="o">.</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="id9">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_device_temperature_1a7f3dd9efd9042873d2fd05b448df1406"></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id9" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="fm">__init__</span><span class="p">(</span><span class="n">DeviceTemperature</span> <span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DeviceTemperature</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="id8">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_device_temperature_1ae91eecd14279f11f43120f7626952c30"></span><span class="sig-name descname"><span class="pre">thisown</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(lambda</span> <span class="pre">x:</span> <span class="pre">x.this.own(),</span> <span class="pre">lambda</span> <span class="pre">x,</span> <span class="pre">v:</span> <span class="pre">x.this.own(v),</span> <span class="pre">doc=&quot;The</span> <span class="pre">membership</span> <span class="pre">flag&quot;)</span></em><a class="headerlink" href="#id8" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="cpu_temperature">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_device_temperature_1ae6c25aa4e74cfe461fba538c837a03a5"></span><span class="sig-name descname"><span class="pre">cpu_temperature</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(_area_scan_3d_camera.DeviceTemperature_cpu_temperature_get,</span> <span class="pre">_area_scan_3d_camera.DeviceTemperature_cpu_temperature_set,</span> <span class="pre">doc=)</span></em><a class="headerlink" href="#cpu_temperature" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="projector_temperature">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_device_temperature_1a6a2a0fa5b246269f0220217b0b357d7a"></span><span class="sig-name descname"><span class="pre">projector_temperature</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(_area_scan_3d_camera.DeviceTemperature_projector_temperature_get,</span> <span class="pre">_area_scan_3d_camera.DeviceTemperature_projector_temperature_set,</span> <span class="pre">doc=)</span></em><a class="headerlink" href="#projector_temperature" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_status"></span><span class="sig-name descname"><span class="pre">mecheye.area_scan_3d_camera.CameraStatus</span> <span class="pre">:</span> <span class="pre">public</span> <span class="pre">object</span></span></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Describes</span> <span class="n">the</span> <span class="n">camera</span><span class="s1">&#39;s statuses.</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="id11">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_status_1a2de12261698dc6bfa382fd9d0ed1375c"></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id11" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="fm">__init__</span><span class="p">(</span><span class="n">CameraStatus</span> <span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CameraStatus</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="id10">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_status_1a1d7e1e98b20593469b21aefa24205606"></span><span class="sig-name descname"><span class="pre">thisown</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(lambda</span> <span class="pre">x:</span> <span class="pre">x.this.own(),</span> <span class="pre">lambda</span> <span class="pre">x,</span> <span class="pre">v:</span> <span class="pre">x.this.own(v),</span> <span class="pre">doc=&quot;The</span> <span class="pre">membership</span> <span class="pre">flag&quot;)</span></em><a class="headerlink" href="#id10" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="temperature">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_status_1a5e22f67db53dcf3b27ec446e1e91f2bc"></span><span class="sig-name descname"><span class="pre">temperature</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(_area_scan_3d_camera.CameraStatus_temperature_get,</span> <span class="pre">_area_scan_3d_camera.CameraStatus_temperature_set,</span> <span class="pre">doc=)</span></em><a class="headerlink" href="#temperature" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_intrinsics"></span><span class="sig-name descname"><span class="pre">mecheye.area_scan_3d_camera.CameraIntrinsics</span> <span class="pre">:</span> <span class="pre">public</span> <span class="pre">object</span></span></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Proxy</span> <span class="n">of</span> <span class="n">C</span><span class="o">++</span> <span class="n">WrappedCameraIntrinsics</span> <span class="n">class</span><span class="o">.</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="id13">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_intrinsics_1ad7c064574c41f95b87ac8e3c743e2a51"></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id13" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="fm">__init__</span><span class="p">(</span><span class="n">CameraIntrinsics</span> <span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CameraIntrinsics</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="id12">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_intrinsics_1a61d2c3deb5a72af065f33713885f935e"></span><span class="sig-name descname"><span class="pre">thisown</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(lambda</span> <span class="pre">x:</span> <span class="pre">x.this.own(),</span> <span class="pre">lambda</span> <span class="pre">x,</span> <span class="pre">v:</span> <span class="pre">x.this.own(v),</span> <span class="pre">doc=&quot;The</span> <span class="pre">membership</span> <span class="pre">flag&quot;)</span></em><a class="headerlink" href="#id12" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="texture">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_intrinsics_1ac88f40201def9a9f8de8c617be266f08"></span><span class="sig-name descname"><span class="pre">texture</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(_area_scan_3d_camera.CameraIntrinsics_texture_get,</span> <span class="pre">_area_scan_3d_camera.CameraIntrinsics_texture_set,</span> <span class="pre">doc=)</span></em><a class="headerlink" href="#texture" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="depth">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_intrinsics_1ad9b3912ef915d48d316e9015870e575a"></span><span class="sig-name descname"><span class="pre">depth</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(_area_scan_3d_camera.CameraIntrinsics_depth_get,</span> <span class="pre">_area_scan_3d_camera.CameraIntrinsics_depth_set,</span> <span class="pre">doc=)</span></em><a class="headerlink" href="#depth" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="depth_to_texture">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_intrinsics_1a8e0ff49a9aeef0285fc764fe21f5a98e"></span><span class="sig-name descname"><span class="pre">depth_to_texture</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(_area_scan_3d_camera.CameraIntrinsics_depth_to_texture_get,</span> <span class="pre">_area_scan_3d_camera.CameraIntrinsics_depth_to_texture_set,</span> <span class="pre">doc=)</span></em><a class="headerlink" href="#depth_to_texture" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_resolutions"></span><span class="sig-name descname"><span class="pre">mecheye.area_scan_3d_camera.CameraResolutions</span> <span class="pre">:</span> <span class="pre">public</span> <span class="pre">object</span></span></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Defines</span> <span class="n">the</span> <span class="n">camera</span> <span class="n">image</span> <span class="n">resolutions</span><span class="p">,</span> <span class="n">including</span> <span class="n">the</span> <span class="n">resolutions</span> <span class="n">of</span> <span class="n">the</span> <span class="mi">2</span><span class="n">D</span> <span class="n">image</span> <span class="p">(</span><span class="n">texture</span><span class="p">)</span>
+<span class="ow">and</span> <span class="n">depth</span> <span class="nb">map</span><span class="o">.</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="id17">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_resolutions_1adff453afff486bdd94f991fa38b85506"></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id17" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="fm">__init__</span><span class="p">(</span><span class="n">CameraResolutions</span> <span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CameraResolutions</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="id14">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_resolutions_1ac263e86cc72d2469b006119baf1876e0"></span><span class="sig-name descname"><span class="pre">thisown</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(lambda</span> <span class="pre">x:</span> <span class="pre">x.this.own(),</span> <span class="pre">lambda</span> <span class="pre">x,</span> <span class="pre">v:</span> <span class="pre">x.this.own(v),</span> <span class="pre">doc=&quot;The</span> <span class="pre">membership</span> <span class="pre">flag&quot;)</span></em><a class="headerlink" href="#id14" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="id15">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_resolutions_1a2a5b109c1714073e56be0b514e78bed0"></span><span class="sig-name descname"><span class="pre">texture</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(_area_scan_3d_camera.CameraResolutions_texture_get,</span> <span class="pre">_area_scan_3d_camera.CameraResolutions_texture_set,</span> <span class="pre">doc=)</span></em><a class="headerlink" href="#id15" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="id16">
+<span class="target" id="classmecheye_1_1area__scan__3d__camera_1_1_camera_resolutions_1a6c5a6a0a5be8cec36194e44e296e5d1a"></span><span class="sig-name descname"><span class="pre">depth</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(_area_scan_3d_camera.CameraResolutions_depth_get,</span> <span class="pre">_area_scan_3d_camera.CameraResolutions_depth_set,</span> <span class="pre">doc=)</span></em><a class="headerlink" href="#id16" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mecheye.area_scan_3d_camera.ColorTypeOf2DCamera_Monochrome">
+<span class="target" id="namespacemecheye_1_1area__scan__3d__camera_1a7eb566465ae0b88210704fd461126ea1"></span><span class="sig-prename descclassname"><span class="pre">mecheye.area_scan_3d_camera.</span></span><span class="sig-name descname"><span class="pre">ColorTypeOf2DCamera_Monochrome</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_area_scan_3d_camera.ColorTypeOf2DCamera_Monochrome</span></em><a class="headerlink" href="#mecheye.area_scan_3d_camera.ColorTypeOf2DCamera_Monochrome" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mecheye.area_scan_3d_camera.ColorTypeOf2DCamera_Color">
+<span class="target" id="namespacemecheye_1_1area__scan__3d__camera_1aac64b13bfc9b15d12d1b4418d494851d"></span><span class="sig-prename descclassname"><span class="pre">mecheye.area_scan_3d_camera.</span></span><span class="sig-name descname"><span class="pre">ColorTypeOf2DCamera_Color</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_area_scan_3d_camera.ColorTypeOf2DCamera_Color</span></em><a class="headerlink" href="#mecheye.area_scan_3d_camera.ColorTypeOf2DCamera_Color" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mecheye.area_scan_3d_camera.ColorTypeOf2DCamera_Undefined">
+<span class="target" id="namespacemecheye_1_1area__scan__3d__camera_1a5db218484173e1e4345099adfff12c9d"></span><span class="sig-prename descclassname"><span class="pre">mecheye.area_scan_3d_camera.</span></span><span class="sig-name descname"><span class="pre">ColorTypeOf2DCamera_Undefined</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">_area_scan_3d_camera.ColorTypeOf2DCamera_Undefined</span></em><a class="headerlink" href="#mecheye.area_scan_3d_camera.ColorTypeOf2DCamera_Undefined" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="camera_event.html" class="btn btn-neutral float-left" title="Camera Event" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="frame_2d.html" class="btn btn-neutral float-right" title="Frame2D" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

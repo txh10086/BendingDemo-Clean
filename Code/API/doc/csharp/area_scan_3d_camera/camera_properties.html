@@ -1,0 +1,555 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Camera Properties &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Frame2D" href="frame_2d.html" />
+    <link rel="prev" title="Camera Event" href="camera_event.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../cpp/index.html">C++ Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">C# Documentation</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Industrial 3D Camera</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="camera.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="camera_event.html">Camera Event</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Camera Properties</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#class-MMind.Eye.CameraInfo"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::CameraInfo</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#property-MMind.Eye.CameraInfo.Model"><code class="docutils literal notranslate"><span class="pre">Model</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#property-MMind.Eye.CameraInfo.DeviceName"><code class="docutils literal notranslate"><span class="pre">DeviceName</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#property-MMind.Eye.CameraInfo.SerialNumber"><code class="docutils literal notranslate"><span class="pre">SerialNumber</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#property-MMind.Eye.CameraInfo.HardwareVersion"><code class="docutils literal notranslate"><span class="pre">HardwareVersion</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#property-MMind.Eye.CameraInfo.FirmwareVersion"><code class="docutils literal notranslate"><span class="pre">FirmwareVersion</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#property-MMind.Eye.CameraInfo.IpAddress"><code class="docutils literal notranslate"><span class="pre">IpAddress</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#property-MMind.Eye.CameraInfo.SubnetMask"><code class="docutils literal notranslate"><span class="pre">SubnetMask</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#property-MMind.Eye.CameraInfo.IpAssignmentMethod"><code class="docutils literal notranslate"><span class="pre">IpAssignmentMethod</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#property-MMind.Eye.CameraInfo.Port"><code class="docutils literal notranslate"><span class="pre">Port</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#property-MMind.Eye.CameraInfo.Supported"><code class="docutils literal notranslate"><span class="pre">Supported</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#property-MMind.Eye.CameraInfo.LastSupportedVersion"><code class="docutils literal notranslate"><span class="pre">LastSupportedVersion</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#struct-MMind.Eye.CameraDistortion"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::CameraDistortion</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#var-MMind.Eye.CameraDistortion.K1"><code class="docutils literal notranslate"><span class="pre">K1</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#var-MMind.Eye.CameraDistortion.K2"><code class="docutils literal notranslate"><span class="pre">K2</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#var-MMind.Eye.CameraDistortion.P1"><code class="docutils literal notranslate"><span class="pre">P1</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#var-MMind.Eye.CameraDistortion.P2"><code class="docutils literal notranslate"><span class="pre">P2</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#var-MMind.Eye.CameraDistortion.K3"><code class="docutils literal notranslate"><span class="pre">K3</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#struct-MMind.Eye.CameraMatrix"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::CameraMatrix</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#var-MMind.Eye.CameraMatrix.Fx"><code class="docutils literal notranslate"><span class="pre">Fx</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#var-MMind.Eye.CameraMatrix.Fy"><code class="docutils literal notranslate"><span class="pre">Fy</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#var-MMind.Eye.CameraMatrix.Cx"><code class="docutils literal notranslate"><span class="pre">Cx</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#var-MMind.Eye.CameraMatrix.Cy"><code class="docutils literal notranslate"><span class="pre">Cy</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#struct-MMind.Eye.Intrinsics2DCamera"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::Intrinsics2DCamera</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#var-MMind.Eye.Intrinsics2DCamera.CameraDistortion"><code class="docutils literal notranslate"><span class="pre">CameraDistortion</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#var-MMind.Eye.Intrinsics2DCamera.CameraMatrix"><code class="docutils literal notranslate"><span class="pre">CameraMatrix</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#struct-MMind.Eye.Rotation"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::Rotation</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#var-MMind.Eye.Rotation.R1"><code class="docutils literal notranslate"><span class="pre">R1</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#var-MMind.Eye.Rotation.R2"><code class="docutils literal notranslate"><span class="pre">R2</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#var-MMind.Eye.Rotation.R3"><code class="docutils literal notranslate"><span class="pre">R3</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#var-MMind.Eye.Rotation.R4"><code class="docutils literal notranslate"><span class="pre">R4</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#var-MMind.Eye.Rotation.R5"><code class="docutils literal notranslate"><span class="pre">R5</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#var-MMind.Eye.Rotation.R6"><code class="docutils literal notranslate"><span class="pre">R6</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#var-MMind.Eye.Rotation.R7"><code class="docutils literal notranslate"><span class="pre">R7</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#var-MMind.Eye.Rotation.R8"><code class="docutils literal notranslate"><span class="pre">R8</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#var-MMind.Eye.Rotation.R9"><code class="docutils literal notranslate"><span class="pre">R9</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#struct-MMind.Eye.Translation"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::Translation</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#var-MMind.Eye.Translation.X"><code class="docutils literal notranslate"><span class="pre">X</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#var-MMind.Eye.Translation.Y"><code class="docutils literal notranslate"><span class="pre">Y</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#var-MMind.Eye.Translation.Z"><code class="docutils literal notranslate"><span class="pre">Z</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#struct-MMind.Eye.Transformation"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::Transformation</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#var-MMind.Eye.Transformation.Rotation"><code class="docutils literal notranslate"><span class="pre">Rotation</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#var-MMind.Eye.Transformation.Translation"><code class="docutils literal notranslate"><span class="pre">Translation</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#struct-MMind.Eye.DeviceTemperature"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::DeviceTemperature</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#var-MMind.Eye.DeviceTemperature.CpuTemperature"><code class="docutils literal notranslate"><span class="pre">CpuTemperature</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#var-MMind.Eye.DeviceTemperature.ProjectorModuleTemperature"><code class="docutils literal notranslate"><span class="pre">ProjectorModuleTemperature</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#struct-MMind.Eye.CameraStatus"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::CameraStatus</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#var-MMind.Eye.CameraStatus.Temperature"><code class="docutils literal notranslate"><span class="pre">Temperature</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#struct-MMind.Eye.CameraIntrinsics"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::CameraIntrinsics</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#var-MMind.Eye.CameraIntrinsics.Texture"><code class="docutils literal notranslate"><span class="pre">Texture</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#var-MMind.Eye.CameraIntrinsics.Depth"><code class="docutils literal notranslate"><span class="pre">Depth</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#var-MMind.Eye.CameraIntrinsics.DepthToTexture"><code class="docutils literal notranslate"><span class="pre">DepthToTexture</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#class-MMind.Eye.CameraResolutions"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::CameraResolutions</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.CameraResolutions.CameraResolutions"><code class="docutils literal notranslate"><span class="pre">CameraResolutions()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#property-MMind.Eye.CameraResolutions.Texture"><code class="docutils literal notranslate"><span class="pre">Texture</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#property-MMind.Eye.CameraResolutions.Depth"><code class="docutils literal notranslate"><span class="pre">Depth</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="frame_2d.html">Frame2D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_3d.html">Frame3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_2d_and_3d.html">Frame2DAnd3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hand_eye_calibration.html">Hand-Eye Calibration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mapping_2d_to_depth.html">Mapping2DToDepth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="point_cloud_transformation.html">PointCloudTransformation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parameters/index.html">Industrial 3D Camera Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../profiler/index.html">3D Laser Profiler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/README.html">Mech-Eye API C# Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">C# Documentation</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Industrial 3D Camera</a></li>
+      <li class="breadcrumb-item active">Camera Properties</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="camera-properties">
+<h1>Camera Properties<a class="headerlink" href="#camera-properties" title="Link to this heading"></a></h1>
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.CameraInfo">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_info"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.CameraInfo</span></span><a class="headerlink" href="#class-MMind.Eye.CameraInfo" title="Link to this definition"></a></dt>
+<dd><p>Defines the camera information. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.CameraInfo.Model">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_info_1a97a959ec44c5773cfb3e98347650fcbe"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Model</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.CameraInfo.Model" title="Link to this definition"></a></dt>
+<dd><p>The device model, such as Mech-Eye NANO. </p>
+</dd></dl>
+
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.CameraInfo.DeviceName">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_info_1af3b85f58acfb82bea9277436eab0161c"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">DeviceName</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.CameraInfo.DeviceName" title="Link to this definition"></a></dt>
+<dd><p>The device name (UTF-8 encoded). </p>
+</dd></dl>
+
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.CameraInfo.SerialNumber">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_info_1a432069a990f0d3d082f97bff45cad5ae"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">SerialNumber</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.CameraInfo.SerialNumber" title="Link to this definition"></a></dt>
+<dd><p>The serial number of the device. </p>
+</dd></dl>
+
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.CameraInfo.HardwareVersion">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_info_1a97f03baa515e5825672f891564463b49"></span><a class="reference internal" href="../general/version.html#class-MMind.Eye.Version" title="C# class: MMind.Eye.Version"><span class="pre">Version</span></a> <span class="sig-name descname"><span class="pre">HardwareVersion</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.CameraInfo.HardwareVersion" title="Link to this definition"></a></dt>
+<dd><p>The version of the hardware (pre-determined in the factory). </p>
+</dd></dl>
+
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.CameraInfo.FirmwareVersion">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_info_1aea35e346ad069e464fdb996892d0a500"></span><a class="reference internal" href="../general/version.html#class-MMind.Eye.Version" title="C# class: MMind.Eye.Version"><span class="pre">Version</span></a> <span class="sig-name descname"><span class="pre">FirmwareVersion</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.CameraInfo.FirmwareVersion" title="Link to this definition"></a></dt>
+<dd><p>The version of the firmware (upgradable). </p>
+</dd></dl>
+
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.CameraInfo.IpAddress">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_info_1ac874c828b7d4142b8d563a66ba7e52d1"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">IpAddress</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.CameraInfo.IpAddress" title="Link to this definition"></a></dt>
+<dd><p>The IP address of the device. </p>
+</dd></dl>
+
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.CameraInfo.SubnetMask">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_info_1a2056a5833ec2e0c340f992dcea7cbb4a"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">SubnetMask</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.CameraInfo.SubnetMask" title="Link to this definition"></a></dt>
+<dd><p>The subnet mask of the device. </p>
+</dd></dl>
+
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.CameraInfo.IpAssignmentMethod">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_info_1adb7f38e50591627738e7a1ec59bdfbfe"></span><a class="reference internal" href="../general/common_types.html#enum-MMind.Eye.IpAssignmentMethod" title="C# enum: MMind.Eye.IpAssignmentMethod"><span class="pre">IpAssignmentMethod</span></a> <span class="sig-name descname"><span class="pre">IpAssignmentMethod</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.CameraInfo.IpAssignmentMethod" title="Link to this definition"></a></dt>
+<dd><p>The IP address assignment method of the device. </p>
+</dd></dl>
+
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.CameraInfo.Port">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_info_1a55365a55b55af42f9f36c8d1a41bd602"></span><span class="pre">ushort</span> <span class="sig-name descname"><span class="pre">Port</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.CameraInfo.Port" title="Link to this definition"></a></dt>
+<dd><p>The port used by the device. </p>
+</dd></dl>
+
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.CameraInfo.Supported">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_info_1add0e3d2685c40371dd093849e10ca474"></span><span class="pre">bool</span> <span class="sig-name descname"><span class="pre">Supported</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.CameraInfo.Supported" title="Link to this definition"></a></dt>
+<dd><p>The support status of the device. </p>
+</dd></dl>
+
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.CameraInfo.LastSupportedVersion">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_info_1a29fdfb8a1f302f19dc7473ba987b703a"></span><a class="reference internal" href="../general/version.html#class-MMind.Eye.Version" title="C# class: MMind.Eye.Version"><span class="pre">Version</span></a> <span class="sig-name descname"><span class="pre">LastSupportedVersion</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.CameraInfo.LastSupportedVersion" title="Link to this definition"></a></dt>
+<dd><p>The last supported version of the device. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs struct">
+<dt class="sig sig-object cs" id="struct-MMind.Eye.CameraDistortion">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_camera_distortion"></span><em class="property"><span class="pre">struct</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.CameraDistortion</span></span><a class="headerlink" href="#struct-MMind.Eye.CameraDistortion" title="Link to this definition"></a></dt>
+<dd><p>Describes the distortion parameters. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.CameraDistortion.K1">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_camera_distortion_1a65bc2a9f14427193f7c56f9e915fcc74"></span><span class="pre">double</span> <span class="sig-name descname"><span class="pre">K1</span></span><a class="headerlink" href="#var-MMind.Eye.CameraDistortion.K1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.CameraDistortion.K2">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_camera_distortion_1a62f31faaf49470963c7af59b956c4c16"></span><span class="pre">double</span> <span class="sig-name descname"><span class="pre">K2</span></span><a class="headerlink" href="#var-MMind.Eye.CameraDistortion.K2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.CameraDistortion.P1">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_camera_distortion_1a67a630ee0b4fabf81026b3aa63c19bad"></span><span class="pre">double</span> <span class="sig-name descname"><span class="pre">P1</span></span><a class="headerlink" href="#var-MMind.Eye.CameraDistortion.P1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.CameraDistortion.P2">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_camera_distortion_1a56e459a9b8cb333bcecfc0d178c7f745"></span><span class="pre">double</span> <span class="sig-name descname"><span class="pre">P2</span></span><a class="headerlink" href="#var-MMind.Eye.CameraDistortion.P2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.CameraDistortion.K3">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_camera_distortion_1af594f4536383baafeddad66b87c6d6ee"></span><span class="pre">double</span> <span class="sig-name descname"><span class="pre">K3</span></span><a class="headerlink" href="#var-MMind.Eye.CameraDistortion.K3" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs struct">
+<dt class="sig sig-object cs" id="struct-MMind.Eye.CameraMatrix">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_camera_matrix"></span><em class="property"><span class="pre">struct</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.CameraMatrix</span></span><a class="headerlink" href="#struct-MMind.Eye.CameraMatrix" title="Link to this definition"></a></dt>
+<dd><p>Describes the camera intrinsic parameter matrix. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.CameraMatrix.Fx">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_camera_matrix_1a56975bc085573b802edacf20dd8621e0"></span><span class="pre">double</span> <span class="sig-name descname"><span class="pre">Fx</span></span><a class="headerlink" href="#var-MMind.Eye.CameraMatrix.Fx" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.CameraMatrix.Fy">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_camera_matrix_1a60f55b1915a576b5219c0495a37e3733"></span><span class="pre">double</span> <span class="sig-name descname"><span class="pre">Fy</span></span><a class="headerlink" href="#var-MMind.Eye.CameraMatrix.Fy" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.CameraMatrix.Cx">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_camera_matrix_1a9fed025bfdacb5f45d857202b5f275ad"></span><span class="pre">double</span> <span class="sig-name descname"><span class="pre">Cx</span></span><a class="headerlink" href="#var-MMind.Eye.CameraMatrix.Cx" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.CameraMatrix.Cy">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_camera_matrix_1a1842dfa914c08bb400090521aec9b4a3"></span><span class="pre">double</span> <span class="sig-name descname"><span class="pre">Cy</span></span><a class="headerlink" href="#var-MMind.Eye.CameraMatrix.Cy" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs struct">
+<dt class="sig sig-object cs" id="struct-MMind.Eye.Intrinsics2DCamera">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_intrinsics2_d_camera"></span><em class="property"><span class="pre">struct</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.Intrinsics2DCamera</span></span><a class="headerlink" href="#struct-MMind.Eye.Intrinsics2DCamera" title="Link to this definition"></a></dt>
+<dd><p>Describes the intrinsic parameters of the 2D camera in the 3D camera based on the pinhole camera model, including the camera matrix and camera distortion parameters. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Intrinsics2DCamera.CameraDistortion">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_intrinsics2_d_camera_1a2be140bffc75b481abd051326e89d7cf"></span><a class="reference internal" href="#struct-MMind.Eye.CameraDistortion" title="C# struct: MMind.Eye.CameraDistortion"><span class="pre">CameraDistortion</span></a> <span class="sig-name descname"><span class="pre">CameraDistortion</span></span><a class="headerlink" href="#var-MMind.Eye.Intrinsics2DCamera.CameraDistortion" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Intrinsics2DCamera.CameraMatrix">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_intrinsics2_d_camera_1a23356b52cc9e6d8589b271bc92bcf0f0"></span><a class="reference internal" href="#struct-MMind.Eye.CameraMatrix" title="C# struct: MMind.Eye.CameraMatrix"><span class="pre">CameraMatrix</span></a> <span class="sig-name descname"><span class="pre">CameraMatrix</span></span><a class="headerlink" href="#var-MMind.Eye.Intrinsics2DCamera.CameraMatrix" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs struct">
+<dt class="sig sig-object cs" id="struct-MMind.Eye.Rotation">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_rotation"></span><em class="property"><span class="pre">struct</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.Rotation</span></span><a class="headerlink" href="#struct-MMind.Eye.Rotation" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Rotation.R1">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_rotation_1abe7587cf3bcf1c364753211d809df43f"></span><span class="pre">double</span> <span class="sig-name descname"><span class="pre">R1</span></span><a class="headerlink" href="#var-MMind.Eye.Rotation.R1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Rotation.R2">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_rotation_1aec6d61aa82cf98d4420bb9b31c6ea543"></span><span class="pre">double</span> <span class="sig-name descname"><span class="pre">R2</span></span><a class="headerlink" href="#var-MMind.Eye.Rotation.R2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Rotation.R3">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_rotation_1a3d22916064a7322c7eaadda21bc2fdb2"></span><span class="pre">double</span> <span class="sig-name descname"><span class="pre">R3</span></span><a class="headerlink" href="#var-MMind.Eye.Rotation.R3" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Rotation.R4">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_rotation_1a238f1c774f0a7a5cb0930f1b146d6d60"></span><span class="pre">double</span> <span class="sig-name descname"><span class="pre">R4</span></span><a class="headerlink" href="#var-MMind.Eye.Rotation.R4" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Rotation.R5">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_rotation_1a8847c5556f5645b0bcc6ea6d41fc81eb"></span><span class="pre">double</span> <span class="sig-name descname"><span class="pre">R5</span></span><a class="headerlink" href="#var-MMind.Eye.Rotation.R5" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Rotation.R6">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_rotation_1a8e469a5ce8f768870e0d3b24cb063658"></span><span class="pre">double</span> <span class="sig-name descname"><span class="pre">R6</span></span><a class="headerlink" href="#var-MMind.Eye.Rotation.R6" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Rotation.R7">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_rotation_1a6e60d42e713e85bd7464939bd9ab76ff"></span><span class="pre">double</span> <span class="sig-name descname"><span class="pre">R7</span></span><a class="headerlink" href="#var-MMind.Eye.Rotation.R7" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Rotation.R8">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_rotation_1ad11bf4dcf70f266722dbf2c38c9f32dc"></span><span class="pre">double</span> <span class="sig-name descname"><span class="pre">R8</span></span><a class="headerlink" href="#var-MMind.Eye.Rotation.R8" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Rotation.R9">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_rotation_1a6a86e68ba36882f8823e38ab28198684"></span><span class="pre">double</span> <span class="sig-name descname"><span class="pre">R9</span></span><a class="headerlink" href="#var-MMind.Eye.Rotation.R9" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs struct">
+<dt class="sig sig-object cs" id="struct-MMind.Eye.Translation">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_translation"></span><em class="property"><span class="pre">struct</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.Translation</span></span><a class="headerlink" href="#struct-MMind.Eye.Translation" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Translation.X">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_translation_1a500dd97cd838abad1a5cdab19d252d28"></span><span class="pre">double</span> <span class="sig-name descname"><span class="pre">X</span></span><a class="headerlink" href="#var-MMind.Eye.Translation.X" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Translation.Y">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_translation_1a9f9d1dd4b6df6863969b45ab47672664"></span><span class="pre">double</span> <span class="sig-name descname"><span class="pre">Y</span></span><a class="headerlink" href="#var-MMind.Eye.Translation.Y" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Translation.Z">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_translation_1a7dda5f94e088c1d47fc44c19ff0d7532"></span><span class="pre">double</span> <span class="sig-name descname"><span class="pre">Z</span></span><a class="headerlink" href="#var-MMind.Eye.Translation.Z" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs struct">
+<dt class="sig sig-object cs" id="struct-MMind.Eye.Transformation">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_transformation"></span><em class="property"><span class="pre">struct</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.Transformation</span></span><a class="headerlink" href="#struct-MMind.Eye.Transformation" title="Link to this definition"></a></dt>
+<dd><p>Defines the rigid body transformations, including rotation matrix and translation vector. </p>
+<p>This struct has been deprecated and replaced by <a class="reference internal" href="../general/common_types.html#struct_m_mind_1_1_eye_1_1_frame_transformation"><span class="std std-ref">FrameTransformation</span></a>, please use <a class="reference internal" href="../general/common_types.html#struct_m_mind_1_1_eye_1_1_frame_transformation"><span class="std std-ref">MMind.Eye.FrameTransformation</span></a> instead. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Transformation.Rotation">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_transformation_1a0f3192a95048d39d6cd97215d9fe346f"></span><a class="reference internal" href="#struct-MMind.Eye.Rotation" title="C# struct: MMind.Eye.Rotation"><span class="pre">Rotation</span></a> <span class="sig-name descname"><span class="pre">Rotation</span></span><a class="headerlink" href="#var-MMind.Eye.Transformation.Rotation" title="Link to this definition"></a></dt>
+<dd><p>3*3 rotation matrix. </p>
+</dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Transformation.Translation">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_transformation_1a3c9cbc1662c84b41c4fe95b265b402dd"></span><a class="reference internal" href="#struct-MMind.Eye.Translation" title="C# struct: MMind.Eye.Translation"><span class="pre">Translation</span></a> <span class="sig-name descname"><span class="pre">Translation</span></span><a class="headerlink" href="#var-MMind.Eye.Transformation.Translation" title="Link to this definition"></a></dt>
+<dd><p>3*1 translation vector in [x(mm), y(mm), z(mm)]. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs struct">
+<dt class="sig sig-object cs" id="struct-MMind.Eye.DeviceTemperature">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_device_temperature"></span><em class="property"><span class="pre">struct</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.DeviceTemperature</span></span><a class="headerlink" href="#struct-MMind.Eye.DeviceTemperature" title="Link to this definition"></a></dt>
+<dd><p>Describes the device temperatures. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.DeviceTemperature.CpuTemperature">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_device_temperature_1a8d535ff93c6ef95f875228ed4342c22a"></span><span class="pre">float</span> <span class="sig-name descname"><span class="pre">CpuTemperature</span></span><a class="headerlink" href="#var-MMind.Eye.DeviceTemperature.CpuTemperature" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.DeviceTemperature.ProjectorModuleTemperature">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_device_temperature_1ace2afbc39bdffce412414b55b51163c9"></span><span class="pre">float</span> <span class="sig-name descname"><span class="pre">ProjectorModuleTemperature</span></span><a class="headerlink" href="#var-MMind.Eye.DeviceTemperature.ProjectorModuleTemperature" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs struct">
+<dt class="sig sig-object cs" id="struct-MMind.Eye.CameraStatus">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_camera_status"></span><em class="property"><span class="pre">struct</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.CameraStatus</span></span><a class="headerlink" href="#struct-MMind.Eye.CameraStatus" title="Link to this definition"></a></dt>
+<dd><p>Describes the camera’s statuses. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.CameraStatus.Temperature">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_camera_status_1a56a68858d472580d2fcb49aa48ae6b28"></span><a class="reference internal" href="#struct-MMind.Eye.DeviceTemperature" title="C# struct: MMind.Eye.DeviceTemperature"><span class="pre">DeviceTemperature</span></a> <span class="sig-name descname"><span class="pre">Temperature</span></span><a class="headerlink" href="#var-MMind.Eye.CameraStatus.Temperature" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs struct">
+<dt class="sig sig-object cs" id="struct-MMind.Eye.CameraIntrinsics">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_camera_intrinsics"></span><em class="property"><span class="pre">struct</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.CameraIntrinsics</span></span><a class="headerlink" href="#struct-MMind.Eye.CameraIntrinsics" title="Link to this definition"></a></dt>
+<dd><p>Defines the 3D camera intrinsic parameters, including the intrinsic parameters of the texture 2D camera, the intrinsic parameters of the depth 2D camera(s), and the transformation between them. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.CameraIntrinsics.Texture">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_camera_intrinsics_1a784333e47b645a2e38abf6df1354078b"></span><a class="reference internal" href="#struct-MMind.Eye.Intrinsics2DCamera" title="C# struct: MMind.Eye.Intrinsics2DCamera"><span class="pre">Intrinsics2DCamera</span></a> <span class="sig-name descname"><span class="pre">Texture</span></span><a class="headerlink" href="#var-MMind.Eye.CameraIntrinsics.Texture" title="Link to this definition"></a></dt>
+<dd><p>The intrinsic parameters of the texture 2D camera for capturing the 2D image (texture). </p>
+</dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.CameraIntrinsics.Depth">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_camera_intrinsics_1a571db870dd311e754bc2e0ed17d18277"></span><a class="reference internal" href="#struct-MMind.Eye.Intrinsics2DCamera" title="C# struct: MMind.Eye.Intrinsics2DCamera"><span class="pre">Intrinsics2DCamera</span></a> <span class="sig-name descname"><span class="pre">Depth</span></span><a class="headerlink" href="#var-MMind.Eye.CameraIntrinsics.Depth" title="Link to this definition"></a></dt>
+<dd><p>The intrinsic parameters of the depth 2D camera(s) for capturing the depth map. </p>
+</dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.CameraIntrinsics.DepthToTexture">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_camera_intrinsics_1a8ea08cf70e6297878dbfcefea01552b5"></span><a class="reference internal" href="#struct-MMind.Eye.Transformation" title="C# struct: MMind.Eye.Transformation"><span class="pre">Transformation</span></a> <span class="sig-name descname"><span class="pre">DepthToTexture</span></span><a class="headerlink" href="#var-MMind.Eye.CameraIntrinsics.DepthToTexture" title="Link to this definition"></a></dt>
+<dd><p>The rigid body transformation from the reference frame of the depth 2D camera(s) to the reference frame of the texture 2D camera. If the texture 2D camera is the same as the depth 2D camera, no transformation is provided. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.CameraResolutions">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_resolutions"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.CameraResolutions</span></span><a class="headerlink" href="#class-MMind.Eye.CameraResolutions" title="Link to this definition"></a></dt>
+<dd><p>Defines the camera image resolutions, including the resolutions of the 2D image (texture) and depth map. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.CameraResolutions.CameraResolutions">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_resolutions_1ade066246a14410343ae95131de740747"></span><span class="sig-name descname"><span class="pre">CameraResolutions</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.CameraResolutions.CameraResolutions" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.CameraResolutions.Texture">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_resolutions_1afd574fa85ee5299fd6db4ab74060fec2"></span><a class="reference internal" href="../general/common_types.html#class-MMind.Eye.Size" title="C# class: MMind.Eye.Size"><span class="pre">Size</span></a> <span class="sig-name descname"><span class="pre">Texture</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.CameraResolutions.Texture" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs property">
+<dt class="sig sig-object cs" id="property-MMind.Eye.CameraResolutions.Depth">
+<span class="target" id="class_m_mind_1_1_eye_1_1_camera_resolutions_1a01adc71685bddc4eea45aaf12a3de57d"></span><a class="reference internal" href="../general/common_types.html#class-MMind.Eye.Size" title="C# class: MMind.Eye.Size"><span class="pre">Size</span></a> <span class="sig-name descname"><span class="pre">Depth</span></span> <span class="pre">{</span> <em class="property"><span class="pre">get;</span> <span class="pre">set;</span></em> <span class="pre">}</span><a class="headerlink" href="#property-MMind.Eye.CameraResolutions.Depth" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="camera_event.html" class="btn btn-neutral float-left" title="Camera Event" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="frame_2d.html" class="btn btn-neutral float-right" title="Frame2D" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

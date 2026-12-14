@@ -1,0 +1,266 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Laser Profiler Parameters &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/favicon.ico"/>
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Scan Parameters" href="scan_parameters/index.html" />
+    <link rel="prev" title="PointCloudTransformation" href="../point_cloud_transformation.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../cpp/index.html">C++ Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../csharp/index.html">C# Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">Python Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../area_scan_3d_camera/index.html">Industrial 3D Camera</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">3D Laser Profiler</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../profiler.html">Profiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../virtual_profiler.html">Virtual Profiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../profiler_event.html">Profiler Event</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../profiler_info.html">Profiler Info</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../profile_data.html">Profile Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../point_cloud_transformation.html">PointCloudTransformation</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">3D Laser Profiler Parameters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scan_parameters/index.html">Scan Parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="raw_image_parameters/index.html">Raw Image Parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="profile_extraction.html">Profile Extraction Parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="profile_processing.html">Profile Processing Parameters</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../samples/README.html">Mech-Eye API Python Samples</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Python Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">3D Laser Profiler</a></li>
+      <li class="breadcrumb-item active">3D Laser Profiler Parameters</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="d-laser-profiler-parameters">
+<h1>3D Laser Profiler Parameters<a class="headerlink" href="#d-laser-profiler-parameters" title="Link to this heading"></a></h1>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="scan_parameters/index.html">Scan Parameters</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="scan_parameters/trigger_settings.html">Trigger Parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scan_parameters/scan_settings.html">Scan Parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scan_parameters/point_cloud_resolutions.html">Point Cloud Resolution Parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scan_parameters/correction.html">Correction Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="raw_image_parameters/index.html">Raw Image Parameters</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="raw_image_parameters/brightness_settings.html">Brightness Parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="raw_image_parameters/z_direction_roi.html">Z Direction ROI Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="profile_extraction.html">Profile Extraction Parameters</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="profile_extraction.html#init__"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_extraction.html#thisown"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_extraction.html#name"><code class="docutils literal notranslate"><span class="pre">name</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_extraction.html#description"><code class="docutils literal notranslate"><span class="pre">description</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_extraction.html#type"><code class="docutils literal notranslate"><span class="pre">type</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_extraction.html#id4"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_extraction.html#id0"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_extraction.html#id1"><code class="docutils literal notranslate"><span class="pre">name</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_extraction.html#id2"><code class="docutils literal notranslate"><span class="pre">description</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_extraction.html#id3"><code class="docutils literal notranslate"><span class="pre">type</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_extraction.html#id9"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_extraction.html#id5"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_extraction.html#id6"><code class="docutils literal notranslate"><span class="pre">name</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_extraction.html#id7"><code class="docutils literal notranslate"><span class="pre">description</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_extraction.html#id8"><code class="docutils literal notranslate"><span class="pre">type</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_extraction.html#id14"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_extraction.html#id10"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_extraction.html#id11"><code class="docutils literal notranslate"><span class="pre">name</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_extraction.html#id12"><code class="docutils literal notranslate"><span class="pre">description</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_extraction.html#id13"><code class="docutils literal notranslate"><span class="pre">type</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_extraction.html#id19"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_extraction.html#id15"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_extraction.html#id16"><code class="docutils literal notranslate"><span class="pre">name</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_extraction.html#id17"><code class="docutils literal notranslate"><span class="pre">description</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_extraction.html#id18"><code class="docutils literal notranslate"><span class="pre">type</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_extraction.html#id24"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_extraction.html#id20"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_extraction.html#id21"><code class="docutils literal notranslate"><span class="pre">name</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_extraction.html#id22"><code class="docutils literal notranslate"><span class="pre">description</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_extraction.html#id23"><code class="docutils literal notranslate"><span class="pre">type</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_extraction.html#Value_Strongest"><code class="docutils literal notranslate"><span class="pre">Value_Strongest</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_extraction.html#Value_Nearest"><code class="docutils literal notranslate"><span class="pre">Value_Nearest</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_extraction.html#Value_Farthest"><code class="docutils literal notranslate"><span class="pre">Value_Farthest</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_extraction.html#Value_Invalid"><code class="docutils literal notranslate"><span class="pre">Value_Invalid</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_extraction.html#id29"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_extraction.html#id25"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_extraction.html#id26"><code class="docutils literal notranslate"><span class="pre">name</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_extraction.html#id27"><code class="docutils literal notranslate"><span class="pre">description</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_extraction.html#id28"><code class="docutils literal notranslate"><span class="pre">type</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_extraction.html#Value_Stable"><code class="docutils literal notranslate"><span class="pre">Value_Stable</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_extraction.html#Value_Balanced"><code class="docutils literal notranslate"><span class="pre">Value_Balanced</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_extraction.html#Value_Sensitive"><code class="docutils literal notranslate"><span class="pre">Value_Sensitive</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="profile_processing.html">Profile Processing Parameters</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#init__"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#thisown"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#name"><code class="docutils literal notranslate"><span class="pre">name</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#description"><code class="docutils literal notranslate"><span class="pre">description</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#type"><code class="docutils literal notranslate"><span class="pre">type</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#Value__None"><code class="docutils literal notranslate"><span class="pre">Value__None</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#Value_Mean"><code class="docutils literal notranslate"><span class="pre">Value_Mean</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#Value_Median"><code class="docutils literal notranslate"><span class="pre">Value_Median</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#id4"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#id0"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#id1"><code class="docutils literal notranslate"><span class="pre">name</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#id2"><code class="docutils literal notranslate"><span class="pre">description</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#id3"><code class="docutils literal notranslate"><span class="pre">type</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#Value_WindowSize_2"><code class="docutils literal notranslate"><span class="pre">Value_WindowSize_2</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#Value_WindowSize_4"><code class="docutils literal notranslate"><span class="pre">Value_WindowSize_4</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#Value_WindowSize_8"><code class="docutils literal notranslate"><span class="pre">Value_WindowSize_8</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#Value_WindowSize_16"><code class="docutils literal notranslate"><span class="pre">Value_WindowSize_16</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#Value_WindowSize_32"><code class="docutils literal notranslate"><span class="pre">Value_WindowSize_32</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#id9"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#id5"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#id6"><code class="docutils literal notranslate"><span class="pre">name</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#id7"><code class="docutils literal notranslate"><span class="pre">description</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#id8"><code class="docutils literal notranslate"><span class="pre">type</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#Value_WindowSize_3"><code class="docutils literal notranslate"><span class="pre">Value_WindowSize_3</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#Value_WindowSize_5"><code class="docutils literal notranslate"><span class="pre">Value_WindowSize_5</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#Value_WindowSize_7"><code class="docutils literal notranslate"><span class="pre">Value_WindowSize_7</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#Value_WindowSize_9"><code class="docutils literal notranslate"><span class="pre">Value_WindowSize_9</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#id14"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#id10"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#id11"><code class="docutils literal notranslate"><span class="pre">name</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#id12"><code class="docutils literal notranslate"><span class="pre">description</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#id13"><code class="docutils literal notranslate"><span class="pre">type</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#id19"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#id15"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#id16"><code class="docutils literal notranslate"><span class="pre">name</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#id17"><code class="docutils literal notranslate"><span class="pre">description</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#id18"><code class="docutils literal notranslate"><span class="pre">type</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#id24"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#id20"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#id21"><code class="docutils literal notranslate"><span class="pre">name</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#id22"><code class="docutils literal notranslate"><span class="pre">description</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#id23"><code class="docutils literal notranslate"><span class="pre">type</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#id29"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#id25"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#id26"><code class="docutils literal notranslate"><span class="pre">name</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#id27"><code class="docutils literal notranslate"><span class="pre">description</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#id28"><code class="docutils literal notranslate"><span class="pre">type</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#id34"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#id30"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#id31"><code class="docutils literal notranslate"><span class="pre">name</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#id32"><code class="docutils literal notranslate"><span class="pre">description</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#id33"><code class="docutils literal notranslate"><span class="pre">type</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#id39"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#id35"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#id36"><code class="docutils literal notranslate"><span class="pre">name</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#id37"><code class="docutils literal notranslate"><span class="pre">description</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#id38"><code class="docutils literal notranslate"><span class="pre">type</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#id44"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#id40"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#id41"><code class="docutils literal notranslate"><span class="pre">name</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#id42"><code class="docutils literal notranslate"><span class="pre">description</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#id43"><code class="docutils literal notranslate"><span class="pre">type</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#Value_Low"><code class="docutils literal notranslate"><span class="pre">Value_Low</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#Value_Medium"><code class="docutils literal notranslate"><span class="pre">Value_Medium</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="profile_processing.html#Value_High"><code class="docutils literal notranslate"><span class="pre">Value_High</span></code></a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../point_cloud_transformation.html" class="btn btn-neutral float-left" title="PointCloudTransformation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="scan_parameters/index.html" class="btn btn-neutral float-right" title="Scan Parameters" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

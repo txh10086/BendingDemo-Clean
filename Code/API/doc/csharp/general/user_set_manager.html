@@ -1,0 +1,301 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Set Manager &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Version" href="version.html" />
+    <link rel="prev" title="Virtual User Set" href="virtual_user_set.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../cpp/index.html">C++ Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">C# Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../area_scan_3d_camera/index.html">Industrial 3D Camera</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../profiler/index.html">3D Laser Profiler</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Shared Contents</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="common_types.html">Common Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="error_status.html">Error Status</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parameter.html">Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_set.html">User Set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="virtual_user_set.html">Virtual User Set</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">User Set Manager</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#class-MMind.Eye.UserSetManager"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::UserSetManager</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.UserSetManager.CurrentUserSet"><code class="docutils literal notranslate"><span class="pre">CurrentUserSet()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.UserSetManager.GetAllUserSetNames"><code class="docutils literal notranslate"><span class="pre">GetAllUserSetNames()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.UserSetManager.SelectUserSet"><code class="docutils literal notranslate"><span class="pre">SelectUserSet()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.UserSetManager.AddUserSet"><code class="docutils literal notranslate"><span class="pre">AddUserSet()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.UserSetManager.DeleteUserSet"><code class="docutils literal notranslate"><span class="pre">DeleteUserSet()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.UserSetManager.SaveToFile"><code class="docutils literal notranslate"><span class="pre">SaveToFile()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.UserSetManager.LoadFromFile"><code class="docutils literal notranslate"><span class="pre">LoadFromFile()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="version.html">Version</a></li>
+<li class="toctree-l3"><a class="reference internal" href="utils.html">Utils</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/README.html">Mech-Eye API C# Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">C# Documentation</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Shared Contents</a></li>
+      <li class="breadcrumb-item active">User Set Manager</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="user-set-manager">
+<h1>User Set Manager<a class="headerlink" href="#user-set-manager" title="Link to this heading"></a></h1>
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.UserSetManager">
+<span class="target" id="class_m_mind_1_1_eye_1_1_user_set_manager"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.UserSetManager</span></span><a class="headerlink" href="#class-MMind.Eye.UserSetManager" title="Link to this definition"></a></dt>
+<dd><p>Manages device user sets. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.UserSetManager.CurrentUserSet">
+<span class="target" id="class_m_mind_1_1_eye_1_1_user_set_manager_1a8824efdd35ec12f2d5884229e53d6f9f"></span><a class="reference internal" href="user_set.html#class-MMind.Eye.UserSet" title="C# class: MMind.Eye.UserSet"><span class="pre">UserSet</span></a> <span class="sig-name descname"><span class="pre">CurrentUserSet</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.UserSetManager.CurrentUserSet" title="Link to this definition"></a></dt>
+<dd><p>Returns the current user set. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p>See <a class="reference internal" href="user_set.html#class_m_mind_1_1_eye_1_1_user_set"><span class="std std-ref">MMind.Eye.UserSet</span></a> for details.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.UserSetManager.GetAllUserSetNames">
+<span class="target" id="class_m_mind_1_1_eye_1_1_user_set_manager_1ab04231be3a4892fd9490b5a2580f5f22"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetAllUserSetNames</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <a class="reference external" href="https://docs.microsoft.com/en-us/dotnet/api/System.Collections.Generic.List-1" title="C# type: msdn ~&gt; System.Collections.Generic.List"><span class="pre">List</span></a><span class="pre">&lt;</span><span class="pre">string</span><span class="pre">&gt;</span> <em><span class="pre">userSetNameList</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.UserSetManager.GetAllUserSetNames" title="Link to this definition"></a></dt>
+<dd><p>Gets the names of all available device user sets. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param userSetNameList<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The list of all user set names</p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a> Invalid device handle.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a> Device disconnected.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a4859108f8d287e65a4d73a4a563d03f1"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Response parsing error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ae4b42c37d8482274ee235adb31a228b2"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_REPLY_WITH_ERROR</span></a> The reply from the device contains errors.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.UserSetManager.SelectUserSet">
+<span class="target" id="class_m_mind_1_1_eye_1_1_user_set_manager_1af956898017513381d4d17661fd39ff66"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">SelectUserSet</span></span> <span class="sig-paren">(</span><span class="pre">string</span> <em><span class="pre">userSetName</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.UserSetManager.SelectUserSet" title="Link to this definition"></a></dt>
+<dd><p>Selects a device user set to be associated with unsaved parameter adjustments. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param userSetName<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The name of the user set to be selected.</p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a> Invalid device handle.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a> Device disconnected.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a0761564fe69e3b7ddcb8497d1a4f9ecd"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_INPUT_ERROR</span></a> The user set name entered is empty or too long.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a4859108f8d287e65a4d73a4a563d03f1"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Response parsing error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ae4b42c37d8482274ee235adb31a228b2"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_REPLY_WITH_ERROR</span></a> The reply from the device contains errors.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.UserSetManager.AddUserSet">
+<span class="target" id="class_m_mind_1_1_eye_1_1_user_set_manager_1afbc96d41f6fe0831b925efed8fb081d7"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">AddUserSet</span></span> <span class="sig-paren">(</span><span class="pre">string</span> <em><span class="pre">userSetName</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.UserSetManager.AddUserSet" title="Link to this definition"></a></dt>
+<dd><p>Adds a device user set to the device. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param userSetName<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The name of the user set to be added.</p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a> Invalid device handle.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a> Device disconnected.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a0761564fe69e3b7ddcb8497d1a4f9ecd"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_INPUT_ERROR</span></a> The user set name entered is empty or too long.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a4859108f8d287e65a4d73a4a563d03f1"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Response parsing error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ae4b42c37d8482274ee235adb31a228b2"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_REPLY_WITH_ERROR</span></a> The reply from the device contains errors.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.UserSetManager.DeleteUserSet">
+<span class="target" id="class_m_mind_1_1_eye_1_1_user_set_manager_1aef5c4db87b3a5e11782cb975b6d54ee7"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">DeleteUserSet</span></span> <span class="sig-paren">(</span><span class="pre">string</span> <em><span class="pre">userSetName</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.UserSetManager.DeleteUserSet" title="Link to this definition"></a></dt>
+<dd><p>Deletes the specified device user set. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param userSetName<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The name of the user set to be deleted.</p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a> Invalid device handle.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a> Device disconnected.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a0761564fe69e3b7ddcb8497d1a4f9ecd"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_INPUT_ERROR</span></a> The user set name does not exist.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a4859108f8d287e65a4d73a4a563d03f1"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Response parsing error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ae4b42c37d8482274ee235adb31a228b2"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_REPLY_WITH_ERROR</span></a> The reply from the device contains errors.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.UserSetManager.SaveToFile">
+<span class="target" id="class_m_mind_1_1_eye_1_1_user_set_manager_1ac279e482e7c35bddc9406f0e73f3468e"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">SaveToFile</span></span> <span class="sig-paren">(</span><span class="pre">string</span> <em><span class="pre">fileName</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.UserSetManager.SaveToFile" title="Link to this definition"></a></dt>
+<dd><p>Exports all device user sets to a JSON file. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param fileName<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The name of the JSON file.</p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a> Invalid device handle.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a> Device disconnected.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a4859108f8d287e65a4d73a4a563d03f1"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Response parsing error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ae4b42c37d8482274ee235adb31a228b2"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_REPLY_WITH_ERROR</span></a> The reply from the device contains errors.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a4d8441d3beffc755327867afee80fc94"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_FILE_IO_ERROR</span></a> Failed to save the JSON file.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.UserSetManager.LoadFromFile">
+<span class="target" id="class_m_mind_1_1_eye_1_1_user_set_manager_1aabba18403ff8d3ed9422eff0a23dacf1"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">LoadFromFile</span></span> <span class="sig-paren">(</span><span class="pre">string</span> <em><span class="pre">fileName</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.UserSetManager.LoadFromFile" title="Link to this definition"></a></dt>
+<dd><p>Imports device user sets from a JSON file and overwrites existing user sets on the device. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param fileName<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The name of the JSON file.</p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE</span></a> Invalid device handle.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE</span></a> Device disconnected.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR</span></a> Timeout error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a4859108f8d287e65a4d73a4a563d03f1"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_RESPONSE_PARSE_ERROR</span></a> Response parsing error.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ae4b42c37d8482274ee235adb31a228b2"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_REPLY_WITH_ERROR</span></a> The reply from the device contains errors.<p> </p>
+<a class="reference internal" href="error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a4d8441d3beffc755327867afee80fc94"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_FILE_IO_ERROR</span></a> Wrong file name passed, failed to save or open the JSON file, or incorrect file format.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="virtual_user_set.html" class="btn btn-neutral float-left" title="Virtual User Set" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="version.html" class="btn btn-neutral float-right" title="Version" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

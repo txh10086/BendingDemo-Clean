@@ -1,0 +1,953 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Point Cloud Processing Parameters &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/favicon.ico"/>
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Projector Parameters" href="projector.html" />
+    <link rel="prev" title="3D Scanning Parameters" href="scanning3d.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../cpp/index.html">C++ Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">C# Documentation</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">Industrial 3D Camera</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../camera.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../camera_event.html">Camera Event</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../camera_properties.html">Camera Properties</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../frame_2d.html">Frame2D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../frame_3d.html">Frame3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../frame_2d_and_3d.html">Frame2DAnd3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hand_eye_calibration.html">Hand-Eye Calibration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../mapping_2d_to_depth.html">Mapping2DToDepth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../point_cloud_transformation.html">PointCloudTransformation</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="index.html">Industrial 3D Camera Parameters</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="scanning2d.html">2D Scanning Parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scanning3d.html">3D Scanning Parameters</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Point Cloud Processing Parameters</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#namespace-MMind.Eye.PointCloudProcessingSetting"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::PointCloudProcessingSetting</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="projector.html">Projector Parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="laser.html">Laser Parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="uhp.html">Parameters for UHP-140 Camera</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../profiler/index.html">3D Laser Profiler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../samples/README.html">Mech-Eye API C# Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">C# Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Industrial 3D Camera</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Industrial 3D Camera Parameters</a></li>
+      <li class="breadcrumb-item active">Point Cloud Processing Parameters</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="point-cloud-processing-parameters">
+<h1>Point Cloud Processing Parameters<a class="headerlink" href="#point-cloud-processing-parameters" title="Link to this heading"></a></h1>
+<dl class="cs namespace">
+<dt class="sig sig-object cs" id="namespace-MMind.Eye.PointCloudProcessingSetting">
+<span class="target" id="namespace_m_mind_1_1_eye_1_1_point_cloud_processing_setting"></span><em class="property"><span class="pre">namespace</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.PointCloudProcessingSetting</span></span><a class="headerlink" href="#namespace-MMind.Eye.PointCloudProcessingSetting" title="Link to this definition"></a></dt>
+<dd><dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.PointCloudProcessingSetting.DepthHoleFilling">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_depth_hole_filling"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">DepthHoleFilling</span></span><a class="headerlink" href="#class-MMind.Eye.PointCloudProcessingSetting.DepthHoleFilling" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cs enum">
+<dt class="sig sig-object cs" id="enum-MMind.Eye.PointCloudProcessingSetting.DepthHoleFilling.Value">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_depth_hole_filling_1a3997c62e344bb7fdcb14ab09e656bc45"></span><em class="property"><span class="pre">enum</span> </em><span class="sig-name descname"><span class="pre">Value</span></span><a class="headerlink" href="#enum-MMind.Eye.PointCloudProcessingSetting.DepthHoleFilling.Value" title="Link to this definition"></a></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.PointCloudProcessingSetting.DepthHoleFilling.Value.Off">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_depth_hole_filling_1a3997c62e344bb7fdcb14ab09e656bc45ad15305d7a4e34e02489c74a5ef542f36"></span><span class="sig-name descname"><span class="pre">Off</span></span><a class="headerlink" href="#enumerator-MMind.Eye.PointCloudProcessingSetting.DepthHoleFilling.Value.Off" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.PointCloudProcessingSetting.DepthHoleFilling.Value.Weak">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_depth_hole_filling_1a3997c62e344bb7fdcb14ab09e656bc45a7324e3727807d95037eb19d304fd91ec"></span><span class="sig-name descname"><span class="pre">Weak</span></span><a class="headerlink" href="#enumerator-MMind.Eye.PointCloudProcessingSetting.DepthHoleFilling.Value.Weak" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.PointCloudProcessingSetting.DepthHoleFilling.Value.Normal">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_depth_hole_filling_1a3997c62e344bb7fdcb14ab09e656bc45a960b44c579bc2f6818d2daaf9e4c16f0"></span><span class="sig-name descname"><span class="pre">Normal</span></span><a class="headerlink" href="#enumerator-MMind.Eye.PointCloudProcessingSetting.DepthHoleFilling.Value.Normal" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.PointCloudProcessingSetting.DepthHoleFilling.Value.Strong">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_depth_hole_filling_1a3997c62e344bb7fdcb14ab09e656bc45ac43e0fd449c758dab8f891d8e19eb1a9"></span><span class="sig-name descname"><span class="pre">Strong</span></span><a class="headerlink" href="#enumerator-MMind.Eye.PointCloudProcessingSetting.DepthHoleFilling.Value.Strong" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.DepthHoleFilling.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_depth_hole_filling_1a4c4ee51317ec7ffba7e5c93bb03bf9b6"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“DepthHoleFilling”</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.DepthHoleFilling.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.DepthHoleFilling.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_depth_hole_filling_1a516ad75ed2512c0e117d2df2323c5205"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Fills</span> <span class="pre">gaps</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">point</span> <span class="pre">cloud</span> <span class="pre">to</span> <span class="pre">make</span> <span class="pre">the</span> <span class="pre">object</span> <span class="pre">surface</span> <span class="pre">features</span> <span class="pre">more</span> <span class="pre">complete.”</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.DepthHoleFilling.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.DepthHoleFilling.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_depth_hole_filling_1af11b534332d5dc6ddbb317f94fb02cd2"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Enum</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.DepthHoleFilling.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.PointCloudProcessingSetting.DepthSmooth">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_depth_smooth"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">DepthSmooth</span></span><a class="headerlink" href="#class-MMind.Eye.PointCloudProcessingSetting.DepthSmooth" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cs enum">
+<dt class="sig sig-object cs" id="enum-MMind.Eye.PointCloudProcessingSetting.DepthSmooth.Value">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_depth_smooth_1ab2f744c9f43f4853a3b79bb87d6f66e5"></span><em class="property"><span class="pre">enum</span> </em><span class="sig-name descname"><span class="pre">Value</span></span><a class="headerlink" href="#enum-MMind.Eye.PointCloudProcessingSetting.DepthSmooth.Value" title="Link to this definition"></a></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.PointCloudProcessingSetting.DepthSmooth.Value.Off">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_depth_smooth_1ab2f744c9f43f4853a3b79bb87d6f66e5ad15305d7a4e34e02489c74a5ef542f36"></span><span class="sig-name descname"><span class="pre">Off</span></span><a class="headerlink" href="#enumerator-MMind.Eye.PointCloudProcessingSetting.DepthSmooth.Value.Off" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.PointCloudProcessingSetting.DepthSmooth.Value.Weak">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_depth_smooth_1ab2f744c9f43f4853a3b79bb87d6f66e5a7324e3727807d95037eb19d304fd91ec"></span><span class="sig-name descname"><span class="pre">Weak</span></span><a class="headerlink" href="#enumerator-MMind.Eye.PointCloudProcessingSetting.DepthSmooth.Value.Weak" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.PointCloudProcessingSetting.DepthSmooth.Value.Normal">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_depth_smooth_1ab2f744c9f43f4853a3b79bb87d6f66e5a960b44c579bc2f6818d2daaf9e4c16f0"></span><span class="sig-name descname"><span class="pre">Normal</span></span><a class="headerlink" href="#enumerator-MMind.Eye.PointCloudProcessingSetting.DepthSmooth.Value.Normal" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.PointCloudProcessingSetting.DepthSmooth.Value.Strong">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_depth_smooth_1ab2f744c9f43f4853a3b79bb87d6f66e5ac43e0fd449c758dab8f891d8e19eb1a9"></span><span class="sig-name descname"><span class="pre">Strong</span></span><a class="headerlink" href="#enumerator-MMind.Eye.PointCloudProcessingSetting.DepthSmooth.Value.Strong" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.DepthSmooth.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_depth_smooth_1a378c313d75196cdbe400c2398301d6e4"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“DepthSmooth”</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.DepthSmooth.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.DepthSmooth.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_depth_smooth_1adcc5af460cd7ce4c390ff7c1267ad5aa"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Reduces</span> <span class="pre">depth</span> <span class="pre">fluctuations</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">point</span> <span class="pre">cloud</span> <span class="pre">and</span> <span class="pre">improves</span> <span class="pre">its</span> <span class="pre">resemblance</span> <span class="pre">to</span> <span class="pre">the</span> <span class="pre">actual</span> <span class="pre">object</span> <span class="pre">surface.”</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.DepthSmooth.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.DepthSmooth.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_depth_smooth_1add6f4f6ac272201c33dc97fd7935f502"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Enum</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.DepthSmooth.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.PointCloudProcessingSetting.DepthSurfaceNoiseRemoval">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_depth_surface_noise_removal"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">DepthSurfaceNoiseRemoval</span></span><a class="headerlink" href="#class-MMind.Eye.PointCloudProcessingSetting.DepthSurfaceNoiseRemoval" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cs enum">
+<dt class="sig sig-object cs" id="enum-MMind.Eye.PointCloudProcessingSetting.DepthSurfaceNoiseRemoval.Value">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_depth_surface_noise_removal_1ace1a3defd9e7af5f8af87fe4838faa0f"></span><em class="property"><span class="pre">enum</span> </em><span class="sig-name descname"><span class="pre">Value</span></span><a class="headerlink" href="#enum-MMind.Eye.PointCloudProcessingSetting.DepthSurfaceNoiseRemoval.Value" title="Link to this definition"></a></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.PointCloudProcessingSetting.DepthSurfaceNoiseRemoval.Value.Off">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_depth_surface_noise_removal_1ace1a3defd9e7af5f8af87fe4838faa0fad15305d7a4e34e02489c74a5ef542f36"></span><span class="sig-name descname"><span class="pre">Off</span></span><a class="headerlink" href="#enumerator-MMind.Eye.PointCloudProcessingSetting.DepthSurfaceNoiseRemoval.Value.Off" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.PointCloudProcessingSetting.DepthSurfaceNoiseRemoval.Value.Weak">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_depth_surface_noise_removal_1ace1a3defd9e7af5f8af87fe4838faa0fa7324e3727807d95037eb19d304fd91ec"></span><span class="sig-name descname"><span class="pre">Weak</span></span><a class="headerlink" href="#enumerator-MMind.Eye.PointCloudProcessingSetting.DepthSurfaceNoiseRemoval.Value.Weak" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.PointCloudProcessingSetting.DepthSurfaceNoiseRemoval.Value.Normal">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_depth_surface_noise_removal_1ace1a3defd9e7af5f8af87fe4838faa0fa960b44c579bc2f6818d2daaf9e4c16f0"></span><span class="sig-name descname"><span class="pre">Normal</span></span><a class="headerlink" href="#enumerator-MMind.Eye.PointCloudProcessingSetting.DepthSurfaceNoiseRemoval.Value.Normal" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.PointCloudProcessingSetting.DepthSurfaceNoiseRemoval.Value.Strong">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_depth_surface_noise_removal_1ace1a3defd9e7af5f8af87fe4838faa0fac43e0fd449c758dab8f891d8e19eb1a9"></span><span class="sig-name descname"><span class="pre">Strong</span></span><a class="headerlink" href="#enumerator-MMind.Eye.PointCloudProcessingSetting.DepthSurfaceNoiseRemoval.Value.Strong" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.DepthSurfaceNoiseRemoval.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_depth_surface_noise_removal_1a100a5a58a2365b82cb28fe501bd098a0"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“DepthSurfaceNoiseRemoval”</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.DepthSurfaceNoiseRemoval.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.DepthSurfaceNoiseRemoval.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_depth_surface_noise_removal_1a82c44fc077ed335ae9d35cc261089651"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Removes</span> <span class="pre">noise</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">point</span> <span class="pre">cloud.</span> <span class="pre">Noise</span> <span class="pre">refers</span> <span class="pre">to</span> <span class="pre">scattered</span> <span class="pre">points</span> <span class="pre">located</span> <span class="pre">near</span> <span class="pre">the</span> <span class="pre">object</span> <span class="pre">surface.”</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.DepthSurfaceNoiseRemoval.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.DepthSurfaceNoiseRemoval.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_depth_surface_noise_removal_1ad832a004d95a9c42f12876d27c01a5df"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Enum</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.DepthSurfaceNoiseRemoval.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.PointCloudProcessingSetting.DistortionCorrection">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_distortion_correction"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">DistortionCorrection</span></span><a class="headerlink" href="#class-MMind.Eye.PointCloudProcessingSetting.DistortionCorrection" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.DistortionCorrection.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_distortion_correction_1aea6470555e475c02042aca3b7d905e22"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“DistortionCorrection”</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.DistortionCorrection.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.DistortionCorrection.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_distortion_correction_1ac342d3ce0dcba5aa65ea3e5b1a25f031"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Adjust</span> <span class="pre">the</span> <span class="pre">intensity</span> <span class="pre">of</span> <span class="pre">distortion</span> <span class="pre">correction.\n\nNote:\n*</span> <span class="pre">A</span> <span class="pre">&quot;DistortionCorrection&quot;</span> <span class="pre">too</span> <span class="pre">large</span> <span class="pre">may</span> <span class="pre">result</span> <span class="pre">in</span> <span class="pre">adverse</span> <span class="pre">effects.</span> <span class="pre">Please</span> <span class="pre">acquire</span> <span class="pre">data</span> <span class="pre">again</span> <span class="pre">after</span> <span class="pre">adjusting</span> <span class="pre">the</span> <span class="pre">parameter</span> <span class="pre">to</span> <span class="pre">check</span> <span class="pre">its</span> <span class="pre">influence</span> <span class="pre">on</span> <span class="pre">the</span> <span class="pre">depth</span> <span class="pre">map</span> <span class="pre">and</span> <span class="pre">point</span> <span class="pre">cloud.\n*</span> <span class="pre">&quot;DistortionCorrection&quot;</span> <span class="pre">is</span> <span class="pre">unavailable</span> <span class="pre">when</span> <span class="pre">&quot;FringeCodingMode&quot;</span> <span class="pre">is</span> <span class="pre">set</span> <span class="pre">to</span> <span class="pre">&quot;Translucent&quot;</span> <span class="pre">or</span> <span class="pre">&quot;Reflective&quot;.”</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.DistortionCorrection.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.DistortionCorrection.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_distortion_correction_1a839853d9524fcf5ab03757e5776d1033"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Int</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.DistortionCorrection.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.DistortionCorrection.Range">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_distortion_correction_1ab53edf383602b08d77ee6f73dc602e2b"></span><a class="reference internal" href="../../general/common_types.html#class-MMind.Eye.IntRange" title="C# class: MMind.Eye.IntRange"><span class="pre">IntRange</span></a> <span class="sig-name descname"><span class="pre">Range</span></span> <span class="pre">=</span> <span class="pre">new</span> <span class="pre">IntRange(1,</span> <span class="pre">10)</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.DistortionCorrection.Range" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.DistortionCorrection.Unit">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_distortion_correction_1a6ba42b19d61c26a4e5f06ce6f0e2b37c"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Unit</span></span> <span class="pre">=</span> <span class="pre">“”</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.DistortionCorrection.Unit" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.PointCloudProcessingSetting.EdgeArtifactRemoval">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_edge_artifact_removal"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">EdgeArtifactRemoval</span></span><a class="headerlink" href="#class-MMind.Eye.PointCloudProcessingSetting.EdgeArtifactRemoval" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.EdgeArtifactRemoval.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_edge_artifact_removal_1a7507f6e38335813d6a793cecf9e0dd08"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“EdgeArtifactRemoval”</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.EdgeArtifactRemoval.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.EdgeArtifactRemoval.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_edge_artifact_removal_1aff5ad19995fb2baeec7d4cc5689ac8af"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“”</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.EdgeArtifactRemoval.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.EdgeArtifactRemoval.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_edge_artifact_removal_1acefb24c224e3e6264bbdb2f4eecc568c"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Bool</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.EdgeArtifactRemoval.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.PointCloudProcessingSetting.EdgePreservation">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_edge_preservation"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">EdgePreservation</span></span><a class="headerlink" href="#class-MMind.Eye.PointCloudProcessingSetting.EdgePreservation" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cs enum">
+<dt class="sig sig-object cs" id="enum-MMind.Eye.PointCloudProcessingSetting.EdgePreservation.Value">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_edge_preservation_1a8c7216306fb2e60d6402c024da527351"></span><em class="property"><span class="pre">enum</span> </em><span class="sig-name descname"><span class="pre">Value</span></span><a class="headerlink" href="#enum-MMind.Eye.PointCloudProcessingSetting.EdgePreservation.Value" title="Link to this definition"></a></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.PointCloudProcessingSetting.EdgePreservation.Value.Sharp">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_edge_preservation_1a8c7216306fb2e60d6402c024da527351a60c17eb98355db0fe5ce016db6c6f444"></span><span class="sig-name descname"><span class="pre">Sharp</span></span><a class="headerlink" href="#enumerator-MMind.Eye.PointCloudProcessingSetting.EdgePreservation.Value.Sharp" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.PointCloudProcessingSetting.EdgePreservation.Value.Normal">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_edge_preservation_1a8c7216306fb2e60d6402c024da527351a960b44c579bc2f6818d2daaf9e4c16f0"></span><span class="sig-name descname"><span class="pre">Normal</span></span><a class="headerlink" href="#enumerator-MMind.Eye.PointCloudProcessingSetting.EdgePreservation.Value.Normal" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.PointCloudProcessingSetting.EdgePreservation.Value.Smooth">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_edge_preservation_1a8c7216306fb2e60d6402c024da527351ae510cdf33cd497134b47b9316314d4b4"></span><span class="sig-name descname"><span class="pre">Smooth</span></span><a class="headerlink" href="#enumerator-MMind.Eye.PointCloudProcessingSetting.EdgePreservation.Value.Smooth" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.EdgePreservation.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_edge_preservation_1a3594276698731c43e67d088224828b0a"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“PointCloudEdgePreservation”</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.EdgePreservation.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.EdgePreservation.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_edge_preservation_1a863b695f63c69a3140f2d1e55ca45700"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Preserves</span> <span class="pre">the</span> <span class="pre">sharpness</span> <span class="pre">of</span> <span class="pre">object</span> <span class="pre">edges</span> <span class="pre">during</span> <span class="pre">surface</span> <span class="pre">smoothing.</span> <span class="pre">Sharp:</span> <span class="pre">Preserves</span> <span class="pre">the</span> <span class="pre">sharpness</span> <span class="pre">of</span> <span class="pre">object</span> <span class="pre">edges</span> <span class="pre">as</span> <span class="pre">much</span> <span class="pre">as</span> <span class="pre">possible.</span> <span class="pre">However,</span> <span class="pre">the</span> <span class="pre">effect</span> <span class="pre">of</span> <span class="pre">surface</span> <span class="pre">smoothing</span> <span class="pre">will</span> <span class="pre">be</span> <span class="pre">reduced.</span> <span class="pre">Normal:</span> <span class="pre">Balances</span> <span class="pre">between</span> <span class="pre">edge</span> <span class="pre">preservation</span> <span class="pre">and</span> <span class="pre">surface</span> <span class="pre">smoothing.</span> <span class="pre">Smooth:</span> <span class="pre">Does</span> <span class="pre">not</span> <span class="pre">preserve</span> <span class="pre">the</span> <span class="pre">edges.The</span> <span class="pre">object</span> <span class="pre">surface</span> <span class="pre">will</span> <span class="pre">be</span> <span class="pre">well</span> <span class="pre">smoothed,</span> <span class="pre">but</span> <span class="pre">the</span> <span class="pre">object</span> <span class="pre">edges</span> <span class="pre">will</span> <span class="pre">be</span> <span class="pre">distorted.\n\nNote:</span> <span class="pre">For</span> <span class="pre">PRO</span> <span class="pre">S</span> <span class="pre">and</span> <span class="pre">PRO</span> <span class="pre">M</span> <span class="pre">models,</span> <span class="pre">&quot;EdgePreservation&quot;</span> <span class="pre">is</span> <span class="pre">unavailable</span> <span class="pre">when</span> <span class="pre">&quot;FringeCodingMode&quot;</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">&quot;MMind.Eye.ProjectorSetting&quot;</span> <span class="pre">namespace</span> <span class="pre">is</span> <span class="pre">set</span> <span class="pre">to</span> <span class="pre">&quot;Translucent&quot;.”</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.EdgePreservation.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.EdgePreservation.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_edge_preservation_1ac81ec6996d8b3c55af725a9bd91d1b2c"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Enum</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.EdgePreservation.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.PointCloudProcessingSetting.EnableDistortionCorrection">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_enable_distortion_correction"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">EnableDistortionCorrection</span></span><a class="headerlink" href="#class-MMind.Eye.PointCloudProcessingSetting.EnableDistortionCorrection" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.EnableDistortionCorrection.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_enable_distortion_correction_1acc653e64c14a683c28366fba3304a4e3"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“EnableDistortionCorrection”</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.EnableDistortionCorrection.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.EnableDistortionCorrection.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_enable_distortion_correction_1aa39921d89f40de46584d356dff111d29"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Set</span> <span class="pre">this</span> <span class="pre">parameter</span> <span class="pre">to</span> <span class="pre">true</span> <span class="pre">to</span> <span class="pre">enable</span> <span class="pre">distortion</span> <span class="pre">correction.\n\nNote:\n*</span> <span class="pre">Enabling</span> <span class="pre">distortion</span> <span class="pre">correction</span> <span class="pre">lowers</span> <span class="pre">the</span> <span class="pre">acquisition</span> <span class="pre">speed.\n*</span> <span class="pre">&quot;EnableDistortionCorrection&quot;</span> <span class="pre">is</span> <span class="pre">unavailable</span> <span class="pre">when</span> <span class="pre">&quot;FringeCodingMode&quot;</span> <span class="pre">is</span> <span class="pre">set</span> <span class="pre">to</span> <span class="pre">&quot;Translucent&quot;</span> <span class="pre">or</span> <span class="pre">&quot;Reflective&quot;.”</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.EnableDistortionCorrection.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.EnableDistortionCorrection.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_enable_distortion_correction_1a0e9b9dd0966acf53a0cc977bef55ef2d"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Bool</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.EnableDistortionCorrection.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.PointCloudProcessingSetting.EnableGapFilling">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_enable_gap_filling"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">EnableGapFilling</span></span><a class="headerlink" href="#class-MMind.Eye.PointCloudProcessingSetting.EnableGapFilling" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.EnableGapFilling.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_enable_gap_filling_1a221603fa72eb9f3690b55916d6f82521"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“EnableGapFilling”</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.EnableGapFilling.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.EnableGapFilling.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_enable_gap_filling_1adc1cbea6a5d7ee870a225f076e872a4f"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Enable</span> <span class="pre">this</span> <span class="pre">parameter</span> <span class="pre">to</span> <span class="pre">fill</span> <span class="pre">the</span> <span class="pre">gaps</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">point</span> <span class="pre">cloud.”</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.EnableGapFilling.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.EnableGapFilling.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_enable_gap_filling_1ac446a167ff737d1d86b3492dd1ede21a"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Bool</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.EnableGapFilling.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.PointCloudProcessingSetting.FringeContrastThreshold">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_fringe_contrast_threshold"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">FringeContrastThreshold</span></span><a class="headerlink" href="#class-MMind.Eye.PointCloudProcessingSetting.FringeContrastThreshold" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.FringeContrastThreshold.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_fringe_contrast_threshold_1aa920737e98eabe32ee5f1bc41a8b10b0"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“FringeContrastThreshold”</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.FringeContrastThreshold.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.FringeContrastThreshold.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_fringe_contrast_threshold_1aa0d1f5930a5243ca46d988e2866d7000"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“If</span> <span class="pre">the</span> <span class="pre">level</span> <span class="pre">of</span> <span class="pre">noise</span> <span class="pre">is</span> <span class="pre">still</span> <span class="pre">high</span> <span class="pre">after</span> <span class="pre">adjusting</span> <span class="pre">Outlier</span> <span class="pre">Removal</span> <span class="pre">and</span> <span class="pre">Noise</span> <span class="pre">Removal,</span> <span class="pre">please</span> <span class="pre">increase</span> <span class="pre">the</span> <span class="pre">value</span> <span class="pre">of</span> <span class="pre">this</span> <span class="pre">parameter.</span> <span class="pre">However,</span> <span class="pre">the</span> <span class="pre">points</span> <span class="pre">of</span> <span class="pre">dark</span> <span class="pre">objects</span> <span class="pre">might</span> <span class="pre">be</span> <span class="pre">lost.”</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.FringeContrastThreshold.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.FringeContrastThreshold.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_fringe_contrast_threshold_1a77a98684f0aa4001bc64f675b5e63c3c"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Int</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.FringeContrastThreshold.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.FringeContrastThreshold.Range">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_fringe_contrast_threshold_1aab4c41fe3bc13d7e74d7315a5c02c271"></span><a class="reference internal" href="../../general/common_types.html#class-MMind.Eye.IntRange" title="C# class: MMind.Eye.IntRange"><span class="pre">IntRange</span></a> <span class="sig-name descname"><span class="pre">Range</span></span> <span class="pre">=</span> <span class="pre">new</span> <span class="pre">IntRange(1,</span> <span class="pre">100)</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.FringeContrastThreshold.Range" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.FringeContrastThreshold.Unit">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_fringe_contrast_threshold_1a7bf27b14c1e4e45cc9c5a1fbcce8b242"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Unit</span></span> <span class="pre">=</span> <span class="pre">“”</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.FringeContrastThreshold.Unit" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.PointCloudProcessingSetting.FringeMinThreshold">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_fringe_min_threshold"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">FringeMinThreshold</span></span><a class="headerlink" href="#class-MMind.Eye.PointCloudProcessingSetting.FringeMinThreshold" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.FringeMinThreshold.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_fringe_min_threshold_1a5a347aaddcad231c18a4ec53859f3b20"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“FringeMinThreshold”</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.FringeMinThreshold.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.FringeMinThreshold.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_fringe_min_threshold_1a8f5561612dcb2bccff2c96fcf891bee7"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Set</span> <span class="pre">the</span> <span class="pre">signal</span> <span class="pre">minimum</span> <span class="pre">threshold</span> <span class="pre">for</span> <span class="pre">effective</span> <span class="pre">pixels.</span> <span class="pre">Pixels</span> <span class="pre">with</span> <span class="pre">intensity</span> <span class="pre">less</span> <span class="pre">than</span> <span class="pre">this</span> <span class="pre">threshold</span> <span class="pre">will</span> <span class="pre">be</span> <span class="pre">ignored.</span> <span class="pre">A</span> <span class="pre">higher</span> <span class="pre">value</span> <span class="pre">will</span> <span class="pre">result</span> <span class="pre">in</span> <span class="pre">more</span> <span class="pre">image</span> <span class="pre">noise</span> <span class="pre">to</span> <span class="pre">be</span> <span class="pre">filtered</span> <span class="pre">but</span> <span class="pre">may</span> <span class="pre">also</span> <span class="pre">cause</span> <span class="pre">the</span> <span class="pre">point</span> <span class="pre">cloud</span> <span class="pre">of</span> <span class="pre">dark</span> <span class="pre">objects</span> <span class="pre">to</span> <span class="pre">be</span> <span class="pre">removed.\n\nNote:</span> <span class="pre">&quot;FringeMinThreshold&quot;</span> <span class="pre">is</span> <span class="pre">unavailable</span> <span class="pre">when</span> <span class="pre">&quot;FringeCodingMode&quot;</span> <span class="pre">is</span> <span class="pre">set</span> <span class="pre">to</span> <span class="pre">&quot;Reflective&quot;.”</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.FringeMinThreshold.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.FringeMinThreshold.type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_fringe_min_threshold_1af636f2648823b85b7619f96987c1fda2"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Int</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.FringeMinThreshold.type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.FringeMinThreshold.Range">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_fringe_min_threshold_1a2d3d4ba344d304683a6ac0c72c0992ab"></span><a class="reference internal" href="../../general/common_types.html#class-MMind.Eye.IntRange" title="C# class: MMind.Eye.IntRange"><span class="pre">IntRange</span></a> <span class="sig-name descname"><span class="pre">Range</span></span> <span class="pre">=</span> <span class="pre">new</span> <span class="pre">IntRange(1,</span> <span class="pre">100)</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.FringeMinThreshold.Range" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.FringeMinThreshold.Unit">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_fringe_min_threshold_1ab28b94e18b02050ae94061ef26b326f7"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Unit</span></span> <span class="pre">=</span> <span class="pre">“”</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.FringeMinThreshold.Unit" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.PointCloudProcessingSetting.GapFilling">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_gap_filling"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">GapFilling</span></span><a class="headerlink" href="#class-MMind.Eye.PointCloudProcessingSetting.GapFilling" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cs enum">
+<dt class="sig sig-object cs" id="enum-MMind.Eye.PointCloudProcessingSetting.GapFilling.Value">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_gap_filling_1a6786cd823a097a9bc00f2e83988debf0"></span><em class="property"><span class="pre">enum</span> </em><span class="sig-name descname"><span class="pre">Value</span></span><a class="headerlink" href="#enum-MMind.Eye.PointCloudProcessingSetting.GapFilling.Value" title="Link to this definition"></a></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.PointCloudProcessingSetting.GapFilling.Value.Off">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_gap_filling_1a6786cd823a097a9bc00f2e83988debf0ad15305d7a4e34e02489c74a5ef542f36"></span><span class="sig-name descname"><span class="pre">Off</span></span><a class="headerlink" href="#enumerator-MMind.Eye.PointCloudProcessingSetting.GapFilling.Value.Off" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.PointCloudProcessingSetting.GapFilling.Value.Weak">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_gap_filling_1a6786cd823a097a9bc00f2e83988debf0a7324e3727807d95037eb19d304fd91ec"></span><span class="sig-name descname"><span class="pre">Weak</span></span><a class="headerlink" href="#enumerator-MMind.Eye.PointCloudProcessingSetting.GapFilling.Value.Weak" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.PointCloudProcessingSetting.GapFilling.Value.Normal">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_gap_filling_1a6786cd823a097a9bc00f2e83988debf0a960b44c579bc2f6818d2daaf9e4c16f0"></span><span class="sig-name descname"><span class="pre">Normal</span></span><a class="headerlink" href="#enumerator-MMind.Eye.PointCloudProcessingSetting.GapFilling.Value.Normal" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.PointCloudProcessingSetting.GapFilling.Value.Strong">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_gap_filling_1a6786cd823a097a9bc00f2e83988debf0ac43e0fd449c758dab8f891d8e19eb1a9"></span><span class="sig-name descname"><span class="pre">Strong</span></span><a class="headerlink" href="#enumerator-MMind.Eye.PointCloudProcessingSetting.GapFilling.Value.Strong" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.GapFilling.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_gap_filling_1ae1e19907ad619581ad89ce9a7bb50579"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“PointCloudGapFilling”</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.GapFilling.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.GapFilling.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_gap_filling_1a411e1b377496ee2b7ebb58d9a10f93c7"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Fill</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">gaps</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">point</span> <span class="pre">cloud</span> <span class="pre">so</span> <span class="pre">that</span> <span class="pre">the</span> <span class="pre">object’s</span> <span class="pre">surface</span> <span class="pre">features</span> <span class="pre">are</span> <span class="pre">more</span> <span class="pre">complete.\n\nNote:\n*</span> <span class="pre">This</span> <span class="pre">parameter</span> <span class="pre">is</span> <span class="pre">only</span> <span class="pre">available</span> <span class="pre">when</span> <span class="pre">&quot;FringeCodingMode&quot;</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">&quot;MMind.Eye.ProjectorSetting&quot;</span> <span class="pre">namespace</span> <span class="pre">is</span> <span class="pre">set</span> <span class="pre">to</span> <span class="pre">&quot;Translucent&quot;.\n*</span> <span class="pre">More</span> <span class="pre">intense</span> <span class="pre">gap</span> <span class="pre">filling</span> <span class="pre">fills</span> <span class="pre">more</span> <span class="pre">missing</span> <span class="pre">points</span> <span class="pre">but</span> <span class="pre">may</span> <span class="pre">also</span> <span class="pre">distort</span> <span class="pre">object</span> <span class="pre">edges.”</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.GapFilling.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.GapFilling.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_gap_filling_1ad5c370deedffbad9f0c3de282ef599e1"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Enum</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.GapFilling.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.PointCloudProcessingSetting.GapSize">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_gap_size"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">GapSize</span></span><a class="headerlink" href="#class-MMind.Eye.PointCloudProcessingSetting.GapSize" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.GapSize.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_gap_size_1afc6ab42171cdc5dacad1e3c2c2a73f1d"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“GapSize”</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.GapSize.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.GapSize.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_gap_size_1aa7773731fe9f51674d50b73636659312"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Sets</span> <span class="pre">the</span> <span class="pre">size</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">gaps</span> <span class="pre">to</span> <span class="pre">be</span> <span class="pre">filled.</span> <span class="pre">Gaps</span> <span class="pre">with</span> <span class="pre">missing</span> <span class="pre">pixels</span> <span class="pre">fewer</span> <span class="pre">than</span> <span class="pre">the</span> <span class="pre">specified</span> <span class="pre">value</span> <span class="pre">will</span> <span class="pre">be</span> <span class="pre">filled”</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.GapSize.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.GapSize.type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_gap_size_1a2195813065f1cdcb1f916589d8eba4aa"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Int</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.GapSize.type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.GapSize.Range">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_gap_size_1a6277b49a2d9c3b19e7cd31bb55c79be1"></span><a class="reference internal" href="../../general/common_types.html#class-MMind.Eye.IntRange" title="C# class: MMind.Eye.IntRange"><span class="pre">IntRange</span></a> <span class="sig-name descname"><span class="pre">Range</span></span> <span class="pre">=</span> <span class="pre">new</span> <span class="pre">IntRange(10,</span> <span class="pre">100)</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.GapSize.Range" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.GapSize.Unit">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_gap_size_1a84c92e7d0b2d582180cd423ac2385a6b"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Unit</span></span> <span class="pre">=</span> <span class="pre">“pixel”</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.GapSize.Unit" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.PointCloudProcessingSetting.LargeGradNoiseRemoval">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_large_grad_noise_removal"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">LargeGradNoiseRemoval</span></span><a class="headerlink" href="#class-MMind.Eye.PointCloudProcessingSetting.LargeGradNoiseRemoval" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cs enum">
+<dt class="sig sig-object cs" id="enum-MMind.Eye.PointCloudProcessingSetting.LargeGradNoiseRemoval.Value">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_large_grad_noise_removal_1aeff760d1ad312b7e079ac4f509cbe5c5"></span><em class="property"><span class="pre">enum</span> </em><span class="sig-name descname"><span class="pre">Value</span></span><a class="headerlink" href="#enum-MMind.Eye.PointCloudProcessingSetting.LargeGradNoiseRemoval.Value" title="Link to this definition"></a></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.PointCloudProcessingSetting.LargeGradNoiseRemoval.Value.Off">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_large_grad_noise_removal_1aeff760d1ad312b7e079ac4f509cbe5c5ad15305d7a4e34e02489c74a5ef542f36"></span><span class="sig-name descname"><span class="pre">Off</span></span><a class="headerlink" href="#enumerator-MMind.Eye.PointCloudProcessingSetting.LargeGradNoiseRemoval.Value.Off" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.PointCloudProcessingSetting.LargeGradNoiseRemoval.Value.Weak">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_large_grad_noise_removal_1aeff760d1ad312b7e079ac4f509cbe5c5a7324e3727807d95037eb19d304fd91ec"></span><span class="sig-name descname"><span class="pre">Weak</span></span><a class="headerlink" href="#enumerator-MMind.Eye.PointCloudProcessingSetting.LargeGradNoiseRemoval.Value.Weak" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.PointCloudProcessingSetting.LargeGradNoiseRemoval.Value.Normal">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_large_grad_noise_removal_1aeff760d1ad312b7e079ac4f509cbe5c5a960b44c579bc2f6818d2daaf9e4c16f0"></span><span class="sig-name descname"><span class="pre">Normal</span></span><a class="headerlink" href="#enumerator-MMind.Eye.PointCloudProcessingSetting.LargeGradNoiseRemoval.Value.Normal" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.PointCloudProcessingSetting.LargeGradNoiseRemoval.Value.Strong">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_large_grad_noise_removal_1aeff760d1ad312b7e079ac4f509cbe5c5ac43e0fd449c758dab8f891d8e19eb1a9"></span><span class="sig-name descname"><span class="pre">Strong</span></span><a class="headerlink" href="#enumerator-MMind.Eye.PointCloudProcessingSetting.LargeGradNoiseRemoval.Value.Strong" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.LargeGradNoiseRemoval.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_large_grad_noise_removal_1a4d7c0d01c606eb8b0de7ac7fc8da8dfd"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“LargeGradNoiseRemoval”</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.LargeGradNoiseRemoval.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.LargeGradNoiseRemoval.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_large_grad_noise_removal_1a419102aea08963960314ed090f1106e7"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Removes</span> <span class="pre">abnormal</span> <span class="pre">points</span> <span class="pre">caused</span> <span class="pre">by</span> <span class="pre">depth</span> <span class="pre">discontinuities,</span> <span class="pre">such</span> <span class="pre">as</span> <span class="pre">large</span> <span class="pre">clusters</span> <span class="pre">of</span> <span class="pre">outliers</span> <span class="pre">near</span> <span class="pre">the</span> <span class="pre">side</span> <span class="pre">walls</span> <span class="pre">of</span> <span class="pre">a</span> <span class="pre">bin.”</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.LargeGradNoiseRemoval.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.LargeGradNoiseRemoval.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_large_grad_noise_removal_1a5e33a73e417864f22b39ee29d06fb1e6"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Enum</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.LargeGradNoiseRemoval.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.PointCloudProcessingSetting.NoiseRemoval">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_noise_removal"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">NoiseRemoval</span></span><a class="headerlink" href="#class-MMind.Eye.PointCloudProcessingSetting.NoiseRemoval" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cs enum">
+<dt class="sig sig-object cs" id="enum-MMind.Eye.PointCloudProcessingSetting.NoiseRemoval.Value">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_noise_removal_1a477253e54b9e70bcab08eb5ad7f75913"></span><em class="property"><span class="pre">enum</span> </em><span class="sig-name descname"><span class="pre">Value</span></span><a class="headerlink" href="#enum-MMind.Eye.PointCloudProcessingSetting.NoiseRemoval.Value" title="Link to this definition"></a></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.PointCloudProcessingSetting.NoiseRemoval.Value.Off">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_noise_removal_1a477253e54b9e70bcab08eb5ad7f75913ad15305d7a4e34e02489c74a5ef542f36"></span><span class="sig-name descname"><span class="pre">Off</span></span><a class="headerlink" href="#enumerator-MMind.Eye.PointCloudProcessingSetting.NoiseRemoval.Value.Off" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.PointCloudProcessingSetting.NoiseRemoval.Value.Weak">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_noise_removal_1a477253e54b9e70bcab08eb5ad7f75913a7324e3727807d95037eb19d304fd91ec"></span><span class="sig-name descname"><span class="pre">Weak</span></span><a class="headerlink" href="#enumerator-MMind.Eye.PointCloudProcessingSetting.NoiseRemoval.Value.Weak" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.PointCloudProcessingSetting.NoiseRemoval.Value.Normal">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_noise_removal_1a477253e54b9e70bcab08eb5ad7f75913a960b44c579bc2f6818d2daaf9e4c16f0"></span><span class="sig-name descname"><span class="pre">Normal</span></span><a class="headerlink" href="#enumerator-MMind.Eye.PointCloudProcessingSetting.NoiseRemoval.Value.Normal" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.PointCloudProcessingSetting.NoiseRemoval.Value.Strong">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_noise_removal_1a477253e54b9e70bcab08eb5ad7f75913ac43e0fd449c758dab8f891d8e19eb1a9"></span><span class="sig-name descname"><span class="pre">Strong</span></span><a class="headerlink" href="#enumerator-MMind.Eye.PointCloudProcessingSetting.NoiseRemoval.Value.Strong" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.NoiseRemoval.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_noise_removal_1acc3585d8954a9f7f26d661f1c4116b91"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“PointCloudNoiseRemoval”</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.NoiseRemoval.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.NoiseRemoval.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_noise_removal_1ac292ba2fa6dcd5ab372d8aa09561dc1b"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Removes</span> <span class="pre">the</span> <span class="pre">noise</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">point</span> <span class="pre">cloud,</span> <span class="pre">thus</span> <span class="pre">reducing</span> <span class="pre">the</span> <span class="pre">impact</span> <span class="pre">on</span> <span class="pre">the</span> <span class="pre">precision</span> <span class="pre">and</span> <span class="pre">accuracy</span> <span class="pre">of</span> <span class="pre">subsequent</span> <span class="pre">calculation.</span> <span class="pre">Noise</span> <span class="pre">is</span> <span class="pre">the</span> <span class="pre">scattered</span> <span class="pre">points</span> <span class="pre">close</span> <span class="pre">to</span> <span class="pre">the</span> <span class="pre">object</span> <span class="pre">surface.</span> <span class="pre">Noise</span> <span class="pre">removal</span> <span class="pre">might</span> <span class="pre">remove</span> <span class="pre">some</span> <span class="pre">sharp</span> <span class="pre">object</span> <span class="pre">features.</span> <span class="pre">The</span> <span class="pre">more</span> <span class="pre">intense</span> <span class="pre">the</span> <span class="pre">noise</span> <span class="pre">removal,</span> <span class="pre">the</span> <span class="pre">more</span> <span class="pre">object</span> <span class="pre">features</span> <span class="pre">might</span> <span class="pre">be</span> <span class="pre">removed.</span> <span class="pre">If</span> <span class="pre">this</span> <span class="pre">function</span> <span class="pre">removes</span> <span class="pre">the</span> <span class="pre">needed</span> <span class="pre">object</span> <span class="pre">features,</span> <span class="pre">please</span> <span class="pre">reduce</span> <span class="pre">the</span> <span class="pre">intensity.</span> <span class="pre">However,</span> <span class="pre">more</span> <span class="pre">noise</span> <span class="pre">will</span> <span class="pre">be</span> <span class="pre">retained.”</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.NoiseRemoval.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.NoiseRemoval.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_noise_removal_1a6d7ca959be25c0a70d62feb133da52ef"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Enum</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.NoiseRemoval.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.PointCloudProcessingSetting.OutlierRemoval">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_outlier_removal"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">OutlierRemoval</span></span><a class="headerlink" href="#class-MMind.Eye.PointCloudProcessingSetting.OutlierRemoval" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cs enum">
+<dt class="sig sig-object cs" id="enum-MMind.Eye.PointCloudProcessingSetting.OutlierRemoval.Value">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_outlier_removal_1afd763f2d7d7ab3e2e1a1265f0d061b9b"></span><em class="property"><span class="pre">enum</span> </em><span class="sig-name descname"><span class="pre">Value</span></span><a class="headerlink" href="#enum-MMind.Eye.PointCloudProcessingSetting.OutlierRemoval.Value" title="Link to this definition"></a></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.PointCloudProcessingSetting.OutlierRemoval.Value.Off">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_outlier_removal_1afd763f2d7d7ab3e2e1a1265f0d061b9bad15305d7a4e34e02489c74a5ef542f36"></span><span class="sig-name descname"><span class="pre">Off</span></span><a class="headerlink" href="#enumerator-MMind.Eye.PointCloudProcessingSetting.OutlierRemoval.Value.Off" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.PointCloudProcessingSetting.OutlierRemoval.Value.Weak">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_outlier_removal_1afd763f2d7d7ab3e2e1a1265f0d061b9ba7324e3727807d95037eb19d304fd91ec"></span><span class="sig-name descname"><span class="pre">Weak</span></span><a class="headerlink" href="#enumerator-MMind.Eye.PointCloudProcessingSetting.OutlierRemoval.Value.Weak" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.PointCloudProcessingSetting.OutlierRemoval.Value.Normal">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_outlier_removal_1afd763f2d7d7ab3e2e1a1265f0d061b9ba960b44c579bc2f6818d2daaf9e4c16f0"></span><span class="sig-name descname"><span class="pre">Normal</span></span><a class="headerlink" href="#enumerator-MMind.Eye.PointCloudProcessingSetting.OutlierRemoval.Value.Normal" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.PointCloudProcessingSetting.OutlierRemoval.Value.Strong">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_outlier_removal_1afd763f2d7d7ab3e2e1a1265f0d061b9bac43e0fd449c758dab8f891d8e19eb1a9"></span><span class="sig-name descname"><span class="pre">Strong</span></span><a class="headerlink" href="#enumerator-MMind.Eye.PointCloudProcessingSetting.OutlierRemoval.Value.Strong" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.OutlierRemoval.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_outlier_removal_1ae0a313935cb1c3f8ce7661ec76c141d2"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“PointCloudOutlierRemoval”</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.OutlierRemoval.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.OutlierRemoval.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_outlier_removal_1aaba822d0876d2ac2c6464b78a13e800f"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Removes</span> <span class="pre">the</span> <span class="pre">outliers</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">point</span> <span class="pre">cloud.</span> <span class="pre">Outliers</span> <span class="pre">are</span> <span class="pre">clustered</span> <span class="pre">points</span> <span class="pre">away</span> <span class="pre">from</span> <span class="pre">the</span> <span class="pre">object</span> <span class="pre">point</span> <span class="pre">cloud.</span> <span class="pre">If</span> <span class="pre">the</span> <span class="pre">object</span> <span class="pre">point</span> <span class="pre">cloud</span> <span class="pre">contains</span> <span class="pre">clustered</span> <span class="pre">points</span> <span class="pre">that</span> <span class="pre">have</span> <span class="pre">depth</span> <span class="pre">difference</span> <span class="pre">from</span> <span class="pre">other</span> <span class="pre">parts</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">object,</span> <span class="pre">high</span> <span class="pre">intensities</span> <span class="pre">of</span> <span class="pre">outlier</span> <span class="pre">removal</span> <span class="pre">might</span> <span class="pre">remove</span> <span class="pre">these</span> <span class="pre">points.”</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.OutlierRemoval.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.OutlierRemoval.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_outlier_removal_1a18053d7ee01b4fdb86b3d2d7d0cf98af"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Enum</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.OutlierRemoval.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.PointCloudProcessingSetting.PhaseClusterOutlierRemoval">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_phase_cluster_outlier_removal"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">PhaseClusterOutlierRemoval</span></span><a class="headerlink" href="#class-MMind.Eye.PointCloudProcessingSetting.PhaseClusterOutlierRemoval" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cs enum">
+<dt class="sig sig-object cs" id="enum-MMind.Eye.PointCloudProcessingSetting.PhaseClusterOutlierRemoval.Value">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_phase_cluster_outlier_removal_1a8300ba4765a768a28ca13b2afd98b34e"></span><em class="property"><span class="pre">enum</span> </em><span class="sig-name descname"><span class="pre">Value</span></span><a class="headerlink" href="#enum-MMind.Eye.PointCloudProcessingSetting.PhaseClusterOutlierRemoval.Value" title="Link to this definition"></a></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.PointCloudProcessingSetting.PhaseClusterOutlierRemoval.Value.L0">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_phase_cluster_outlier_removal_1a8300ba4765a768a28ca13b2afd98b34ea9b2571fa925a02f94028dcc9ec129866"></span><span class="sig-name descname"><span class="pre">L0</span></span><a class="headerlink" href="#enumerator-MMind.Eye.PointCloudProcessingSetting.PhaseClusterOutlierRemoval.Value.L0" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.PointCloudProcessingSetting.PhaseClusterOutlierRemoval.Value.L1">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_phase_cluster_outlier_removal_1a8300ba4765a768a28ca13b2afd98b34ea9ec4c0afd450ceac7adb81c3bcfc9732"></span><span class="sig-name descname"><span class="pre">L1</span></span><a class="headerlink" href="#enumerator-MMind.Eye.PointCloudProcessingSetting.PhaseClusterOutlierRemoval.Value.L1" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.PointCloudProcessingSetting.PhaseClusterOutlierRemoval.Value.L2">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_phase_cluster_outlier_removal_1a8300ba4765a768a28ca13b2afd98b34ea7e6aa2d53f6ee2b1a34b017fa403cb76"></span><span class="sig-name descname"><span class="pre">L2</span></span><a class="headerlink" href="#enumerator-MMind.Eye.PointCloudProcessingSetting.PhaseClusterOutlierRemoval.Value.L2" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.PointCloudProcessingSetting.PhaseClusterOutlierRemoval.Value.L3">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_phase_cluster_outlier_removal_1a8300ba4765a768a28ca13b2afd98b34ea842ce6eb510f7e7047da883915ec90e0"></span><span class="sig-name descname"><span class="pre">L3</span></span><a class="headerlink" href="#enumerator-MMind.Eye.PointCloudProcessingSetting.PhaseClusterOutlierRemoval.Value.L3" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.PointCloudProcessingSetting.PhaseClusterOutlierRemoval.Value.L4">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_phase_cluster_outlier_removal_1a8300ba4765a768a28ca13b2afd98b34ea4aa0f8a9fd5a5c0f77d1aabb6c58b0a2"></span><span class="sig-name descname"><span class="pre">L4</span></span><a class="headerlink" href="#enumerator-MMind.Eye.PointCloudProcessingSetting.PhaseClusterOutlierRemoval.Value.L4" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.PointCloudProcessingSetting.PhaseClusterOutlierRemoval.Value.L5">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_phase_cluster_outlier_removal_1a8300ba4765a768a28ca13b2afd98b34ea25d6c78aa672ad5603fb0b7da416f90a"></span><span class="sig-name descname"><span class="pre">L5</span></span><a class="headerlink" href="#enumerator-MMind.Eye.PointCloudProcessingSetting.PhaseClusterOutlierRemoval.Value.L5" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.PointCloudProcessingSetting.PhaseClusterOutlierRemoval.Value.L6">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_phase_cluster_outlier_removal_1a8300ba4765a768a28ca13b2afd98b34eac288831847af25b8573c8ed009a85c15"></span><span class="sig-name descname"><span class="pre">L6</span></span><a class="headerlink" href="#enumerator-MMind.Eye.PointCloudProcessingSetting.PhaseClusterOutlierRemoval.Value.L6" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.PointCloudProcessingSetting.PhaseClusterOutlierRemoval.Value.L7">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_phase_cluster_outlier_removal_1a8300ba4765a768a28ca13b2afd98b34ea2babbdbf6645345e349bedbfd6c4f084"></span><span class="sig-name descname"><span class="pre">L7</span></span><a class="headerlink" href="#enumerator-MMind.Eye.PointCloudProcessingSetting.PhaseClusterOutlierRemoval.Value.L7" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.PointCloudProcessingSetting.PhaseClusterOutlierRemoval.Value.L8">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_phase_cluster_outlier_removal_1a8300ba4765a768a28ca13b2afd98b34ea9021e43c75e42c17a1aecd44562f7497"></span><span class="sig-name descname"><span class="pre">L8</span></span><a class="headerlink" href="#enumerator-MMind.Eye.PointCloudProcessingSetting.PhaseClusterOutlierRemoval.Value.L8" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.PointCloudProcessingSetting.PhaseClusterOutlierRemoval.Value.L9">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_phase_cluster_outlier_removal_1a8300ba4765a768a28ca13b2afd98b34ea51715cd0d117b5b224b2d50332e96ead"></span><span class="sig-name descname"><span class="pre">L9</span></span><a class="headerlink" href="#enumerator-MMind.Eye.PointCloudProcessingSetting.PhaseClusterOutlierRemoval.Value.L9" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.PointCloudProcessingSetting.PhaseClusterOutlierRemoval.Value.L10">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_phase_cluster_outlier_removal_1a8300ba4765a768a28ca13b2afd98b34ea90e317300449f3f0b77b5331ec0cf0f7"></span><span class="sig-name descname"><span class="pre">L10</span></span><a class="headerlink" href="#enumerator-MMind.Eye.PointCloudProcessingSetting.PhaseClusterOutlierRemoval.Value.L10" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.PhaseClusterOutlierRemoval.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_phase_cluster_outlier_removal_1aaa352db91e3004f8876dcbb2396645df"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“PhaseClusterOutlierRemoval”</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.PhaseClusterOutlierRemoval.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.PhaseClusterOutlierRemoval.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_phase_cluster_outlier_removal_1aa457f17f4c60a9b0698b3e8b4d271f98"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Removes</span> <span class="pre">outliers</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">point</span> <span class="pre">cloud.</span> <span class="pre">Outliers</span> <span class="pre">are</span> <span class="pre">clusters</span> <span class="pre">of</span> <span class="pre">points</span> <span class="pre">that</span> <span class="pre">are</span> <span class="pre">detached</span> <span class="pre">from</span> <span class="pre">the</span> <span class="pre">main</span> <span class="pre">object</span> <span class="pre">point</span> <span class="pre">cloud.”</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.PhaseClusterOutlierRemoval.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.PhaseClusterOutlierRemoval.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_phase_cluster_outlier_removal_1abf9e64abd8ecd18616edf21abc179fd9"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Enum</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.PhaseClusterOutlierRemoval.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.PointCloudProcessingSetting.SpuriousPhaseRemoval">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_spurious_phase_removal"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">SpuriousPhaseRemoval</span></span><a class="headerlink" href="#class-MMind.Eye.PointCloudProcessingSetting.SpuriousPhaseRemoval" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cs enum">
+<dt class="sig sig-object cs" id="enum-MMind.Eye.PointCloudProcessingSetting.SpuriousPhaseRemoval.Value">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_spurious_phase_removal_1ae132621e32e37434f5cd187d5b496af0"></span><em class="property"><span class="pre">enum</span> </em><span class="sig-name descname"><span class="pre">Value</span></span><a class="headerlink" href="#enum-MMind.Eye.PointCloudProcessingSetting.SpuriousPhaseRemoval.Value" title="Link to this definition"></a></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.PointCloudProcessingSetting.SpuriousPhaseRemoval.Value.Off">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_spurious_phase_removal_1ae132621e32e37434f5cd187d5b496af0ad15305d7a4e34e02489c74a5ef542f36"></span><span class="sig-name descname"><span class="pre">Off</span></span><a class="headerlink" href="#enumerator-MMind.Eye.PointCloudProcessingSetting.SpuriousPhaseRemoval.Value.Off" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.PointCloudProcessingSetting.SpuriousPhaseRemoval.Value.Weak">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_spurious_phase_removal_1ae132621e32e37434f5cd187d5b496af0a7324e3727807d95037eb19d304fd91ec"></span><span class="sig-name descname"><span class="pre">Weak</span></span><a class="headerlink" href="#enumerator-MMind.Eye.PointCloudProcessingSetting.SpuriousPhaseRemoval.Value.Weak" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.PointCloudProcessingSetting.SpuriousPhaseRemoval.Value.Normal">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_spurious_phase_removal_1ae132621e32e37434f5cd187d5b496af0a960b44c579bc2f6818d2daaf9e4c16f0"></span><span class="sig-name descname"><span class="pre">Normal</span></span><a class="headerlink" href="#enumerator-MMind.Eye.PointCloudProcessingSetting.SpuriousPhaseRemoval.Value.Normal" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.PointCloudProcessingSetting.SpuriousPhaseRemoval.Value.Strong">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_spurious_phase_removal_1ae132621e32e37434f5cd187d5b496af0ac43e0fd449c758dab8f891d8e19eb1a9"></span><span class="sig-name descname"><span class="pre">Strong</span></span><a class="headerlink" href="#enumerator-MMind.Eye.PointCloudProcessingSetting.SpuriousPhaseRemoval.Value.Strong" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.SpuriousPhaseRemoval.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_spurious_phase_removal_1ac55bc54ccf06e001609bb171ccbd1016"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“SpuriousPhaseRemoval”</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.SpuriousPhaseRemoval.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.SpuriousPhaseRemoval.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_spurious_phase_removal_1ab4d61ea0e74259914d647ec73378c99b"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Removes</span> <span class="pre">false</span> <span class="pre">points</span> <span class="pre">caused</span> <span class="pre">by</span> <span class="pre">occlusions</span> <span class="pre">and</span> <span class="pre">other</span> <span class="pre">factors</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">point</span> <span class="pre">cloud.”</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.SpuriousPhaseRemoval.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.SpuriousPhaseRemoval.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_spurious_phase_removal_1a501bf27db424594348a8a1b8dcfe3717"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Enum</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.SpuriousPhaseRemoval.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.PointCloudProcessingSetting.SurfaceSmoothing">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_surface_smoothing"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">SurfaceSmoothing</span></span><a class="headerlink" href="#class-MMind.Eye.PointCloudProcessingSetting.SurfaceSmoothing" title="Link to this definition"></a></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cs enum">
+<dt class="sig sig-object cs" id="enum-MMind.Eye.PointCloudProcessingSetting.SurfaceSmoothing.Value">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_surface_smoothing_1ab4bfa1b295bdc878dd4400275aa547da"></span><em class="property"><span class="pre">enum</span> </em><span class="sig-name descname"><span class="pre">Value</span></span><a class="headerlink" href="#enum-MMind.Eye.PointCloudProcessingSetting.SurfaceSmoothing.Value" title="Link to this definition"></a></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.PointCloudProcessingSetting.SurfaceSmoothing.Value.Off">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_surface_smoothing_1ab4bfa1b295bdc878dd4400275aa547daad15305d7a4e34e02489c74a5ef542f36"></span><span class="sig-name descname"><span class="pre">Off</span></span><a class="headerlink" href="#enumerator-MMind.Eye.PointCloudProcessingSetting.SurfaceSmoothing.Value.Off" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.PointCloudProcessingSetting.SurfaceSmoothing.Value.Weak">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_surface_smoothing_1ab4bfa1b295bdc878dd4400275aa547daa7324e3727807d95037eb19d304fd91ec"></span><span class="sig-name descname"><span class="pre">Weak</span></span><a class="headerlink" href="#enumerator-MMind.Eye.PointCloudProcessingSetting.SurfaceSmoothing.Value.Weak" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.PointCloudProcessingSetting.SurfaceSmoothing.Value.Normal">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_surface_smoothing_1ab4bfa1b295bdc878dd4400275aa547daa960b44c579bc2f6818d2daaf9e4c16f0"></span><span class="sig-name descname"><span class="pre">Normal</span></span><a class="headerlink" href="#enumerator-MMind.Eye.PointCloudProcessingSetting.SurfaceSmoothing.Value.Normal" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.PointCloudProcessingSetting.SurfaceSmoothing.Value.Strong">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_surface_smoothing_1ab4bfa1b295bdc878dd4400275aa547daac43e0fd449c758dab8f891d8e19eb1a9"></span><span class="sig-name descname"><span class="pre">Strong</span></span><a class="headerlink" href="#enumerator-MMind.Eye.PointCloudProcessingSetting.SurfaceSmoothing.Value.Strong" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.SurfaceSmoothing.Name">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_surface_smoothing_1aabf05fddcb86fe562ffa973936cf9c4a"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Name</span></span> <span class="pre">=</span> <span class="pre">“PointCloudSurfaceSmoothing”</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.SurfaceSmoothing.Name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.SurfaceSmoothing.Description">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_surface_smoothing_1a09bf93c4af7a8610a1b6916afffa3f7d"></span><span class="pre">string</span> <span class="sig-name descname"><span class="pre">Description</span></span> <span class="pre">=</span> <span class="pre">“Reduces</span> <span class="pre">the</span> <span class="pre">depth</span> <span class="pre">fluctuation</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">point</span> <span class="pre">cloud</span> <span class="pre">and</span> <span class="pre">improves</span> <span class="pre">its</span> <span class="pre">resemblance</span> <span class="pre">to</span> <span class="pre">the</span> <span class="pre">actual</span> <span class="pre">object</span> <span class="pre">surface.</span> <span class="pre">Surface</span> <span class="pre">smoothing</span> <span class="pre">causes</span> <span class="pre">loss</span> <span class="pre">of</span> <span class="pre">object</span> <span class="pre">surface</span> <span class="pre">details.</span> <span class="pre">The</span> <span class="pre">more</span> <span class="pre">intense</span> <span class="pre">the</span> <span class="pre">smoothing,</span> <span class="pre">the</span> <span class="pre">more</span> <span class="pre">details</span> <span class="pre">are</span> <span class="pre">lost.”</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.SurfaceSmoothing.Description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.PointCloudProcessingSetting.SurfaceSmoothing.Type">
+<span class="target" id="class_m_mind_1_1_eye_1_1_point_cloud_processing_setting_1_1_surface_smoothing_1af16ea66e82ed02388034698395677aa1"></span><a class="reference internal" href="../../general/parameter.html#enum-MMind.Eye.Parameter.Type" title="C# enum: MMind.Eye.Parameter.Type"><span class="pre">Parameter.Type</span></a> <span class="sig-name descname"><span class="pre">Type</span></span> <span class="pre">=</span> <span class="pre">Parameter.Type._Enum</span><a class="headerlink" href="#var-MMind.Eye.PointCloudProcessingSetting.SurfaceSmoothing.Type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="scanning3d.html" class="btn btn-neutral float-left" title="3D Scanning Parameters" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="projector.html" class="btn btn-neutral float-right" title="Projector Parameters" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

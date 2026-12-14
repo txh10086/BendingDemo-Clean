@@ -1,0 +1,588 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Camera Event &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Camera Properties" href="camera_properties.html" />
+    <link rel="prev" title="Camera" href="camera.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">C++ Documentation</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Industrial 3D Camera</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="camera.html">Camera</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Camera Event</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5mmind3eye9EventDataE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::EventData</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye9EventData7eventIdE"><code class="docutils literal notranslate"><span class="pre">eventId</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye9EventData9eventNameE"><code class="docutils literal notranslate"><span class="pre">eventName</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye9EventData9timestampE"><code class="docutils literal notranslate"><span class="pre">timestamp</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye9EventData7frameIdE"><code class="docutils literal notranslate"><span class="pre">frameId</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5mmind3eye11CameraEventE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::CameraEvent</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye11CameraEvent5EventE"><code class="docutils literal notranslate"><span class="pre">Event</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye11CameraEvent13EventCallbackE"><code class="docutils literal notranslate"><span class="pre">EventCallback</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye11CameraEvent19CameraEventCallbackE"><code class="docutils literal notranslate"><span class="pre">CameraEventCallback</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye11CameraEvent7PayloadE"><code class="docutils literal notranslate"><span class="pre">Payload</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye11CameraEvent27registerCameraEventCallbackER6Camera13EventCallbackPvj"><code class="docutils literal notranslate"><span class="pre">registerCameraEventCallback()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye11CameraEvent27registerCameraEventCallbackER6Camera5EventRK19CameraEventCallback"><code class="docutils literal notranslate"><span class="pre">registerCameraEventCallback()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye11CameraEvent29unregisterCameraEventCallbackER6Camera5Event"><code class="docutils literal notranslate"><span class="pre">unregisterCameraEventCallback()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye11CameraEvent18getSupportedEventsERK6CameraRNSt6vectorI9EventInfoEE"><code class="docutils literal notranslate"><span class="pre">getSupportedEvents()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye11CameraEvent27registerCameraEventCallbackER6Camera8uint16_tRK19CameraEventCallback"><code class="docutils literal notranslate"><span class="pre">registerCameraEventCallback()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye11CameraEvent29unregisterCameraEventCallbackER6Camera8uint16_t"><code class="docutils literal notranslate"><span class="pre">unregisterCameraEventCallback()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye11CameraEvent9EventInfoE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::CameraEvent::EventInfo</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye11CameraEvent13PayloadMemberE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::CameraEvent::PayloadMember</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="camera_properties.html">Camera Properties</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_2d.html">Frame2D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_3d.html">Frame3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="frame_2d_and_3d.html">Frame2DAnd3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hand_eye_calibration.html">Hand-Eye Calibration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mapping_2d_to_depth.html">Mapping2DToDepth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="point_cloud_transformation.html">PointCloudTransformation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parameters/index.html">Industrial 3D Camera Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../profiler/index.html">3D Laser Profiler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/README.html">Mech-Eye API C++ Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../csharp/index.html">C# Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">C++ Documentation</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Industrial 3D Camera</a></li>
+      <li class="breadcrumb-item active">Camera Event</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="camera-event">
+<h1>Camera Event<a class="headerlink" href="#camera-event" title="Link to this heading"></a></h1>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye9EventDataE">
+<span id="_CPPv3N5mmind3eye9EventDataE"></span><span id="_CPPv2N5mmind3eye9EventDataE"></span><span id="mmind::eye::EventData"></span><span class="target" id="structmmind_1_1eye_1_1_event_data"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">EventData</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye9EventDataE" title="Link to this definition"></a><br /></dt>
+<dd><p>Represents data associated with a camera event. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye9EventData7eventIdE">
+<span id="_CPPv3N5mmind3eye9EventData7eventIdE"></span><span id="_CPPv2N5mmind3eye9EventData7eventIdE"></span><span id="mmind::eye::EventData::eventId__i"></span><span class="target" id="structmmind_1_1eye_1_1_event_data_1a71ec6e8336e1f20341a87c9618e8a642"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">eventId</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye9EventData7eventIdE" title="Link to this definition"></a><br /></dt>
+<dd><p>Event ID, defined in <a class="reference internal" href="#classmmind_1_1eye_1_1_camera_event_1a8e4ed3d28e4f26f45dfc104a4007971c"><span class="std std-ref">CameraEvent::Event</span></a>. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye9EventData9eventNameE">
+<span id="_CPPv3N5mmind3eye9EventData9eventNameE"></span><span id="_CPPv2N5mmind3eye9EventData9eventNameE"></span><span id="mmind::eye::EventData::eventName__ss"></span><span class="target" id="structmmind_1_1eye_1_1_event_data_1a4f1c2db6827d6813d4b20625739baf22"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">eventName</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye9EventData9eventNameE" title="Link to this definition"></a><br /></dt>
+<dd><p>Event name, supported by Cameras with firmware version &gt;= 2.5.0. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye9EventData9timestampE">
+<span id="_CPPv3N5mmind3eye9EventData9timestampE"></span><span id="_CPPv2N5mmind3eye9EventData9timestampE"></span><span id="mmind::eye::EventData::timestamp__int64_t"></span><span class="target" id="structmmind_1_1eye_1_1_event_data_1afd0baa8080fb9193423179ab284347e4"></span><span class="n"><span class="pre">int64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">timestamp</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye9EventData9timestampE" title="Link to this definition"></a><br /></dt>
+<dd><p>The timestamp of the event occurrence. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye9EventData7frameIdE">
+<span id="_CPPv3N5mmind3eye9EventData7frameIdE"></span><span id="_CPPv2N5mmind3eye9EventData7frameIdE"></span><span id="mmind::eye::EventData::frameId__int64_t"></span><span class="target" id="structmmind_1_1eye_1_1_event_data_1ab2b8826d60f899bdf0a70b60b6c5c3e8"></span><span class="n"><span class="pre">int64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">frameId</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye9EventData7frameIdE" title="Link to this definition"></a><br /></dt>
+<dd><p>The ID of the image frame where the event occurred. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11CameraEventE">
+<span id="_CPPv3N5mmind3eye11CameraEventE"></span><span id="_CPPv2N5mmind3eye11CameraEventE"></span><span id="mmind::eye::CameraEvent"></span><span class="target" id="classmmind_1_1eye_1_1_camera_event"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">CameraEvent</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11CameraEventE" title="Link to this definition"></a><br /></dt>
+<dd><p>The camera event related. Use <a class="reference internal" href="#classmmind_1_1eye_1_1_camera_event_1a7324e9a5edc564ebc00efe3884aeec8d"><span class="std std-ref">CameraEvent::getSupportedEvents</span></a> to get supported events. Use <a class="reference internal" href="#classmmind_1_1eye_1_1_camera_event_1af79f72ce8c9d930f95220e107bfa6e54"><span class="std std-ref">CameraEvent::registerCameraEventCallback</span></a> to register an event of interest. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cpp enum">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11CameraEvent5EventE">
+<span id="_CPPv3N5mmind3eye11CameraEvent5EventE"></span><span id="_CPPv2N5mmind3eye11CameraEvent5EventE"></span><span class="target" id="classmmind_1_1eye_1_1_camera_event_1a8e4ed3d28e4f26f45dfc104a4007971c"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Event</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11CameraEvent5EventE" title="Link to this definition"></a><br /></dt>
+<dd><p>The defined camera event. </p>
+<p><dl>
+<dt class="sig sig-object cpp">
+<em><span class="pre">Deprecated:</span></em></dt>
+<dd><p>This enum is deprecated since version 2.5.0. Please use the following method: <a class="reference internal" href="#classmmind_1_1eye_1_1_camera_event_1a7324e9a5edc564ebc00efe3884aeec8d"><span class="std std-ref">getSupportedEvents(const Camera&amp;, std::vector&lt;EventInfo&gt;&amp;)</span></a> to get supported events. </p>
+</dd></dl>
+
+</p>
+<p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11CameraEvent5Event17CAMERA_EVENT_NONEE">
+<span id="_CPPv3N5mmind3eye11CameraEvent5Event17CAMERA_EVENT_NONEE"></span><span id="_CPPv2N5mmind3eye11CameraEvent5Event17CAMERA_EVENT_NONEE"></span><span class="target" id="classmmind_1_1eye_1_1_camera_event_1a8e4ed3d28e4f26f45dfc104a4007971caecb112b0181c7a5ab1ce158f16ce03f5"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">CAMERA_EVENT_NONE</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11CameraEvent5Event17CAMERA_EVENT_NONEE" title="Link to this definition"></a><br /></dt>
+<dd><p>The default value. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11CameraEvent5Event25CAMERA_EVENT_DISCONNECTEDE">
+<span id="_CPPv3N5mmind3eye11CameraEvent5Event25CAMERA_EVENT_DISCONNECTEDE"></span><span id="_CPPv2N5mmind3eye11CameraEvent5Event25CAMERA_EVENT_DISCONNECTEDE"></span><span class="target" id="classmmind_1_1eye_1_1_camera_event_1a8e4ed3d28e4f26f45dfc104a4007971ca9cfc1b9fc2a025e8be707079fe261db5"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">CAMERA_EVENT_DISCONNECTED</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11CameraEvent5Event25CAMERA_EVENT_DISCONNECTEDE" title="Link to this definition"></a><br /></dt>
+<dd><p>The camera has disconnected. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11CameraEvent5Event25CAMERA_EVENT_EXPOSURE_ENDE">
+<span id="_CPPv3N5mmind3eye11CameraEvent5Event25CAMERA_EVENT_EXPOSURE_ENDE"></span><span id="_CPPv2N5mmind3eye11CameraEvent5Event25CAMERA_EVENT_EXPOSURE_ENDE"></span><span class="target" id="classmmind_1_1eye_1_1_camera_event_1a8e4ed3d28e4f26f45dfc104a4007971ca4e570312339348b746ad38850739947d"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">CAMERA_EVENT_EXPOSURE_END</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11CameraEvent5Event25CAMERA_EVENT_EXPOSURE_ENDE" title="Link to this definition"></a><br /></dt>
+<dd><p>The camera has completed structured-light projection and exposure. Note: This event is sent after the structured-light projection has been completed. To ensure both 2D and 3D data have been acquired before the event is sent, check the following recommendations: If the flash exposure mode is used for acquiring the 2D data, and the <a class="reference internal" href="parameters/scanning2d.html#classmmind_1_1eye_1_1scanning2d__setting_1_1_flash_acquisition_mode"><span class="std std-ref">scanning2d_setting::FlashAcquisitionMode</span></a> parameter is set to “Fast”, call <a class="reference internal" href="camera.html#classmmind_1_1eye_1_1_camera_1a731c2233025b771bad265d97360c0859"><span class="std std-ref">Camera::capture3D</span></a> before calling <a class="reference internal" href="camera.html#classmmind_1_1eye_1_1_camera_1aee0f6869b79522f6e634ea888bbc3be2"><span class="std std-ref">Camera::capture2D</span></a>. Otherwise, call <a class="reference internal" href="camera.html#classmmind_1_1eye_1_1_camera_1aee0f6869b79522f6e634ea888bbc3be2"><span class="std std-ref">Camera::capture2D</span></a> before calling <a class="reference internal" href="camera.html#classmmind_1_1eye_1_1_camera_1a731c2233025b771bad265d97360c0859"><span class="std std-ref">Camera::capture3D</span></a>. Alternatively, you can call <a class="reference internal" href="camera.html#classmmind_1_1eye_1_1_camera_1a51a890f3b80d739192f97a39bf122cf3"><span class="std std-ref">Camera::capture2DAnd3D</span></a> instead to avoid the timing issue. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11CameraEvent5Event16CAMERA_EVENT_ALLE">
+<span id="_CPPv3N5mmind3eye11CameraEvent5Event16CAMERA_EVENT_ALLE"></span><span id="_CPPv2N5mmind3eye11CameraEvent5Event16CAMERA_EVENT_ALLE"></span><span class="target" id="classmmind_1_1eye_1_1_camera_event_1a8e4ed3d28e4f26f45dfc104a4007971ca67737d6b8e3433d87db54764773cff8a"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">CAMERA_EVENT_ALL</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11CameraEvent5Event16CAMERA_EVENT_ALLE" title="Link to this definition"></a><br /></dt>
+<dd><p>All camera events. </p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11CameraEvent13EventCallbackE">
+<span id="_CPPv3N5mmind3eye11CameraEvent13EventCallbackE"></span><span id="_CPPv2N5mmind3eye11CameraEvent13EventCallbackE"></span><span class="target" id="classmmind_1_1eye_1_1_camera_event_1a2e6ec764d7adce673c91c7356af61956"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">EventCallback</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">function</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">void</span></span><span class="p"><span class="pre">(</span></span><a class="reference internal" href="#_CPPv4N5mmind3eye11CameraEvent5EventE" title="mmind::eye::CameraEvent::Event"><span class="n"><span class="pre">Event</span></span></a><span class="w"> </span><span class="n"><span class="pre">event</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">pUser</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11CameraEvent13EventCallbackE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11CameraEvent19CameraEventCallbackE">
+<span id="_CPPv3N5mmind3eye11CameraEvent19CameraEventCallbackE"></span><span id="_CPPv2N5mmind3eye11CameraEvent19CameraEventCallbackE"></span><span class="target" id="classmmind_1_1eye_1_1_camera_event_1a825f243b0b6b2f63c0c459db5d38eb87"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">CameraEventCallback</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">function</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">void</span></span><span class="p"><span class="pre">(</span></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N5mmind3eye9EventDataE" title="mmind::eye::EventData"><span class="n"><span class="pre">EventData</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">eventData</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">extraPayload</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11CameraEvent19CameraEventCallbackE" title="Link to this definition"></a><br /></dt>
+<dd><p>callback function for a camera event. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param eventData<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> shared data among events. </p>
+</dd>
+<dt class="field-even">Param extraPayload<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> event-specific data. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11CameraEvent7PayloadE">
+<span id="_CPPv3N5mmind3eye11CameraEvent7PayloadE"></span><span id="_CPPv2N5mmind3eye11CameraEvent7PayloadE"></span><span class="target" id="classmmind_1_1eye_1_1_camera_event_1aa372af72a9c560afc9ba58f5fcb26e19"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Payload</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N5mmind3eye11CameraEvent13PayloadMemberE" title="mmind::eye::CameraEvent::PayloadMember"><span class="n"><span class="pre">PayloadMember</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11CameraEvent7PayloadE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11CameraEvent27registerCameraEventCallbackER6Camera13EventCallbackPvj">
+<span id="_CPPv3N5mmind3eye11CameraEvent27registerCameraEventCallbackER6Camera13EventCallbackPvj"></span><span id="_CPPv2N5mmind3eye11CameraEvent27registerCameraEventCallbackER6Camera13EventCallbackPvj"></span><span id="mmind::eye::CameraEvent::registerCameraEventCallback__CameraR.EventCallback.voidP.unsigned-i"></span><span class="target" id="classmmind_1_1eye_1_1_camera_event_1af79f72ce8c9d930f95220e107bfa6e54"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">registerCameraEventCallback</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="camera.html#_CPPv4N5mmind3eye6CameraE" title="mmind::eye::Camera"><span class="n"><span class="pre">Camera</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">camera</span></span>, <a class="reference internal" href="#_CPPv4N5mmind3eye11CameraEvent13EventCallbackE" title="mmind::eye::CameraEvent::EventCallback"><span class="n"><span class="pre">EventCallback</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">callback</span></span>, <span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">pUser</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">events</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye11CameraEvent27registerCameraEventCallbackER6Camera13EventCallbackPvj" title="Link to this definition"></a><br /></dt>
+<dd><p>Registers a camera event of interest. </p>
+<p><dl>
+<dt class="sig sig-object cpp">
+<em><span class="pre">Deprecated:</span></em></dt>
+<dd><p>This method is deprecated since version 2.4.0. Please use the following method instead: <a class="reference internal" href="#classmmind_1_1eye_1_1_camera_event_1a15bf87f7df49f83f0b4b57b21ca8e55b"><span class="std std-ref">registerCameraEventCallback(Camera&amp; camera, uint16_t event, constCameraEventCallback&amp; callback)</span></a>. </p>
+</dd></dl>
+
+<p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>camera</strong> – <strong>[in]</strong> The camera handle. </p></li>
+<li><p><strong>callback</strong> – <strong>[in]</strong> The callback functions for responding to camera events. </p></li>
+<li><p><strong>pUser</strong> – <strong>[in]</strong> Pointer used by the user. </p></li>
+<li><p><strong>events</strong> – <strong>[in]</strong> The camera event. See <a class="reference internal" href="#classmmind_1_1eye_1_1_camera_event_1a8e4ed3d28e4f26f45dfc104a4007971c"><span class="std std-ref">CameraEvent::Event</span></a> for details. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid camera handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> <a class="reference internal" href="camera.html#classmmind_1_1eye_1_1_camera"><span class="std std-ref">Camera</span></a> disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a4680c8e9749cfebf1aaf70e0dac066da"><span class="std std-ref">ErrorStatus::MMIND_STATUS_NO_SUPPORT_ERROR</span></a> Not supported camera model or firmware version.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11CameraEvent27registerCameraEventCallbackER6Camera5EventRK19CameraEventCallback">
+<span id="_CPPv3N5mmind3eye11CameraEvent27registerCameraEventCallbackER6Camera5EventRK19CameraEventCallback"></span><span id="_CPPv2N5mmind3eye11CameraEvent27registerCameraEventCallbackER6Camera5EventRK19CameraEventCallback"></span><span id="mmind::eye::CameraEvent::registerCameraEventCallback__CameraR.Event.CameraEventCallbackCR"></span><span class="target" id="classmmind_1_1eye_1_1_camera_event_1a886c45d574b6936a0cc2077b8ab25549"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">registerCameraEventCallback</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="camera.html#_CPPv4N5mmind3eye6CameraE" title="mmind::eye::Camera"><span class="n"><span class="pre">Camera</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">camera</span></span>, <a class="reference internal" href="#_CPPv4N5mmind3eye11CameraEvent5EventE" title="mmind::eye::CameraEvent::Event"><span class="n"><span class="pre">Event</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">event</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N5mmind3eye11CameraEvent19CameraEventCallbackE" title="mmind::eye::CameraEvent::CameraEventCallback"><span class="n"><span class="pre">CameraEventCallback</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">callback</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye11CameraEvent27registerCameraEventCallbackER6Camera5EventRK19CameraEventCallback" title="Link to this definition"></a><br /></dt>
+<dd><p>Registers a callback function to be executed when the specified <a class="reference internal" href="#classmmind_1_1eye_1_1_camera_event_1a8e4ed3d28e4f26f45dfc104a4007971c"><span class="std std-ref">Event</span></a> occurs on the specified <a class="reference internal" href="camera.html#classmmind_1_1eye_1_1_camera"><span class="std std-ref">Camera</span></a> object. </p>
+<p><dl>
+<dt class="sig sig-object cpp">
+<em><span class="pre">Deprecated:</span></em></dt>
+<dd><p>This method is deprecated since version 2.5.0. Please use the following method instead: <a class="reference internal" href="#classmmind_1_1eye_1_1_camera_event_1a15bf87f7df49f83f0b4b57b21ca8e55b"><span class="std std-ref">registerCameraEventCallback(Camera&amp;, uint16_t, const CameraEventCallback&amp;)</span></a>. </p>
+</dd></dl>
+
+<p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>camera</strong> – The camera for which the callback function is registered. </p></li>
+<li><p><strong>event</strong> – The event for which the callback function is registered. </p></li>
+<li><p><strong>callback</strong> – The callback function to be executed when the specified event occurs.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid camera handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> <a class="reference internal" href="camera.html#classmmind_1_1eye_1_1_camera"><span class="std std-ref">Camera</span></a> disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a4680c8e9749cfebf1aaf70e0dac066da"><span class="std std-ref">ErrorStatus::MMIND_STATUS_NO_SUPPORT_ERROR</span></a> Unsupported camera model or firmware version.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a1b7487cb85910952b2246ad7ec8e1878"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_CALLBACKFUNC</span></a> The registered callback function is invalid.<p> ErrorStatus.MMIND_STATUS_DUPLICATED_REGISTRATION A callback function for this event has already been registered.</p>
+<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410adfc84ade290f31282dc0a760b27c83c7"><span class="std std-ref">ErrorStatus::MMIND_STATUS_MESSAGE_CHANNEL_ERROR</span></a> Failed to establish the channel for delivering the event occurrence.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11CameraEvent29unregisterCameraEventCallbackER6Camera5Event">
+<span id="_CPPv3N5mmind3eye11CameraEvent29unregisterCameraEventCallbackER6Camera5Event"></span><span id="_CPPv2N5mmind3eye11CameraEvent29unregisterCameraEventCallbackER6Camera5Event"></span><span id="mmind::eye::CameraEvent::unregisterCameraEventCallback__CameraR.Event"></span><span class="target" id="classmmind_1_1eye_1_1_camera_event_1a6b4c61d6d5bd27d3914f0849415fbfc5"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">unregisterCameraEventCallback</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="camera.html#_CPPv4N5mmind3eye6CameraE" title="mmind::eye::Camera"><span class="n"><span class="pre">Camera</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">camera</span></span>, <a class="reference internal" href="#_CPPv4N5mmind3eye11CameraEvent5EventE" title="mmind::eye::CameraEvent::Event"><span class="n"><span class="pre">Event</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">event</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye11CameraEvent29unregisterCameraEventCallbackER6Camera5Event" title="Link to this definition"></a><br /></dt>
+<dd><p>Cancels the registration of a callback function for the specified event and <a class="reference internal" href="camera.html#classmmind_1_1eye_1_1_camera"><span class="std std-ref">Camera</span></a> object. </p>
+<p><dl>
+<dt class="sig sig-object cpp">
+<em><span class="pre">Deprecated:</span></em></dt>
+<dd><p>This method is deprecated since version 2.5.0. Please use the following method instead: unregisterCameraEvent(Camera&amp;, uint16_t). </p>
+</dd></dl>
+
+<p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>camera</strong> – The camera for which to cancel the registration of the callback function. </p></li>
+<li><p><strong>event</strong> – The event for which to cancel the registration of the callback function.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid camera handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> <a class="reference internal" href="camera.html#classmmind_1_1eye_1_1_camera"><span class="std std-ref">Camera</span></a> disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a4680c8e9749cfebf1aaf70e0dac066da"><span class="std std-ref">ErrorStatus::MMIND_STATUS_NO_SUPPORT_ERROR</span></a> Unsupported camera model or firmware version.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a1b7487cb85910952b2246ad7ec8e1878"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_CALLBACKFUNC</span></a> The registered callback function is invalid.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410adfc84ade290f31282dc0a760b27c83c7"><span class="std std-ref">ErrorStatus::MMIND_STATUS_MESSAGE_CHANNEL_ERROR</span></a> Failed to close the channel for delivering the event occurrence.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11CameraEvent18getSupportedEventsERK6CameraRNSt6vectorI9EventInfoEE">
+<span id="_CPPv3N5mmind3eye11CameraEvent18getSupportedEventsERK6CameraRNSt6vectorI9EventInfoEE"></span><span id="_CPPv2N5mmind3eye11CameraEvent18getSupportedEventsERK6CameraRNSt6vectorI9EventInfoEE"></span><span id="mmind::eye::CameraEvent::getSupportedEvents__CameraCR.std::vector:EventInfo:R"></span><span class="target" id="classmmind_1_1eye_1_1_camera_event_1a7324e9a5edc564ebc00efe3884aeec8d"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getSupportedEvents</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="camera.html#_CPPv4N5mmind3eye6CameraE" title="mmind::eye::Camera"><span class="n"><span class="pre">Camera</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">camera</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N5mmind3eye11CameraEvent9EventInfoE" title="mmind::eye::CameraEvent::EventInfo"><span class="n"><span class="pre">EventInfo</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">eventInfos</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye11CameraEvent18getSupportedEventsERK6CameraRNSt6vectorI9EventInfoEE" title="Link to this definition"></a><br /></dt>
+<dd><p>Get supported events by the camera. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>camera</strong> – The camera for which to get supported events. </p></li>
+<li><p><strong>eventInfos</strong> – The information of the events supported. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid camera handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> <a class="reference internal" href="camera.html#classmmind_1_1eye_1_1_camera"><span class="std std-ref">Camera</span></a> disconnected.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11CameraEvent27registerCameraEventCallbackER6Camera8uint16_tRK19CameraEventCallback">
+<span id="_CPPv3N5mmind3eye11CameraEvent27registerCameraEventCallbackER6Camera8uint16_tRK19CameraEventCallback"></span><span id="_CPPv2N5mmind3eye11CameraEvent27registerCameraEventCallbackER6Camera8uint16_tRK19CameraEventCallback"></span><span id="mmind::eye::CameraEvent::registerCameraEventCallback__CameraR.uint16_t.CameraEventCallbackCR"></span><span class="target" id="classmmind_1_1eye_1_1_camera_event_1a15bf87f7df49f83f0b4b57b21ca8e55b"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">registerCameraEventCallback</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="camera.html#_CPPv4N5mmind3eye6CameraE" title="mmind::eye::Camera"><span class="n"><span class="pre">Camera</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">camera</span></span>, <span class="n"><span class="pre">uint16_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">event</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N5mmind3eye11CameraEvent19CameraEventCallbackE" title="mmind::eye::CameraEvent::CameraEventCallback"><span class="n"><span class="pre">CameraEventCallback</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">callback</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye11CameraEvent27registerCameraEventCallbackER6Camera8uint16_tRK19CameraEventCallback" title="Link to this definition"></a><br /></dt>
+<dd><p>Registers a callback function to be executed when the specified <a class="reference internal" href="#classmmind_1_1eye_1_1_camera_event_1a8e4ed3d28e4f26f45dfc104a4007971c"><span class="std std-ref">Event</span></a> occurs on the specified <a class="reference internal" href="camera.html#classmmind_1_1eye_1_1_camera"><span class="std std-ref">Camera</span></a> object. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>camera</strong> – The camera for which the callback function is registered. </p></li>
+<li><p><strong>event</strong> – The event for which the callback function is registered. </p></li>
+<li><p><strong>callback</strong> – The callback function to be executed when the specified event occurs.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid camera handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> <a class="reference internal" href="camera.html#classmmind_1_1eye_1_1_camera"><span class="std std-ref">Camera</span></a> disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a4680c8e9749cfebf1aaf70e0dac066da"><span class="std std-ref">ErrorStatus::MMIND_STATUS_NO_SUPPORT_ERROR</span></a> Unsupported camera model or firmware version.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a1b7487cb85910952b2246ad7ec8e1878"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_CALLBACKFUNC</span></a> The registered callback function is invalid.<p> ErrorStatus.MMIND_STATUS_DUPLICATED_REGISTRATION A callback function for this event has already been registered.</p>
+<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410adfc84ade290f31282dc0a760b27c83c7"><span class="std std-ref">ErrorStatus::MMIND_STATUS_MESSAGE_CHANNEL_ERROR</span></a> Failed to establish the channel for delivering the event occurrence.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11CameraEvent29unregisterCameraEventCallbackER6Camera8uint16_t">
+<span id="_CPPv3N5mmind3eye11CameraEvent29unregisterCameraEventCallbackER6Camera8uint16_t"></span><span id="_CPPv2N5mmind3eye11CameraEvent29unregisterCameraEventCallbackER6Camera8uint16_t"></span><span id="mmind::eye::CameraEvent::unregisterCameraEventCallback__CameraR.uint16_t"></span><span class="target" id="classmmind_1_1eye_1_1_camera_event_1a65653bf2ab1fb3e96573851594faa410"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="../general/error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">unregisterCameraEventCallback</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="camera.html#_CPPv4N5mmind3eye6CameraE" title="mmind::eye::Camera"><span class="n"><span class="pre">Camera</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">camera</span></span>, <span class="n"><span class="pre">uint16_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">event</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye11CameraEvent29unregisterCameraEventCallbackER6Camera8uint16_t" title="Link to this definition"></a><br /></dt>
+<dd><p>Cancels the registration of a callback function for the specified event and <a class="reference internal" href="camera.html#classmmind_1_1eye_1_1_camera"><span class="std std-ref">Camera</span></a> object. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>camera</strong> – The camera for which to cancel the registration of the callback function. </p></li>
+<li><p><strong>event</strong> – The event for which to cancel the registration of the callback function.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410aca066ee4fa7f97d4ea2356b58f6157ba"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_DEVICE</span></a> Invalid camera handle.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a17e71bd2c04f6b8c4933a0245b73e4b5"><span class="std std-ref">ErrorStatus::MMIND_STATUS_DEVICE_OFFLINE</span></a> <a class="reference internal" href="camera.html#classmmind_1_1eye_1_1_camera"><span class="std std-ref">Camera</span></a> disconnected.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a4680c8e9749cfebf1aaf70e0dac066da"><span class="std std-ref">ErrorStatus::MMIND_STATUS_NO_SUPPORT_ERROR</span></a> Unsupported camera model or firmware version.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a1b7487cb85910952b2246ad7ec8e1878"><span class="std std-ref">ErrorStatus::MMIND_STATUS_INVALID_CALLBACKFUNC</span></a> The registered callback function is invalid.<p> </p>
+<a class="reference internal" href="../general/error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410adfc84ade290f31282dc0a760b27c83c7"><span class="std std-ref">ErrorStatus::MMIND_STATUS_MESSAGE_CHANNEL_ERROR</span></a> Failed to close the channel for delivering the event occurrence.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11CameraEvent9EventInfoE">
+<span id="_CPPv3N5mmind3eye11CameraEvent9EventInfoE"></span><span id="_CPPv2N5mmind3eye11CameraEvent9EventInfoE"></span><span id="mmind::eye::CameraEvent::EventInfo"></span><span class="target" id="structmmind_1_1eye_1_1_camera_event_1_1_event_info"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">EventInfo</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11CameraEvent9EventInfoE" title="Link to this definition"></a><br /></dt>
+<dd><p>Describes the event information. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11CameraEvent9EventInfo9EventInfoEv">
+<span id="_CPPv3N5mmind3eye11CameraEvent9EventInfo9EventInfoEv"></span><span id="_CPPv2N5mmind3eye11CameraEvent9EventInfo9EventInfoEv"></span><span id="mmind::eye::CameraEvent::EventInfo::EventInfo"></span><span class="target" id="structmmind_1_1eye_1_1_camera_event_1_1_event_info_1a44dad4a4c29fbe00378a4b2037f6b80c"></span><span class="sig-name descname"><span class="n"><span class="pre">EventInfo</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">default</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11CameraEvent9EventInfo9EventInfoEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11CameraEvent9EventInfo9EventInfoERKNSt6stringE8uint16_t">
+<span id="_CPPv3N5mmind3eye11CameraEvent9EventInfo9EventInfoERKNSt6stringE8uint16_t"></span><span id="_CPPv2N5mmind3eye11CameraEvent9EventInfo9EventInfoERKNSt6stringE8uint16_t"></span><span id="mmind::eye::CameraEvent::EventInfo::EventInfo__ssCR.uint16_t"></span><span class="target" id="structmmind_1_1eye_1_1_camera_event_1_1_event_info_1ad5b3dadcb608353e4166beededc96aea"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">EventInfo</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">eventName</span></span>, <span class="n"><span class="pre">uint16_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">eventId</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye11CameraEvent9EventInfo9EventInfoERKNSt6stringE8uint16_t" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11CameraEvent9EventInfo9eventNameE">
+<span id="_CPPv3N5mmind3eye11CameraEvent9EventInfo9eventNameE"></span><span id="_CPPv2N5mmind3eye11CameraEvent9EventInfo9eventNameE"></span><span id="mmind::eye::CameraEvent::EventInfo::eventName__ss"></span><span class="target" id="structmmind_1_1eye_1_1_camera_event_1_1_event_info_1a80fc6e75f809f7cc1e2955c674f6970b"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">eventName</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11CameraEvent9EventInfo9eventNameE" title="Link to this definition"></a><br /></dt>
+<dd><p>The name of the event. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11CameraEvent9EventInfo7eventIdE">
+<span id="_CPPv3N5mmind3eye11CameraEvent9EventInfo7eventIdE"></span><span id="_CPPv2N5mmind3eye11CameraEvent9EventInfo7eventIdE"></span><span id="mmind::eye::CameraEvent::EventInfo::eventId__uint16_t"></span><span class="target" id="structmmind_1_1eye_1_1_camera_event_1_1_event_info_1aebaeadc98678b90fe7830162f9082d8e"></span><span class="n"><span class="pre">uint16_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">eventId</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">0x0000</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11CameraEvent9EventInfo7eventIdE" title="Link to this definition"></a><br /></dt>
+<dd><p>The ID of the event. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11CameraEvent13PayloadMemberE">
+<span id="_CPPv3N5mmind3eye11CameraEvent13PayloadMemberE"></span><span id="_CPPv2N5mmind3eye11CameraEvent13PayloadMemberE"></span><span id="mmind::eye::CameraEvent::PayloadMember"></span><span class="target" id="structmmind_1_1eye_1_1_camera_event_1_1_payload_member"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PayloadMember</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11CameraEvent13PayloadMemberE" title="Link to this definition"></a><br /></dt>
+<dd><p>Describes the data member of the event’s payload. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cpp enum-class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11CameraEvent13PayloadMember4TypeE">
+<span id="_CPPv3N5mmind3eye11CameraEvent13PayloadMember4TypeE"></span><span id="_CPPv2N5mmind3eye11CameraEvent13PayloadMember4TypeE"></span><span class="target" id="structmmind_1_1eye_1_1_camera_event_1_1_payload_member_1a507c217ab7cf7b62c9e5e4eb26abbd8c"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Type</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11CameraEvent13PayloadMember4TypeE" title="Link to this definition"></a><br /></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11CameraEvent13PayloadMember4Type7_UInt32E">
+<span id="_CPPv3N5mmind3eye11CameraEvent13PayloadMember4Type7_UInt32E"></span><span id="_CPPv2N5mmind3eye11CameraEvent13PayloadMember4Type7_UInt32E"></span><span class="target" id="structmmind_1_1eye_1_1_camera_event_1_1_payload_member_1a507c217ab7cf7b62c9e5e4eb26abbd8cace833676a721e964422feb4f71b2aca0"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">_UInt32</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11CameraEvent13PayloadMember4Type7_UInt32E" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11CameraEvent13PayloadMember4Type6_Int32E">
+<span id="_CPPv3N5mmind3eye11CameraEvent13PayloadMember4Type6_Int32E"></span><span id="_CPPv2N5mmind3eye11CameraEvent13PayloadMember4Type6_Int32E"></span><span class="target" id="structmmind_1_1eye_1_1_camera_event_1_1_payload_member_1a507c217ab7cf7b62c9e5e4eb26abbd8ca6e67bb54a30317e8417853c3d7dfef53"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">_Int32</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11CameraEvent13PayloadMember4Type6_Int32E" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11CameraEvent13PayloadMember4Type6_Int64E">
+<span id="_CPPv3N5mmind3eye11CameraEvent13PayloadMember4Type6_Int64E"></span><span id="_CPPv2N5mmind3eye11CameraEvent13PayloadMember4Type6_Int64E"></span><span class="target" id="structmmind_1_1eye_1_1_camera_event_1_1_payload_member_1a507c217ab7cf7b62c9e5e4eb26abbd8cab5e1c287b43b785f44a8a911c9a4e0c4"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">_Int64</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11CameraEvent13PayloadMember4Type6_Int64E" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11CameraEvent13PayloadMember4Type6_FloatE">
+<span id="_CPPv3N5mmind3eye11CameraEvent13PayloadMember4Type6_FloatE"></span><span id="_CPPv2N5mmind3eye11CameraEvent13PayloadMember4Type6_FloatE"></span><span class="target" id="structmmind_1_1eye_1_1_camera_event_1_1_payload_member_1a507c217ab7cf7b62c9e5e4eb26abbd8caff6c728100d5e05ab06dc67a1121c286"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">_Float</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11CameraEvent13PayloadMember4Type6_FloatE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11CameraEvent13PayloadMember4Type7_DoubleE">
+<span id="_CPPv3N5mmind3eye11CameraEvent13PayloadMember4Type7_DoubleE"></span><span id="_CPPv2N5mmind3eye11CameraEvent13PayloadMember4Type7_DoubleE"></span><span class="target" id="structmmind_1_1eye_1_1_camera_event_1_1_payload_member_1a507c217ab7cf7b62c9e5e4eb26abbd8cae2f2eeaa15a10113a3af19d13c01c116"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">_Double</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11CameraEvent13PayloadMember4Type7_DoubleE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11CameraEvent13PayloadMember4Type5_BoolE">
+<span id="_CPPv3N5mmind3eye11CameraEvent13PayloadMember4Type5_BoolE"></span><span id="_CPPv2N5mmind3eye11CameraEvent13PayloadMember4Type5_BoolE"></span><span class="target" id="structmmind_1_1eye_1_1_camera_event_1_1_payload_member_1a507c217ab7cf7b62c9e5e4eb26abbd8caf6bef327cf567713c625c6debc682a51"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">_Bool</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11CameraEvent13PayloadMember4Type5_BoolE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11CameraEvent13PayloadMember4Type7_StringE">
+<span id="_CPPv3N5mmind3eye11CameraEvent13PayloadMember4Type7_StringE"></span><span id="_CPPv2N5mmind3eye11CameraEvent13PayloadMember4Type7_StringE"></span><span class="target" id="structmmind_1_1eye_1_1_camera_event_1_1_payload_member_1a507c217ab7cf7b62c9e5e4eb26abbd8ca348f8e83733a6d4aa87e2879c54e770e"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">_String</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11CameraEvent13PayloadMember4Type7_StringE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11CameraEvent13PayloadMember4nameE">
+<span id="_CPPv3N5mmind3eye11CameraEvent13PayloadMember4nameE"></span><span id="_CPPv2N5mmind3eye11CameraEvent13PayloadMember4nameE"></span><span id="mmind::eye::CameraEvent::PayloadMember::name__ss"></span><span class="target" id="structmmind_1_1eye_1_1_camera_event_1_1_payload_member_1afd14912914cc53a38ab22b26f118442e"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11CameraEvent13PayloadMember4nameE" title="Link to this definition"></a><br /></dt>
+<dd><p>Member name. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11CameraEvent13PayloadMember4typeE">
+<span id="_CPPv3N5mmind3eye11CameraEvent13PayloadMember4typeE"></span><span id="_CPPv2N5mmind3eye11CameraEvent13PayloadMember4typeE"></span><span id="mmind::eye::CameraEvent::PayloadMember::type__Type"></span><span class="target" id="structmmind_1_1eye_1_1_camera_event_1_1_payload_member_1a52a6fcebf5a689afaeae669457d57df6"></span><a class="reference internal" href="#_CPPv4N5mmind3eye11CameraEvent13PayloadMember4TypeE" title="mmind::eye::CameraEvent::PayloadMember::Type"><span class="n"><span class="pre">Type</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">type</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11CameraEvent13PayloadMember4typeE" title="Link to this definition"></a><br /></dt>
+<dd><p>Member type. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11CameraEvent13PayloadMember5valueE">
+<span id="_CPPv3N5mmind3eye11CameraEvent13PayloadMember5valueE"></span><span id="_CPPv2N5mmind3eye11CameraEvent13PayloadMember5valueE"></span><span id="mmind::eye::CameraEvent::PayloadMember::value__MemberValue"></span><span class="target" id="structmmind_1_1eye_1_1_camera_event_1_1_payload_member_1a4a4f308760d894c602c004f8860ed2a3"></span><a class="reference internal" href="#_CPPv4N5mmind3eye11CameraEvent13PayloadMember11MemberValueE" title="mmind::eye::CameraEvent::PayloadMember::MemberValue"><span class="n"><span class="pre">MemberValue</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">value</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11CameraEvent13PayloadMember5valueE" title="Link to this definition"></a><br /></dt>
+<dd><p>Member value. </p>
+</dd></dl>
+
+</div>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11CameraEvent13PayloadMember11MemberValueE">
+<span id="_CPPv3N5mmind3eye11CameraEvent13PayloadMember11MemberValueE"></span><span id="_CPPv2N5mmind3eye11CameraEvent13PayloadMember11MemberValueE"></span><span id="mmind::eye::CameraEvent::PayloadMember::MemberValue"></span><span class="target" id="structmmind_1_1eye_1_1_camera_event_1_1_payload_member_1_1_member_value"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MemberValue</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11CameraEvent13PayloadMember11MemberValueE" title="Link to this definition"></a><br /></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11CameraEvent13PayloadMember11MemberValue11uint32ValueE">
+<span id="_CPPv3N5mmind3eye11CameraEvent13PayloadMember11MemberValue11uint32ValueE"></span><span id="_CPPv2N5mmind3eye11CameraEvent13PayloadMember11MemberValue11uint32ValueE"></span><span id="mmind::eye::CameraEvent::PayloadMember::MemberValue::uint32Value__uint32_t"></span><span class="target" id="structmmind_1_1eye_1_1_camera_event_1_1_payload_member_1_1_member_value_1a45025c7135bb38694f7d7eb8a7e8ff4d"></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uint32Value</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11CameraEvent13PayloadMember11MemberValue11uint32ValueE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11CameraEvent13PayloadMember11MemberValue10int32ValueE">
+<span id="_CPPv3N5mmind3eye11CameraEvent13PayloadMember11MemberValue10int32ValueE"></span><span id="_CPPv2N5mmind3eye11CameraEvent13PayloadMember11MemberValue10int32ValueE"></span><span id="mmind::eye::CameraEvent::PayloadMember::MemberValue::int32Value__int32_t"></span><span class="target" id="structmmind_1_1eye_1_1_camera_event_1_1_payload_member_1_1_member_value_1ab568d66ad2205fe037f7e3505b5b97b4"></span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">int32Value</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11CameraEvent13PayloadMember11MemberValue10int32ValueE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11CameraEvent13PayloadMember11MemberValue10int64ValueE">
+<span id="_CPPv3N5mmind3eye11CameraEvent13PayloadMember11MemberValue10int64ValueE"></span><span id="_CPPv2N5mmind3eye11CameraEvent13PayloadMember11MemberValue10int64ValueE"></span><span id="mmind::eye::CameraEvent::PayloadMember::MemberValue::int64Value__int64_t"></span><span class="target" id="structmmind_1_1eye_1_1_camera_event_1_1_payload_member_1_1_member_value_1a8608ace4aaedd42c83173b65904e5afe"></span><span class="n"><span class="pre">int64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">int64Value</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11CameraEvent13PayloadMember11MemberValue10int64ValueE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11CameraEvent13PayloadMember11MemberValue10floatValueE">
+<span id="_CPPv3N5mmind3eye11CameraEvent13PayloadMember11MemberValue10floatValueE"></span><span id="_CPPv2N5mmind3eye11CameraEvent13PayloadMember11MemberValue10floatValueE"></span><span id="mmind::eye::CameraEvent::PayloadMember::MemberValue::floatValue__float"></span><span class="target" id="structmmind_1_1eye_1_1_camera_event_1_1_payload_member_1_1_member_value_1a3e9c37a606b323e5c490f27e220101a9"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">floatValue</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11CameraEvent13PayloadMember11MemberValue10floatValueE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11CameraEvent13PayloadMember11MemberValue11doubleValueE">
+<span id="_CPPv3N5mmind3eye11CameraEvent13PayloadMember11MemberValue11doubleValueE"></span><span id="_CPPv2N5mmind3eye11CameraEvent13PayloadMember11MemberValue11doubleValueE"></span><span id="mmind::eye::CameraEvent::PayloadMember::MemberValue::doubleValue__double"></span><span class="target" id="structmmind_1_1eye_1_1_camera_event_1_1_payload_member_1_1_member_value_1a2e0832d65e98d25ebb5a3223ddae4959"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">doubleValue</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11CameraEvent13PayloadMember11MemberValue11doubleValueE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11CameraEvent13PayloadMember11MemberValue9boolValueE">
+<span id="_CPPv3N5mmind3eye11CameraEvent13PayloadMember11MemberValue9boolValueE"></span><span id="_CPPv2N5mmind3eye11CameraEvent13PayloadMember11MemberValue9boolValueE"></span><span id="mmind::eye::CameraEvent::PayloadMember::MemberValue::boolValue__b"></span><span class="target" id="structmmind_1_1eye_1_1_camera_event_1_1_payload_member_1_1_member_value_1af3391138233b3626d07b581bec688287"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">boolValue</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11CameraEvent13PayloadMember11MemberValue9boolValueE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye11CameraEvent13PayloadMember11MemberValue11stringValueE">
+<span id="_CPPv3N5mmind3eye11CameraEvent13PayloadMember11MemberValue11stringValueE"></span><span id="_CPPv2N5mmind3eye11CameraEvent13PayloadMember11MemberValue11stringValueE"></span><span id="mmind::eye::CameraEvent::PayloadMember::MemberValue::stringValue__ss"></span><span class="target" id="structmmind_1_1eye_1_1_camera_event_1_1_payload_member_1_1_member_value_1a8d117994e13da9f4adfa081660bd65f9"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">stringValue</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye11CameraEvent13PayloadMember11MemberValue11stringValueE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="camera.html" class="btn btn-neutral float-left" title="Camera" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="camera_properties.html" class="btn btn-neutral float-right" title="Camera Properties" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

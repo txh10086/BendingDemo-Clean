@@ -1,0 +1,295 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virtual User Set &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="User Set Manager" href="user_set_manager.html" />
+    <link rel="prev" title="User Set" href="user_set.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../cpp/index.html">C++ Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../csharp/index.html">C# Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Python Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../area_scan_3d_camera/index.html">Industrial 3D Camera</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../profiler/index.html">3D Laser Profiler</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Shared Contents</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="common_types.html">Common Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="error_status.html">Error Status</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parameter.html">Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_set.html">User Set</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Virtual User Set</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#init__"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#get_name"><code class="docutils literal notranslate"><span class="pre">get_name()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#get_available_parameter_names"><code class="docutils literal notranslate"><span class="pre">get_available_parameter_names()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#get_available_parameters"><code class="docutils literal notranslate"><span class="pre">get_available_parameters()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#get_parameter"><code class="docutils literal notranslate"><span class="pre">get_parameter()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#get_int_value"><code class="docutils literal notranslate"><span class="pre">get_int_value()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#get_float_value"><code class="docutils literal notranslate"><span class="pre">get_float_value()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#get_bool_value"><code class="docutils literal notranslate"><span class="pre">get_bool_value()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#get_enum_value"><code class="docutils literal notranslate"><span class="pre">get_enum_value()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#get_enum_value_string"><code class="docutils literal notranslate"><span class="pre">get_enum_value_string()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#get_roi_value"><code class="docutils literal notranslate"><span class="pre">get_roi_value()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#get_profile_roi_value"><code class="docutils literal notranslate"><span class="pre">get_profile_roi_value()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#get_range_value"><code class="docutils literal notranslate"><span class="pre">get_range_value()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#getitem__"><code class="docutils literal notranslate"><span class="pre">__getitem__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#get_float_array_value"><code class="docutils literal notranslate"><span class="pre">get_float_array_value()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#thisown"><code class="docutils literal notranslate"><span class="pre">thisown</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="user_set_manager.html">User Set Manager</a></li>
+<li class="toctree-l3"><a class="reference internal" href="version.html">Version</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/README.html">Mech-Eye API Python Samples</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Python Documentation</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Shared Contents</a></li>
+      <li class="breadcrumb-item active">Virtual User Set</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="virtual-user-set">
+<h1>Virtual User Set<a class="headerlink" href="#virtual-user-set" title="Link to this heading"></a></h1>
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="target" id="classmecheye_1_1shared_1_1_virtual_user_set"></span><span class="sig-name descname"><span class="pre">mecheye.shared.VirtualUserSet</span> <span class="pre">:</span> <span class="pre">public</span> <span class="pre">object</span></span></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Proxy</span> <span class="n">of</span> <span class="n">C</span><span class="o">++</span> <span class="n">mmind</span><span class="p">::</span><span class="n">eye</span><span class="p">::</span><span class="n">VirtualUserSet</span> <span class="n">class</span><span class="o">.</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="init__">
+<span class="target" id="classmecheye_1_1shared_1_1_virtual_user_set_1ab38fea3332f78b9352cfa4d0d0eba419"></span><span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#init__" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="get_name">
+<span class="target" id="classmecheye_1_1shared_1_1_virtual_user_set_1ac30727b2a3b3d0f1b20169034f33059f"></span><span class="sig-name descname"><span class="pre">get_name</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#get_name" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    Gets the name of the parameter group used when the virtual device was saved.
+    :param [out]: userSetName The name of the parameter group.
+    :rtype: :py:class:`ErrorStatus`
+    :return: 
+         &#39;ErrorStatus.MMIND_STATUS_SUCCESS&#39; Success.
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="get_available_parameter_names">
+<span class="target" id="classmecheye_1_1shared_1_1_virtual_user_set_1a69f7332e537d0c57f72ac768c3932952"></span><span class="sig-name descname"><span class="pre">get_available_parameter_names</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#get_available_parameter_names" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="get_available_parameters">
+<span class="target" id="classmecheye_1_1shared_1_1_virtual_user_set_1a8550200c44d8a4781c265cd97d528910"></span><span class="sig-name descname"><span class="pre">get_available_parameters</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#get_available_parameters" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="get_parameter">
+<span class="target" id="classmecheye_1_1shared_1_1_virtual_user_set_1a8e4c6ea35d24b47675a80e921539e901"></span><span class="sig-name descname"><span class="pre">get_parameter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameterName</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#get_parameter" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Gets</span> <span class="n">the</span> <span class="n">pointer</span> <span class="n">to</span> <span class="n">the</span> <span class="n">elements</span> <span class="n">of</span> <span class="n">a</span> <span class="n">specific</span> <span class="n">parameter</span><span class="o">.</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="get_int_value">
+<span class="target" id="classmecheye_1_1shared_1_1_virtual_user_set_1a86d96a7279111d430a44a2fcc0148d02"></span><span class="sig-name descname"><span class="pre">get_int_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameterName</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#get_int_value" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    Gets the current value of an _Int-type parameter. See &#39;Parameter&#39; for
+    details.
+    :rtype: :py:class:`ErrorStatus`
+    :return: 
+         &#39;ErrorStatus.MMIND_STATUS_SUCCESS&#39; Success.
+
+         &#39;ErrorStatus.MMIND_STATUS_PARAMETER_ERROR&#39; Parameter not found, please check the
+         input parameter name.
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="get_float_value">
+<span class="target" id="classmecheye_1_1shared_1_1_virtual_user_set_1a61bc33c5e94e6409f9eb1ac8ee86a0c9"></span><span class="sig-name descname"><span class="pre">get_float_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameterName</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#get_float_value" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    Gets the current value of a _Float-type parameter. See &#39;Parameter&#39; for
+    details.
+    :rtype: :py:class:`ErrorStatus`
+    :return: 
+         &#39;ErrorStatus.MMIND_STATUS_SUCCESS&#39; Success.
+
+         &#39;ErrorStatus.MMIND_STATUS_PARAMETER_ERROR&#39; Parameter not found, please check the
+         input parameter name.
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="get_bool_value">
+<span class="target" id="classmecheye_1_1shared_1_1_virtual_user_set_1a45d25e09d8d0eff363bfa996e3882731"></span><span class="sig-name descname"><span class="pre">get_bool_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameterName</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#get_bool_value" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    Gets the current value of a _Bool-type parameter. See &#39;Parameter&#39; for
+    details.
+    :rtype: :py:class:`ErrorStatus`
+    :return: 
+         &#39;ErrorStatus.MMIND_STATUS_SUCCESS&#39; Success.
+
+         &#39;ErrorStatus.MMIND_STATUS_PARAMETER_ERROR&#39; Parameter not found, please check the
+         input parameter name.
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="get_enum_value">
+<span class="target" id="classmecheye_1_1shared_1_1_virtual_user_set_1a1cf81fe1caadcd3e3402d3107e745001"></span><span class="sig-name descname"><span class="pre">get_enum_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameterName</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#get_enum_value" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    Gets the current value of an _Enum-type parameter in the form of the integer
+    value. See &#39;Parameter&#39; for details.
+    :rtype: :py:class:`ErrorStatus`
+    :return: 
+         &#39;ErrorStatus.MMIND_STATUS_SUCCESS&#39; Success.
+
+         &#39;ErrorStatus.MMIND_STATUS_PARAMETER_ERROR&#39; Parameter not found, please check the
+         input parameter name.
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="get_enum_value_string">
+<span class="target" id="classmecheye_1_1shared_1_1_virtual_user_set_1a0321810cde051a55510383c1fba3d963"></span><span class="sig-name descname"><span class="pre">get_enum_value_string</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameterName</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#get_enum_value_string" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="get_roi_value">
+<span class="target" id="classmecheye_1_1shared_1_1_virtual_user_set_1a18470dd9053555415ffd60140c66c736"></span><span class="sig-name descname"><span class="pre">get_roi_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameterName</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#get_roi_value" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="get_profile_roi_value">
+<span class="target" id="classmecheye_1_1shared_1_1_virtual_user_set_1a36e038c593e7325d24caeb7ec0ee13ec"></span><span class="sig-name descname"><span class="pre">get_profile_roi_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameterName</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#get_profile_roi_value" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="get_range_value">
+<span class="target" id="classmecheye_1_1shared_1_1_virtual_user_set_1ab291a17ccb1c513961db403749337c41"></span><span class="sig-name descname"><span class="pre">get_range_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameterName</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#get_range_value" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="getitem__">
+<span class="target" id="classmecheye_1_1shared_1_1_virtual_user_set_1ac2af31b1707a2f2cb9fb5aae32dbc25b"></span><span class="sig-name descname"><span class="pre">__getitem__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameterName</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#getitem__" title="Link to this definition"></a></dt>
+<dd><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="fm">__getitem__</span><span class="p">(</span><span class="n">VirtualUserSet</span> <span class="bp">self</span><span class="p">,</span> <span class="n">std</span><span class="p">::</span><span class="n">string</span> <span class="o">&amp;</span> <span class="n">parameterName</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Parameter</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="get_float_array_value">
+<span class="target" id="classmecheye_1_1shared_1_1_virtual_user_set_1af8dfb3819bcdecdfe026648ffd6d148b"></span><span class="sig-name descname"><span class="pre">get_float_array_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameterName</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#get_float_array_value" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-properties">Properties</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="thisown">
+<span class="target" id="classmecheye_1_1shared_1_1_virtual_user_set_1ae719f60445f474fb3af8a37ca110c984"></span><span class="sig-name descname"><span class="pre">thisown</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">property(lambda</span> <span class="pre">x:</span> <span class="pre">x.this.own(),</span> <span class="pre">lambda</span> <span class="pre">x,</span> <span class="pre">v:</span> <span class="pre">x.this.own(v),</span> <span class="pre">doc=&quot;The</span> <span class="pre">membership</span> <span class="pre">flag&quot;)</span></em><a class="headerlink" href="#thisown" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="user_set.html" class="btn btn-neutral float-left" title="User Set" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="user_set_manager.html" class="btn btn-neutral float-right" title="User Set Manager" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

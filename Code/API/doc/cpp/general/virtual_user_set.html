@@ -1,0 +1,345 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virtual User Set &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="User Set Manager" href="user_set_manager.html" />
+    <link rel="prev" title="User Set" href="user_set.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">C++ Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../area_scan_3d_camera/index.html">Industrial 3D Camera</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../profiler/index.html">3D Laser Profiler</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Shared Contents</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="array2d.html">Array 2D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="common_types.html">Common Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="error_status.html">Error Status</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parameter.html">Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_set.html">User Set</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Virtual User Set</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N5mmind3eye14VirtualUserSetE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::VirtualUserSet</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye14VirtualUserSetD0Ev"><code class="docutils literal notranslate"><span class="pre">~VirtualUserSet()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye14VirtualUserSet7getNameERNSt6stringE"><code class="docutils literal notranslate"><span class="pre">getName()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye14VirtualUserSet26getAvailableParameterNamesERNSt6vectorINSt6stringEEE"><code class="docutils literal notranslate"><span class="pre">getAvailableParameterNames()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye14VirtualUserSet22getAvailableParametersEv"><code class="docutils literal notranslate"><span class="pre">getAvailableParameters()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye14VirtualUserSet12getParameterERKNSt6stringE"><code class="docutils literal notranslate"><span class="pre">getParameter()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye14VirtualUserSetixERKNSt6stringE"><code class="docutils literal notranslate"><span class="pre">operator[]()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye14VirtualUserSet11getIntValueERKNSt6stringERi"><code class="docutils literal notranslate"><span class="pre">getIntValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye14VirtualUserSet13getFloatValueERKNSt6stringERd"><code class="docutils literal notranslate"><span class="pre">getFloatValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye14VirtualUserSet12getBoolValueERKNSt6stringERb"><code class="docutils literal notranslate"><span class="pre">getBoolValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye14VirtualUserSet12getEnumValueERKNSt6stringERi"><code class="docutils literal notranslate"><span class="pre">getEnumValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye14VirtualUserSet12getEnumValueERKNSt6stringERNSt6stringE"><code class="docutils literal notranslate"><span class="pre">getEnumValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye14VirtualUserSet11getRoiValueERKNSt6stringER3ROI"><code class="docutils literal notranslate"><span class="pre">getRoiValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye14VirtualUserSet18getProfileRoiValueERKNSt6stringER10ProfileROI"><code class="docutils literal notranslate"><span class="pre">getProfileRoiValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye14VirtualUserSet18getFloatArrayValueERKNSt6stringERNSt6vectorIdEE"><code class="docutils literal notranslate"><span class="pre">getFloatArrayValue()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4NK5mmind3eye14VirtualUserSet13getRangeValueERKNSt6stringER5RangeIiE"><code class="docutils literal notranslate"><span class="pre">getRangeValue()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="user_set_manager.html">User Set Manager</a></li>
+<li class="toctree-l3"><a class="reference internal" href="version.html">Version</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/README.html">Mech-Eye API C++ Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../csharp/index.html">C# Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">C++ Documentation</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Shared Contents</a></li>
+      <li class="breadcrumb-item active">Virtual User Set</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="virtual-user-set">
+<h1>Virtual User Set<a class="headerlink" href="#virtual-user-set" title="Link to this heading"></a></h1>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye14VirtualUserSetE">
+<span id="_CPPv3N5mmind3eye14VirtualUserSetE"></span><span id="_CPPv2N5mmind3eye14VirtualUserSetE"></span><span id="mmind::eye::VirtualUserSet"></span><span class="target" id="classmmind_1_1eye_1_1_virtual_user_set"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">VirtualUserSet</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye14VirtualUserSetE" title="Link to this definition"></a><br /></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye14VirtualUserSetD0Ev">
+<span id="_CPPv3N5mmind3eye14VirtualUserSetD0Ev"></span><span id="_CPPv2N5mmind3eye14VirtualUserSetD0Ev"></span><span id="mmind::eye::VirtualUserSet::~VirtualUserSet"></span><span class="target" id="classmmind_1_1eye_1_1_virtual_user_set_1a7709aad3e020a1d7f4d7bd845b0b7a4a"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">~VirtualUserSet</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye14VirtualUserSetD0Ev" title="Link to this definition"></a><br /></dt>
+<dd><p>Destructor. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye14VirtualUserSet7getNameERNSt6stringE">
+<span id="_CPPv3NK5mmind3eye14VirtualUserSet7getNameERNSt6stringE"></span><span id="_CPPv2NK5mmind3eye14VirtualUserSet7getNameERNSt6stringE"></span><span id="mmind::eye::VirtualUserSet::getName__ssRC"></span><span class="target" id="classmmind_1_1eye_1_1_virtual_user_set_1a51a77b2bf2b1f0ebc08b6121ddde1a6f"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getName</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">userSetName</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye14VirtualUserSet7getNameERNSt6stringE" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the name of the parameter group used when the virtual device was saved. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>userSetName</strong> – <strong>[out]</strong> The name of the parameter group. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye14VirtualUserSet26getAvailableParameterNamesERNSt6vectorINSt6stringEEE">
+<span id="_CPPv3NK5mmind3eye14VirtualUserSet26getAvailableParameterNamesERNSt6vectorINSt6stringEEE"></span><span id="_CPPv2NK5mmind3eye14VirtualUserSet26getAvailableParameterNamesERNSt6vectorINSt6stringEEE"></span><span id="mmind::eye::VirtualUserSet::getAvailableParameterNames__std::vector:ss:RC"></span><span class="target" id="classmmind_1_1eye_1_1_virtual_user_set_1a18e56d6205cdef7722a024bbd112f143"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getAvailableParameterNames</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">parameterArrayNames</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye14VirtualUserSet26getAvailableParameterNamesERNSt6vectorINSt6stringEEE" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the names of all available parameters of the virtual device. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>parameterArrayNames</strong> – <strong>[out]</strong> An array storing the parameter names. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye14VirtualUserSet22getAvailableParametersEv">
+<span id="_CPPv3NK5mmind3eye14VirtualUserSet22getAvailableParametersEv"></span><span id="_CPPv2NK5mmind3eye14VirtualUserSet22getAvailableParametersEv"></span><span id="mmind::eye::VirtualUserSet::getAvailableParametersC"></span><span class="target" id="classmmind_1_1eye_1_1_virtual_user_set_1a7442052f7914534338b69551bdc09c94"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getAvailableParameters</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye14VirtualUserSet22getAvailableParametersEv" title="Link to this definition"></a><br /></dt>
+<dd><p>Returns the pointer to the elements in the vector storing all available parameters. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye14VirtualUserSet12getParameterERKNSt6stringE">
+<span id="_CPPv3NK5mmind3eye14VirtualUserSet12getParameterERKNSt6stringE"></span><span id="_CPPv2NK5mmind3eye14VirtualUserSet12getParameterERKNSt6stringE"></span><span id="mmind::eye::VirtualUserSet::getParameter__ssCRC"></span><span class="target" id="classmmind_1_1eye_1_1_virtual_user_set_1a10476739eb66df07f08c7e5933fc6675"></span><a class="reference internal" href="parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">getParameter</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">parameterName</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye14VirtualUserSet12getParameterERKNSt6stringE" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the pointer to the elements of a specific parameter. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye14VirtualUserSetixERKNSt6stringE">
+<span id="_CPPv3NK5mmind3eye14VirtualUserSetixERKNSt6stringE"></span><span id="_CPPv2NK5mmind3eye14VirtualUserSetixERKNSt6stringE"></span><span id="mmind::eye::VirtualUserSet::subscript-operator__ssCRC"></span><span class="target" id="classmmind_1_1eye_1_1_virtual_user_set_1adfcf92b6fdeada59903bf8b0a434129e"></span><a class="reference internal" href="parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">[]</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">parameterName</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye14VirtualUserSetixERKNSt6stringE" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the pointer to the elements of a specific parameter. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye14VirtualUserSet11getIntValueERKNSt6stringERi">
+<span id="_CPPv3NK5mmind3eye14VirtualUserSet11getIntValueERKNSt6stringERi"></span><span id="_CPPv2NK5mmind3eye14VirtualUserSet11getIntValueERKNSt6stringERi"></span><span id="mmind::eye::VirtualUserSet::getIntValue__ssCR.iRC"></span><span class="target" id="classmmind_1_1eye_1_1_virtual_user_set_1a37afc94293fa9e2a21b9fc79c8c2e9d6"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getIntValue</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">parameterName</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye14VirtualUserSet11getIntValueERKNSt6stringERi" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the current value of an _Int-type parameter. See <a class="reference internal" href="parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410ae9c9f0f737f607bb53b82c89345363f3"><span class="std std-ref">ErrorStatus::MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found, please check the input parameter name.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye14VirtualUserSet13getFloatValueERKNSt6stringERd">
+<span id="_CPPv3NK5mmind3eye14VirtualUserSet13getFloatValueERKNSt6stringERd"></span><span id="_CPPv2NK5mmind3eye14VirtualUserSet13getFloatValueERKNSt6stringERd"></span><span id="mmind::eye::VirtualUserSet::getFloatValue__ssCR.doubleRC"></span><span class="target" id="classmmind_1_1eye_1_1_virtual_user_set_1a50f9ddb6bc6ad267b7a4db7b324dc64e"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getFloatValue</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">parameterName</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye14VirtualUserSet13getFloatValueERKNSt6stringERd" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the current value of a _Float-type parameter. See <a class="reference internal" href="parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410ae9c9f0f737f607bb53b82c89345363f3"><span class="std std-ref">ErrorStatus::MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found, please check the input parameter name.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye14VirtualUserSet12getBoolValueERKNSt6stringERb">
+<span id="_CPPv3NK5mmind3eye14VirtualUserSet12getBoolValueERKNSt6stringERb"></span><span id="_CPPv2NK5mmind3eye14VirtualUserSet12getBoolValueERKNSt6stringERb"></span><span id="mmind::eye::VirtualUserSet::getBoolValue__ssCR.bRC"></span><span class="target" id="classmmind_1_1eye_1_1_virtual_user_set_1aa0409909659c97471073444c68cf0b09"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getBoolValue</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">parameterName</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye14VirtualUserSet12getBoolValueERKNSt6stringERb" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the current value of a _Bool-type parameter. See <a class="reference internal" href="parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410ae9c9f0f737f607bb53b82c89345363f3"><span class="std std-ref">ErrorStatus::MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found, please check the input parameter name.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye14VirtualUserSet12getEnumValueERKNSt6stringERi">
+<span id="_CPPv3NK5mmind3eye14VirtualUserSet12getEnumValueERKNSt6stringERi"></span><span id="_CPPv2NK5mmind3eye14VirtualUserSet12getEnumValueERKNSt6stringERi"></span><span id="mmind::eye::VirtualUserSet::getEnumValue__ssCR.iRC"></span><span class="target" id="classmmind_1_1eye_1_1_virtual_user_set_1a3458062413c519a0cc4b1a1a3979f04b"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getEnumValue</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">parameterName</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye14VirtualUserSet12getEnumValueERKNSt6stringERi" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the current value of an _Enum-type parameter in the form of the integer value. See <a class="reference internal" href="parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410ae9c9f0f737f607bb53b82c89345363f3"><span class="std std-ref">ErrorStatus::MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found, please check the input parameter name.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye14VirtualUserSet12getEnumValueERKNSt6stringERNSt6stringE">
+<span id="_CPPv3NK5mmind3eye14VirtualUserSet12getEnumValueERKNSt6stringERNSt6stringE"></span><span id="_CPPv2NK5mmind3eye14VirtualUserSet12getEnumValueERKNSt6stringERNSt6stringE"></span><span id="mmind::eye::VirtualUserSet::getEnumValue__ssCR.ssRC"></span><span class="target" id="classmmind_1_1eye_1_1_virtual_user_set_1a9150ecf5e9c83f89c1e463752abf1230"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getEnumValue</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">parameterName</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">valueStr</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye14VirtualUserSet12getEnumValueERKNSt6stringERNSt6stringE" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the current value of an _Enum-type parameter in the form of a string. See <a class="reference internal" href="parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410ae9c9f0f737f607bb53b82c89345363f3"><span class="std std-ref">ErrorStatus::MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found, please check the input parameter name.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye14VirtualUserSet11getRoiValueERKNSt6stringER3ROI">
+<span id="_CPPv3NK5mmind3eye14VirtualUserSet11getRoiValueERKNSt6stringER3ROI"></span><span id="_CPPv2NK5mmind3eye14VirtualUserSet11getRoiValueERKNSt6stringER3ROI"></span><span id="mmind::eye::VirtualUserSet::getRoiValue__ssCR.ROIRC"></span><span class="target" id="classmmind_1_1eye_1_1_virtual_user_set_1addab61f61d3774f36b6fce5370802b46"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getRoiValue</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">parameterName</span></span>, <a class="reference internal" href="common_types.html#_CPPv4N5mmind3eye3ROIE" title="mmind::eye::ROI"><span class="n"><span class="pre">ROI</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye14VirtualUserSet11getRoiValueERKNSt6stringER3ROI" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the current value of an _Roi-type parameter. See <a class="reference internal" href="parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410ae9c9f0f737f607bb53b82c89345363f3"><span class="std std-ref">ErrorStatus::MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found, please check the input parameter name.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye14VirtualUserSet18getProfileRoiValueERKNSt6stringER10ProfileROI">
+<span id="_CPPv3NK5mmind3eye14VirtualUserSet18getProfileRoiValueERKNSt6stringER10ProfileROI"></span><span id="_CPPv2NK5mmind3eye14VirtualUserSet18getProfileRoiValueERKNSt6stringER10ProfileROI"></span><span id="mmind::eye::VirtualUserSet::getProfileRoiValue__ssCR.ProfileROIRC"></span><span class="target" id="classmmind_1_1eye_1_1_virtual_user_set_1a5050af7cc69e1afe2079aa82efaad2d1"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getProfileRoiValue</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">parameterName</span></span>, <span class="n"><span class="pre">ProfileROI</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye14VirtualUserSet18getProfileRoiValueERKNSt6stringER10ProfileROI" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the current value of an _ProfileRoi-type parameter. See <a class="reference internal" href="parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410ae9c9f0f737f607bb53b82c89345363f3"><span class="std std-ref">ErrorStatus::MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found, please check the input parameter name.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye14VirtualUserSet18getFloatArrayValueERKNSt6stringERNSt6vectorIdEE">
+<span id="_CPPv3NK5mmind3eye14VirtualUserSet18getFloatArrayValueERKNSt6stringERNSt6vectorIdEE"></span><span id="_CPPv2NK5mmind3eye14VirtualUserSet18getFloatArrayValueERKNSt6stringERNSt6vectorIdEE"></span><span id="mmind::eye::VirtualUserSet::getFloatArrayValue__ssCR.std::vector:double:RC"></span><span class="target" id="classmmind_1_1eye_1_1_virtual_user_set_1a8e29722dbd36cf4477ce02299d2d42f8"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getFloatArrayValue</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">parameterName</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye14VirtualUserSet18getFloatArrayValueERKNSt6stringERNSt6vectorIdEE" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the current value of a _FloatArray-type parameter. See <a class="reference internal" href="parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410ae9c9f0f737f607bb53b82c89345363f3"><span class="std std-ref">ErrorStatus::MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found, please check the input parameter name.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK5mmind3eye14VirtualUserSet13getRangeValueERKNSt6stringER5RangeIiE">
+<span id="_CPPv3NK5mmind3eye14VirtualUserSet13getRangeValueERKNSt6stringER5RangeIiE"></span><span id="_CPPv2NK5mmind3eye14VirtualUserSet13getRangeValueERKNSt6stringER5RangeIiE"></span><span id="mmind::eye::VirtualUserSet::getRangeValue__ssCR.Range:i:RC"></span><span class="target" id="classmmind_1_1eye_1_1_virtual_user_set_1ab1d8c2cd93ef352b9703c1909770e8a6"></span><a class="reference internal" href="error_status.html#_CPPv4N5mmind3eye11ErrorStatusE" title="mmind::eye::ErrorStatus"><span class="n"><span class="pre">ErrorStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getRangeValue</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">parameterName</span></span>, <a class="reference internal" href="common_types.html#_CPPv4I0EN5mmind3eye5RangeE" title="mmind::eye::Range"><span class="n"><span class="pre">Range</span></span></a><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK5mmind3eye14VirtualUserSet13getRangeValueERKNSt6stringER5RangeIiE" title="Link to this definition"></a><br /></dt>
+<dd><p>Gets the current value of a _Range-type parameter. See <a class="reference internal" href="parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> for details. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410a0d368af62f9f4b527dfaa5700e056bf0"><span class="std std-ref">ErrorStatus::MMIND_STATUS_SUCCESS</span></a> Success.<p> </p>
+<a class="reference internal" href="error_status.html#structmmind_1_1eye_1_1_error_status_1a3178570a6a48a1ccacfdde9861cf6410ae9c9f0f737f607bb53b82c89345363f3"><span class="std std-ref">ErrorStatus::MMIND_STATUS_PARAMETER_ERROR</span></a> <a class="reference internal" href="parameter.html#classmmind_1_1eye_1_1_parameter"><span class="std std-ref">Parameter</span></a> not found, please check the input parameter name.<p> </p>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="user_set.html" class="btn btn-neutral float-left" title="User Set" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="user_set_manager.html" class="btn btn-neutral float-right" title="User Set Manager" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,293 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Error Status &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Parameters" href="parameter.html" />
+    <link rel="prev" title="Common Types" href="common_types.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../cpp/index.html">C++ Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">C# Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../area_scan_3d_camera/index.html">Industrial 3D Camera</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../profiler/index.html">3D Laser Profiler</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Shared Contents</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="common_types.html">Common Types</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Error Status</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#enum-MMind.Eye.ErrorCode"><code class="docutils literal notranslate"><span class="pre">ErrorCode</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_SUCCESS</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_INVALID_DEVICE</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_DEVICE_OFFLINE</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_NO_SUPPORT_ERROR"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_NO_SUPPORT_ERROR</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_OUT_OF_RANGE_ERROR"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_OUT_OF_RANGE_ERROR</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_PARAMETER_ERROR"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_PARAMETER_ERROR</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_NO_DATA_ERROR"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_NO_DATA_ERROR</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_INPUT_ERROR"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_INVALID_INPUT_ERROR</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_FILE_IO_ERROR"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_FILE_IO_ERROR</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_TIMEOUT_ERROR</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#enumerator-MMind.Eye.ErrorCode.MMIND_HANDEYE_CALIBRATION_EXECUTION_ERROR"><code class="docutils literal notranslate"><span class="pre">MMIND_HANDEYE_CALIBRATION_EXECUTION_ERROR</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_REPLY_WITH_ERROR"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_REPLY_WITH_ERROR</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_ACQUISITION_TRIGGER_WAIT"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_ACQUISITION_TRIGGER_WAIT</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_BUSY"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_DEVICE_BUSY</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_CALLBACKFUNC"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_INVALID_CALLBACKFUNC</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_RESPONSE_PARSE_ERROR"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_RESPONSE_PARSE_ERROR</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_PROFILE_POST_PROCESS_ERROR"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_PROFILE_POST_PROCESS_ERROR</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_MESSAGE_CHANNEL_ERROR"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_MESSAGE_CHANNEL_ERROR</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_DUPLICATE_REGISTRATION"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_DUPLICATE_REGISTRATION</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_MESSAGE_CHANNEL_OCCUPPIED"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_MESSAGE_CHANNEL_OCCUPPIED</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_BUFFER_FULL"><code class="docutils literal notranslate"><span class="pre">MMIND_STATUS_BUFFER_FULL</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="parameter.html">Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_set.html">User Set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="virtual_user_set.html">Virtual User Set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_set_manager.html">User Set Manager</a></li>
+<li class="toctree-l3"><a class="reference internal" href="version.html">Version</a></li>
+<li class="toctree-l3"><a class="reference internal" href="utils.html">Utils</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/README.html">Mech-Eye API C# Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">C# Documentation</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Shared Contents</a></li>
+      <li class="breadcrumb-item active">Error Status</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="error-status">
+<h1>Error Status<a class="headerlink" href="#error-status" title="Link to this heading"></a></h1>
+<dl class="cs enum">
+<dt class="sig sig-object cs" id="enum-MMind.Eye.ErrorCode">
+<span class="target" id="namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72"></span><em class="property"><span class="pre">enum</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.ErrorCode</span></span><a class="headerlink" href="#enum-MMind.Eye.ErrorCode" title="Link to this definition"></a></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS">
+<span class="target" id="namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"></span><span class="sig-name descname"><span class="pre">MMIND_STATUS_SUCCESS</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS" title="Link to this definition"></a></dt>
+<dd><p>Success status. </p>
+</dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE">
+<span class="target" id="namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a2d7219623ba2cb2ccd82be94d5086b91"></span><span class="sig-name descname"><span class="pre">MMIND_STATUS_INVALID_DEVICE</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_DEVICE" title="Link to this definition"></a></dt>
+<dd><p>A <a class="reference internal" href="../area_scan_3d_camera/camera.html#class_m_mind_1_1_eye_1_1_camera"><span class="std std-ref">Camera</span></a> or <a class="reference internal" href="../profiler/profiler.html#class_m_mind_1_1_eye_1_1_profiler"><span class="std std-ref">Profiler</span></a> object not connected to an actual device is used, or an IP address of a non Mech-Eye device is input to the connect() method. </p>
+</dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE">
+<span class="target" id="namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a10ff132aad3bf242aca4ce0af3c698f9"></span><span class="sig-name descname"><span class="pre">MMIND_STATUS_DEVICE_OFFLINE</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_OFFLINE" title="Link to this definition"></a></dt>
+<dd><p>Device is offline. Network issue may be present. </p>
+</dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_NO_SUPPORT_ERROR">
+<span class="target" id="namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ac23ed915f3307154e20b36347f087216"></span><span class="sig-name descname"><span class="pre">MMIND_STATUS_NO_SUPPORT_ERROR</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_NO_SUPPORT_ERROR" title="Link to this definition"></a></dt>
+<dd><p>The operation is not supported. Possible reasons include: 1. Firmware version is inconsistent with Mech-Eye API version; 2. Device model does not provide the corresponding function. </p>
+</dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_OUT_OF_RANGE_ERROR">
+<span class="target" id="namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aea3209b3bdc49c159e2535dd008fe36b"></span><span class="sig-name descname"><span class="pre">MMIND_STATUS_OUT_OF_RANGE_ERROR</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_OUT_OF_RANGE_ERROR" title="Link to this definition"></a></dt>
+<dd><p>The input device parameter value exceeds the settable value range. </p>
+</dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_PARAMETER_ERROR">
+<span class="target" id="namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a5d793ad156fb7baa36bfe1ffe3c528d5"></span><span class="sig-name descname"><span class="pre">MMIND_STATUS_PARAMETER_ERROR</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_PARAMETER_ERROR" title="Link to this definition"></a></dt>
+<dd><p>The input device parameter name does not exist, or the data type of the device parameter does not match the method. </p>
+</dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_NO_DATA_ERROR">
+<span class="target" id="namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aa65484c0792e8b56f919766d5e6272ed"></span><span class="sig-name descname"><span class="pre">MMIND_STATUS_NO_DATA_ERROR</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_NO_DATA_ERROR" title="Link to this definition"></a></dt>
+<dd><p>The image data is empty. Some error may have occurred on the device. </p>
+</dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_INPUT_ERROR">
+<span class="target" id="namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a0761564fe69e3b7ddcb8497d1a4f9ecd"></span><span class="sig-name descname"><span class="pre">MMIND_STATUS_INVALID_INPUT_ERROR</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_INPUT_ERROR" title="Link to this definition"></a></dt>
+<dd><p>An invalid input not covered by other error types is provided, such as a nonexisting name of device user set. </p>
+</dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_FILE_IO_ERROR">
+<span class="target" id="namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a4d8441d3beffc755327867afee80fc94"></span><span class="sig-name descname"><span class="pre">MMIND_STATUS_FILE_IO_ERROR</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_FILE_IO_ERROR" title="Link to this definition"></a></dt>
+<dd><p>An error occurred when an operation related to reading or writing a file was executed, such as invalid filename and incorrect file type. </p>
+</dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR">
+<span class="target" id="namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aebfb758fa7bb6febf0b83529c99e5009"></span><span class="sig-name descname"><span class="pre">MMIND_STATUS_TIMEOUT_ERROR</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_TIMEOUT_ERROR" title="Link to this definition"></a></dt>
+<dd><p>The set timeout period exceeded when an operation such as connecting to the device and retrieving data was performed. </p>
+</dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ErrorCode.MMIND_HANDEYE_CALIBRATION_EXECUTION_ERROR">
+<span class="target" id="namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aaede6f08b6b75a1534906bb30782b381"></span><span class="sig-name descname"><span class="pre">MMIND_HANDEYE_CALIBRATION_EXECUTION_ERROR</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ErrorCode.MMIND_HANDEYE_CALIBRATION_EXECUTION_ERROR" title="Link to this definition"></a></dt>
+<dd><p>An error occurred while executing the hand-eye calibration. </p>
+</dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_REPLY_WITH_ERROR">
+<span class="target" id="namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ae4b42c37d8482274ee235adb31a228b2"></span><span class="sig-name descname"><span class="pre">MMIND_STATUS_REPLY_WITH_ERROR</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_REPLY_WITH_ERROR" title="Link to this definition"></a></dt>
+<dd><p>The reply from the device contains errors. </p>
+</dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_ACQUISITION_TRIGGER_WAIT">
+<span class="target" id="namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aadeabc94dd2d60dccb2db893164de047"></span><span class="sig-name descname"><span class="pre">MMIND_STATUS_ACQUISITION_TRIGGER_WAIT</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_ACQUISITION_TRIGGER_WAIT" title="Link to this definition"></a></dt>
+<dd><p>Data acquisition has not been started. </p>
+</dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_BUSY">
+<span class="target" id="namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aa47442699bd9a210cd6f49159a58a842"></span><span class="sig-name descname"><span class="pre">MMIND_STATUS_DEVICE_BUSY</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_DEVICE_BUSY" title="Link to this definition"></a></dt>
+<dd><p>The callback function was registered again before the ongoing data acquisition stopped. </p>
+</dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_CALLBACKFUNC">
+<span class="target" id="namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aad5f3daf1e8be5a986d872c875d6ef7a"></span><span class="sig-name descname"><span class="pre">MMIND_STATUS_INVALID_CALLBACKFUNC</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_INVALID_CALLBACKFUNC" title="Link to this definition"></a></dt>
+<dd><p>The registered callback function is invalid. </p>
+</dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_RESPONSE_PARSE_ERROR">
+<span class="target" id="namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a4859108f8d287e65a4d73a4a563d03f1"></span><span class="sig-name descname"><span class="pre">MMIND_STATUS_RESPONSE_PARSE_ERROR</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_RESPONSE_PARSE_ERROR" title="Link to this definition"></a></dt>
+<dd><p>It is error to parse the response from device. </p>
+</dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_PROFILE_POST_PROCESS_ERROR">
+<span class="target" id="namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a7dc931fd68938fe8f0c60de4cb5a728f"></span><span class="sig-name descname"><span class="pre">MMIND_STATUS_PROFILE_POST_PROCESS_ERROR</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_PROFILE_POST_PROCESS_ERROR" title="Link to this definition"></a></dt>
+<dd><p>An error occurred while profile post process. </p>
+</dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_MESSAGE_CHANNEL_ERROR">
+<span class="target" id="namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ad6360d4510667794134b7acced978daa"></span><span class="sig-name descname"><span class="pre">MMIND_STATUS_MESSAGE_CHANNEL_ERROR</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_MESSAGE_CHANNEL_ERROR" title="Link to this definition"></a></dt>
+<dd><p>An error occurred when the device was trying to establish/close the message channel. </p>
+</dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_DUPLICATE_REGISTRATION">
+<span class="target" id="namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ac99628eae3a6a196f48780ee4f244110"></span><span class="sig-name descname"><span class="pre">MMIND_STATUS_DUPLICATE_REGISTRATION</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_DUPLICATE_REGISTRATION" title="Link to this definition"></a></dt>
+<dd><p>A callback function for the specific event has already been registered. The same event cannot have more than one callback function registered simultaneously. </p>
+</dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_MESSAGE_CHANNEL_OCCUPPIED">
+<span class="target" id="namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab1db812f61b63d356ace217113ecf0a5"></span><span class="sig-name descname"><span class="pre">MMIND_STATUS_MESSAGE_CHANNEL_OCCUPPIED</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_MESSAGE_CHANNEL_OCCUPPIED" title="Link to this definition"></a></dt>
+<dd><p>Another client program has already established a message channel with the device. </p>
+</dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_BUFFER_FULL">
+<span class="target" id="namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72acf985ec37dd779cd64a0b13c11b839b7"></span><span class="sig-name descname"><span class="pre">MMIND_STATUS_BUFFER_FULL</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ErrorCode.MMIND_STATUS_BUFFER_FULL" title="Link to this definition"></a></dt>
+<dd><p>The image buffer is full. </p>
+</dd></dl>
+
+</dd></dl>
+
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>doxygenstruct: Cannot find class “MMind::Eye::ErrorStatus” in doxygen xml output for project “MechEye CSharp Interface” from directory: ./_doxygen/csharp/xml</p>
+</div>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="common_types.html" class="btn btn-neutral float-left" title="Common Types" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="parameter.html" class="btn btn-neutral float-right" title="Parameters" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

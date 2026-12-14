@@ -1,0 +1,485 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Scanning Parameters &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/favicon.ico"/>
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Point Cloud Processing Parameters" href="point_cloud_processing.html" />
+    <link rel="prev" title="2D Scanning Parameters" href="scanning2d.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">C++ Documentation</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">Industrial 3D Camera</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../camera.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../camera_event.html">Camera Event</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../camera_properties.html">Camera Properties</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../frame_2d.html">Frame2D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../frame_3d.html">Frame3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../frame_2d_and_3d.html">Frame2DAnd3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hand_eye_calibration.html">Hand-Eye Calibration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../mapping_2d_to_depth.html">Mapping2DToDepth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../point_cloud_transformation.html">PointCloudTransformation</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="index.html">Industrial 3D Camera Parameters</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="scanning2d.html">2D Scanning Parameters</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">3D Scanning Parameters</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#_CPPv4N5mmind3eye18scanning3d_settingE"><code class="docutils literal notranslate"><span class="pre">mmind::eye::scanning3d_setting</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="point_cloud_processing.html">Point Cloud Processing Parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="projector.html">Projector Parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="laser.html">Laser Parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="uhp.html">Parameters for UHP-140 Camera</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../profiler/index.html">3D Laser Profiler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../samples/README.html">Mech-Eye API C++ Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../csharp/index.html">C# Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">C++ Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Industrial 3D Camera</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Industrial 3D Camera Parameters</a></li>
+      <li class="breadcrumb-item active">3D Scanning Parameters</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="d-scanning-parameters">
+<h1>3D Scanning Parameters<a class="headerlink" href="#d-scanning-parameters" title="Link to this heading"></a></h1>
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18scanning3d_settingE">
+<span id="_CPPv3N5mmind3eye18scanning3d_settingE"></span><span id="_CPPv2N5mmind3eye18scanning3d_settingE"></span><span id="mmind::eye::scanning3d_setting"></span><span class="target" id="namespacemmind_1_1eye_1_1scanning3d__setting"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">scanning3d_setting</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18scanning3d_settingE" title="Link to this definition"></a><br /></dt>
+<dd><dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18scanning3d_setting10DepthRangeE">
+<span id="_CPPv3N5mmind3eye18scanning3d_setting10DepthRangeE"></span><span id="_CPPv2N5mmind3eye18scanning3d_setting10DepthRangeE"></span><span id="mmind::eye::scanning3d_setting::DepthRange"></span><span class="target" id="classmmind_1_1eye_1_1scanning3d__setting_1_1_depth_range"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DepthRange</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18scanning3d_setting10DepthRangeE" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;Scanning3D.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18scanning3d_setting10DepthRange5rangeEv">
+<span id="_CPPv3N5mmind3eye18scanning3d_setting10DepthRange5rangeEv"></span><span id="_CPPv2N5mmind3eye18scanning3d_setting10DepthRange5rangeEv"></span><span id="mmind::eye::scanning3d_setting::DepthRange::range"></span><span class="target" id="classmmind_1_1eye_1_1scanning3d__setting_1_1_depth_range_1aee9eac508184163ed0e73a82af64849d"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="../../general/common_types.html#_CPPv4I0EN5mmind3eye5RangeE" title="mmind::eye::Range"><span class="n"><span class="pre">Range</span></span></a><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">range</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye18scanning3d_setting10DepthRange5rangeEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18scanning3d_setting10DepthRange4nameE">
+<span id="_CPPv3N5mmind3eye18scanning3d_setting10DepthRange4nameE"></span><span id="_CPPv2N5mmind3eye18scanning3d_setting10DepthRange4nameE"></span><span id="mmind::eye::scanning3d_setting::DepthRange::name__cCP"></span><span class="target" id="classmmind_1_1eye_1_1scanning3d__setting_1_1_depth_range_1a3ca5fdba286cd6e5268ee9e197a989e5"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;DepthRange&quot;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18scanning3d_setting10DepthRange4nameE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp">
+<span class="target" id="classmmind_1_1eye_1_1scanning3d__setting_1_1_depth_range_1a4ae3101a383f2e91371924cecc8ffb3e"></span><span class="sig-name descname"><span class="pre">static</span> <span class="pre">const</span> <span class="pre">char</span> <span class="pre">*</span> <span class="pre">description</span>&#160; <span class="pre">=</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;Set</span> <span class="pre">the</span> <span class="pre">depth</span> <span class="pre">range</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">camera</span> <span class="pre">reference</span> <span class="pre">frame.</span> <span class="pre">Points</span> <span class="pre">outside</span> <span class="pre">this</span> <span class="pre">range</span> <span class="pre">are</span> <span class="pre">removed</span> <span class="pre">&quot;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;from</span> <span class="pre">the</span> <span class="pre">depth</span> <span class="pre">map</span> <span class="pre">and</span> <span class="pre">point</span> <span class="pre">cloud.&quot;</span></span></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18scanning3d_setting10DepthRange4typeE">
+<span id="_CPPv3N5mmind3eye18scanning3d_setting10DepthRange4typeE"></span><span id="_CPPv2N5mmind3eye18scanning3d_setting10DepthRange4typeE"></span><span id="mmind::eye::scanning3d_setting::DepthRange::type__Parameter::Type"></span><span class="target" id="classmmind_1_1eye_1_1scanning3d__setting_1_1_depth_range_1a35f2979c30d5fd4d26517c014284bf02"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">type</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4Type6_RangeE" title="mmind::eye::Parameter::Type::_Range"><span class="n"><span class="pre">_Range</span></span></a><a class="headerlink" href="#_CPPv4N5mmind3eye18scanning3d_setting10DepthRange4typeE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18scanning3d_setting10DepthRange4unitE">
+<span id="_CPPv3N5mmind3eye18scanning3d_setting10DepthRange4unitE"></span><span id="_CPPv2N5mmind3eye18scanning3d_setting10DepthRange4unitE"></span><span id="mmind::eye::scanning3d_setting::DepthRange::unit__cCP"></span><span class="target" id="classmmind_1_1eye_1_1scanning3d__setting_1_1_depth_range_1a65dec205a6e65bbe97a4438dac5a2cad"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">unit</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;mm&quot;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18scanning3d_setting10DepthRange4unitE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18scanning3d_setting13ExposureCountE">
+<span id="_CPPv3N5mmind3eye18scanning3d_setting13ExposureCountE"></span><span id="_CPPv2N5mmind3eye18scanning3d_setting13ExposureCountE"></span><span id="mmind::eye::scanning3d_setting::ExposureCount"></span><span class="target" id="classmmind_1_1eye_1_1scanning3d__setting_1_1_exposure_count"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ExposureCount</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18scanning3d_setting13ExposureCountE" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;Scanning3D.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18scanning3d_setting13ExposureCount5rangeEv">
+<span id="_CPPv3N5mmind3eye18scanning3d_setting13ExposureCount5rangeEv"></span><span id="_CPPv2N5mmind3eye18scanning3d_setting13ExposureCount5rangeEv"></span><span id="mmind::eye::scanning3d_setting::ExposureCount::range"></span><span class="target" id="classmmind_1_1eye_1_1scanning3d__setting_1_1_exposure_count_1aa01d088708868215d593352471f25894"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="../../general/common_types.html#_CPPv4I0EN5mmind3eye5RangeE" title="mmind::eye::Range"><span class="n"><span class="pre">Range</span></span></a><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">range</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye18scanning3d_setting13ExposureCount5rangeEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18scanning3d_setting13ExposureCount4nameE">
+<span id="_CPPv3N5mmind3eye18scanning3d_setting13ExposureCount4nameE"></span><span id="_CPPv2N5mmind3eye18scanning3d_setting13ExposureCount4nameE"></span><span id="mmind::eye::scanning3d_setting::ExposureCount::name__cCP"></span><span class="target" id="classmmind_1_1eye_1_1scanning3d__setting_1_1_exposure_count_1a0937444a89eb6cb551e5097b56b771b1"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;Scan3DExposureCount&quot;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18scanning3d_setting13ExposureCount4nameE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp">
+<span class="target" id="classmmind_1_1eye_1_1scanning3d__setting_1_1_exposure_count_1a2ce25ba11bebba6ea2b976a5d2eb1e70"></span><span class="sig-name descname"><span class="pre">static</span> <span class="pre">const</span> <span class="pre">char</span> <span class="pre">*</span> <span class="pre">description</span>&#160; <span class="pre">=</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;Sets</span> <span class="pre">the</span> <span class="pre">number</span> <span class="pre">of</span> <span class="pre">exposure</span> <span class="pre">times.</span> <span class="pre">If</span> <span class="pre">the</span> <span class="pre">value</span> <span class="pre">of</span> <span class="pre">ExposureCount</span> <span class="pre">is</span> <span class="pre">greater</span> <span class="pre">than</span> <span class="pre">1,</span> <span class="pre">&quot;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;multiple</span> <span class="pre">exposure</span> <span class="pre">times</span> <span class="pre">must</span> <span class="pre">be</span> <span class="pre">set.</span> <span class="pre">&quot;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;All</span> <span class="pre">images</span> <span class="pre">captured</span> <span class="pre">with</span> <span class="pre">different</span> <span class="pre">exposure</span> <span class="pre">times</span> <span class="pre">are</span> <span class="pre">used</span> <span class="pre">for</span> <span class="pre">calculating</span> <span class="pre">depth.&quot;</span></span></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18scanning3d_setting13ExposureCount4typeE">
+<span id="_CPPv3N5mmind3eye18scanning3d_setting13ExposureCount4typeE"></span><span id="_CPPv2N5mmind3eye18scanning3d_setting13ExposureCount4typeE"></span><span id="mmind::eye::scanning3d_setting::ExposureCount::type__Parameter::Type"></span><span class="target" id="classmmind_1_1eye_1_1scanning3d__setting_1_1_exposure_count_1a6e7d1890ec0144c86469d8f2edd06ae9"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">type</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4Type4_IntE" title="mmind::eye::Parameter::Type::_Int"><span class="n"><span class="pre">_Int</span></span></a><a class="headerlink" href="#_CPPv4N5mmind3eye18scanning3d_setting13ExposureCount4typeE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18scanning3d_setting16ExposureSequenceE">
+<span id="_CPPv3N5mmind3eye18scanning3d_setting16ExposureSequenceE"></span><span id="_CPPv2N5mmind3eye18scanning3d_setting16ExposureSequenceE"></span><span id="mmind::eye::scanning3d_setting::ExposureSequence"></span><span class="target" id="classmmind_1_1eye_1_1scanning3d__setting_1_1_exposure_sequence"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ExposureSequence</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18scanning3d_setting16ExposureSequenceE" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;Scanning3D.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18scanning3d_setting16ExposureSequence5rangeEv">
+<span id="_CPPv3N5mmind3eye18scanning3d_setting16ExposureSequence5rangeEv"></span><span id="_CPPv2N5mmind3eye18scanning3d_setting16ExposureSequence5rangeEv"></span><span id="mmind::eye::scanning3d_setting::ExposureSequence::range"></span><span class="target" id="classmmind_1_1eye_1_1scanning3d__setting_1_1_exposure_sequence_1ae6b89b4cb9be9ceff3ca9153f33a9687"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="../../general/common_types.html#_CPPv4I0EN5mmind3eye5RangeE" title="mmind::eye::Range"><span class="n"><span class="pre">Range</span></span></a><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">range</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye18scanning3d_setting16ExposureSequence5rangeEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18scanning3d_setting16ExposureSequence7maxSizeEv">
+<span id="_CPPv3N5mmind3eye18scanning3d_setting16ExposureSequence7maxSizeEv"></span><span id="_CPPv2N5mmind3eye18scanning3d_setting16ExposureSequence7maxSizeEv"></span><span id="mmind::eye::scanning3d_setting::ExposureSequence::maxSize"></span><span class="target" id="classmmind_1_1eye_1_1scanning3d__setting_1_1_exposure_sequence_1ac9f62b9530f77eab86456b36eb76324d"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">maxSize</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye18scanning3d_setting16ExposureSequence7maxSizeEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18scanning3d_setting16ExposureSequence4nameE">
+<span id="_CPPv3N5mmind3eye18scanning3d_setting16ExposureSequence4nameE"></span><span id="_CPPv2N5mmind3eye18scanning3d_setting16ExposureSequence4nameE"></span><span id="mmind::eye::scanning3d_setting::ExposureSequence::name__cCP"></span><span class="target" id="classmmind_1_1eye_1_1scanning3d__setting_1_1_exposure_sequence_1ae876260898b18e806cd8d522ccca9e9a"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;Scan3DExposureSequence&quot;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18scanning3d_setting16ExposureSequence4nameE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18scanning3d_setting16ExposureSequence11descriptionE">
+<span id="_CPPv3N5mmind3eye18scanning3d_setting16ExposureSequence11descriptionE"></span><span id="_CPPv2N5mmind3eye18scanning3d_setting16ExposureSequence11descriptionE"></span><span id="mmind::eye::scanning3d_setting::ExposureSequence::description__cCP"></span><span class="target" id="classmmind_1_1eye_1_1scanning3d__setting_1_1_exposure_sequence_1a7507637336ec22f5cc1656f944f44feb"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">description</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18scanning3d_setting16ExposureSequence11descriptionE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18scanning3d_setting16ExposureSequence4typeE">
+<span id="_CPPv3N5mmind3eye18scanning3d_setting16ExposureSequence4typeE"></span><span id="_CPPv2N5mmind3eye18scanning3d_setting16ExposureSequence4typeE"></span><span id="mmind::eye::scanning3d_setting::ExposureSequence::type__Parameter::Type"></span><span class="target" id="classmmind_1_1eye_1_1scanning3d__setting_1_1_exposure_sequence_1a8b15a3517f7e4028cce2069620913d76"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">type</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4Type11_FloatArrayE" title="mmind::eye::Parameter::Type::_FloatArray"><span class="n"><span class="pre">_FloatArray</span></span></a><a class="headerlink" href="#_CPPv4N5mmind3eye18scanning3d_setting16ExposureSequence4typeE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18scanning3d_setting16ExposureSequence4unitE">
+<span id="_CPPv3N5mmind3eye18scanning3d_setting16ExposureSequence4unitE"></span><span id="_CPPv2N5mmind3eye18scanning3d_setting16ExposureSequence4unitE"></span><span id="mmind::eye::scanning3d_setting::ExposureSequence::unit__cCP"></span><span class="target" id="classmmind_1_1eye_1_1scanning3d__setting_1_1_exposure_sequence_1a480369f9516a4c3f3a957887932b9ee4"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">unit</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;ms&quot;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18scanning3d_setting16ExposureSequence4unitE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18scanning3d_setting4GainE">
+<span id="_CPPv3N5mmind3eye18scanning3d_setting4GainE"></span><span id="_CPPv2N5mmind3eye18scanning3d_setting4GainE"></span><span id="mmind::eye::scanning3d_setting::Gain"></span><span class="target" id="classmmind_1_1eye_1_1scanning3d__setting_1_1_gain"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Gain</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18scanning3d_setting4GainE" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;Scanning3D.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18scanning3d_setting4Gain5rangeEv">
+<span id="_CPPv3N5mmind3eye18scanning3d_setting4Gain5rangeEv"></span><span id="_CPPv2N5mmind3eye18scanning3d_setting4Gain5rangeEv"></span><span id="mmind::eye::scanning3d_setting::Gain::range"></span><span class="target" id="classmmind_1_1eye_1_1scanning3d__setting_1_1_gain_1ac0d214cfd51205752994bcfa7d0a9804"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="../../general/common_types.html#_CPPv4I0EN5mmind3eye5RangeE" title="mmind::eye::Range"><span class="n"><span class="pre">Range</span></span></a><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">range</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye18scanning3d_setting4Gain5rangeEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18scanning3d_setting4Gain4nameE">
+<span id="_CPPv3N5mmind3eye18scanning3d_setting4Gain4nameE"></span><span id="_CPPv2N5mmind3eye18scanning3d_setting4Gain4nameE"></span><span id="mmind::eye::scanning3d_setting::Gain::name__cCP"></span><span class="target" id="classmmind_1_1eye_1_1scanning3d__setting_1_1_gain_1a87ccde9bf3410f41e67130ea80b2302f"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;Scan3DGain&quot;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18scanning3d_setting4Gain4nameE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp">
+<span class="target" id="classmmind_1_1eye_1_1scanning3d__setting_1_1_gain_1adf2c597f2fc2b27bb12cdb3cbbbed7b2"></span><span class="sig-name descname"><span class="pre">static</span> <span class="pre">const</span> <span class="pre">char</span> <span class="pre">*</span> <span class="pre">description</span>&#160; <span class="pre">=</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;Set</span> <span class="pre">camera's</span> <span class="pre">gain</span> <span class="pre">value</span> <span class="pre">during</span> <span class="pre">scanning</span> <span class="pre">3D</span> <span class="pre">images.</span> <span class="pre">Gain</span> <span class="pre">is</span> <span class="pre">an</span> <span class="pre">electronic</span> <span class="pre">amplification</span> <span class="pre">of</span> <span class="pre">&quot;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;the</span> <span class="pre">image</span> <span class="pre">signal.</span> <span class="pre">Large</span> <span class="pre">gain</span> <span class="pre">value</span> <span class="pre">is</span> <span class="pre">needed</span> <span class="pre">only</span> <span class="pre">when</span> <span class="pre">scanning</span> <span class="pre">extremely</span> <span class="pre">dark</span> <span class="pre">objects.&quot;</span></span></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18scanning3d_setting4Gain4typeE">
+<span id="_CPPv3N5mmind3eye18scanning3d_setting4Gain4typeE"></span><span id="_CPPv2N5mmind3eye18scanning3d_setting4Gain4typeE"></span><span id="mmind::eye::scanning3d_setting::Gain::type__Parameter::Type"></span><span class="target" id="classmmind_1_1eye_1_1scanning3d__setting_1_1_gain_1a340abb8be8203188a4761bc4f96ad700"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">type</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4Type6_FloatE" title="mmind::eye::Parameter::Type::_Float"><span class="n"><span class="pre">_Float</span></span></a><a class="headerlink" href="#_CPPv4N5mmind3eye18scanning3d_setting4Gain4typeE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18scanning3d_setting4Gain4unitE">
+<span id="_CPPv3N5mmind3eye18scanning3d_setting4Gain4unitE"></span><span id="_CPPv2N5mmind3eye18scanning3d_setting4Gain4unitE"></span><span id="mmind::eye::scanning3d_setting::Gain::unit__cCP"></span><span class="target" id="classmmind_1_1eye_1_1scanning3d__setting_1_1_gain_1a108afb47bcdb52ec6d07a77ead810e74"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">unit</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;dB&quot;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18scanning3d_setting4Gain4unitE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18scanning3d_setting18GroupDlpPowerLevelE">
+<span id="_CPPv3N5mmind3eye18scanning3d_setting18GroupDlpPowerLevelE"></span><span id="_CPPv2N5mmind3eye18scanning3d_setting18GroupDlpPowerLevelE"></span><span id="mmind::eye::scanning3d_setting::GroupDlpPowerLevel"></span><span class="target" id="classmmind_1_1eye_1_1scanning3d__setting_1_1_group_dlp_power_level"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">GroupDlpPowerLevel</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18scanning3d_setting18GroupDlpPowerLevelE" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;Scanning3D.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18scanning3d_setting18GroupDlpPowerLevel5rangeEv">
+<span id="_CPPv3N5mmind3eye18scanning3d_setting18GroupDlpPowerLevel5rangeEv"></span><span id="_CPPv2N5mmind3eye18scanning3d_setting18GroupDlpPowerLevel5rangeEv"></span><span id="mmind::eye::scanning3d_setting::GroupDlpPowerLevel::range"></span><span class="target" id="classmmind_1_1eye_1_1scanning3d__setting_1_1_group_dlp_power_level_1a4f75dc7fafa4e2a0c024c63ee4399c95"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="../../general/common_types.html#_CPPv4I0EN5mmind3eye5RangeE" title="mmind::eye::Range"><span class="n"><span class="pre">Range</span></span></a><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">range</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye18scanning3d_setting18GroupDlpPowerLevel5rangeEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18scanning3d_setting18GroupDlpPowerLevel4nameE">
+<span id="_CPPv3N5mmind3eye18scanning3d_setting18GroupDlpPowerLevel4nameE"></span><span id="_CPPv2N5mmind3eye18scanning3d_setting18GroupDlpPowerLevel4nameE"></span><span id="mmind::eye::scanning3d_setting::GroupDlpPowerLevel::name__cCP"></span><span class="target" id="classmmind_1_1eye_1_1scanning3d__setting_1_1_group_dlp_power_level_1af99b6eeb29c79388bea10d5616180ad8"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;GroupDlpPowerLevel&quot;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18scanning3d_setting18GroupDlpPowerLevel4nameE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp">
+<span class="target" id="classmmind_1_1eye_1_1scanning3d__setting_1_1_group_dlp_power_level_1a4b46a814e403c1c164daac0f47c87f44"></span><span class="sig-name descname"><span class="pre">static</span> <span class="pre">const</span> <span class="pre">char</span> <span class="pre">*</span> <span class="pre">description</span>&#160; <span class="pre">=</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;Sets</span> <span class="pre">the</span> <span class="pre">DLP</span> <span class="pre">projector</span> <span class="pre">power</span> <span class="pre">level</span> <span class="pre">for</span> <span class="pre">the</span> <span class="pre">selected</span> <span class="pre">exposure</span> <span class="pre">group.</span> <span class="pre">&quot;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;Use</span> <span class="pre">\&quot;GroupExposureSelector\&quot;</span> <span class="pre">to</span> <span class="pre">select</span> <span class="pre">the</span> <span class="pre">exposure</span> <span class="pre">group.&quot;</span></span></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18scanning3d_setting18GroupDlpPowerLevel4typeE">
+<span id="_CPPv3N5mmind3eye18scanning3d_setting18GroupDlpPowerLevel4typeE"></span><span id="_CPPv2N5mmind3eye18scanning3d_setting18GroupDlpPowerLevel4typeE"></span><span id="mmind::eye::scanning3d_setting::GroupDlpPowerLevel::type__Parameter::Type"></span><span class="target" id="classmmind_1_1eye_1_1scanning3d__setting_1_1_group_dlp_power_level_1ab1d23543e7ca80ab23f5f73a3ae87f78"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">type</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4Type4_IntE" title="mmind::eye::Parameter::Type::_Int"><span class="n"><span class="pre">_Int</span></span></a><a class="headerlink" href="#_CPPv4N5mmind3eye18scanning3d_setting18GroupDlpPowerLevel4typeE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18scanning3d_setting18GroupDlpPowerLevel4unitE">
+<span id="_CPPv3N5mmind3eye18scanning3d_setting18GroupDlpPowerLevel4unitE"></span><span id="_CPPv2N5mmind3eye18scanning3d_setting18GroupDlpPowerLevel4unitE"></span><span id="mmind::eye::scanning3d_setting::GroupDlpPowerLevel::unit__cCP"></span><span class="target" id="classmmind_1_1eye_1_1scanning3d__setting_1_1_group_dlp_power_level_1ad869d83d4ef340fdb100655cb73c6fce"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">unit</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;%&quot;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18scanning3d_setting18GroupDlpPowerLevel4unitE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18scanning3d_setting21GroupExposureSelectorE">
+<span id="_CPPv3N5mmind3eye18scanning3d_setting21GroupExposureSelectorE"></span><span id="_CPPv2N5mmind3eye18scanning3d_setting21GroupExposureSelectorE"></span><span id="mmind::eye::scanning3d_setting::GroupExposureSelector"></span><span class="target" id="classmmind_1_1eye_1_1scanning3d__setting_1_1_group_exposure_selector"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">GroupExposureSelector</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18scanning3d_setting21GroupExposureSelectorE" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;Scanning3D.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cpp enum-class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18scanning3d_setting21GroupExposureSelector5ValueE">
+<span id="_CPPv3N5mmind3eye18scanning3d_setting21GroupExposureSelector5ValueE"></span><span id="_CPPv2N5mmind3eye18scanning3d_setting21GroupExposureSelector5ValueE"></span><span class="target" id="classmmind_1_1eye_1_1scanning3d__setting_1_1_group_exposure_selector_1a863d8d432112cb8d0da94bc138b70da6"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Value</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18scanning3d_setting21GroupExposureSelector5ValueE" title="Link to this definition"></a><br /></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18scanning3d_setting21GroupExposureSelector5Value9Exposure1E">
+<span id="_CPPv3N5mmind3eye18scanning3d_setting21GroupExposureSelector5Value9Exposure1E"></span><span id="_CPPv2N5mmind3eye18scanning3d_setting21GroupExposureSelector5Value9Exposure1E"></span><span class="target" id="classmmind_1_1eye_1_1scanning3d__setting_1_1_group_exposure_selector_1a863d8d432112cb8d0da94bc138b70da6aeeebfb79eb03784dc062cfe6a8328271"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Exposure1</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18scanning3d_setting21GroupExposureSelector5Value9Exposure1E" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18scanning3d_setting21GroupExposureSelector5Value9Exposure2E">
+<span id="_CPPv3N5mmind3eye18scanning3d_setting21GroupExposureSelector5Value9Exposure2E"></span><span id="_CPPv2N5mmind3eye18scanning3d_setting21GroupExposureSelector5Value9Exposure2E"></span><span class="target" id="classmmind_1_1eye_1_1scanning3d__setting_1_1_group_exposure_selector_1a863d8d432112cb8d0da94bc138b70da6a28c7c034efd5e9f21300c3aa5b3f79f4"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Exposure2</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18scanning3d_setting21GroupExposureSelector5Value9Exposure2E" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18scanning3d_setting21GroupExposureSelector4nameE">
+<span id="_CPPv3N5mmind3eye18scanning3d_setting21GroupExposureSelector4nameE"></span><span id="_CPPv2N5mmind3eye18scanning3d_setting21GroupExposureSelector4nameE"></span><span id="mmind::eye::scanning3d_setting::GroupExposureSelector::name__cCP"></span><span class="target" id="classmmind_1_1eye_1_1scanning3d__setting_1_1_group_exposure_selector_1a03500ca794fc089a9ff47bd248447df5"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;GroupExposureSelector&quot;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18scanning3d_setting21GroupExposureSelector4nameE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp">
+<span class="target" id="classmmind_1_1eye_1_1scanning3d__setting_1_1_group_exposure_selector_1a0f960d485d49aab7589af982e9c0cf71"></span><span class="sig-name descname"><span class="pre">static</span> <span class="pre">const</span> <span class="pre">char</span> <span class="pre">*</span> <span class="pre">description</span>&#160; <span class="pre">=</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;Selects</span> <span class="pre">the</span> <span class="pre">exposure</span> <span class="pre">group</span> <span class="pre">for</span> <span class="pre">configuring</span> <span class="pre">\&quot;GroupScan3DExposureTime\&quot;,</span> <span class="pre">&quot;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;\&quot;GroupScan3DGain\&quot;,</span> <span class="pre">and</span> <span class="pre">\&quot;GroupDlpPowerLevel\&quot;.&quot;</span></span></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18scanning3d_setting21GroupExposureSelector4typeE">
+<span id="_CPPv3N5mmind3eye18scanning3d_setting21GroupExposureSelector4typeE"></span><span id="_CPPv2N5mmind3eye18scanning3d_setting21GroupExposureSelector4typeE"></span><span id="mmind::eye::scanning3d_setting::GroupExposureSelector::type__Parameter::Type"></span><span class="target" id="classmmind_1_1eye_1_1scanning3d__setting_1_1_group_exposure_selector_1a4fcba3d8f2ae1790b96733c0adde9a45"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">type</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4Type5_EnumE" title="mmind::eye::Parameter::Type::_Enum"><span class="n"><span class="pre">_Enum</span></span></a><a class="headerlink" href="#_CPPv4N5mmind3eye18scanning3d_setting21GroupExposureSelector4typeE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18scanning3d_setting17GroupExposureTimeE">
+<span id="_CPPv3N5mmind3eye18scanning3d_setting17GroupExposureTimeE"></span><span id="_CPPv2N5mmind3eye18scanning3d_setting17GroupExposureTimeE"></span><span id="mmind::eye::scanning3d_setting::GroupExposureTime"></span><span class="target" id="classmmind_1_1eye_1_1scanning3d__setting_1_1_group_exposure_time"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">GroupExposureTime</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18scanning3d_setting17GroupExposureTimeE" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;Scanning3D.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18scanning3d_setting17GroupExposureTime5rangeEv">
+<span id="_CPPv3N5mmind3eye18scanning3d_setting17GroupExposureTime5rangeEv"></span><span id="_CPPv2N5mmind3eye18scanning3d_setting17GroupExposureTime5rangeEv"></span><span id="mmind::eye::scanning3d_setting::GroupExposureTime::range"></span><span class="target" id="classmmind_1_1eye_1_1scanning3d__setting_1_1_group_exposure_time_1a9f800b691522906bbab9829dfedef7c6"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="../../general/common_types.html#_CPPv4I0EN5mmind3eye5RangeE" title="mmind::eye::Range"><span class="n"><span class="pre">Range</span></span></a><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">range</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye18scanning3d_setting17GroupExposureTime5rangeEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18scanning3d_setting17GroupExposureTime4nameE">
+<span id="_CPPv3N5mmind3eye18scanning3d_setting17GroupExposureTime4nameE"></span><span id="_CPPv2N5mmind3eye18scanning3d_setting17GroupExposureTime4nameE"></span><span id="mmind::eye::scanning3d_setting::GroupExposureTime::name__cCP"></span><span class="target" id="classmmind_1_1eye_1_1scanning3d__setting_1_1_group_exposure_time_1ad32661d94b1918194ead3531bb38a16a"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;GroupScan3DExposureTime&quot;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18scanning3d_setting17GroupExposureTime4nameE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp">
+<span class="target" id="classmmind_1_1eye_1_1scanning3d__setting_1_1_group_exposure_time_1a7ece78ace4d9c1b9d5628fbb26baf098"></span><span class="sig-name descname"><span class="pre">static</span> <span class="pre">const</span> <span class="pre">char</span> <span class="pre">*</span> <span class="pre">description</span>&#160; <span class="pre">=</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;Set</span> <span class="pre">the</span> <span class="pre">exposure</span> <span class="pre">time</span> <span class="pre">for</span> <span class="pre">the</span> <span class="pre">selected</span> <span class="pre">exposure</span> <span class="pre">group.</span> <span class="pre">Use</span> <span class="pre">&quot;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;\&quot;GroupExposureSelector\&quot;</span> <span class="pre">to</span> <span class="pre">select</span> <span class="pre">the</span> <span class="pre">exposure</span> <span class="pre">group.&quot;</span></span></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18scanning3d_setting17GroupExposureTime4typeE">
+<span id="_CPPv3N5mmind3eye18scanning3d_setting17GroupExposureTime4typeE"></span><span id="_CPPv2N5mmind3eye18scanning3d_setting17GroupExposureTime4typeE"></span><span id="mmind::eye::scanning3d_setting::GroupExposureTime::type__Parameter::Type"></span><span class="target" id="classmmind_1_1eye_1_1scanning3d__setting_1_1_group_exposure_time_1aa8c2ec998515ebc71ddbd25ae84f776e"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">type</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4Type6_FloatE" title="mmind::eye::Parameter::Type::_Float"><span class="n"><span class="pre">_Float</span></span></a><a class="headerlink" href="#_CPPv4N5mmind3eye18scanning3d_setting17GroupExposureTime4typeE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18scanning3d_setting17GroupExposureTime4unitE">
+<span id="_CPPv3N5mmind3eye18scanning3d_setting17GroupExposureTime4unitE"></span><span id="_CPPv2N5mmind3eye18scanning3d_setting17GroupExposureTime4unitE"></span><span id="mmind::eye::scanning3d_setting::GroupExposureTime::unit__cCP"></span><span class="target" id="classmmind_1_1eye_1_1scanning3d__setting_1_1_group_exposure_time_1a2fd094d20ec7f07afd37814db7394017"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">unit</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;ms&quot;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18scanning3d_setting17GroupExposureTime4unitE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18scanning3d_setting9GroupGainE">
+<span id="_CPPv3N5mmind3eye18scanning3d_setting9GroupGainE"></span><span id="_CPPv2N5mmind3eye18scanning3d_setting9GroupGainE"></span><span id="mmind::eye::scanning3d_setting::GroupGain"></span><span class="target" id="classmmind_1_1eye_1_1scanning3d__setting_1_1_group_gain"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">GroupGain</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18scanning3d_setting9GroupGainE" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;Scanning3D.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18scanning3d_setting9GroupGain5rangeEv">
+<span id="_CPPv3N5mmind3eye18scanning3d_setting9GroupGain5rangeEv"></span><span id="_CPPv2N5mmind3eye18scanning3d_setting9GroupGain5rangeEv"></span><span id="mmind::eye::scanning3d_setting::GroupGain::range"></span><span class="target" id="classmmind_1_1eye_1_1scanning3d__setting_1_1_group_gain_1acfe041fdbe3969323e0c64755a2b053e"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="../../general/common_types.html#_CPPv4I0EN5mmind3eye5RangeE" title="mmind::eye::Range"><span class="n"><span class="pre">Range</span></span></a><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">double</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">range</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N5mmind3eye18scanning3d_setting9GroupGain5rangeEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18scanning3d_setting9GroupGain4nameE">
+<span id="_CPPv3N5mmind3eye18scanning3d_setting9GroupGain4nameE"></span><span id="_CPPv2N5mmind3eye18scanning3d_setting9GroupGain4nameE"></span><span id="mmind::eye::scanning3d_setting::GroupGain::name__cCP"></span><span class="target" id="classmmind_1_1eye_1_1scanning3d__setting_1_1_group_gain_1a5db85afd12d50a116fb001c7e35f9abe"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;GroupScan3DGain&quot;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18scanning3d_setting9GroupGain4nameE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp">
+<span class="target" id="classmmind_1_1eye_1_1scanning3d__setting_1_1_group_gain_1a342bc4a83d91052ea73111b7a7bb8eac"></span><span class="sig-name descname"><span class="pre">static</span> <span class="pre">const</span> <span class="pre">char</span> <span class="pre">*</span> <span class="pre">description</span>&#160; <span class="pre">=</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;Sets</span> <span class="pre">the</span> <span class="pre">gain</span> <span class="pre">for</span> <span class="pre">the</span> <span class="pre">selected</span> <span class="pre">exposure</span> <span class="pre">group.</span> <span class="pre">&quot;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;Use</span> <span class="pre">\&quot;GroupExposureSelector\&quot;</span> <span class="pre">to</span> <span class="pre">select</span> <span class="pre">the</span> <span class="pre">exposure</span> <span class="pre">group.&quot;</span></span></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18scanning3d_setting9GroupGain4typeE">
+<span id="_CPPv3N5mmind3eye18scanning3d_setting9GroupGain4typeE"></span><span id="_CPPv2N5mmind3eye18scanning3d_setting9GroupGain4typeE"></span><span id="mmind::eye::scanning3d_setting::GroupGain::type__Parameter::Type"></span><span class="target" id="classmmind_1_1eye_1_1scanning3d__setting_1_1_group_gain_1ab0b08d1e2df66cb06905e8cf82ec7855"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">type</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4Type6_FloatE" title="mmind::eye::Parameter::Type::_Float"><span class="n"><span class="pre">_Float</span></span></a><a class="headerlink" href="#_CPPv4N5mmind3eye18scanning3d_setting9GroupGain4typeE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18scanning3d_setting9GroupGain4unitE">
+<span id="_CPPv3N5mmind3eye18scanning3d_setting9GroupGain4unitE"></span><span id="_CPPv2N5mmind3eye18scanning3d_setting9GroupGain4unitE"></span><span id="mmind::eye::scanning3d_setting::GroupGain::unit__cCP"></span><span class="target" id="classmmind_1_1eye_1_1scanning3d__setting_1_1_group_gain_1a096511e5e9a8606c77c489eed847acad"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">unit</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;dB&quot;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18scanning3d_setting9GroupGain4unitE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18scanning3d_setting3ROIE">
+<span id="_CPPv3N5mmind3eye18scanning3d_setting3ROIE"></span><span id="_CPPv2N5mmind3eye18scanning3d_setting3ROIE"></span><span id="mmind::eye::scanning3d_setting::ROI"></span><span class="target" id="classmmind_1_1eye_1_1scanning3d__setting_1_1_r_o_i"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ROI</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18scanning3d_setting3ROIE" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;Scanning3D.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18scanning3d_setting3ROI4nameE">
+<span id="_CPPv3N5mmind3eye18scanning3d_setting3ROI4nameE"></span><span id="_CPPv2N5mmind3eye18scanning3d_setting3ROI4nameE"></span><span id="mmind::eye::scanning3d_setting::ROI::name__cCP"></span><span class="target" id="classmmind_1_1eye_1_1scanning3d__setting_1_1_r_o_i_1ae235a1310a81460b2073f710e4d3d35c"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;Scan3DROI&quot;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye18scanning3d_setting3ROI4nameE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp">
+<span class="target" id="classmmind_1_1eye_1_1scanning3d__setting_1_1_r_o_i_1a75c6f504e647dff70e0fbb90b94440bd"></span><span class="sig-name descname"><span class="pre">static</span> <span class="pre">const</span> <span class="pre">char</span> <span class="pre">*</span> <span class="pre">description</span>&#160; <span class="pre">=</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;Set</span> <span class="pre">the</span> <span class="pre">ROI</span> <span class="pre">for</span> <span class="pre">the</span> <span class="pre">depth</span> <span class="pre">map</span> <span class="pre">and</span> <span class="pre">point</span> <span class="pre">cloud.</span> <span class="pre">Points</span> <span class="pre">outside</span> <span class="pre">the</span> <span class="pre">selected</span> <span class="pre">region</span> <span class="pre">are</span> <span class="pre">&quot;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;removed.</span> <span class="pre">All</span> <span class="pre">values</span> <span class="pre">are</span> <span class="pre">zero</span> <span class="pre">if</span> <span class="pre">an</span> <span class="pre">ROI</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">set.&quot;</span></span></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye18scanning3d_setting3ROI4typeE">
+<span id="_CPPv3N5mmind3eye18scanning3d_setting3ROI4typeE"></span><span id="_CPPv2N5mmind3eye18scanning3d_setting3ROI4typeE"></span><span id="mmind::eye::scanning3d_setting::ROI::type__Parameter::Type"></span><span class="target" id="classmmind_1_1eye_1_1scanning3d__setting_1_1_r_o_i_1ad503afa3ac6e0a05f2524ae2edeeb928"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">type</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4Type4_RoiE" title="mmind::eye::Parameter::Type::_Roi"><span class="n"><span class="pre">_Roi</span></span></a><a class="headerlink" href="#_CPPv4N5mmind3eye18scanning3d_setting3ROI4typeE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="scanning2d.html" class="btn btn-neutral float-left" title="2D Scanning Parameters" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="point_cloud_processing.html" class="btn btn-neutral float-right" title="Point Cloud Processing Parameters" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

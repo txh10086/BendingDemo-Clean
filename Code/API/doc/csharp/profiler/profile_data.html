@@ -1,0 +1,572 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile Data &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Batch Array" href="batch_array.html" />
+    <link rel="prev" title="Profiler Info" href="profiler_info.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../cpp/index.html">C++ Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">C# Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../area_scan_3d_camera/index.html">Industrial 3D Camera</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">3D Laser Profiler</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="profiler.html">Profiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="virtual_profiler.html">Virtual Profiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="profiler_event.html">Profiler Event</a></li>
+<li class="toctree-l3"><a class="reference internal" href="profiler_info.html">Profiler Info</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Profile Data</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#struct-MMind.Eye.Profile"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::Profile</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#var-MMind.Eye.Profile.ProfileIndex"><code class="docutils literal notranslate"><span class="pre">ProfileIndex</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#var-MMind.Eye.Profile.Encoder"><code class="docutils literal notranslate"><span class="pre">Encoder</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#var-MMind.Eye.Profile.Intensity"><code class="docutils literal notranslate"><span class="pre">Intensity</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#var-MMind.Eye.Profile.Depth"><code class="docutils literal notranslate"><span class="pre">Depth</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#class-MMind.Eye.ProfileBatch"><code class="docutils literal notranslate"><span class="pre">MMind::Eye::ProfileBatch</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#enum-MMind.Eye.ProfileBatch.BatchFlag"><code class="docutils literal notranslate"><span class="pre">BatchFlag</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileBatch.ProfileBatch"><code class="docutils literal notranslate"><span class="pre">ProfileBatch()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileBatch.Width"><code class="docutils literal notranslate"><span class="pre">Width()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileBatch.Height"><code class="docutils literal notranslate"><span class="pre">Height()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileBatch.ValidHeight"><code class="docutils literal notranslate"><span class="pre">ValidHeight()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileBatch.IsEmpty"><code class="docutils literal notranslate"><span class="pre">IsEmpty()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileBatch.Reserve"><code class="docutils literal notranslate"><span class="pre">Reserve()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileBatch.Append"><code class="docutils literal notranslate"><span class="pre">Append()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileBatch.Clear"><code class="docutils literal notranslate"><span class="pre">Clear()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileBatch.GetProfile"><code class="docutils literal notranslate"><span class="pre">GetProfile()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileBatch.GetProfileIndexArray"><code class="docutils literal notranslate"><span class="pre">GetProfileIndexArray()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileBatch.GetEncoderArray"><code class="docutils literal notranslate"><span class="pre">GetEncoderArray()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileBatch.GetIntensityImage"><code class="docutils literal notranslate"><span class="pre">GetIntensityImage()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileBatch.GetDepthMap"><code class="docutils literal notranslate"><span class="pre">GetDepthMap()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileBatch.GetUntexturedPointCloud"><code class="docutils literal notranslate"><span class="pre">GetUntexturedPointCloud()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileBatch.GetTexturedPointCloud"><code class="docutils literal notranslate"><span class="pre">GetTexturedPointCloud()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileBatch.SaveUntexturedPointCloud"><code class="docutils literal notranslate"><span class="pre">SaveUntexturedPointCloud()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileBatch.SaveTexturedPointCloud"><code class="docutils literal notranslate"><span class="pre">SaveTexturedPointCloud()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileBatch.GetErrorStatus"><code class="docutils literal notranslate"><span class="pre">GetErrorStatus()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileBatch.GetFlag"><code class="docutils literal notranslate"><span class="pre">GetFlag()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileBatch.CheckFlag"><code class="docutils literal notranslate"><span class="pre">CheckFlag()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#function-MMind.Eye.ProfileBatch.Flip"><code class="docutils literal notranslate"><span class="pre">Flip()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="batch_array.html">Batch Array</a></li>
+<li class="toctree-l3"><a class="reference internal" href="point_cloud_transformation.html">PointCloudTransformation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parameters/index.html">3D Laser Profiler Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/README.html">Mech-Eye API C# Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">C# Documentation</a></li>
+          <li class="breadcrumb-item"><a href="index.html">3D Laser Profiler</a></li>
+      <li class="breadcrumb-item active">Profile Data</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="profile-data">
+<h1>Profile Data<a class="headerlink" href="#profile-data" title="Link to this heading"></a></h1>
+<dl class="cs struct">
+<dt class="sig sig-object cs" id="struct-MMind.Eye.Profile">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_profile"></span><em class="property"><span class="pre">struct</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.Profile</span></span><a class="headerlink" href="#struct-MMind.Eye.Profile" title="Link to this definition"></a></dt>
+<dd><p>Describes a single profile. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Profile.ProfileIndex">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_profile_1a12f89663942e808ea00d1939a90c6ee6"></span><span class="pre">uint</span> <span class="sig-name descname"><span class="pre">ProfileIndex</span></span><a class="headerlink" href="#var-MMind.Eye.Profile.ProfileIndex" title="Link to this definition"></a></dt>
+<dd><p>Index of the profile. </p>
+</dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Profile.Encoder">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_profile_1a86a45817847663e6c72f7f08b23d629b"></span><span class="pre">uint</span> <span class="sig-name descname"><span class="pre">Encoder</span></span><a class="headerlink" href="#var-MMind.Eye.Profile.Encoder" title="Link to this definition"></a></dt>
+<dd><p>Corresponding encoder value of the profile. </p>
+</dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Profile.Intensity">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_profile_1abbc2b6ed7399f8aa75c8353b02f8df58"></span><span class="pre">byte</span><span class="pre">[]</span> <span class="sig-name descname"><span class="pre">Intensity</span></span><a class="headerlink" href="#var-MMind.Eye.Profile.Intensity" title="Link to this definition"></a></dt>
+<dd><p>Pointer to the intensity values of the profile. </p>
+</dd></dl>
+
+<dl class="cs var">
+<dt class="sig sig-object cs" id="var-MMind.Eye.Profile.Depth">
+<span class="target" id="struct_m_mind_1_1_eye_1_1_profile_1a1d5b9bf3c3131b3750551dd22ff8cf97"></span><span class="pre">float</span><span class="pre">[]</span> <span class="sig-name descname"><span class="pre">Depth</span></span><a class="headerlink" href="#var-MMind.Eye.Profile.Depth" title="Link to this definition"></a></dt>
+<dd><p>Pointer to the depth values of the profile. The unit of depth data is millimeter. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cs class">
+<dt class="sig sig-object cs" id="class-MMind.Eye.ProfileBatch">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_batch"></span><em class="property"><span class="pre">class</span> </em><span class="sig-name descname"><span class="pre">MMind.Eye.ProfileBatch</span></span><a class="headerlink" href="#class-MMind.Eye.ProfileBatch" title="Link to this definition"></a></dt>
+<dd><p>Represents a batch of profiles, which can be obtained by calling <a class="reference internal" href="profiler.html#class_m_mind_1_1_eye_1_1_profiler_1a1498d043a7f9444af6fb81df1b6e3eca"><span class="std std-ref">MMind.Eye.Profiler.RetrieveBatchData</span></a>. It contains four elements of profile index, encoder value, intensity image, and depth map. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cs enum">
+<dt class="sig sig-object cs" id="enum-MMind.Eye.ProfileBatch.BatchFlag">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_batch_1a1787845d177d588eed1b49b44994bf93"></span><em class="property"><span class="pre">enum</span> </em><span class="sig-name descname"><span class="pre">BatchFlag</span></span><a class="headerlink" href="#enum-MMind.Eye.ProfileBatch.BatchFlag" title="Link to this definition"></a></dt>
+<dd><p>Describes the status of the <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_profile_batch"><span class="std std-ref">ProfileBatch</span></a> object. </p>
+<p><em>Values:</em></p>
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ProfileBatch.BatchFlag.Success">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_batch_1a1787845d177d588eed1b49b44994bf93a505a83f220c02df2f85c3810cd9ceb38"></span><span class="sig-name descname"><span class="pre">Success</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ProfileBatch.BatchFlag.Success" title="Link to this definition"></a></dt>
+<dd><p>All profiles in the <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_profile_batch"><span class="std std-ref">ProfileBatch</span></a> object contain valid intensity and depth data. </p>
+</dd></dl>
+
+<dl class="cs enumerator">
+<dt class="sig sig-object cs" id="enumerator-MMind.Eye.ProfileBatch.BatchFlag.Incomplete">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_batch_1a1787845d177d588eed1b49b44994bf93a4307e7e7986aa21a4b7c3ef2b5e948f6"></span><span class="sig-name descname"><span class="pre">Incomplete</span></span><a class="headerlink" href="#enumerator-MMind.Eye.ProfileBatch.BatchFlag.Incomplete" title="Link to this definition"></a></dt>
+<dd><p>Some profiles in the <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_profile_batch"><span class="std std-ref">ProfileBatch</span></a> object do not contain valid intensity and depth data. </p>
+</dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileBatch.ProfileBatch">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_batch_1a9cf0d01a5ce2eefb71e9374be260675f"></span><span class="sig-name descname"><span class="pre">ProfileBatch</span></span> <span class="sig-paren">(</span><span class="pre">ulong</span> <em><span class="pre">width</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileBatch.ProfileBatch" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileBatch.Width">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_batch_1a5942db05b9ebd732711c9122c0f25bdd"></span><span class="pre">ulong</span> <span class="sig-name descname"><span class="pre">Width</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileBatch.Width" title="Link to this definition"></a></dt>
+<dd><p>Returns the width of the <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_profile_batch"><span class="std std-ref">MMind.Eye.ProfileBatch</span></a> object (the number of data points per profile). </p>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileBatch.Height">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_batch_1a272f92fbc352442a9b2b5fe8bba3f432"></span><span class="pre">ulong</span> <span class="sig-name descname"><span class="pre">Height</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileBatch.Height" title="Link to this definition"></a></dt>
+<dd><p>Returns the height of the <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_profile_batch"><span class="std std-ref">MMind.Eye.ProfileBatch</span></a> object (the number of profiles in the batch). </p>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileBatch.ValidHeight">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_batch_1a15d15894dd0400ed5df29d805cce255c"></span><span class="pre">ulong</span> <span class="sig-name descname"><span class="pre">ValidHeight</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileBatch.ValidHeight" title="Link to this definition"></a></dt>
+<dd><p>Returns the valid height of the <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_profile_batch"><span class="std std-ref">ProfileBatch</span></a> object (the number of profiles with valid intensity and depth data in the batch). </p>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileBatch.IsEmpty">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_batch_1a4e4190a0221edd01999ba72c15d0bf87"></span><span class="pre">bool</span> <span class="sig-name descname"><span class="pre">IsEmpty</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileBatch.IsEmpty" title="Link to this definition"></a></dt>
+<dd><p>Checks if the <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_profile_batch"><span class="std std-ref">ProfileBatch</span></a> object has no elements. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileBatch.Reserve">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_batch_1ad2ecaa1296e160a717ff2ece8d190fc5"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">Reserve</span></span> <span class="sig-paren">(</span><span class="pre">ulong</span> <em><span class="pre">height</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileBatch.Reserve" title="Link to this definition"></a></dt>
+<dd><p>Reserves the input height for the <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_profile_batch"><span class="std std-ref">ProfileBatch</span></a> object. </p>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileBatch.Append">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_batch_1ae23cb437ea0b3b934034f32b5227b667"></span><span class="pre">bool</span> <span class="sig-name descname"><span class="pre">Append</span></span> <span class="sig-paren">(</span><a class="reference internal" href="#class-MMind.Eye.ProfileBatch" title="C# class: MMind.Eye.ProfileBatch"><span class="pre">ProfileBatch</span></a> <em><span class="pre">other</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileBatch.Append" title="Link to this definition"></a></dt>
+<dd><p>Appends the data of one <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_profile_batch"><span class="std std-ref">ProfileBatch</span></a> object to another. </p>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileBatch.Clear">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_batch_1ac33ddb2e7171f63f9ef1b7892c317244"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">Clear</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileBatch.Clear" title="Link to this definition"></a></dt>
+<dd><p>Clears the data in the <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_profile_batch"><span class="std std-ref">ProfileBatch</span></a> object. </p>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileBatch.GetProfile">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_batch_1ae562882db15d1f08a0b2b495243e15da"></span><a class="reference internal" href="#struct-MMind.Eye.Profile" title="C# struct: MMind.Eye.Profile"><span class="pre">Profile</span></a> <span class="sig-name descname"><span class="pre">GetProfile</span></span> <span class="sig-paren">(</span><span class="pre">ulong</span> <em><span class="pre">profileIndex</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileBatch.GetProfile" title="Link to this definition"></a></dt>
+<dd><p>Gets a profile in the batch by inputting the index of the profile. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p>See <a class="reference internal" href="#struct_m_mind_1_1_eye_1_1_profile"><span class="std std-ref">MMind.Eye.Profile</span></a> for details.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileBatch.GetProfileIndexArray">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_batch_1a055dceaad6237217397b16f7af5d909a"></span><a class="reference internal" href="batch_array.html#class-MMind.Eye.ProfileIndexArray" title="C# class: MMind.Eye.ProfileIndexArray"><span class="pre">ProfileIndexArray</span></a> <span class="sig-name descname"><span class="pre">GetProfileIndexArray</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileBatch.GetProfileIndexArray" title="Link to this definition"></a></dt>
+<dd><p>Gets an array of indices of all profiles in the batch. Each profile data corresponds to an index. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p>See <a class="reference internal" href="batch_array.html#class_m_mind_1_1_eye_1_1_profile_index_array"><span class="std std-ref">MMind.Eye.ProfileIndexArray</span></a> for details.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileBatch.GetEncoderArray">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_batch_1ac4dfc5312c543b891dc3cc39d0474573"></span><a class="reference internal" href="batch_array.html#class-MMind.Eye.EncoderArray" title="C# class: MMind.Eye.EncoderArray"><span class="pre">EncoderArray</span></a> <span class="sig-name descname"><span class="pre">GetEncoderArray</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileBatch.GetEncoderArray" title="Link to this definition"></a></dt>
+<dd><p>Gets an array of encoder values of all profiles in the batch. Each profile data corresponds to an encoder value. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p>See <a class="reference internal" href="batch_array.html#class_m_mind_1_1_eye_1_1_encoder_array"><span class="std std-ref">MMind.Eye.EncoderArray</span></a> for details.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileBatch.GetIntensityImage">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_batch_1ad2c418cdee2e72c2957395504e3d7c3c"></span><a class="reference internal" href="batch_array.html#class-MMind.Eye.IntensityImage" title="C# class: MMind.Eye.IntensityImage"><span class="pre">IntensityImage</span></a> <span class="sig-name descname"><span class="pre">GetIntensityImage</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileBatch.GetIntensityImage" title="Link to this definition"></a></dt>
+<dd><p>Gets the intensity image data in the batch. The invalid data of intensity image is 0. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p>See <a class="reference internal" href="batch_array.html#class_m_mind_1_1_eye_1_1_intensity_image"><span class="std std-ref">MMind.Eye.IntensityImage</span></a> for details.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileBatch.GetDepthMap">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_batch_1ae42f59140e776188427a8d5785869cdd"></span><a class="reference internal" href="batch_array.html#class-MMind.Eye.ProfileDepthMap" title="C# class: MMind.Eye.ProfileDepthMap"><span class="pre">ProfileDepthMap</span></a> <span class="sig-name descname"><span class="pre">GetDepthMap</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileBatch.GetDepthMap" title="Link to this definition"></a></dt>
+<dd><p>Gets the depth map data in the batch. Each point in <a class="reference internal" href="batch_array.html#class_m_mind_1_1_eye_1_1_profile_depth_map"><span class="std std-ref">MMind.Eye.ProfileDepthMap</span></a> contains the Z information in the laser profiler coordinate system. The depth data unit is mm, and invalid data is nan. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p>See <a class="reference internal" href="batch_array.html#class_m_mind_1_1_eye_1_1_profile_depth_map"><span class="std std-ref">MMind.Eye.ProfileDepthMap</span></a> for details.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileBatch.GetUntexturedPointCloud">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_batch_1ac8f80f4a01a5772364bc631f2204f6d8"></span><a class="reference internal" href="batch_array.html#class-MMind.Eye.ProfileUntexturedPointCloud" title="C# class: MMind.Eye.ProfileUntexturedPointCloud"><span class="pre">ProfileUntexturedPointCloud</span></a> <span class="sig-name descname"><span class="pre">GetUntexturedPointCloud</span></span> <span class="sig-paren">(</span><span class="pre">double</span> <em><span class="pre">xResolution</span></em>, <span class="pre">double</span> <em><span class="pre">yResolution</span></em>, <span class="pre">bool</span> <em><span class="pre">useEncoderValues</span></em>, <span class="pre">int</span> <em><span class="pre">triggerInterval</span></em>, <span class="pre">CoordinateUnit</span> <em><span class="pre">coordinateUnit</span></em><em> <span class="pre">=</span> <span class="pre">CoordinateUnit.Millimeter</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileBatch.GetUntexturedPointCloud" title="Link to this definition"></a></dt>
+<dd><p>Gets the untextured point cloud data in the batch. Each point in <a class="reference internal" href="../area_scan_3d_camera/frame_3d.html#class_m_mind_1_1_eye_1_1_untextured_point_cloud"><span class="std std-ref">UntexturedPointCloud</span></a> contains the X, Y, and Z information in the laser profiler coordinate system. The space of the X coordinate data is determined by the xResolution argument. The X coordinate data is determined by the column index. The space of the Y coordinate data is determined by yResolution argument. The Y coordinate data is determined by the encoder values if the useEncoderValues argument is set to true and row index otherwise. The depth data unit is mm, and invalid data is nan. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param xResolution<span class="colon">:</span></dt>
+<dd class="field-odd"><p>determines the space of the X coordinate data.</p>
+</dd>
+<dt class="field-even">Param yResolution<span class="colon">:</span></dt>
+<dd class="field-even"><p>determines the space of the Y coordinate data.</p>
+</dd>
+<dt class="field-odd">Param useEncoderValues<span class="colon">:</span></dt>
+<dd class="field-odd"><p>determines whether to use the encoder values or row index as the data source for Y coordinate data.</p>
+</dd>
+<dt class="field-even">Param triggerInterval<span class="colon">:</span></dt>
+<dd class="field-even"><p>trigger interval of the encoder values.</p>
+</dd>
+<dt class="field-odd">Param coordinateUnit<span class="colon">:</span></dt>
+<dd class="field-odd"><p>the coordinate unit of the point cloud.</p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p>See <a class="reference internal" href="batch_array.html#class_m_mind_1_1_eye_1_1_profile_untextured_point_cloud"><span class="std std-ref">MMind.Eye.ProfileUntexturedPointCloud</span></a> for details.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileBatch.GetTexturedPointCloud">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_batch_1a8367fca52414c7fdf79a9926766e972c"></span><a class="reference internal" href="batch_array.html#class-MMind.Eye.ProfileTexturedPointCloud" title="C# class: MMind.Eye.ProfileTexturedPointCloud"><span class="pre">ProfileTexturedPointCloud</span></a> <span class="sig-name descname"><span class="pre">GetTexturedPointCloud</span></span> <span class="sig-paren">(</span><span class="pre">double</span> <em><span class="pre">xResolution</span></em>, <span class="pre">double</span> <em><span class="pre">yResolution</span></em>, <span class="pre">bool</span> <em><span class="pre">useEncoderValues</span></em>, <span class="pre">int</span> <em><span class="pre">triggerInterval</span></em>, <span class="pre">CoordinateUnit</span> <em><span class="pre">coordinateUnit</span></em><em> <span class="pre">=</span> <span class="pre">CoordinateUnit.Millimeter</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileBatch.GetTexturedPointCloud" title="Link to this definition"></a></dt>
+<dd><p>Gets the textured point cloud data in the batch. Each point in <a class="reference internal" href="../area_scan_3d_camera/frame_2d_and_3d.html#class_m_mind_1_1_eye_1_1_textured_point_cloud"><span class="std std-ref">TexturedPointCloud</span></a> contains the X, Y, Z, and Intensity information in the laser profiler coordinate system. The space of the X coordinate data is determined by the xResolution argument. The X coordinate data is determined by the column index. The space of the Y coordinate data is determined by yResolution argument. The Y coordinate data is determined by the encoder values if the useEncoderValues argument is set to true and row index otherwise. The depth data unit is mm, and invalid data is nan. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param xResolution<span class="colon">:</span></dt>
+<dd class="field-odd"><p>determines the space of the X coordinate data.</p>
+</dd>
+<dt class="field-even">Param yResolution<span class="colon">:</span></dt>
+<dd class="field-even"><p>determines the space of the Y coordinate data.</p>
+</dd>
+<dt class="field-odd">Param useEncoderValues<span class="colon">:</span></dt>
+<dd class="field-odd"><p>determines whether to use the encoder values or row index as the data source for Y coordinate data.</p>
+</dd>
+<dt class="field-even">Param triggerInterval<span class="colon">:</span></dt>
+<dd class="field-even"><p>trigger interval of the encoder values.</p>
+</dd>
+<dt class="field-odd">Param coordinateUnit<span class="colon">:</span></dt>
+<dd class="field-odd"><p>the coordinate unit of the point cloud.</p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p>See <a class="reference internal" href="batch_array.html#class_m_mind_1_1_eye_1_1_profile_textured_point_cloud"><span class="std std-ref">MMind.Eye.ProfileTexturedPointCloud</span></a> for details.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileBatch.SaveUntexturedPointCloud">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_batch_1a6574a3c0aee27b9c97598b43e69e4f66"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">SaveUntexturedPointCloud</span></span> <span class="sig-paren">(</span><span class="pre">double</span> <em><span class="pre">xResolution</span></em>, <span class="pre">double</span> <em><span class="pre">yResolution</span></em>, <span class="pre">bool</span> <em><span class="pre">useEncoderValues</span></em>, <span class="pre">int</span> <em><span class="pre">triggerInterval</span></em>, <a class="reference internal" href="../area_scan_3d_camera/frame_3d.html#enum-MMind.Eye.FileFormat" title="C# enum: MMind.Eye.FileFormat"><span class="pre">FileFormat</span></a> <em><span class="pre">fileFormat</span></em>, <span class="pre">string</span> <em><span class="pre">fileName</span></em>, <span class="pre">CoordinateUnit</span> <em><span class="pre">coordinateUnit</span></em><em> <span class="pre">=</span> <span class="pre">CoordinateUnit.Millimeter</span></em>, <span class="pre">bool</span> <em><span class="pre">isOrganized</span></em><em> <span class="pre">=</span> <span class="pre">false</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileBatch.SaveUntexturedPointCloud" title="Link to this definition"></a></dt>
+<dd><p>Saves the untextured point cloud data in the batch. Each point in <a class="reference internal" href="../area_scan_3d_camera/frame_3d.html#class_m_mind_1_1_eye_1_1_untextured_point_cloud"><span class="std std-ref">UntexturedPointCloud</span></a> contains the X, Y, and Z information in the laser profiler coordinate system. The space of the X coordinate data is determined by the xResolution argument. The X coordinate data is determined by the column index. The space of the Y coordinate data is determined by yResolution argument. The Y coordinate data is determined by the encoder values if the useEncoderValues argument is set to true and row index otherwise. The depth data unit is mm, and invalid data is nan. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param xResolution<span class="colon">:</span></dt>
+<dd class="field-odd"><p>determines the space of the X coordinate data.</p>
+</dd>
+<dt class="field-even">Param yResolution<span class="colon">:</span></dt>
+<dd class="field-even"><p>determines the space of the Y coordinate data.</p>
+</dd>
+<dt class="field-odd">Param useEncoderValues<span class="colon">:</span></dt>
+<dd class="field-odd"><p>determines whether to use the encoder values or row index as the data source for Y coordinate data.</p>
+</dd>
+<dt class="field-even">Param triggerInterval<span class="colon">:</span></dt>
+<dd class="field-even"><p>trigger interval of the encoder values.</p>
+</dd>
+<dt class="field-odd">Param fileFormat<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The format of the point cloud file. Possible values include PLY, PCD, and CSV. See <a class="reference internal" href="../area_scan_3d_camera/frame_3d.html#namespace_m_mind_1_1_eye_1a859b836e8ac5c164ee13fafebf2d9253"><span class="std std-ref">MMind.Eye.FileFormat</span></a> for details.</p>
+</dd>
+<dt class="field-even">Param fileName<span class="colon">:</span></dt>
+<dd class="field-even"><p>The filename of the point cloud file.</p>
+</dd>
+<dt class="field-odd">Param coordinateUnit<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The coordinate unit of the point cloud.</p>
+</dd>
+<dt class="field-even">Param isOrganized<span class="colon">:</span></dt>
+<dd class="field-even"><p>Whether the point cloud is organized. An organized point cloud saves all points in order, with invalid data as nan, and an unorganized point cloud saves only valid points.</p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a>: Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aa65484c0792e8b56f919766d5e6272ed"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_NO_DATA_ERROR</span></a>: <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_profile_batch"><span class="std std-ref">MMind.Eye.ProfileBatch</span></a> is empty.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a4d8441d3beffc755327867afee80fc94"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_FILE_IO_ERROR</span></a>: Error writing point cloud file.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileBatch.SaveTexturedPointCloud">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_batch_1a04d6647452d21899f9716c5e6fa1e6ed"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">SaveTexturedPointCloud</span></span> <span class="sig-paren">(</span><span class="pre">double</span> <em><span class="pre">xResolution</span></em>, <span class="pre">double</span> <em><span class="pre">yResolution</span></em>, <span class="pre">bool</span> <em><span class="pre">useEncoderValues</span></em>, <span class="pre">int</span> <em><span class="pre">triggerInterval</span></em>, <a class="reference internal" href="../area_scan_3d_camera/frame_3d.html#enum-MMind.Eye.FileFormat" title="C# enum: MMind.Eye.FileFormat"><span class="pre">FileFormat</span></a> <em><span class="pre">fileFormat</span></em>, <span class="pre">string</span> <em><span class="pre">fileName</span></em>, <span class="pre">CoordinateUnit</span> <em><span class="pre">coordinateUnit</span></em><em> <span class="pre">=</span> <span class="pre">CoordinateUnit.Millimeter</span></em>, <span class="pre">bool</span> <em><span class="pre">isOrganized</span></em><em> <span class="pre">=</span> <span class="pre">false</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileBatch.SaveTexturedPointCloud" title="Link to this definition"></a></dt>
+<dd><p>Saves the textured point cloud data in the batch. Each point in <a class="reference internal" href="../area_scan_3d_camera/frame_2d_and_3d.html#class_m_mind_1_1_eye_1_1_textured_point_cloud"><span class="std std-ref">TexturedPointCloud</span></a> contains the X, Y, Z, and Intensity information in the laser profiler coordinate system. The space of the X coordinate data is determined by the xResolution argument. The X coordinate data is determined by the column index. The space of the Y coordinate data is determined by yResolution argument. The Y coordinate data is determined by the encoder values if the useEncoderValues argument is set to true and row index otherwise. The depth data unit is mm, and invalid data is nan. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param xResolution<span class="colon">:</span></dt>
+<dd class="field-odd"><p>determines the space of the X coordinate data.</p>
+</dd>
+<dt class="field-even">Param yResolution<span class="colon">:</span></dt>
+<dd class="field-even"><p>determines the space of the Y coordinate data.</p>
+</dd>
+<dt class="field-odd">Param useEncoderValues<span class="colon">:</span></dt>
+<dd class="field-odd"><p>determines whether to use the encoder values or row index as the data source for Y coordinate data.</p>
+</dd>
+<dt class="field-even">Param triggerInterval<span class="colon">:</span></dt>
+<dd class="field-even"><p>trigger interval of the encoder values.</p>
+</dd>
+<dt class="field-odd">Param fileFormat<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The format of the point cloud file. Possible values include PLY, PCD, and CSV. See <a class="reference internal" href="../area_scan_3d_camera/frame_3d.html#namespace_m_mind_1_1_eye_1a859b836e8ac5c164ee13fafebf2d9253"><span class="std std-ref">MMind.Eye.FileFormat</span></a> for details.</p>
+</dd>
+<dt class="field-even">Param fileName<span class="colon">:</span></dt>
+<dd class="field-even"><p>The filename of the point cloud file.</p>
+</dd>
+<dt class="field-odd">Param coordinateUnit<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The coordinate unit of the point cloud.</p>
+</dd>
+<dt class="field-even">Param isOrganized<span class="colon">:</span></dt>
+<dd class="field-even"><p>Whether the point cloud is organized. An organized point cloud saves all points in order, with invalid data as nan, and an unorganized point cloud saves only valid points.</p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a>: Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aa65484c0792e8b56f919766d5e6272ed"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_NO_DATA_ERROR</span></a>: <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_profile_batch"><span class="std std-ref">MMind.Eye.ProfileBatch</span></a> is empty.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a4d8441d3beffc755327867afee80fc94"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_FILE_IO_ERROR</span></a>: Error writing point cloud file.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileBatch.GetErrorStatus">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_batch_1a08141d25b3e8b01e6a4e0a0a491bb5b3"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">GetErrorStatus</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileBatch.GetErrorStatus" title="Link to this definition"></a></dt>
+<dd><p>Gets the error code and description of the <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_profile_batch"><span class="std std-ref">MMind.Eye.ProfileBatch</span></a> object when capturing or receiving. </p>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileBatch.GetFlag">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_batch_1a3b39bbebf9b91d2f6fdf09dec2f7a791"></span><span class="pre">int</span> <span class="sig-name descname"><span class="pre">GetFlag</span></span> <span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileBatch.GetFlag" title="Link to this definition"></a></dt>
+<dd><p>Get the flags of the <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_profile_batch"><span class="std std-ref">ProfileBatch</span></a> object. See <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_profile_batch_1a1787845d177d588eed1b49b44994bf93"><span class="std std-ref">MMind.Eye.ProfileBatch.BatchFlag</span></a> for details. </p>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileBatch.CheckFlag">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_batch_1ab683b140b072f1d6d578fc6eb0da0307"></span><span class="pre">bool</span> <span class="sig-name descname"><span class="pre">CheckFlag</span></span> <span class="sig-paren">(</span><a class="reference internal" href="#enum-MMind.Eye.ProfileBatch.BatchFlag" title="C# enum: MMind.Eye.ProfileBatch.BatchFlag"><span class="pre">BatchFlag</span></a> <em><span class="pre">flag</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileBatch.CheckFlag" title="Link to this definition"></a></dt>
+<dd><p>Checks if the <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_profile_batch_1a1787845d177d588eed1b49b44994bf93"><span class="std std-ref">MMind.Eye.ProfileBatch.BatchFlag</span></a> value of the <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_profile_batch"><span class="std std-ref">ProfileBatch</span></a> object matches the input value. </p>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs" id="function-MMind.Eye.ProfileBatch.Flip">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_batch_1aeac3c982fc36c408f41509c7b841b95e"></span><span class="pre">void</span> <span class="sig-name descname"><span class="pre">Flip</span></span> <span class="sig-paren">(</span><span class="pre">bool</span> <em><span class="pre">flipX</span></em>, <span class="pre">bool</span> <em><span class="pre">flipY</span></em><span class="sig-paren">)</span><a class="headerlink" href="#function-MMind.Eye.ProfileBatch.Flip" title="Link to this definition"></a></dt>
+<dd><p>Flips the <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_profile_batch"><span class="std std-ref">ProfileBatch</span></a> object. </p>
+<p> </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param flipX<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Whether to flip the intensity image and depth map round the X-axis.</p>
+</dd>
+<dt class="field-even">Param flipY<span class="colon">:</span></dt>
+<dd class="field-even"><p>Whether to flip the intensity image and depth map round the Y-axis.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<dl class="cs function">
+<dt class="sig sig-object cs">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_batch_1a2f490ce56d3765f7f7d23d202c6f97e2"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">SaveUntexturedPointCloud</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="batch_array.html#class-MMind.Eye.ProfileUntexturedPointCloud" title="C# class: MMind.Eye.ProfileUntexturedPointCloud"><span class="pre">ProfileUntexturedPointCloud</span></a> <em><span class="pre">untexturedPointCloud</span></em>, <a class="reference internal" href="../area_scan_3d_camera/frame_3d.html#enum-MMind.Eye.FileFormat" title="C# enum: MMind.Eye.FileFormat"><span class="pre">FileFormat</span></a> <em><span class="pre">fileFormat</span></em>, <span class="pre">string</span> <em><span class="pre">fileName</span></em>, <span class="pre">bool</span> <em><span class="pre">isOrganized</span></em><em> <span class="pre">=</span> <span class="pre">false</span></em>, <span class="pre">CoordinateUnit</span> <em><span class="pre">coordinateUnit</span></em><em> <span class="pre">=</span> <span class="pre">CoordinateUnit.Millimeter</span></em><span class="sig-paren">)</span></dt>
+<dd><p>Saves the untextured point cloud data in the batch. Each point in <a class="reference internal" href="../area_scan_3d_camera/frame_3d.html#class_m_mind_1_1_eye_1_1_untextured_point_cloud"><span class="std std-ref">UntexturedPointCloud</span></a> contains the X, Y, and Z information in the laser profiler coordinate system. The space of the X coordinate data is determined by the xResolution argument. The X coordinate data is determined by the column index. The space of the Y coordinate data is determined by yResolution argument. The Y coordinate data is determined by the encoder values if the useEncoderValues argument is set to true and row index otherwise. The depth data unit is mm, and invalid data is nan. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param fileFormat<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The format of the point cloud file. Possible values include PLY, PCD, and CSV. See <a class="reference internal" href="../area_scan_3d_camera/frame_3d.html#namespace_m_mind_1_1_eye_1a859b836e8ac5c164ee13fafebf2d9253"><span class="std std-ref">MMind.Eye.FileFormat</span></a> for details.</p>
+</dd>
+<dt class="field-even">Param fileName<span class="colon">:</span></dt>
+<dd class="field-even"><p>The filename of the point cloud file.</p>
+</dd>
+<dt class="field-odd">Param isOrganized<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Whether the point cloud is organized. An organized point cloud saves all points in order, with invalid data as nan, and an unorganized point cloud saves only valid points.</p>
+</dd>
+<dt class="field-even">Param coordinateUnit<span class="colon">:</span></dt>
+<dd class="field-even"><p>the coordinate unit of the point cloud.</p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a>: Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aa65484c0792e8b56f919766d5e6272ed"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_NO_DATA_ERROR</span></a>: <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_profile_batch"><span class="std std-ref">MMind.Eye.ProfileBatch</span></a> is empty.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a4d8441d3beffc755327867afee80fc94"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_FILE_IO_ERROR</span></a>: Error writing point cloud file.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cs function">
+<dt class="sig sig-object cs">
+<span class="target" id="class_m_mind_1_1_eye_1_1_profile_batch_1a5ee4cb4849d730d860e5d90cf22af592"></span><span class="pre">ErrorStatus</span> <span class="sig-name descname"><span class="pre">SaveTexturedPointCloud</span></span> <span class="sig-paren">(</span><em class="property"><span class="pre">ref</span></em> <a class="reference internal" href="batch_array.html#class-MMind.Eye.ProfileTexturedPointCloud" title="C# class: MMind.Eye.ProfileTexturedPointCloud"><span class="pre">ProfileTexturedPointCloud</span></a> <em><span class="pre">texturedPointCloud</span></em>, <a class="reference internal" href="../area_scan_3d_camera/frame_3d.html#enum-MMind.Eye.FileFormat" title="C# enum: MMind.Eye.FileFormat"><span class="pre">FileFormat</span></a> <em><span class="pre">fileFormat</span></em>, <span class="pre">string</span> <em><span class="pre">fileName</span></em>, <span class="pre">bool</span> <em><span class="pre">isOrganized</span></em><em> <span class="pre">=</span> <span class="pre">false</span></em>, <span class="pre">CoordinateUnit</span> <em><span class="pre">coordinateUnit</span></em><em> <span class="pre">=</span> <span class="pre">CoordinateUnit.Millimeter</span></em><span class="sig-paren">)</span></dt>
+<dd><p>Saves the textured point cloud data in the batch. Each point in <a class="reference internal" href="../area_scan_3d_camera/frame_2d_and_3d.html#class_m_mind_1_1_eye_1_1_textured_point_cloud"><span class="std std-ref">TexturedPointCloud</span></a> contains the X, Y, Z, and Intensity information in the laser profiler coordinate system. The space of the X coordinate data is determined by the xResolution argument. The X coordinate data is determined by the column index. The space of the Y coordinate data is determined by yResolution argument. The Y coordinate data is determined by the encoder values if the useEncoderValues argument is set to true and row index otherwise. The depth data unit is mm, and invalid data is nan. </p>
+<p><p> </p>
+<p> </p>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Param fileFormat<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The format of the point cloud file. Possible values include PLY, PCD, and CSV. See <a class="reference internal" href="../area_scan_3d_camera/frame_3d.html#namespace_m_mind_1_1_eye_1a859b836e8ac5c164ee13fafebf2d9253"><span class="std std-ref">MMind.Eye.FileFormat</span></a> for details.</p>
+</dd>
+<dt class="field-even">Param fileName<span class="colon">:</span></dt>
+<dd class="field-even"><p>The filename of the point cloud file.</p>
+</dd>
+<dt class="field-odd">Param isOrganized<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Whether the point cloud is organized. An organized point cloud saves all points in order, with invalid data as nan, and an unorganized point cloud saves only valid points.</p>
+</dd>
+<dt class="field-even">Param coordinateUnit<span class="colon">:</span></dt>
+<dd class="field-even"><p>the coordinate unit of the point cloud.</p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72ab9d9336f0cff7f47643808a2980807f5"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_SUCCESS</span></a>: Success.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72aa65484c0792e8b56f919766d5e6272ed"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_NO_DATA_ERROR</span></a>: <a class="reference internal" href="#class_m_mind_1_1_eye_1_1_profile_batch"><span class="std std-ref">MMind.Eye.ProfileBatch</span></a> is empty.<p> </p>
+<a class="reference internal" href="../general/error_status.html#namespace_m_mind_1_1_eye_1a66b3725180a0d6fa98b24dd118a46e72a4d8441d3beffc755327867afee80fc94"><span class="std std-ref">MMind.Eye.ErrorCode.MMIND_STATUS_FILE_IO_ERROR</span></a>: Error writing point cloud file.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="profiler_info.html" class="btn btn-neutral float-left" title="Profiler Info" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="batch_array.html" class="btn btn-neutral float-right" title="Batch Array" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

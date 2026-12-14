@@ -1,0 +1,262 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Z Direction ROI Parameters &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../../../_static/favicon.ico"/>
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="Profile Extraction Parameters" href="../profile_extraction.html" />
+    <link rel="prev" title="Brightness Parameters" href="brightness_settings.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../../index.html">C++ Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../area_scan_3d_camera/index.html">Industrial 3D Camera</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../index.html">3D Laser Profiler</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../../profiler.html">Profiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../virtual_profiler.html">Virtual Profiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../profiler_event.html">Profiler Event</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../profiler_info.html">Profiler Info</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../profile_data.html">Profile Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../batch_array.html">Batch Array</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../point_cloud_transformation.html">PointCloudTransformation</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../index.html">3D Laser Profiler Parameters</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../scan_parameters/index.html">Scan Parameters</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="index.html">Raw Image Parameters</a><ul class="current">
+<li class="toctree-l5"><a class="reference internal" href="brightness_settings.html">Brightness Parameters</a></li>
+<li class="toctree-l5 current"><a class="current reference internal" href="#">Z Direction ROI Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="../profile_extraction.html">Profile Extraction Parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../profile_processing.html">Profile Processing Parameters</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../samples/README.html">Mech-Eye API C++ Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../csharp/index.html">C# Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">C++ Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">3D Laser Profiler</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">3D Laser Profiler Parameters</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Raw Image Parameters</a></li>
+      <li class="breadcrumb-item active">Z Direction ROI Parameters</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="z-direction-roi-parameters">
+<h1>Z Direction ROI Parameters<a class="headerlink" href="#z-direction-roi-parameters" title="Link to this heading"></a></h1>
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye3roiE">
+<span id="_CPPv3N5mmind3eye3roiE"></span><span id="_CPPv2N5mmind3eye3roiE"></span><span id="mmind::eye::roi"></span><span class="target" id="namespacemmind_1_1eye_1_1roi"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">roi</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye3roiE" title="Link to this definition"></a><br /></dt>
+<dd><dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye3roi3ROIE">
+<span id="_CPPv3N5mmind3eye3roi3ROIE"></span><span id="_CPPv2N5mmind3eye3roi3ROIE"></span><span id="mmind::eye::roi::ROI"></span><span class="target" id="classmmind_1_1eye_1_1roi_1_1_r_o_i"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ROI</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye3roi3ROIE" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;RawImageParameters.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye3roi3ROI4nameE">
+<span id="_CPPv3N5mmind3eye3roi3ROI4nameE"></span><span id="_CPPv2N5mmind3eye3roi3ROI4nameE"></span><span id="mmind::eye::roi::ROI::name__cCP"></span><span class="target" id="classmmind_1_1eye_1_1roi_1_1_r_o_i_1ad01916126dbbf8945ece939be93ed422"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;ROI&quot;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye3roi3ROI4nameE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp">
+<span class="target" id="classmmind_1_1eye_1_1roi_1_1_r_o_i_1afa6730d2e88cfb083c4f851e03172238"></span><span class="sig-name descname"><span class="pre">static</span> <span class="pre">const</span> <span class="pre">char</span> <span class="pre">*</span> <span class="pre">description</span>&#160; <span class="pre">=</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;Setting</span> <span class="pre">an</span> <span class="pre">ROI</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">XZ</span> <span class="pre">plane</span> <span class="pre">can</span> <span class="pre">reduce</span> <span class="pre">the</span> <span class="pre">amount</span> <span class="pre">of</span> <span class="pre">data</span> <span class="pre">to</span> <span class="pre">be</span> <span class="pre">processed,</span> <span class="pre">and</span> <span class="pre">enhance</span> <span class="pre">&quot;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;the</span> <span class="pre">data</span> <span class="pre">transmission</span> <span class="pre">speed</span> <span class="pre">and</span> <span class="pre">max</span> <span class="pre">scan</span> <span class="pre">rate.&quot;</span></span></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye3roi3ROI4typeE">
+<span id="_CPPv3N5mmind3eye3roi3ROI4typeE"></span><span id="_CPPv2N5mmind3eye3roi3ROI4typeE"></span><span id="mmind::eye::roi::ROI::type__Parameter::Type"></span><span class="target" id="classmmind_1_1eye_1_1roi_1_1_r_o_i_1ab8c6d038c5d78c80a4cf9a7ad5b8b68d"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">type</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4Type11_ProfileRoiE" title="mmind::eye::Parameter::Type::_ProfileRoi"><span class="n"><span class="pre">_ProfileRoi</span></span></a><a class="headerlink" href="#_CPPv4N5mmind3eye3roi3ROI4typeE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye3roi7XBiasMmE">
+<span id="_CPPv3N5mmind3eye3roi7XBiasMmE"></span><span id="_CPPv2N5mmind3eye3roi7XBiasMmE"></span><span id="mmind::eye::roi::XBiasMm"></span><span class="target" id="classmmind_1_1eye_1_1roi_1_1_x_bias_mm"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">XBiasMm</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye3roi7XBiasMmE" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;RawImageParameters.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye3roi7XBiasMm4nameE">
+<span id="_CPPv3N5mmind3eye3roi7XBiasMm4nameE"></span><span id="_CPPv2N5mmind3eye3roi7XBiasMm4nameE"></span><span id="mmind::eye::roi::XBiasMm::name__cCP"></span><span class="target" id="classmmind_1_1eye_1_1roi_1_1_x_bias_mm_1a704440f9b556af38a2cb3c1c967b5401"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;XBiasMm&quot;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye3roi7XBiasMm4nameE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye3roi7XBiasMm11descriptionE">
+<span id="_CPPv3N5mmind3eye3roi7XBiasMm11descriptionE"></span><span id="_CPPv2N5mmind3eye3roi7XBiasMm11descriptionE"></span><span id="mmind::eye::roi::XBiasMm::description__cCP"></span><span class="target" id="classmmind_1_1eye_1_1roi_1_1_x_bias_mm_1ac80b34859933afb46633313627d239f3"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">description</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye3roi7XBiasMm11descriptionE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye3roi7XBiasMm4typeE">
+<span id="_CPPv3N5mmind3eye3roi7XBiasMm4typeE"></span><span id="_CPPv2N5mmind3eye3roi7XBiasMm4typeE"></span><span id="mmind::eye::roi::XBiasMm::type__Parameter::Type"></span><span class="target" id="classmmind_1_1eye_1_1roi_1_1_x_bias_mm_1af3732bd10185b85b558c940b46ef9d15"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">type</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4Type6_FloatE" title="mmind::eye::Parameter::Type::_Float"><span class="n"><span class="pre">_Float</span></span></a><a class="headerlink" href="#_CPPv4N5mmind3eye3roi7XBiasMm4typeE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye3roi7XBiasMm4unitE">
+<span id="_CPPv3N5mmind3eye3roi7XBiasMm4unitE"></span><span id="_CPPv2N5mmind3eye3roi7XBiasMm4unitE"></span><span id="mmind::eye::roi::XBiasMm::unit__cCP"></span><span class="target" id="classmmind_1_1eye_1_1roi_1_1_x_bias_mm_1a9ff33758a37f9deab48f6cb55275daaf"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">unit</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;mm&quot;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye3roi7XBiasMm4unitE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye3roi13ZDirectionRoiE">
+<span id="_CPPv3N5mmind3eye3roi13ZDirectionRoiE"></span><span id="_CPPv2N5mmind3eye3roi13ZDirectionRoiE"></span><span id="mmind::eye::roi::ZDirectionRoi"></span><span class="target" id="classmmind_1_1eye_1_1roi_1_1_z_direction_roi"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZDirectionRoi</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye3roi13ZDirectionRoiE" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;RawImageParameters.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cpp enum-class">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye3roi13ZDirectionRoi5ValueE">
+<span id="_CPPv3N5mmind3eye3roi13ZDirectionRoi5ValueE"></span><span id="_CPPv2N5mmind3eye3roi13ZDirectionRoi5ValueE"></span><span class="target" id="classmmind_1_1eye_1_1roi_1_1_z_direction_roi_1a6efaf879fa4149f32f91f62d23e00601"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Value</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye3roi13ZDirectionRoi5ValueE" title="Link to this definition"></a><br /></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye3roi13ZDirectionRoi5Value15ImageHeight_1_1E">
+<span id="_CPPv3N5mmind3eye3roi13ZDirectionRoi5Value15ImageHeight_1_1E"></span><span id="_CPPv2N5mmind3eye3roi13ZDirectionRoi5Value15ImageHeight_1_1E"></span><span class="target" id="classmmind_1_1eye_1_1roi_1_1_z_direction_roi_1a6efaf879fa4149f32f91f62d23e00601a98cbae682187fac08a59788263b15f33"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ImageHeight_1_1</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye3roi13ZDirectionRoi5Value15ImageHeight_1_1E" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye3roi13ZDirectionRoi5Value15ImageHeight_1_2E">
+<span id="_CPPv3N5mmind3eye3roi13ZDirectionRoi5Value15ImageHeight_1_2E"></span><span id="_CPPv2N5mmind3eye3roi13ZDirectionRoi5Value15ImageHeight_1_2E"></span><span class="target" id="classmmind_1_1eye_1_1roi_1_1_z_direction_roi_1a6efaf879fa4149f32f91f62d23e00601af3d2eb11105c4bf8b4dea7b1152c6ef0"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ImageHeight_1_2</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye3roi13ZDirectionRoi5Value15ImageHeight_1_2E" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye3roi13ZDirectionRoi5Value15ImageHeight_1_4E">
+<span id="_CPPv3N5mmind3eye3roi13ZDirectionRoi5Value15ImageHeight_1_4E"></span><span id="_CPPv2N5mmind3eye3roi13ZDirectionRoi5Value15ImageHeight_1_4E"></span><span class="target" id="classmmind_1_1eye_1_1roi_1_1_z_direction_roi_1a6efaf879fa4149f32f91f62d23e00601a201bc8ae5745e95356d7ab4970fe4cf8"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ImageHeight_1_4</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye3roi13ZDirectionRoi5Value15ImageHeight_1_4E" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye3roi13ZDirectionRoi5Value15ImageHeight_1_8E">
+<span id="_CPPv3N5mmind3eye3roi13ZDirectionRoi5Value15ImageHeight_1_8E"></span><span id="_CPPv2N5mmind3eye3roi13ZDirectionRoi5Value15ImageHeight_1_8E"></span><span class="target" id="classmmind_1_1eye_1_1roi_1_1_z_direction_roi_1a6efaf879fa4149f32f91f62d23e00601a98bf76cfe320a87cecc602a3afaa6ab5"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ImageHeight_1_8</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye3roi13ZDirectionRoi5Value15ImageHeight_1_8E" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye3roi13ZDirectionRoi5Value16ImageHeight_1_16E">
+<span id="_CPPv3N5mmind3eye3roi13ZDirectionRoi5Value16ImageHeight_1_16E"></span><span id="_CPPv2N5mmind3eye3roi13ZDirectionRoi5Value16ImageHeight_1_16E"></span><span class="target" id="classmmind_1_1eye_1_1roi_1_1_z_direction_roi_1a6efaf879fa4149f32f91f62d23e00601abbba29cddc9f526594d0d3bf4a996f57"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ImageHeight_1_16</span></span></span><a class="headerlink" href="#_CPPv4N5mmind3eye3roi13ZDirectionRoi5Value16ImageHeight_1_16E" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye3roi13ZDirectionRoi4nameE">
+<span id="_CPPv3N5mmind3eye3roi13ZDirectionRoi4nameE"></span><span id="_CPPv2N5mmind3eye3roi13ZDirectionRoi4nameE"></span><span id="mmind::eye::roi::ZDirectionRoi::name__cCP"></span><span class="target" id="classmmind_1_1eye_1_1roi_1_1_z_direction_roi_1a40f4b2109e3bb24cee0f948428e81dc5"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;ZDirectionRoi&quot;</span></span><a class="headerlink" href="#_CPPv4N5mmind3eye3roi13ZDirectionRoi4nameE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp">
+<span class="target" id="classmmind_1_1eye_1_1roi_1_1_z_direction_roi_1a5179a46d3ad8538bc1899243ab1a518f"></span><span class="sig-name descname"><span class="pre">static</span> <span class="pre">const</span> <span class="pre">char</span> <span class="pre">*</span> <span class="pre">description</span>&#160; <span class="pre">=</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;A</span> <span class="pre">Z-direction</span> <span class="pre">ROI</span> <span class="pre">retains</span> <span class="pre">only</span> <span class="pre">the</span> <span class="pre">middle</span> <span class="pre">part</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">raw</span> <span class="pre">image</span> <span class="pre">and</span> <span class="pre">trims</span> <span class="pre">the</span> <span class="pre">top</span> <span class="pre">and</span> <span class="pre">&quot;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;bottom</span> <span class="pre">parts</span> <span class="pre">off.\nSetting</span> <span class="pre">a</span> <span class="pre">Z-direction</span> <span class="pre">ROI</span> <span class="pre">can</span> <span class="pre">reduce</span> <span class="pre">the</span> <span class="pre">amount</span> <span class="pre">of</span> <span class="pre">data</span> <span class="pre">to</span> <span class="pre">be</span> <span class="pre">&quot;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;processed</span> <span class="pre">and</span> <span class="pre">enhance</span> <span class="pre">the</span> <span class="pre">\&quot;MaxScanRate\&quot;.\nThe</span> <span class="pre">options</span> <span class="pre">are</span> <span class="pre">the</span> <span class="pre">ratio</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">height</span> <span class="pre">of</span> <span class="pre">&quot;</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">&quot;the</span> <span class="pre">trimmed</span> <span class="pre">image</span> <span class="pre">to</span> <span class="pre">the</span> <span class="pre">height</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">untrimmed</span> <span class="pre">image.&quot;</span></span></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N5mmind3eye3roi13ZDirectionRoi4typeE">
+<span id="_CPPv3N5mmind3eye3roi13ZDirectionRoi4typeE"></span><span id="_CPPv2N5mmind3eye3roi13ZDirectionRoi4typeE"></span><span id="mmind::eye::roi::ZDirectionRoi::type__Parameter::Type"></span><span class="target" id="classmmind_1_1eye_1_1roi_1_1_z_direction_roi_1a5121102d0e09990f3830200f92cb575d"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">type</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9ParameterE" title="mmind::eye::Parameter"><span class="n"><span class="pre">Parameter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4TypeE" title="mmind::eye::Parameter::Type"><span class="n"><span class="pre">Type</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../../../general/parameter.html#_CPPv4N5mmind3eye9Parameter4Type5_EnumE" title="mmind::eye::Parameter::Type::_Enum"><span class="n"><span class="pre">_Enum</span></span></a><a class="headerlink" href="#_CPPv4N5mmind3eye3roi13ZDirectionRoi4typeE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="brightness_settings.html" class="btn btn-neutral float-left" title="Brightness Parameters" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../profile_extraction.html" class="btn btn-neutral float-right" title="Profile Extraction Parameters" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

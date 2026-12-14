@@ -1,0 +1,318 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProfileAlignment Sample &mdash; Mech-Eye API  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/custom.css?v=eb02733a" />
+
+  
+    <link rel="shortcut icon" href="../../../../../_static/favicon.ico"/>
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" />
+    <link rel="next" title="RegisterProfilerEvent Sample" href="../RegisterProfilerEvent/README.html" />
+    <link rel="prev" title="NoiseRemoval Sample" href="../NoiseRemoval/README.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../index.html" class="icon icon-home">
+            Mech-Eye API
+              <img src="../../../../../_static/mech-mind-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../../../cpp/index.html">C++ Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../../index.html">C# Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../../area_scan_3d_camera/index.html">Industrial 3D Camera</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../profiler/index.html">3D Laser Profiler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../general/index.html">Shared Contents</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../../README.html">Mech-Eye API C# Samples</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../../../area_scan_3d_camera/README.html">C# Samples for Mech-Eye Industrial 3D Camera</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../../README.html">C# Samples for Mech-Eye 3D Laser Profiler</a><ul class="current">
+<li class="toctree-l4 current"><a class="reference internal" href="../index.html">Advanced Samples</a><ul class="current">
+<li class="toctree-l5"><a class="reference internal" href="../BlindSpotFiltering/README.html">BlindSpotFiltering Sample</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../NoiseRemoval/README.html">NoiseRemoval Sample</a></li>
+<li class="toctree-l5 current"><a class="current reference internal" href="#">ProfileAlignment Sample</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../RegisterProfilerEvent/README.html">RegisterProfilerEvent Sample</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../TransformPointCloud/README.html">TransformPointCloud Sample</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../TriggerMultipleProfilersSimultaneously/README.html">TriggerMultipleProfilersSimultaneously Sample</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../UseVirtualDevice/README.html">UseVirtualDevice Sample</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../WarmUp/README.html">WarmUP Sample</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="../../Basic/index.html">Basic Samples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../Util/index.html">Util Samples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../README.html#sample-list">Sample List</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../README.html#build-the-samples">Build the Samples</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../python/index.html">Python Documentation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">Mech-Eye API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">C# Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../../../README.html">Mech-Eye API C# Samples</a></li>
+          <li class="breadcrumb-item"><a href="../../README.html">C# Samples for Mech-Eye 3D Laser Profiler</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Advanced Samples</a></li>
+      <li class="breadcrumb-item active">ProfileAlignment Sample</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="profilealignment-sample">
+<h1>ProfileAlignment Sample<a class="headerlink" href="#profilealignment-sample" title="Link to this heading"></a></h1>
+<p>With this sample, you can acquire the profile data triggered with software in a fixed rate, generate and save the profile aligned intensity image, depth map, and point cloud.</p>
+<p>If you have any questions or have anything to share, feel free to post on the <a class="reference external" href="https://community.mech-mind.com/">Mech-Mind Online Community</a>. The community also contains a <a class="reference external" href="https://community.mech-mind.com/c/mech-eye-sdk-development/19">specific category for development with Mech-Eye SDK</a>.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>/*
+With this sample, you can correct the X-axis and Z-axis vibrations in the profiles (aligning the
+profiles) and obtain the corrected profile data.
+
+NOTE: The profile alignment function can only be applied after all profiles have been retrieved.
+Therefore, the profile data must be retrieved with a callback function instead of polling.
+*/
+
+using System;
+using MMind.Eye;
+using Emgu.CV;
+using Emgu.CV.CvEnum;
+using System.Threading;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
+
+class ProfileAlignment
+{
+    private static readonly Mutex mut = new Mutex();
+
+    // Define the callback function for retrieving the profile data
+    private static void CallbackFunc(ref ProfileBatch batch, IntPtr pUser)
+    {
+        mut.WaitOne();
+        if (!batch.GetErrorStatus().IsOK())
+        {
+            Console.WriteLine(&quot;Error occurred during data acquisition&quot;);
+            Utils.ShowError(batch.GetErrorStatus());
+        }
+        GCHandle handle = GCHandle.FromIntPtr(pUser);
+        var outputBatch = (handle.Target as ProfileBatch);
+        outputBatch.Append(batch);
+        mut.ReleaseMutex();
+    }
+
+    private static bool AcquireProfileDataUsingCallback(Profiler profiler, ref ProfileBatch profileBatch, bool isSoftwareTrigger)
+    {
+        profileBatch.Clear();
+
+        // Set a large value for CallbackRetrievalTimeout
+        Utils.ShowError(profiler.CurrentUserSet().SetIntValue(MMind.Eye.ScanSettings.CallbackRetrievalTimeout.Name, 60000));
+
+        // Register the callback function
+        GCHandle handle = GCHandle.Alloc(profileBatch);
+        IntPtr param = (IntPtr)handle;
+        var status = profiler.RegisterAcquisitionCallback(CallbackFunc, param);
+        if (!status.IsOK())
+        {
+            Utils.ShowError(status);
+            return false;
+        }
+
+        // Call the startAcquisition to take the laser profiler into the data acquisition status
+        // Start data acquisition
+        Console.WriteLine(&quot;Start data acquisition!&quot;);
+        status = profiler.StartAcquisition();
+        if (!status.IsOK())
+        {
+            Utils.ShowError(status);
+            return false;
+        }
+
+
+        // Call the triggerSoftware to start capturing a frame
+        if (isSoftwareTrigger)
+        {
+            status = profiler.TriggerSoftware();
+            if (!status.IsOK())
+            {
+                Utils.ShowError(status);
+                return false;
+            }
+        }
+
+        while (true)
+        {
+            mut.WaitOne();
+            if (profileBatch.Height() == 0)
+            {
+                mut.ReleaseMutex();
+                Thread.Sleep(500);
+            }
+            else
+            {
+                mut.ReleaseMutex();
+                break;
+            }
+        }
+
+        Console.WriteLine(&quot;Stop data acquisition.&quot;);
+        status = profiler.StopAcquisition();
+        if (!status.IsOK())
+            Utils.ShowError(status);
+        return status.IsOK();
+    }
+
+    private static void SaveMap(MMind.Eye.ProfileBatch batch, string path)
+    {
+        if (batch.IsEmpty())
+        {
+            Console.WriteLine(&quot;The depth map cannot be saved because the batch does not contain any profile data.&quot;);
+            return;
+        }
+        var depth = batch.GetDepthMap();
+        Mat depth32F = new Mat(unchecked((int)depth.Height()), unchecked((int)depth.Width()), DepthType.Cv32F, 1, depth.Data(), unchecked((int)depth.Width()) * 4);
+        CvInvoke.Imwrite(path, depth32F);
+    }
+
+    static int Main()
+    {
+        var profiler = new Profiler();
+        if (!Utils.FindAndConnect(ref profiler))
+        {
+            Console.ReadKey();
+            return -1;
+        }
+
+        if (!Utils.ConfirmCapture())
+        {
+            profiler.Disconnect();
+            Console.ReadKey();
+            return 0;
+        }
+
+        var userSet = profiler.CurrentUserSet();
+
+        int dataWidth = 0;
+        // Get the number of data points in each profile
+        Utils.ShowError(userSet.GetIntValue(MMind.Eye.ScanSettings.DataPointsPerProfile.Name,
+                                             ref dataWidth));
+        int captureLineCount = 0;
+        // Get the current value of the &quot;Scan Line Count&quot; parameter
+        userSet.GetIntValue(MMind.Eye.ScanSettings.ScanLineCount.Name,
+                                   ref captureLineCount);
+
+        // Enable the Z-axis profile alignment function
+        userSet.SetBoolValue(MMind.Eye.ProfileAlignment.EnableXAxisAlignment.Name, true);
+        // Enable the X-axis profile alignment function
+        userSet.SetBoolValue(MMind.Eye.ProfileAlignment.EnableZAxisAlignment.Name, true);
+
+        // Define a ProfileBatch object to store the profile data
+        var profileBatch = new ProfileBatch((ulong)dataWidth);
+
+        int dataAcquisitionTriggerSource = 0;
+        Utils.ShowError(userSet.GetEnumValue(MMind.Eye.TriggerSettings.DataAcquisitionTriggerSource.Name, ref dataAcquisitionTriggerSource));
+        bool isSoftwareTrigger = dataAcquisitionTriggerSource == (int)MMind.Eye.TriggerSettings.DataAcquisitionTriggerSource.Value.Software;
+
+        // Acquire the profile data using the callback function
+        if (!AcquireProfileDataUsingCallback(profiler, ref profileBatch, isSoftwareTrigger))
+            return -1;
+
+        if (profileBatch.CheckFlag(ProfileBatch.BatchFlag.Incomplete))
+            Console.WriteLine(&quot;Part of the batch&#39;s data is lost, the number of valid profiles is: {0}&quot;, profileBatch.ValidHeight());
+
+        Console.WriteLine(&quot;Save the depth map and the intensity image.&quot;);
+        SaveMap(profileBatch, &quot;Depth.tiff&quot;);
+        profileBatch.GetIntensityImage().Save(&quot;Intensity.png&quot;);
+
+        // Uncomment the following line to save a virtual device file using the ProfileBatch profileBatch
+        // acquired.
+        // Utils.ShowError(profiler.SaveVirtualDeviceFile(ref profileBatch, &quot;test.mraw&quot;));
+
+        // Disconnect from the laser profiler
+        profiler.Disconnect();
+        Console.WriteLine(&quot;Disconnected from the profiler successfully.&quot;);
+        Console.WriteLine(&quot;Press any key to exit ...&quot;);
+        Console.ReadKey();
+        return 0;
+    }
+}
+</pre></div>
+</div>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../NoiseRemoval/README.html" class="btn btn-neutral float-left" title="NoiseRemoval Sample" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../RegisterProfilerEvent/README.html" class="btn btn-neutral float-right" title="RegisterProfilerEvent Sample" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Mech-Mind Robotics Technologies Co., Ltd..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

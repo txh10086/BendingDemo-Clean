@@ -1,0 +1,7 @@
+# Mapping2DToDepth
+
+.. doxygenfunction:: mmind::eye::getPointCloudAfterMapping(const DepthMap &depthMap, const GrayScale2DImage &textureValidMask, const CameraIntrinsics &intrinsics, PointCloud &pointCloud)
+   :project: MechEye Interface
+
+.. doxygenfunction:: mmind::eye::getPointCloudAfterMapping(const DepthMap &depthMap, const GrayScale2DImage &textureValidMask, const Color2DImage &texture, const CameraIntrinsics &intrinsics, TexturedPointCloud &pointCloud)
+   :project: MechEye Interface
